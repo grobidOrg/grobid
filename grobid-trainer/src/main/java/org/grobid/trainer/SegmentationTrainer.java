@@ -123,8 +123,7 @@ public class SegmentationTrainer extends AbstractTrainer {
             // we need first to generate the labeled files from the TEI annotated files
             File input = new File(sourceTEIPathLabel);
             // we process all tei files in the output directory
-            File[] refFiles = input.listFiles((dir, name) ->
-                    name.endsWith(".tei.xml") || name.endsWith(".tei"));
+            File[] refFiles = input.listFiles((dir, name) -> name.endsWith(".tei.xml") || name.endsWith(".tei"));
 
             if (refFiles == null) {
                 return 0;
@@ -175,9 +174,9 @@ public class SegmentationTrainer extends AbstractTrainer {
                 List<String> labeled = parser.getLabeledResult();
 
                 // For dh-law-footnotes flavor, remap low-support labels
-//                if (flavor == Flavor.ARTICLE_DH_LAW_FOOTNOTES) {
-//                    labeled = remapLowSupportLabels(labeled);
-//                }
+                //                if (flavor == Flavor.ARTICLE_DH_LAW_FOOTNOTES) {
+                //                    labeled = remapLowSupportLabels(labeled);
+                //                }
 
                 // we can now add the features
                 // we open the featured file
