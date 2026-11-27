@@ -4428,8 +4428,12 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                     Pair<String, List<LayoutToken>> featurePair =
                         generateFeaturesForTokens(areaTokens, doc);
                     if (featurePair != null && isNotBlank(featurePair.getLeft())) {
-                        tables = parsers.getTableParser().processing(
+                        // one detector area is one table: the model must not split it
+                        Table single = parsers.getTableParser().processingSingleTable(
                             featurePair.getRight(), featurePair.getLeft());
+                        if (single != null) {
+                            tables = Collections.singletonList(single);
+                        }
                     }
                 } catch (Exception e) {
                     LOGGER.warn("Table ML processing failed for area {}, falling back to direct construction", area, e);
