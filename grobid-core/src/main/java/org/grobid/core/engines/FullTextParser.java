@@ -515,6 +515,11 @@ public class FullTextParser extends AbstractParser {
                     typedBodyTables.size(), typedAnnexTables.size());
             }
 
+            // Typed-area figures and tables are built outside the fulltext model and carry no id:
+            // without one their <figure> has no xml:id and no callout can point to them.
+            assignMissingIds(bodyFigures, annexFigures);
+            assignMissingIds(bodyTables, annexTables);
+
             // post-process reference and footnote callout to keep them consistent (e.g. for example avoid that a footnote
             // callout in superscript is by error labeled as a numerical reference callout)
             List<MarkerType> markerTypes = null;
@@ -4203,6 +4208,36 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
     private static final double MIN_DUPLICATE_FIGURE_COVERAGE = 0.5;
 
     /** Find captionless figures covered by a caption-bearing figure on the same page. */
+    /**
+     * Give an id to every figure (or table) that has none, numbering after the highest id already
+     * assigned in the body and annex lists, body first, so the ids of the native ones are kept and
+     * stay unique.
+     */
+    static void assignMissingIds(List<? extends Figure> body, List<? extends Figure> annex) {
+        List<Figure> all = new ArrayList<>();
+        if (body != null) {
+            all.addAll(body);
+        }
+        if (annex != null) {
+            all.addAll(annex);
+        }
+        int next = 0;
+        for (Figure figure : all) {
+            if (figure.getId() != null) {
+                try {
+                    next = Math.max(next, Integer.parseInt(figure.getId()) + 1);
+                } catch (NumberFormatException e) {
+                    // non-numeric ids cannot collide with the numbers given here
+                }
+            }
+        }
+        for (Figure figure : all) {
+            if (figure.getId() == null) {
+                figure.setId(String.valueOf(next++));
+            }
+        }
+    }
+
     static Set<Figure> findCaptionlessDuplicateFigures(List<Figure> figures) {
         Set<Figure> duplicates = Collections.newSetFromMap(new IdentityHashMap<>());
         if (CollectionUtils.size(figures) < 2) {
