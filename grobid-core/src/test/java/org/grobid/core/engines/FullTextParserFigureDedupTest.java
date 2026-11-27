@@ -15,6 +15,7 @@
  */
 package org.grobid.core.engines;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -28,6 +29,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.data.Figure;
+import org.grobid.core.data.Table;
 import org.grobid.core.factory.GrobidFactory;
 import org.grobid.core.layout.BoundingBox;
 import org.grobid.core.layout.GraphicObject;
@@ -139,6 +141,43 @@ public class FullTextParserFigureDedupTest {
         if (caption != null) {
             figure.setCaption(new StringBuilder(caption));
         }
+        return figure;
+    }
+
+    @Test
+    public void assignsIdsToTypedFiguresAfterTheNativeOnes() {
+        Figure nativeBody0 = withId("0");
+        Figure nativeBody1 = withId("1");
+        Figure typedBody = withId(null);
+        Figure nativeAnnex = withId("2");
+        Figure typedAnnex = withId(null);
+
+        FullTextParser.assignMissingIds(
+                Arrays.asList(nativeBody0, nativeBody1, typedBody),
+                Arrays.asList(nativeAnnex, typedAnnex));
+
+        assertEquals("0", nativeBody0.getId());
+        assertEquals("1", nativeBody1.getId());
+        assertEquals("2", nativeAnnex.getId());
+        assertEquals("3", typedBody.getId());
+        assertEquals("4", typedAnnex.getId());
+    }
+
+    @Test
+    public void assignsIdsWhenOnlyTypedTablesExist() {
+        Table first = new Table();
+        Table second = new Table();
+
+        FullTextParser.assignMissingIds(Arrays.asList(first, second), null);
+
+        assertEquals("0", first.getId());
+        assertEquals("1", second.getId());
+        assertEquals("tab_1", second.getTeiId());
+    }
+
+    private static Figure withId(String id) {
+        Figure figure = new Figure();
+        figure.setId(id);
         return figure;
     }
 }
