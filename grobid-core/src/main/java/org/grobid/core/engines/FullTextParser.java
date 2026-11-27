@@ -357,6 +357,9 @@ public class FullTextParser extends AbstractParser {
 
             // possible annexes (view as a piece of full text similar to the body)
             documentBodyParts = doc.getDocumentPart(SegmentationLabels.ANNEX);
+            // Same as the body: the typed-area tokens are already turned into figures and tables,
+            // labelling them again would yield each annex figure and table twice
+            documentBodyParts = doc.filterDocumentPiecesByExcludedTokens(documentBodyParts);
             featSeg = getBodyTextFeatured(doc, documentBodyParts);
             String annexResults = null;
             List<Figure> annexFigures = null;
