@@ -39,7 +39,7 @@ pinned() {
 # The CPU build of torch, from the PyTorch index: the default torch wheel of PyPI is a CUDA
 # build on Linux, which pulls several GB of CUDA libraries the runner cannot use.
 "${VENV_DIR}/bin/pip" install --no-cache-dir \
-  "delft @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
+  "delft[tensorflow-models] @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
   --extra-index-url https://download.pytorch.org/whl/cpu
 "${VENV_DIR}/bin/python" -c 'import torch; assert torch.version.cuda is None, torch.__version__; print("torch", torch.__version__)'
 

@@ -152,12 +152,12 @@ RUN mkdir -p /data \
 # satisfies delft's torch==2.11.0 and sorts above 2.11.0, so pip picks it; the check at the
 # end fails the build if a CUDA torch was resolved anyway.
 # torch / transformers / pytorch-crf come in transitively; no tensorflow / tf_keras.
-ARG DELFT_REF=137f59c3c1cb97055205831e2f499a5af75e06fa
+ARG DELFT_REF=2051538170a4fb4b77b513a8c49d729c5f6ada57
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
-    pip3 install --no-cache-dir "delft[gpu] @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
+    pip3 install --no-cache-dir "delft[gpu,tensorflow-models] @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
       --extra-index-url https://download.pytorch.org/whl/cu128; \
     else \
-    pip3 install --no-cache-dir "delft @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
+    pip3 install --no-cache-dir "delft[tensorflow-models] @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
       --extra-index-url https://download.pytorch.org/whl/cpu && \
     python3 -c "import torch; assert torch.version.cuda is None, torch.__version__"; \
     fi

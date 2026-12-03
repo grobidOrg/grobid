@@ -84,8 +84,6 @@ grobid:
     # for feature-engineered CRF, use "wapiti" and possible training parameters are window, epsilon and nbMaxIterations
     # for Deep Learning, use "delft" and select the target DL architecture (see DeLFT library), the training
     # parameters then depends on this selected DL architecture
-    # a DeLFT model is loaded from models/<name>-<architecture>[-<suffix>], delft.suffix being the
-    # --suffix given to DeLFT at training (the shipped models are trained with glove-840B, "glove_840B")
 
     - name: "segmentation"
       # at this time, must always be CRF wapiti, the input sequence size is too large for a Deep Learning implementation
@@ -99,7 +97,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
         runtime:
           # parameters used at runtime/prediction
           max_sequence_length: 3000
@@ -144,8 +141,7 @@ grobid:
         nbMaxIterations: 1500
       delft:
         # deep learning parameters
-        architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
+        architecture: "BidLSTM_ChainCRF_FEATURES"
         #transformer: "allenai/scibert_scivocab_cased"
         runtime:
           # parameters used at runtime/prediction
@@ -168,7 +164,7 @@ grobid:
         window: 30
         nbMaxIterations: 1500
       delft:
-        architecture: "BidLSTM_CRF_FEATURES"
+        architecture: "BidLSTM_ChainCRF_FEATURES"
 
     - name: "header-article-light-ref"
 #      engine: "wapiti"
@@ -179,7 +175,7 @@ grobid:
         window: 30
         nbMaxIterations: 1500
       delft:
-        architecture: "BidLSTM_CRF_FEATURES"
+        architecture: "BidLSTM_ChainCRF_FEATURES"
 
     - name: "header-sdo-ietf"
       engine: "wapiti"
@@ -198,8 +194,7 @@ grobid:
         window: 20
       delft:
         # deep learning parameters
-        architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
+        architecture: "BidLSTM_ChainCRF_FEATURES"
         runtime:
           # parameters used at runtime/prediction (for this model, use same max_sequence_length as training)
           max_sequence_length: 3000
@@ -215,7 +210,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
 
     - name: "name-citation"
       engine: "wapiti"
@@ -223,7 +217,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
 
     - name: "date"
       engine: "wapiti"
@@ -231,7 +224,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
 
     - name: "figure"
       engine: "wapiti"
@@ -242,8 +234,7 @@ grobid:
         window: 20
       delft:
         # deep learning parameters
-        architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
+        architecture: "BidLSTM_CRF"
 
     - name: "table"
       engine: "wapiti"
@@ -254,8 +245,7 @@ grobid:
         window: 20
       delft:
         # deep learning parameters
-        architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
+        architecture: "BidLSTM_CRF"
 
     - name: "affiliation-address"
       #engine: "wapiti"
@@ -263,7 +253,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
 
     - name: "citation"
       #engine: "wapiti"
@@ -276,7 +265,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
         #architecture: "BERT_CRF"
         #transformer: "michiyasunaga/LinkBERT-base"
         runtime:
@@ -289,9 +277,8 @@ grobid:
           batch_size: 50
 
     - name: "patent-citation"
-      # no PyTorch DeLFT model for patent-citation yet
-      engine: "wapiti"
-      #engine: "delft"
+      #engine: "wapiti"
+      engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only
         epsilon: 0.0001
@@ -320,7 +307,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        suffix: "glove_840B"
         #architecture: "BERT_CRF"
         #transformer: "michiyasunaga/LinkBERT-base"
         runtime:
