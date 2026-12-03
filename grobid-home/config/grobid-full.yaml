@@ -92,6 +92,8 @@ grobid:
     # for feature-engineered CRF, use "wapiti" and possible training parameters are window, epsilon and nbMaxIterations
     # for Deep Learning, use "delft" and select the target DL architecture (see DeLFT library), the training
     # parameters then depends on this selected DL architecture
+    # a DeLFT model is loaded from models/<name>-<architecture>[-<suffix>], delft.suffix being the
+    # --suffix given to DeLFT at training (unset for the shipped models, which have none)
     #
     # Flavor inheritance
     # ------------------

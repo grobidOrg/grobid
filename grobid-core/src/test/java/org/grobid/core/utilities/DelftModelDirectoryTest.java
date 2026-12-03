@@ -21,12 +21,10 @@ import static org.junit.Assert.assertThat;
 import java.io.File;
 
 import org.junit.BeforeClass;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import org.grobid.core.exceptions.GrobidPropertyException;
 
-@Ignore("test/delft-290-keras-models ships master's models without delft.suffix")
 public class DelftModelDirectoryTest {
 
     @BeforeClass
@@ -45,13 +43,21 @@ public class DelftModelDirectoryTest {
     }
 
     @Test
-    public void testSuffix_shippedModel() {
-        assertThat(GrobidProperties.getDelftSuffix("header"), is("glove_840B"));
+    public void testSuffix_shippedModel_shouldBeNone() {
+        // the shipped models are the DeLFT 0.4.x ones, in <name>-<architecture> directories
+        assertThat(GrobidProperties.getDelftSuffix("header"), is(nullValue()));
+        assertThat(GrobidProperties.getDelftSuffix("header-article-light"), is(nullValue()));
     }
 
     @Test
     public void testSuffix_flavor_shouldInheritFromBase() {
-        assertThat(GrobidProperties.getDelftSuffix("header-article-light"), is("glove_840B"));
+        GrobidProperties.addModel(delftModel("suffix-inherit", "glove_840B"));
+        GrobidProperties.addModel(delftModel("suffix-inherit-article-light", null));
+
+        assertThat(GrobidProperties.getDelftSuffix("suffix-inherit-article-light"), is("glove_840B"));
+        assertThat(
+                GrobidProperties.getDelftModelDirectoryName("suffix-inherit-article-light", "BidLSTM_CRF_FEATURES"),
+                is("suffix-inherit-article-light-BidLSTM_CRF_FEATURES-glove_840B"));
     }
 
     @Test
@@ -85,18 +91,16 @@ public class DelftModelDirectoryTest {
     }
 
     @Test
-    public void testModelDirectory_shippedModel_shouldUseSuffixedDirectory() {
-        File modelDir = GrobidProperties.getDelftModelDirectory("header", "BidLSTM_CRF_FEATURES");
+    public void testModelDirectory_shippedModel_shouldUseDirectoryWithoutSuffix() {
+        File modelDir = GrobidProperties.getDelftModelDirectory("header", "BidLSTM_ChainCRF_FEATURES");
 
         assertThat(modelDir, is(notNullValue()));
-        assertThat(modelDir.getName(), is("header-BidLSTM_CRF_FEATURES-glove_840B"));
+        assertThat(modelDir.getName(), is("header-BidLSTM_ChainCRF_FEATURES"));
     }
 
     @Test
     public void testModelDirectory_missing_shouldBeNull() {
-        assertThat(GrobidProperties.getDelftModelDirectory("header", "BidLSTM_ChainCRF_FEATURES"), is(nullValue()));
-        assertThat(
-                GrobidProperties.getDelftModelDirectory("header-article-light", "BidLSTM_CRF_FEATURES"),
-                is(nullValue()));
+        assertThat(GrobidProperties.getDelftModelDirectory("header", "BidLSTM_CNN_CRF"), is(nullValue()));
+        assertThat(GrobidProperties.getDelftModelDirectory("header-article-light", "BERT_CRF"), is(nullValue()));
     }
 }
