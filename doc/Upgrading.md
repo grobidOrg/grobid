@@ -3,7 +3,42 @@
 This page lists the breaking changes users should be aware of when upgrading an existing GROBID installation to a newer version. If you are installing GROBID for the first time, follow the [Quick start](getting_started.md) instead.
 
 !!! tip "Docker users have the easiest path"
-    If you run GROBID via the official Docker images ([`grobid/grobid`](https://hub.docker.com/r/grobid/grobid)), upgrading is simply a matter of pulling the new tag — the image already bundles matching model files, DeLFT, TensorFlow and Python versions. The notes below mostly concern users who build GROBID from source, use custom-trained models, or deploy without Docker.
+    If you run GROBID via the official Docker images ([`grobid/grobid`](https://hub.docker.com/r/grobid/grobid)), upgrading is simply a matter of pulling the new tag — the image already bundles matching model files, DeLFT, PyTorch and Python versions. The notes below mostly concern users who build GROBID from source, use custom-trained models, or deploy without Docker.
+
+## Upgrading to the PyTorch Deep Learning runtime (unreleased)
+
+The next version moves the Deep Learning runtime from TensorFlow to PyTorch, with DeLFT 1.x. Only installations using DeLFT models are concerned: with the default configuration (all models on Wapiti CRF), nothing changes.
+
+### At a glance
+
+- **Deep Learning runtime** → DeLFT **1.3.0** on **PyTorch**, TensorFlow is no longer used. Install DeLFT, with its `tensorflow-models` extra, in a **new** Python environment.
+- **Shipped models** → unchanged: the models of DeLFT 0.4.x (`model_weights.hdf5`) are loaded by DeLFT 1.x, with the same results.
+- **Configuration** → unchanged. The new optional `delft.suffix` selects a model trained with a DeLFT `--suffix`.
+- **Custom-trained DL models** → load as they are, except those using ELMo and the `BERT_CRF_CHAR*` architectures, which must be retrained.
+
+### Deep Learning runtime: DeLFT 1.x and PyTorch
+
+| Component                  | 0.9.1          | Next                                              |
+|----------------------------|----------------|---------------------------------------------------|
+| DeLFT                      | 0.4.6          | **1.3.0** (`DELFT_VERSION` in `Dockerfile.delft`), with the `tensorflow-models` extra |
+| Backend                    | TensorFlow 2.17 | **PyTorch 2.11**                                 |
+| Python                     | 3.10–3.11      | **3.10–3.13**                                     |
+| CUDA (GPU)                 | 12.3, installed on the system | **12.8**, bundled with the PyTorch wheel (only the NVIDIA driver is needed) |
+| JEP (Java Embedded Python) | 4.3.1          | **4.3.2**                                         |
+
+Install DeLFT 1.3.0 in a fresh Python environment, so that no TensorFlow package of DeLFT 0.4.x is left behind, with the `tensorflow-models` extra (`h5py`), which the shipped models need; then rebuild JEP in it (`pip install jep==4.3.2`). Follow [Deep Learning models](Deep-Learning-models.md#getting-started-with-deep-learning). The embeddings database (`data/db/glove-840B` in the DeLFT directory) built by DeLFT 0.4.x can be kept.
+
+If you use the full Docker image, pulling the new image is enough. On CPU, the image now limits each model call to 4 threads, see [CPU threads](Deep-Learning-models.md#cpu-threads).
+
+### Models of DeLFT 0.4.x
+
+DeLFT 1.x loads a model trained with DeLFT 0.4.x (TensorFlow weights, `model_weights.hdf5`) as it is, mapping its weights onto PyTorch at load time, and gives the labels it gave with TensorFlow. This is how the shipped models run, and the same holds for a model trained by yourself. The exceptions are the models using ELMo and the `BERT_CRF_CHAR` and `BERT_CRF_CHAR_FEATURES` architectures, which have to be retrained; see [Training Deep Learning models](Training-the-models-of-Grobid.md#training-deep-learning-delft-models). `useELMo` is no longer supported for training.
+
+To load a model of 0.4.x without `h5py`, convert it once: `python -m delft.utilities.convert_tensorflow_model --input grobid-home/models/<model directory>` writes its weights as `model.safetensors`, the format of the models trained with DeLFT 1.x.
+
+### Configuration: `delft.suffix`
+
+A model trained with a DeLFT `--suffix` (e.g. `--suffix glove_840B`) is saved in a directory named `<name>-<architecture>-<suffix>`. The new `suffix` parameter of the `delft` section of a model loads it from this directory, and training from GROBID passes it to DeLFT. The shipped models have no suffix, and an existing configuration needs no change. See [Configuration](Configuration.md#configuring-the-models).
 
 ## Upgrading to 0.9.1
 

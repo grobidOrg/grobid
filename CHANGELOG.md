@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 - Updated pdfalto to 0.7.0. An accent drawn as a separate glyph (TeX OT1 and many Type 1 subsets) no longer splits its word: "Müller" was tokenised as "M" + "üller" and "François" as "Franc" + "¸ois", garbling author names on 79 of 7,500 ICML, arXiv and bioRxiv papers. Accents with no precomposed character (a hat over a Greek letter, a bar over a math symbol) are kept instead of dropped, and subscripts after an accented math symbol are now separate tokens. Line-number columns with sparse or accumulated numbering are recognised and removed, while footnote and reference numbers at the margin are kept (kermitt2/pdfalto#241). Every token of a superscript run that opens a line is now detected, not only the first, so the `<SP>` of multi-token affiliation markers and callouts (`1, 2, *`) lands after the whole run (kermitt2/pdfalto#252). The bundled xpdf moves to 4.06 (security fixes; a more robust font ascent heuristic gives a different `VPOS`/`HEIGHT` to some glyphs of math and symbol fonts, which can regroup a few blocks), and the bundled static libraries are updated. The command-line options GROBID passes are unchanged <!-- codespell:ignore ois -->
 
+### Changed
+- Deep Learning models now run on PyTorch: DeLFT 0.4.6 (TensorFlow 2.17) → DeLFT 1.3.0 (PyTorch 2.11), installed from PyPI with its `tensorflow-models` extra (`DELFT_VERSION` in `Dockerfile.delft`). TensorFlow is no longer needed; Python 3.10–3.13 is supported; GPU builds use CUDA 12.8, bundled with the PyTorch wheel.
+- The shipped DeLFT models, trained with DeLFT 0.4.x (`model_weights.hdf5`), are unchanged: DeLFT 1.x maps their weights onto PyTorch at load time (with `h5py`), with the same results as with TensorFlow. The same holds for custom models of DeLFT 0.4.x, except those using ELMo or the `BERT_CRF_CHAR*` architectures.
+- A DeLFT model is loaded from `grobid-home/models/<name>-<architecture>[-<suffix>]`, the suffix being set by the new optional `delft.suffix` model parameter (unset for the shipped models) and inherited by flavors. A missing model directory is now an error naming the directory.
+- Training a DeLFT model passes `--embedding` (`delft.embeddings_name`) and `--suffix` (`delft.suffix`, when set) to DeLFT, so that the trained model lands in the directory it is loaded from.
+- Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
+
+### Removed
+- `useELMo` for training, which DeLFT 1.x does not support.
+
 ## [0.9.1] - 2026-08-04
 
 ### Added
