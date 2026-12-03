@@ -376,6 +376,10 @@ jobs:
       DATASET: ${{ matrix.dataset }}
       SHARD: ${{ matrix.shard }}
       SHARDS: ${{ matrix.shards }}
+      # the intra-op thread pool of torch, as in Dockerfile.delft: OpenMP reads them at
+      # "import torch" and DeLFT's configure_threads() defers to them (TensorFlow ignores them)
+      OMP_NUM_THREADS: 4
+      MKL_NUM_THREADS: 4
     steps:
       - name: Create more disk space
         if: env.PROFILE == 'delft'
