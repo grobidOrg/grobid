@@ -16,8 +16,8 @@ Assuming that:
 
 Then continue here: 
 
-1. `cd delft && git checkout <DELFT_REF>`, the DeLFT commit indicated by `DELFT_REF` in `Dockerfile.delft`
-2. `pip install -e ".[gpu]" --extra-index-url https://download.pytorch.org/whl/cu128` (NVIDIA GPU, CUDA 12.8), or `pip install -e . --extra-index-url https://download.pytorch.org/whl/cpu` (CPU only: the default PyPI wheel is a CUDA build on Linux)
+1. `cd delft && git checkout v<DELFT_VERSION>`, the DeLFT version indicated by `DELFT_VERSION` in `Dockerfile.delft` (e.g. `v1.3.0`)
+2. `pip install -e ".[gpu,tensorflow-models]" --extra-index-url https://download.pytorch.org/whl/cu128` (NVIDIA GPU, CUDA 12.8), or `pip install -e ".[tensorflow-models]" --extra-index-url https://download.pytorch.org/whl/cpu` (CPU only: the default PyPI wheel is a CUDA build on Linux). The `tensorflow-models` extra loads the shipped models, trained with DeLFT 0.4.x
 3. `pip install jep==4.3.2` (the version of `black.ninia:jep` in `build.gradle`, installed after DeLFT so that it builds against its numpy)
 4. `cd ../grobid`
 5. `export LD_PRELOAD=${CONDA_PREFIX}/lib/libpython3.11.so` (use the Python version of the environment)
@@ -233,10 +233,9 @@ model:
     # deep learning parameters
     architecture: "BidLSTM_CRF_FEATURES"
     #architecture: "BERT_CRF"
-    # embeddings used to train the model, and suffix of its directory:
-    # grobid-home/models/newModel-BidLSTM_CRF_FEATURES-glove_840B
+    # embeddings used to train the model; the model is written to and loaded from
+    # grobid-home/models/newModel-BidLSTM_CRF_FEATURES
     embeddings_name: "glove-840B"
-    suffix: "glove_840B"
 ```
 
 In the module configuration class, we refer to the existing Grobid config class, for instance in a class `NewModuleConfiguration`:

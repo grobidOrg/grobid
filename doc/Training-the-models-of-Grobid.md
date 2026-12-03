@@ -146,9 +146,9 @@ python3 delft/applications/grobidTagger.py <model> train --input <training data>
 
 `python3` is the one of the environment GROBID is started in, which must be the environment where DeLFT is installed. The model is written to `grobid-home/models/<model>-<architecture>-<suffix>` (`<model>-<architecture>` without `suffix`), the directory GROBID loads it from with the same configuration. Without `embeddings_name`, the model is trained with `glove-840B`; an empty `embeddings_name` trains a model without word embeddings. `useELMo` is not supported by DeLFT 1.x.
 
-A model trained directly with DeLFT (`python -m delft.applications.grobidTagger <model> train --architecture <architecture> --embedding glove-840B --suffix glove_840B`) is saved under `data/models/sequenceLabelling/grobid-<model>-<architecture>-<suffix>` of the DeLFT directory: copy it to `grobid-home/models/` without the `grobid-` prefix, e.g. `grobid-home/models/header-BidLSTM_CRF_FEATURES-glove_840B`.
+A model trained directly with DeLFT (`python -m delft.applications.grobidTagger <model> train --architecture <architecture> --embedding glove-840B`) is saved under `data/models/sequenceLabelling/grobid-<model>-<architecture>` of the DeLFT directory (`grobid-<model>-<architecture>-<suffix>` with `--suffix`): copy it to `grobid-home/models/` without the `grobid-` prefix, e.g. `grobid-home/models/header-BidLSTM_CRF_FEATURES`.
 
-DeLFT 1.x cannot load models trained with DeLFT 0.4.x (TensorFlow, `model_weights.hdf5`): they have to be trained again.
+DeLFT 1.x saves the weights as `model.safetensors`. It still loads the models trained with DeLFT 0.4.x (TensorFlow, `model_weights.hdf5`), such as the shipped ones, when installed with the `tensorflow-models` extra.
 
 ### N-folds cross-evaluation
 

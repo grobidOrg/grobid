@@ -240,7 +240,7 @@ However if you are interested in using the master version of GROBID in container
 
 The image does not need a GPU to be built: on amd64, it installs DeLFT with the CUDA 12.8 build of PyTorch, which is used at runtime when a GPU is available; on arm64, it installs the CPU build of PyTorch.
 
-DeLFT is installed from the commit set by `ARG DELFT_REF` in `Dockerfile.delft` (until the next DeLFT release). It can be changed at build time with `--build-arg DELFT_REF=<commit>`; the models under `grobid-home/models/` must then be loadable by this DeLFT version.
+DeLFT is installed from PyPI, at the version set by `ARG DELFT_VERSION` in `Dockerfile.delft`, with the `tensorflow-models` extra that loads the shipped models (trained with DeLFT 0.4.x). It can be changed at build time with `--build-arg DELFT_VERSION=<version>`; the models under `grobid-home/models/` must then be loadable by this DeLFT version (1.3.0 or later for the models of DeLFT 0.4.x).
 
 For being able to use both CRF and Deep Learning models, use the dockerfile `./Dockerfile.delft`. The only important information then is the version which will be checked out from the tags.
 
