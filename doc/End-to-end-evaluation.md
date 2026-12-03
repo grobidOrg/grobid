@@ -324,7 +324,7 @@ On a pull request, the corpora are selected with labels too:
 | `corpus:plos` | `PLOS_1000` |
 | `corpus:elife` | `eLife_984` |
 | `corpus:arxiv` | `COMET_arxiv_1091` |
-| `corpus:ore` | `ORE_94` |
+| `corpus:ore` <!-- codespell:ignore ore --> | `ORE_94` |
 | `corpus:scielo-preprints` | `SciELO-preprints_209` |
 
 Adding `evaluation:crf` or `evaluation:delft` evaluates the corpora labelled on the pull request, or all of them if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.

@@ -8,7 +8,7 @@ name: End-to-end evaluation
 #   The runs are without consolidation, so without biblio-glutton, unless the pull request
 #   also has the label `evaluation:glutton`.
 #   The corpora are selected with the labels `corpus:all`, `corpus:pubmed`, `corpus:biorxiv`,
-#   `corpus:plos`, `corpus:elife`, `corpus:arxiv`, `corpus:ore` and `corpus:scielo-preprints`:
+#   `corpus:plos`, `corpus:elife`, `corpus:arxiv`, `corpus:ore` and `corpus:scielo-preprints`: # codespell:ignore ore
 #   adding `evaluation:crf` or
 #   `evaluation:delft` evaluates the corpora labelled on the pull request (all of them if none
 #   is), adding a `corpus:*`
@@ -202,9 +202,9 @@ jobs:
               elife) echo eLife_984 ;;
               arxiv) echo COMET_arxiv_1091 ;;
               # the elifepathways corpora, read by fetch_dataset.py from their own datasets
-              ore) echo ORE_94 ;;
+              ore) echo ORE_94 ;; # codespell:ignore ore
               scielo-preprints) echo SciELO-preprints_209 ;;
-              *) echo "::error::Unknown corpus label 'corpus:$1': use corpus:all, corpus:pubmed, corpus:biorxiv, corpus:plos, corpus:elife, corpus:arxiv, corpus:ore or corpus:scielo-preprints" >&2; return 1 ;;
+              *) echo "::error::Unknown corpus label 'corpus:$1': use corpus:all, corpus:pubmed, corpus:biorxiv, corpus:plos, corpus:elife, corpus:arxiv, corpus:ore or corpus:scielo-preprints" >&2; return 1 ;; # codespell:ignore ore
             esac
           }
 
