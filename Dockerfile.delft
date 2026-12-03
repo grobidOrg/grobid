@@ -119,7 +119,7 @@ WORKDIR /opt/grobid
 # stable-first, on purpose. The Java distribution changes with every grobid commit, so it
 # goes last: the delft install (~5GB with the CUDA wheels), the JEP build and the glove
 # preload (~2GB downloaded, then loaded into lmdb) all sit above it and stay cached across
-# ordinary source changes. Only a DELFT_REF bump, a base-image change or a resources-registry
+# ordinary source changes. Only a DELFT_VERSION bump, a base-image change or a resources-registry
 # edit rebuilds them.
 
 # link the data directory to /data
@@ -129,21 +129,13 @@ RUN mkdir -p /data \
     && ln -s /data /opt/grobid/data \
     && ln -s /data ./data
 
-# install DeLFT (PyTorch backend) + torch.
-# Pinned to a delft commit until the next PyPI release (1.2.0) is published; this
-# one is the dev branch's "models: re-train models", which saves the weights as
-# model.safetensors and names each model directory with its embeddings suffix
-# (e.g. header-BidLSTM_CRF_FEATURES-glove_840B).
+# install DeLFT (PyTorch backend) + torch, from PyPI.
+# The [tensorflow-models] extra (h5py) lets DeLFT load the models trained with DeLFT 0.4.x
+# (TensorFlow/Keras, model_weights.hdf5), which are the ones shipped in grobid-home/models:
+# their weights are mapped onto the PyTorch modules at load time, no TensorFlow needed.
 #
-# A commit SHA rather than a branch name, for provenance: the Dockerfile alone then
-# says which delft is in a given image, which a branch name cannot. Bump it to move.
-#
-# It is now also what busts this layer. The install sits above the grobid COPY, so it is
-# cached across ordinary source changes and a branch name would silently keep resolving to
-# a stale commit; bumping the SHA is what forces the reinstall.
-#
-# Either way the image records what pip actually resolved, in
-# delft-*.dist-info/direct_url.json (PEP 610). That is the authoritative check.
+# The version is also what busts this layer. The install sits above the grobid COPY, so it
+# is cached across ordinary source changes; bumping DELFT_VERSION forces the reinstall.
 #
 # On amd64 we pull the CUDA 12.8 build via the [gpu] extra and the PyTorch index.
 # On arm64 we take the CPU build from the PyTorch index. The default torch wheel on PyPI is
@@ -152,12 +144,12 @@ RUN mkdir -p /data \
 # satisfies delft's torch==2.11.0 and sorts above 2.11.0, so pip picks it; the check at the
 # end fails the build if a CUDA torch was resolved anyway.
 # torch / transformers / pytorch-crf come in transitively; no tensorflow / tf_keras.
-ARG DELFT_REF=0ef0ab171551cc33954012283f45c30851a41294
+ARG DELFT_VERSION=1.3.0
 RUN if [ "$TARGETARCH" = "amd64" ]; then \
-    pip3 install --no-cache-dir "delft[gpu,tensorflow-models] @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
+    pip3 install --no-cache-dir "delft[gpu,tensorflow-models]==${DELFT_VERSION}" \
       --extra-index-url https://download.pytorch.org/whl/cu128; \
     else \
-    pip3 install --no-cache-dir "delft[tensorflow-models] @ git+https://github.com/kermitt2/delft.git@${DELFT_REF}" \
+    pip3 install --no-cache-dir "delft[tensorflow-models]==${DELFT_VERSION}" \
       --extra-index-url https://download.pytorch.org/whl/cpu && \
     python3 -c "import torch; assert torch.version.cuda is None, torch.__version__"; \
     fi
