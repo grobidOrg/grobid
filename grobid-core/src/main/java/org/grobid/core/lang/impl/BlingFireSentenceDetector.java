@@ -15,12 +15,11 @@
  */
 package org.grobid.core.lang.impl;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.github.lfoppiano.blingfire.BlingFire;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import org.grobid.core.lang.Language;
 import org.grobid.core.lang.SentenceDetector;
@@ -31,9 +30,15 @@ import org.grobid.core.utilities.SentenceUtilities;
  * Implementation of sentence segmentation via Microsoft BlingFire.
  * Uses the built-in default model (no external sbd.bin file required).
  * BlingFire's sentence segmentation is language-agnostic.
+ *
+ * Sentence positions come from BlingFire's native offsets rather than from searching the returned
+ * sentence strings in the input: BlingFire normalises the sentence text (e.g. a line break inside a
+ * sentence becomes a space), so the returned strings are not always substrings of the input.
  */
 public class BlingFireSentenceDetector implements SentenceDetector {
-    private static final Logger LOGGER = LoggerFactory.getLogger(BlingFireSentenceDetector.class);
+
+    /** Handle 0 selects BlingFire's built-in default sentence model. */
+    private static final long DEFAULT_MODEL = 0L;
 
     @Override
     public List<OffsetPosition> detect(String text) {
@@ -46,41 +51,64 @@ public class BlingFireSentenceDetector implements SentenceDetector {
             return new ArrayList<>();
         }
 
-        String[] sentences = BlingFire.textToSentences(text);
-        List<OffsetPosition> result = new ArrayList<>();
-        int pos = 0;
-
-        for (String sentence : sentences) {
-            // BlingFire's native TextToSentences includes a trailing null byte in output;
-            // the last sentence may contain a \0 character that prevents matching
-            if (!sentence.isEmpty() && sentence.charAt(sentence.length() - 1) == '\0') {
-                sentence = sentence.substring(0, sentence.length() - 1);
-            }
-            if (sentence.isEmpty()) {
-                continue;
-            }
-            // strip surrounding whitespace so the matched span stops at the last non-space character
-            // (BlingFire may return a sentence string with trailing spaces, which indexOf would then
-            // carry into the offset)
-            String sentenceClean = sentence.strip();
-            if (sentenceClean.isEmpty()) {
-                continue;
-            }
-            int start = text.indexOf(sentenceClean, pos);
-            if (start == -1) {
-                LOGGER.warn("Extracted sentence does not match original text - " + sentence);
-                start = pos;
-            }
-            int end = start + sentenceClean.length();
-            if (end > text.length()) {
-                end = text.length();
-            }
-            result.add(new OffsetPosition(start, end));
-            pos = end;
+        List<BlingFire.TokenWithOffset> sentences = BlingFire.textToSentencesWithOffsets(text, DEFAULT_MODEL);
+        if (sentences.isEmpty()) {
+            return new ArrayList<>();
         }
 
-        // belt-and-suspenders: drop any empty/whitespace-only span and trim residual whitespace,
-        // consistent with the other segmenters
+        // BlingFire offsets are UTF-8 byte offsets, the end offset being the last byte of the sentence
+        int[] byteToChar = utf8ByteToCharIndex(text);
+        List<OffsetPosition> result = new ArrayList<>();
+        for (BlingFire.TokenWithOffset sentence : sentences) {
+            int startByte = sentence.getStartOffset();
+            int lastByte = sentence.getEndOffset();
+            if (startByte < 0 || lastByte < startByte || lastByte >= byteToChar.length) {
+                throw new IllegalStateException("BlingFire returned an invalid sentence offset ["
+                        + startByte
+                        + ", "
+                        + lastByte
+                        + "] for a text of "
+                        + byteToChar.length
+                        + " UTF-8 bytes");
+            }
+            int start = byteToChar[startByte];
+            int lastChar = byteToChar[lastByte];
+            int end = lastChar + Character.charCount(text.codePointAt(lastChar));
+            result.add(new OffsetPosition(start, end));
+        }
+
+        // drop any empty/whitespace-only span and trim residual whitespace, consistent with the other segmenters
         return SentenceUtilities.trimAndFilterSentenceOffsets(text, result);
+    }
+
+    /**
+     * Map each byte of the UTF-8 encoding of the text, as produced by {@code String.getBytes(UTF_8)}, to the
+     * UTF-16 index of the character it belongs to. A lone surrogate is encoded by the JDK as a single
+     * replacement byte.
+     */
+    static int[] utf8ByteToCharIndex(String text) {
+        int byteLength = text.getBytes(StandardCharsets.UTF_8).length;
+        int[] byteToChar = new int[byteLength];
+        int b = 0;
+        int i = 0;
+        while (i < text.length()) {
+            int cp = text.codePointAt(i);
+            int charCount = Character.charCount(cp);
+            int nBytes;
+            if (cp < 0x80 || (cp >= Character.MIN_SURROGATE && cp <= Character.MAX_SURROGATE)) {
+                nBytes = 1;
+            } else if (cp < 0x800) {
+                nBytes = 2;
+            } else if (cp < 0x10000) {
+                nBytes = 3;
+            } else {
+                nBytes = 4;
+            }
+            for (int k = 0; k < nBytes; k++) {
+                byteToChar[b++] = i;
+            }
+            i += charCount;
+        }
+        return byteToChar;
     }
 }

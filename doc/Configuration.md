@@ -109,7 +109,7 @@ Two language recognition implementations are available (Cybozu, the default, and
 - **Pragmatic Segmenter** (`PragmaticSentenceDetectorFactory`) — a port of the [Pragmatic Segmenter](https://github.com/diasks2/pragmatic_segmenter), running on the JRuby interpreter.
 - **BlingFire** (`BlingFireSentenceDetectorFactory`) — Microsoft [BlingFire](https://github.com/microsoft/BlingFire) via a native library, using a [fork](https://github.com/lfoppiano/Blingfire) that adds ARM support. It uses BlingFire's built-in default model (no external `sbd.bin` required) and is language-agnostic.
 
-**NOTE**: While OpenNLP is 60 times faster than the Pragmatic Segmenter, it performs "slightly" worse. The Pragmatic Segmenter runs on the JRuby interpreter. BlingFire, a language-agnostic segmenter relying on a native (JNI) library, is generally faster than OpenNLP and more accurate.  
+**NOTE**: On scientific text, BlingFire is the most accurate of the three. On the GENIA and CRAFT biomedical corpora it is on par with OpenNLP or slightly better (boundary F1 99.3 vs 98.8 on GENIA, 98.9 vs 98.8 on CRAFT), and on 300k paragraphs of scientific articles it makes about four times fewer errors than OpenNLP. Most of OpenNLP's errors there are false splits after abbreviations such as "et al.", "Fig." or "sp.". OpenNLP is about twice as fast as BlingFire, but both segment several million characters per second, which is negligible in the processing of a PDF. The Pragmatic Segmenter, on the JRuby interpreter, is about 100 times slower, does not scale with the number of threads, and is less precise on CRAFT. BlingFire relies on a native (JNI) library, shipped for Linux (x86_64, arm64), macOS and Windows x86_64.
 
 ### Service configuration
 
