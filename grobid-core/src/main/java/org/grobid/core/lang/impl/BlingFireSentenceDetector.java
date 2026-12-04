@@ -63,8 +63,13 @@ public class BlingFireSentenceDetector implements SentenceDetector {
             int startByte = sentence.getStartOffset();
             int lastByte = sentence.getEndOffset();
             if (startByte < 0 || lastByte < startByte || lastByte >= byteToChar.length) {
-                throw new IllegalStateException("BlingFire returned an invalid sentence offset [" + startByte
-                    + ", " + lastByte + "] for a text of " + byteToChar.length + " UTF-8 bytes");
+                throw new IllegalStateException("BlingFire returned an invalid sentence offset ["
+                        + startByte
+                        + ", "
+                        + lastByte
+                        + "] for a text of "
+                        + byteToChar.length
+                        + " UTF-8 bytes");
             }
             int start = byteToChar[startByte];
             int lastChar = byteToChar[lastByte];

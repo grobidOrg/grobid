@@ -91,13 +91,14 @@ public class BlingFireSentenceDetectorTest {
         // that string is not a substring of the input; the offsets must still cover the original text (a
         // string search used to misplace such a sentence and cut its last character)
         String text = "We start here. The results are shown in Fig 2 ,\n\n\nwhere a clear trend appears. "
-            + "This is the third sentence.";
+                + "This is the third sentence.";
         List<OffsetPosition> result = detector.detect(text);
 
         assertThat(result, hasSize(3));
         assertThat(text.substring(result.get(0).start, result.get(0).end), is("We start here."));
-        assertThat(text.substring(result.get(1).start, result.get(1).end),
-            is("The results are shown in Fig 2 ,\n\n\nwhere a clear trend appears."));
+        assertThat(
+                text.substring(result.get(1).start, result.get(1).end),
+                is("The results are shown in Fig 2 ,\n\n\nwhere a clear trend appears."));
         assertThat(text.substring(result.get(2).start, result.get(2).end), is("This is the third sentence."));
     }
 
@@ -109,8 +110,9 @@ public class BlingFireSentenceDetectorTest {
         List<OffsetPosition> result = detector.detect(text);
 
         assertThat(result, hasSize(2));
-        assertThat(text.substring(result.get(0).start, result.get(0).end),
-            is("Caf\u00e9 \u03b1-\u03b2 test \uD83D\uDE00 here."));
+        assertThat(
+                text.substring(result.get(0).start, result.get(0).end),
+                is("Caf\u00e9 \u03b1-\u03b2 test \uD83D\uDE00 here."));
         assertThat(text.substring(result.get(1).start, result.get(1).end), is("Second sentence follows."));
     }
 
