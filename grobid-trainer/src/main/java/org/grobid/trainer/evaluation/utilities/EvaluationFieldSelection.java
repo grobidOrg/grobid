@@ -67,6 +67,8 @@ public class EvaluationFieldSelection {
             "title",
             "authors",
             "first_author",
+            "authors_fullname",
+            "first_author_fullname",
             LinkedAffiliationEvaluator.AFFILIATION_LINKED_LABEL,
             "abstract",
             "keywords",
@@ -103,7 +105,8 @@ public class EvaluationFieldSelection {
      * evaluate affiliations: the light models target documents where author affiliations are not
      * the object of the extraction.
      */
-    private static final List<String> LIGHT_HEADER = Arrays.asList("title", "authors", "first_author");
+    private static final List<String> LIGHT_HEADER = Arrays.asList(
+            "title", "authors", "first_author", "authors_fullname", "first_author_fullname");
 
     private static final EvaluationFieldSelection DEFAULT = new EvaluationFieldSelection(
             DEFAULT_HEADER, DEFAULT_FULLTEXT, DEFAULT_CITATIONS);
