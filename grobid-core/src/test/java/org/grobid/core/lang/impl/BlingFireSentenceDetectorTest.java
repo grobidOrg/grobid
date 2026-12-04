@@ -72,9 +72,8 @@ public class BlingFireSentenceDetectorTest {
 
     @Test
     public void testDetect_noTrailingWhitespaceOrEmptySpans() {
-        // BlingFire reconstructs offsets via indexOf over its sentence strings, so multiple spaces between
-        // sentences could otherwise be carried into a span; every returned span must be non-empty and have
-        // no surrounding whitespace
+        // every returned span must be non-empty and have no surrounding whitespace, even with multiple spaces
+        // between sentences
         String text = "First sentence.   Second sentence.    Third one here.";
         List<OffsetPosition> result = detector.detect(text);
 
@@ -84,6 +83,46 @@ public class BlingFireSentenceDetectorTest {
             assertThat(s.isEmpty(), is(false));
             assertThat(s, is(s.strip()));
         }
+    }
+
+    @Test
+    public void testDetect_lineBreakInsideSentence_offsetsMatchInput() {
+        // BlingFire turns a line break inside a sentence into a space in the sentence string it returns, so
+        // that string is not a substring of the input; the offsets must still cover the original text (a
+        // string search used to misplace such a sentence and cut its last character)
+        String text = "We start here. The results are shown in Fig 2 ,\n\n\nwhere a clear trend appears. "
+            + "This is the third sentence.";
+        List<OffsetPosition> result = detector.detect(text);
+
+        assertThat(result, hasSize(3));
+        assertThat(text.substring(result.get(0).start, result.get(0).end), is("We start here."));
+        assertThat(text.substring(result.get(1).start, result.get(1).end),
+            is("The results are shown in Fig 2 ,\n\n\nwhere a clear trend appears."));
+        assertThat(text.substring(result.get(2).start, result.get(2).end), is("This is the third sentence."));
+    }
+
+    @Test
+    public void testDetect_multiByteCharacters_offsetsInUtf16() {
+        // BlingFire works on UTF-8 bytes: offsets after accented letters, Greek letters and a supplementary
+        // character (two UTF-16 chars) must be converted back to Java string indices
+        String text = "Caf\u00e9 \u03b1-\u03b2 test \uD83D\uDE00 here. Second sentence follows.";
+        List<OffsetPosition> result = detector.detect(text);
+
+        assertThat(result, hasSize(2));
+        assertThat(text.substring(result.get(0).start, result.get(0).end),
+            is("Caf\u00e9 \u03b1-\u03b2 test \uD83D\uDE00 here."));
+        assertThat(text.substring(result.get(1).start, result.get(1).end), is("Second sentence follows."));
+    }
+
+    @Test
+    public void testUtf8ByteToCharIndex() {
+        // a (1 byte), e acute (2 bytes), alpha (2 bytes), CJK (3 bytes), emoji (4 bytes, 2 chars), lone surrogate (1 byte)
+        String text = "a\u00e9\u03b1\u4e2d\uD83D\uDE00\uD800b";
+        int[] map = BlingFireSentenceDetector.utf8ByteToCharIndex(text);
+
+        assertThat(map.length, is(text.getBytes(java.nio.charset.StandardCharsets.UTF_8).length));
+        int[] expected = {0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 6, 7};
+        assertThat(map, is(expected));
     }
 
     @Test
