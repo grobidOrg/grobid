@@ -744,22 +744,14 @@ jobs:
               stats/*.json
             echo ""
           } > reports/overview.md
+          # a pull request comment holds at most 65536 characters: the datasets are dealt
+          # into as many comments as needed, under comments/
           {
             cat reports/overview.md
-            python3 .github/scripts/evaluation/compare_reports.py --reports reports --baseline baseline
+            python3 .github/scripts/evaluation/compare_reports.py --reports reports --baseline baseline \
+              --overview reports/overview.md --comments comments --run-url "${RUN_URL}/${GITHUB_RUN_ID}"
           } > reports/summary.md
           cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
-
-          # a pull request comment holds at most 65536 characters
-          if [ "$(wc -m < reports/summary.md)" -le 65536 ]; then
-            cp reports/summary.md reports/comment.md
-          else
-            echo "::warning::The scores exceed the size of a pull request comment: the comment links to the run summary instead"
-            {
-              cat reports/overview.md
-              echo "The scores are too long for a comment: see the [run summary](${RUN_URL}/${GITHUB_RUN_ID})."
-            } > reports/comment.md
-          fi
 
       # also what later runs download as their baseline
       - name: Upload the reports
@@ -769,10 +761,13 @@ jobs:
           path: reports/
           retention-days: 90
 
-      # A new comment per run: an edited comment sends no notification, and the previous
-      # runs remain there to compare with. Fork pull requests get a read-only token, so
+      # New comments per run, in order: an edited comment sends no notification, and the
+      # previous runs remain there to compare with. Fork pull requests get a read-only token, so
       # their results are only in the job summary.
       - name: Post the pull request comment
         if: github.event_name == 'pull_request'
         continue-on-error: true
-        run: gh pr comment "${{ github.event.pull_request.number }}" --repo "${GITHUB_REPOSITORY}" --body-file reports/comment.md
+        run: |
+          for comment in $(ls comments/comment-*.md | sort -V); do
+            gh pr comment "${{ github.event.pull_request.number }}" --repo "${GITHUB_REPOSITORY}" --body-file "${comment}"
+          done

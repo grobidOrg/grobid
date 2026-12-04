@@ -13,10 +13,20 @@ by its full report, collapsed, rendered as in the benchmark pages
 support, then the instance-level results and the citation contexts. When a baseline is
 given, every score that moved is followed by its delta in brackets. A dataset missing
 from the baseline is rendered without deltas.
+
+With --comments, the overview and the datasets are also written as pull request comments,
+comment-1.md, comment-2.md, ..., each within the size of a GitHub comment:
+
+    compare_reports.py --reports reports/ --overview overview.md --comments comments/ --run-url URL
+
+The datasets are dealt in order, a dataset is never split, and a new comment is started
+when the next dataset would not fit. A dataset too long for a comment of its own keeps only
+its summary table, its full report being in the run summary.
 """
 
 import argparse
 import glob
+import io
 import os
 import re
 import sys
@@ -49,6 +59,8 @@ SUMMARY_ROWS = [
     ("Authors", ARXIV_AUTHORS, "author"),
 ]
 TABLE_HEADER = "| label | precision | recall | f1 | support |\n|---|---|---|---|---|"
+# characters of a GitHub comment
+COMMENT_LIMIT = 65536
 
 
 def to_number(cell):
@@ -154,7 +166,7 @@ def render_summary(report, base, out):
     out.write("\n")
 
 
-def render_dataset(name, path, report, baseline, out):
+def render_dataset(name, path, report, baseline, out, full=True):
     out.write(f"### {name}\n\n")
     if baseline is None:
         out.write("No baseline report for this dataset: scores are shown without deltas.\n\n")
@@ -166,6 +178,9 @@ def render_dataset(name, path, report, baseline, out):
         )
     base = baseline or {}
     render_summary(report, base, out)
+    if not full:
+        out.write("The full report is too long for a comment: see the run summary.\n\n")
+        return
 
     out.write("<details>\n<summary>Full report</summary>\n\n")
     blank = True
@@ -209,6 +224,53 @@ def render_dataset(name, path, report, baseline, out):
     out.write("\n</details>\n\n")
 
 
+def continuation_header(title, part, parts, run_url):
+    """The opening of the comments after the first."""
+    return f"{title} ({part}/{parts})\n\nContinued from the previous comment, for the [run]({run_url}).\n\n"
+
+
+def write_comments(overview, sections, directory, run_url, limit=COMMENT_LIMIT):
+    """
+    Deal the sections, a pair (full, summary only) per dataset, into comments of at most
+    `limit` characters, the first opening with the overview, and write them as
+    <directory>/comment-<n>.md. Returns the number of comments.
+    """
+    lines = overview.splitlines(keepends=True)
+    if not lines or not lines[0].startswith("## "):
+        sys.exit("The overview must open with its title, a '## ' line")
+    title = lines[0].rstrip("\n")
+    rest = "".join(lines[1:])
+    # room for the "(n/n)" of the titles and the run link of the later comments
+    room = limit - len(continuation_header(title, 99, 99, run_url))
+
+    comments = [[]]
+    size = len(overview) + len(" (99/99)")
+    for full, summary in sections:
+        section = full if len(full) <= room else summary
+        if len(section) > room:
+            sys.exit("The summary table of a dataset is too long for a comment")
+        # a section within `room` always fits a new comment, at worst leaving the overview alone
+        if size + len(section) > limit:
+            comments.append([])
+            size = len(continuation_header(title, 99, 99, run_url))
+        comments[-1].append(section)
+        size += len(section)
+
+    parts = len(comments)
+    os.makedirs(directory, exist_ok=True)
+    for part, body in enumerate(comments, start=1):
+        if part == 1:
+            head = (f"{title} (1/{parts})\n" if parts > 1 else title + "\n") + rest
+        else:
+            head = continuation_header(title, part, parts, run_url)
+        text = head + "".join(body)
+        if len(text) > limit:
+            sys.exit(f"Comment {part} has {len(text)} characters, over the {limit} of a comment")
+        with open(os.path.join(directory, f"comment-{part}.md"), "w", encoding="utf-8") as f:
+            f.write(text)
+    return parts
+
+
 def load_reports(directory):
     reports = {}
     for path in sorted(glob.glob(os.path.join(directory, "report-*.md"))):
@@ -221,16 +283,35 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--reports", required=True, help="directory holding the report-<dataset>.md of the run")
     parser.add_argument("--baseline", help="directory holding the report-<dataset>.md to compare against")
+    parser.add_argument("--comments", help="directory where to write the pull request comments, comment-<n>.md")
+    parser.add_argument("--overview", help="Markdown opening the first comment, starting with its '## ' title")
+    parser.add_argument("--run-url", help="URL of the run, linked from the comments after the first")
     args = parser.parse_args()
+    if args.comments and not (args.overview and args.run_url):
+        parser.error("--comments needs --overview and --run-url")
 
     reports = load_reports(args.reports)
     if not reports:
         sys.exit(f"No report-*.md found under {args.reports}")
     baselines = load_reports(args.baseline) if args.baseline and os.path.isdir(args.baseline) else {}
 
+    sections = []
     for name, path in reports.items():
+        report = parse_report(path)
         baseline = parse_report(baselines[name]) if name in baselines else None
-        render_dataset(name, path, parse_report(path), baseline, sys.stdout)
+        full = io.StringIO()
+        render_dataset(name, path, report, baseline, full)
+        sys.stdout.write(full.getvalue())
+        if args.comments:
+            summary = io.StringIO()
+            render_dataset(name, path, report, baseline, summary, full=False)
+            sections.append((full.getvalue(), summary.getvalue()))
+
+    if args.comments:
+        with open(args.overview, encoding="utf-8") as f:
+            overview = f.read()
+        parts = write_comments(overview, sections, args.comments, args.run_url)
+        print(f"{parts} pull request comment(s) written under {args.comments}", file=sys.stderr)
 
 
 if __name__ == "__main__":
