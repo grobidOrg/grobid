@@ -17,16 +17,107 @@ package org.grobid.core.lang.impl;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import org.grobid.core.exceptions.GrobidResourceException;
+import org.grobid.core.lang.Language;
+import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.OffsetPosition;
 
+/**
+ * Requires the BlingFire models under grobid-home, so {@link GrobidProperties} is initialised first.
+ */
 public class BlingFireSentenceDetectorTest {
 
-    private final BlingFireSentenceDetector detector = new BlingFireSentenceDetector();
+    private static BlingFireSentenceDetector detector;
+
+    @BeforeAll
+    public static void setUp() {
+        GrobidProperties.getInstance();
+        detector = new BlingFireSentenceDetector();
+    }
+
+    private static List<String> sentences(List<OffsetPosition> spans, String text) {
+        return spans.stream().map(p -> text.substring(p.start, p.end)).toList();
+    }
+
+    @Test
+    public void testDetect_bulletAtParagraphStart_notSplit() {
+        // the built-in BlingFire model returns "1." as a sentence of its own
+        String text = "1. Introduction The method is new. Results follow.";
+        assertThat(
+                sentences(detector.detect(text), text),
+                contains("1. Introduction The method is new.", "Results follow."));
+    }
+
+    @Test
+    public void testDetect_scientificAbbreviations_notSplit() {
+        // the built-in BlingFire model splits after "Pharmacol."
+        String text = "Published in J. Clin. Pharmacol. Ther. 12 (2003). It works.";
+        assertThat(
+                sentences(detector.detect(text), text),
+                contains("Published in J. Clin. Pharmacol. Ther. 12 (2003).", "It works."));
+    }
+
+    @Test
+    public void testDetect_commonWordsBeforePeriod_split() {
+        // "long" and "lab" are ordinary words that often end a sentence, not abbreviations
+        String text = "The conidia are 20 μm long. Phialides are hyaline. It was done in the lab. Results follow.";
+        assertThat(
+                sentences(detector.detect(text), text),
+                contains(
+                        "The conidia are 20 μm long.",
+                        "Phialides are hyaline.",
+                        "It was done in the lab.",
+                        "Results follow."));
+    }
+
+    @Test
+    public void testDetect_germanAbbreviations_germanModel() {
+        // "bzw." and "usw." are abbreviations only for the German model
+        String text = "Das ist u.a. Wasser bzw. Eis usw. Ende.";
+        assertThat(sentences(detector.detect(text, new Language(Language.DE)), text), contains(text));
+        assertThat(
+                sentences(detector.detect(text, new Language(Language.EN)), text),
+                contains("Das ist u.a. Wasser bzw.", "Eis usw.", "Ende."));
+    }
+
+    @Test
+    public void testModelFor_languageWithoutModel_usesEnglishModel() {
+        long en = detector.modelFor(new Language(Language.EN));
+        assertThat(detector.modelFor(new Language(Language.ES)), is(en));
+        assertThat(detector.modelFor(null), is(en));
+        assertThat(detector.modelFor(new Language(Language.DE)), is(not(en)));
+        assertThat(detector.modelFor(new Language(Language.FR)), is(not(en)));
+    }
+
+    @Test
+    public void testLoadModels_missingModel_fails(@TempDir Path dir) throws Exception {
+        Files.createDirectories(dir.resolve(Language.EN));
+        Files.copy(
+                new File(GrobidProperties.getGrobidHomePath(), "sentence-segmentation/blingfire/en/sbd.bin").toPath(),
+                dir.resolve(Language.EN).resolve(BlingFireSentenceDetector.MODEL_FILE_NAME));
+
+        GrobidResourceException e = assertThrows(
+                GrobidResourceException.class,
+                () -> BlingFireSentenceDetector.loadModels(dir.toFile()));
+        assertThat(e.getMessage(), containsString(Language.DE));
+    }
+
+    @Test
+    public void testConstructor_withoutEnglishModel_fails() {
+        assertThrows(IllegalArgumentException.class, () -> new BlingFireSentenceDetector(Map.of(Language.DE, 1L)));
+    }
 
     @Test
     public void testDetect_singleSentence() {

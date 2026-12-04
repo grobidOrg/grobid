@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- BlingFire sentence segmentation rules customised for scientific and technical text, with one model per language (English, German and French) under `grobid-home/sentence-segmentation/blingfire/`: additional abbreviations ("Fig.", "Vol.", "Proc.", German and French abbreviations) and no break after a bullet or number starting a paragraph. With BlingFire selected, a missing model file is an error
 - Header `doi` field in the end-to-end evaluation of the full model. It is part of the header instance-level results, which are therefore not comparable with the benchmarks published before it was evaluated
 - arXiv corpus (`COMET_arxiv_1091`, authors and affiliations of arXiv preprints, test split of cometadata/arxiv-author-affiliations) in the end-to-end evaluation workflow, scored with the vendored author/affiliation scorer (`.github/scripts/evaluation/score_arxiv.py`) and selected with the label `corpus:arxiv`; the light flavors, which extract no affiliation, are scored on their authors only
 - Labels `flavor:article/light` and `flavor:article/light-ref` of the end-to-end evaluation workflow, which evaluate the light flavors of a pull request, each with its own report, comment and baseline
