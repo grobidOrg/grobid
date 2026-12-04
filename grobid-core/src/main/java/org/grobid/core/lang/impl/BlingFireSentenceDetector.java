@@ -15,30 +15,86 @@
  */
 package org.grobid.core.lang.impl;
 
+import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.github.lfoppiano.blingfire.BlingFire;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import org.grobid.core.exceptions.GrobidResourceException;
 import org.grobid.core.lang.Language;
 import org.grobid.core.lang.SentenceDetector;
+import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.OffsetPosition;
 import org.grobid.core.utilities.SentenceUtilities;
 
 /**
  * Implementation of sentence segmentation via Microsoft BlingFire.
- * Uses the built-in default model (no external sbd.bin file required).
- * BlingFire's sentence segmentation is language-agnostic.
+ *
+ * BlingFire's sentence breaking rules are customised for scientific and technical text, with one compiled
+ * model per language under {@code grobid-home/sentence-segmentation/blingfire/<lang>/sbd.bin}: English,
+ * German and French. The customisation adds abbreviations frequent in scholarly and patent text (e.g. "Fig.",
+ * "Vol.", "Proc.", "Natl.", plus German and French abbreviations in their models) and does not break after a
+ * bullet or section number at the start of a paragraph. Text in another language is segmented with the
+ * English model.
  *
  * Sentence positions come from BlingFire's native offsets rather than from searching the returned
  * sentence strings in the input: BlingFire normalises the sentence text (e.g. a line break inside a
  * sentence becomes a space), so the returned strings are not always substrings of the input.
  */
 public class BlingFireSentenceDetector implements SentenceDetector {
+    private static final Logger LOGGER = LoggerFactory.getLogger(BlingFireSentenceDetector.class);
 
-    /** Handle 0 selects BlingFire's built-in default sentence model. */
-    private static final long DEFAULT_MODEL = 0L;
+    static final String MODEL_FILE_NAME = "sbd.bin";
+    static final List<String> MODEL_LANGUAGES = List.of(Language.EN, Language.DE, Language.FR);
+    static final String FALLBACK_LANGUAGE = Language.EN;
+
+    /** Native model handle per language, the models stay loaded for the lifetime of the JVM. */
+    private final Map<String, Long> models;
+
+    public BlingFireSentenceDetector() {
+        this(loadModels(
+                new File(GrobidProperties.getGrobidHomePath(),
+                        "sentence-segmentation" + File.separator + "blingfire")));
+    }
+
+    BlingFireSentenceDetector(Map<String, Long> models) {
+        if (!models.containsKey(FALLBACK_LANGUAGE)) {
+            throw new IllegalArgumentException("A BlingFire model for '" + FALLBACK_LANGUAGE + "' is required");
+        }
+        this.models = Collections.unmodifiableMap(new LinkedHashMap<>(models));
+    }
+
+    static Map<String, Long> loadModels(File modelDirectory) {
+        Map<String, Long> models = new LinkedHashMap<>();
+        for (String lang : MODEL_LANGUAGES) {
+            File modelFile = new File(modelDirectory, lang + File.separator + MODEL_FILE_NAME);
+            // the native loader does not report a missing or unreadable file in a recoverable way
+            if (!modelFile.isFile() || !modelFile.canRead()) {
+                throw new GrobidResourceException(
+                        "Cannot read the BlingFire sentence segmentation model " + modelFile.getAbsolutePath());
+            }
+            long handle = BlingFire.loadModel(modelFile.getAbsolutePath());
+            if (handle == 0L) {
+                throw new GrobidResourceException(
+                        "Cannot load the BlingFire sentence segmentation model " + modelFile.getAbsolutePath());
+            }
+            LOGGER.info("Loaded BlingFire sentence segmentation model for '{}' from {}", lang, modelFile);
+            models.put(lang, handle);
+        }
+        return models;
+    }
+
+    long modelFor(Language lang) {
+        Long model = lang == null || lang.getLang() == null ? null : models.get(lang.getLang());
+        return model != null ? model : models.get(FALLBACK_LANGUAGE);
+    }
 
     @Override
     public List<OffsetPosition> detect(String text) {
@@ -51,7 +107,7 @@ public class BlingFireSentenceDetector implements SentenceDetector {
             return new ArrayList<>();
         }
 
-        List<BlingFire.TokenWithOffset> sentences = BlingFire.textToSentencesWithOffsets(text, DEFAULT_MODEL);
+        List<BlingFire.TokenWithOffset> sentences = BlingFire.textToSentencesWithOffsets(text, modelFor(lang));
         if (sentences.isEmpty()) {
             return new ArrayList<>();
         }
