@@ -21,6 +21,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Training a DeLFT model passes `--embedding` (`delft.embeddings_name`) and `--suffix` (`delft.suffix`, when set) to DeLFT, so that the trained model lands in the directory it is loaded from.
 - Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
 
+### Fixed
+- BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence
+
 ### Removed
 - `useELMo` for training, which DeLFT 1.x does not support.
 
