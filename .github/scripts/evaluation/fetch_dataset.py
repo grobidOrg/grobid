@@ -13,10 +13,11 @@ shards of a corpus are disjoint, cover it entirely and are the same on every run
 The arXiv corpus is in a private dataset: HF_TOKEN must hold a token that can read it
 (the workflow passes its secret HF_TOKEN_COMET).
 
-The corpora of PARQUET_CORPORA (Open Research Europe and SciELO Preprints, published by
-elifepathways) are read instead from the test split of their own dataset, at a pinned release:
-one parquet row per document, holding the PDF and its JATS. --repo and --revision do not apply
-to them.
+The corpora of PARQUET_CORPORA (Open Research Europe, SciELO Preprints and SciELO Brazil,
+published by elifepathways) are read instead from the test split of their own dataset, at a
+pinned release: one parquet row per document, holding the PDF and its JATS. --repo and --revision
+do not apply to them. The translations the JATS carries as <sub-article article-type="translation">
+are removed from the gold, because the PDF holds only the main article.
 
     fetch_dataset.py --dataset ORE_94 --output data
 
@@ -43,7 +44,11 @@ DEFAULT_REPO = "sciencialab/grobid-evaluation"
 PARQUET_CORPORA = {
     "ORE_94": ("elifepathways/sciencebeam-dataset-ore", "v2.0.0", "pdf-jats/test"),
     "SciELO-preprints_209": ("elifepathways/sciencebeam-dataset-scielo-preprints", "v3.0.0", "pdf-jats/test"),
+    "SciELO-BR_133": ("elifepathways/sciencebeam-dataset-scielo-br", "v4.0.0", "pdf-jats/test"),
 }
+# opening and closing tags of the JATS sub-articles, and the attribute of a translation
+SUB_ARTICLE_TAG = re.compile(r"<(/?)sub-article\b([^>]*)>")
+TRANSLATION = re.compile(r"""\barticle-type\s*=\s*["']translation["']""")
 # how long a download waits, in total, for the Hugging Face rate limits to reset
 RATE_LIMIT_WAIT = 60 * 60
 
@@ -138,6 +143,45 @@ def article_name(document_id):
     return name
 
 
+def strip_translations(xml):
+    """
+    Remove the <sub-article article-type="translation"> elements, nested sub-articles included,
+    from a JATS document, leaving the rest of the text untouched. Returns the text and the number
+    of translations removed.
+    """
+    kept = []
+    position = 0
+    start = None
+    depth = 0
+    removed = 0
+    for tag in SUB_ARTICLE_TAG.finditer(xml):
+        closing = tag.group(1) == "/"
+        empty = tag.group(2).rstrip().endswith("/")
+        if start is None:
+            if closing or not TRANSLATION.search(tag.group(2)):
+                continue
+            if empty:
+                kept.append(xml[position : tag.start()])
+                position = tag.end()
+                removed += 1
+                continue
+            start = tag.start()
+            depth = 1
+        elif closing:
+            depth -= 1
+            if depth == 0:
+                kept.append(xml[position:start])
+                position = tag.end()
+                start = None
+                removed += 1
+        elif not empty:
+            depth += 1
+    if start is not None:
+        raise ValueError("Unclosed <sub-article article-type=\"translation\">")
+    kept.append(xml[position:])
+    return "".join(kept), removed
+
+
 def fetch_parquet_corpus(args, deadline):
     """Write one shard of a corpus of PARQUET_CORPORA under <output>/<dataset>/<article>/."""
     import pyarrow.parquet as pq
@@ -179,6 +223,7 @@ def fetch_parquet_corpus(args, deadline):
 
     columns = ["id", "xml"] + (["pdf"] if args.content == "all" else [])
     written = 0
+    stripped = 0
     for local in local_files:
         parquet = pq.ParquetFile(local)
         # one row group at a time: the PDFs of a split take hundreds of MB
@@ -191,8 +236,13 @@ def fetch_parquet_corpus(args, deadline):
                     sys.exit(f"Document {row['id']!r} of {repo} has no PDF or no XML")
                 directory = os.path.join(args.output, args.dataset, name)
                 os.makedirs(directory, exist_ok=True)
+                try:
+                    xml, removed = strip_translations(row["xml"])
+                except ValueError as error:
+                    sys.exit(f"Document {row['id']!r} of {repo}: {error}")
+                stripped += removed > 0
                 with open(os.path.join(directory, name + ".xml"), "w", encoding="utf-8") as f:
-                    f.write(row["xml"])
+                    f.write(xml)
                 if args.content == "all":
                     with open(os.path.join(directory, name + ".pdf"), "wb") as f:
                         f.write(row["pdf"])
@@ -201,6 +251,9 @@ def fetch_parquet_corpus(args, deadline):
         sys.exit(f"Wrote {written} of the {len(selected)} articles of the shard")
     # the parquet files hold the PDFs a second time
     shutil.rmtree(cache)
+
+    if stripped:
+        print(f"Translations removed from the JATS of {stripped} articles")
 
     print(f"Written under {os.path.join(args.output, args.dataset)}")
 
