@@ -122,6 +122,57 @@ public class Figure {
         header.append(head);
     }
 
+    /**
+     * The caption tokens without the leading text that repeats the head, e.g. "Figure 1." when the
+     * head is "Figure 1". Text is compared on letters and digits only, so spacing and punctuation
+     * differences between head and caption do not matter; the punctuation that closes the head is
+     * dropped too. The tokens are returned unchanged when they do not start with the head, or when
+     * nothing would be left after it.
+     */
+    public static List<LayoutToken> withoutLeadingHead(List<LayoutToken> captionTokens, String head) {
+        String target = alphanumericLowerCase(head);
+        if (CollectionUtils.isEmpty(captionTokens) || target.isEmpty()) {
+            return captionTokens;
+        }
+        StringBuilder seen = new StringBuilder();
+        int end = -1;
+        for (int i = 0; i < captionTokens.size(); i++) {
+            seen.append(alphanumericLowerCase(captionTokens.get(i).getText()));
+            if (seen.length() == target.length()) {
+                if (!seen.toString().equals(target)) {
+                    return captionTokens;
+                }
+                end = i + 1;
+                break;
+            }
+            if (seen.length() > target.length() || !target.startsWith(seen.toString())) {
+                return captionTokens;
+            }
+        }
+        if (end < 0) {
+            return captionTokens;
+        }
+        // drop the spaces and the punctuation closing the head ("Figure 1." / "Fig. 2:" / "Figure 3 |")
+        while (end < captionTokens.size() && alphanumericLowerCase(captionTokens.get(end).getText()).isEmpty()) {
+            end++;
+        }
+        if (end >= captionTokens.size()) {
+            return captionTokens;
+        }
+        return new ArrayList<>(captionTokens.subList(end, captionTokens.size()));
+    }
+
+    private static String alphanumericLowerCase(String text) {
+        if (text == null) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        text.codePoints()
+                .filter(Character::isLetterOrDigit)
+                .forEach(cp -> sb.appendCodePoint(Character.toLowerCase(cp)));
+        return sb.toString();
+    }
+
     public String getHeader() {
         return header.toString();
     }
