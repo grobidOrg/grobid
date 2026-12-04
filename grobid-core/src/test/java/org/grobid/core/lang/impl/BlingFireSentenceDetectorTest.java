@@ -70,6 +70,19 @@ public class BlingFireSentenceDetectorTest {
     }
 
     @Test
+    public void testDetect_commonWordsBeforePeriod_split() {
+        // "long" and "lab" are ordinary words that often end a sentence, not abbreviations
+        String text = "The conidia are 20 μm long. Phialides are hyaline. It was done in the lab. Results follow.";
+        assertThat(
+                sentences(detector.detect(text), text),
+                contains(
+                        "The conidia are 20 μm long.",
+                        "Phialides are hyaline.",
+                        "It was done in the lab.",
+                        "Results follow."));
+    }
+
+    @Test
     public void testDetect_germanAbbreviations_germanModel() {
         // "bzw." and "usw." are abbreviations only for the German model
         String text = "Das ist u.a. Wasser bzw. Eis usw. Ende.";

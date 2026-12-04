@@ -92,8 +92,8 @@ _end
 _define CustomAbbreviations
 (
 (Clin)|(Pharmacol)|(inc)|(pat)|(Pat)|(fig)|(Fig)|(FIG)|(i[.]e)|(e[.]g)|(deg)|(figs)|(Figs)|(FIGS)|(vol)|(Vol)|(ser)|(Ser)|(adm)|(cie)|(co)|(corp)|(Corp)|(inst)|(lat)
-|(long)|(nos)|(rep)|(seq)|(sfr)|(sovs)|(bros)|(dept)|(prop)|(pty)|(sens)|(immunol)|(ext)|(genet)
-|(supp)|(lab)|(phys)|(biophys)|(biochem)|(comm)|(biol)|(proc)|(natl)|(acad)|(sci)|(engl)|(mol)|(publ)|(soc)|(mat)
+|(nos)|(rep)|(seq)|(sfr)|(sovs)|(bros)|(dept)|(prop)|(pty)|(sens)|(immunol)|(ext)|(genet)
+|(supp)|(phys)|(biophys)|(biochem)|(comm)|(biol)|(proc)|(natl)|(acad)|(sci)|(engl)|(mol)|(publ)|(soc)|(mat)
 |(attys)
 |(éd)|(z[.]i)|(tél)|(t.s.v.p)|(suiv)|(s[.]a[.]r[.]l)|(s[.]a[.]s)|(r[.]-v)|(p[.]ex)|(p[.]j)|(p[.]s)|(réf)|(n[.]d[.]l[.]r)|(n[.]b)|(ibid)|(etc)|(c[.]q[.]f[.]d)|(c[.]-à-d)|(z[.]i)
 )
@@ -160,7 +160,7 @@ _define RefNumber
  # arrived.:162-164 In
  # .:121,154 The
  # :43, 301
- (NBSPORSP? [:] [0-9]?[0-9]?[0-9](NBSPORSP? [-,Ã¢â‚¬â€œ] NBSPORSP? [0-9]?[0-9]?[0-9])? NBSPORSP?)
+ (NBSPORSP? [:] [0-9]?[0-9]?[0-9](NBSPORSP? [-,–] NBSPORSP? [0-9]?[0-9]?[0-9])? NBSPORSP?)
  |
  (\[ NBSPORSP? [cC][iI][tT][aA][tT][iI][oO][nN] NBSPORSP [nN][eE][eE][dD][eE][dD] NBSPORSP? \])
  |

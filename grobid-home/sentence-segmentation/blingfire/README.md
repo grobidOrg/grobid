@@ -20,8 +20,16 @@ With the BlingFire tools built from source (see the
 [BlingFire wiki](https://github.com/microsoft/BlingFire/wiki/How-to-change-linguistic-resources)):
 
 ```console
+# the compiled tools (fa_*) and BlingFire/scripts must be on the PATH, and the scripts need
+# Perl older than 5.30 (they assign $[, which later Perl versions reject)
+export PATH=/path/to/perl-5.26/bin:/path/to/BlingFire/build:/path/to/BlingFire/scripts:$PATH
+
 cp grobid-home/sentence-segmentation/blingfire/en/wbd.lex.utf8 BlingFire/ldbsrc/sbd/wbd.lex.utf8
 cd BlingFire/ldbsrc
+mkdir -p sbd/tmp
 make -f Makefile.gnu lang=sbd clean all
 cp ldb/sbd.bin ../../grobid-home/sentence-segmentation/blingfire/en/sbd.bin
 ```
+
+The build is deterministic: compiling the `wbd.lex.utf8` files in this directory reproduces the `sbd.bin` files byte
+for byte.
