@@ -8,7 +8,8 @@ name: End-to-end evaluation
 #   The runs are without consolidation, so without biblio-glutton, unless the pull request
 #   also has the label `evaluation:glutton`.
 #   The corpora are selected with the labels `corpus:all`, `corpus:pubmed`, `corpus:biorxiv`,
-#   `corpus:plos`, `corpus:elife` and `corpus:arxiv`: adding `evaluation:crf` or
+#   `corpus:plos`, `corpus:elife`, `corpus:arxiv`, `corpus:ore` and `corpus:scielo-preprints`: # codespell:ignore ore
+#   adding `evaluation:crf` or
 #   `evaluation:delft` evaluates the corpora labelled on the pull request (all of them if none
 #   is), adding a `corpus:*`
 #   label to a pull request that has one of them evaluates that corpus, and adding
@@ -48,7 +49,7 @@ on:
       datasets:
         description: Corpus to evaluate
         type: choice
-        options: [ all, PMC_sample_1943, biorxiv-10k-test-2000, PLOS_1000, eLife_984, COMET_arxiv_1091 ]
+        options: [ all, PMC_sample_1943, biorxiv-10k-test-2000, PLOS_1000, eLife_984, COMET_arxiv_1091, ORE_94, SciELO-preprints_209 ]
         default: all
       flavor:
         description: Model flavor
@@ -200,7 +201,10 @@ jobs:
               plos) echo PLOS_1000 ;;
               elife) echo eLife_984 ;;
               arxiv) echo COMET_arxiv_1091 ;;
-              *) echo "::error::Unknown corpus label 'corpus:$1': use corpus:all, corpus:pubmed, corpus:biorxiv, corpus:plos, corpus:elife or corpus:arxiv" >&2; return 1 ;;
+              # the elifepathways corpora, read by fetch_dataset.py from their own datasets
+              ore) echo ORE_94 ;; # codespell:ignore ore
+              scielo-preprints) echo SciELO-preprints_209 ;;
+              *) echo "::error::Unknown corpus label 'corpus:$1': use corpus:all, corpus:pubmed, corpus:biorxiv, corpus:plos, corpus:elife, corpus:arxiv, corpus:ore or corpus:scielo-preprints" >&2; return 1 ;; # codespell:ignore ore
             esac
           }
 
@@ -269,9 +273,9 @@ jobs:
           # Shards per corpus. A job is killed after 6 hours, and Deep Learning models on
           # a CPU runner are an order of magnitude slower than the CRF ones.
           if [ "${PROFILE}" = "delft" ]; then
-            DEFAULT_SHARDS='{"PMC_sample_1943": 4, "biorxiv-10k-test-2000": 4, "PLOS_1000": 2, "eLife_984": 2, "COMET_arxiv_1091": 2}'
+            DEFAULT_SHARDS='{"PMC_sample_1943": 4, "biorxiv-10k-test-2000": 4, "PLOS_1000": 2, "eLife_984": 2, "COMET_arxiv_1091": 2, "ORE_94": 1, "SciELO-preprints_209": 2}'
           else
-            DEFAULT_SHARDS='{"PMC_sample_1943": 2, "biorxiv-10k-test-2000": 2, "PLOS_1000": 1, "eLife_984": 1, "COMET_arxiv_1091": 1}'
+            DEFAULT_SHARDS='{"PMC_sample_1943": 2, "biorxiv-10k-test-2000": 2, "PLOS_1000": 1, "eLife_984": 1, "COMET_arxiv_1091": 1, "ORE_94": 1, "SciELO-preprints_209": 1}'
           fi
 
           # Without HF_TOKEN_COMET (pull requests from forks), the arXiv corpus cannot be downloaded:
@@ -418,7 +422,7 @@ jobs:
       - name: Install the evaluation tools
         run: |
           python -m venv "${TOOLS_VENV}"
-          "${TOOLS_VENV}/bin/pip" install --no-cache-dir huggingface_hub==2.2.0 pyyaml
+          "${TOOLS_VENV}/bin/pip" install --no-cache-dir huggingface_hub==2.2.0 pyyaml pyarrow
 
       - name: Install DeLFT
         if: env.PROFILE == 'delft'

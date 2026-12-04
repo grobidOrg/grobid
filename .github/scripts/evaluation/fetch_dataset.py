@@ -13,6 +13,13 @@ shards of a corpus are disjoint, cover it entirely and are the same on every run
 The arXiv corpus is in a private dataset: HF_TOKEN must hold a token that can read it
 (the workflow passes its secret HF_TOKEN_COMET).
 
+The corpora of PARQUET_CORPORA (Open Research Europe and SciELO Preprints, published by
+elifepathways) are read instead from the test split of their own dataset, at a pinned release:
+one parquet row per document, holding the PDF and its JATS. --repo and --revision do not apply
+to them.
+
+    fetch_dataset.py --dataset ORE_94 --output data
+
 The files land under <output>/<dataset>/<article>/, the layout `jatsEval` expects.
 """
 
@@ -20,6 +27,7 @@ import argparse
 import os
 import random
 import re
+import shutil
 import sys
 import time
 from collections import defaultdict
@@ -28,6 +36,14 @@ from concurrent.futures import ThreadPoolExecutor
 from huggingface_hub import HfApi, hf_hub_download
 
 DEFAULT_REPO = "sciencialab/grobid-evaluation"
+# corpus directory -> (dataset, release tag, split directory) of the corpora published as parquet
+# files: the held-out test split, whose `xml` column is the JATS as corrected by the publishers of
+# the dataset. The corpus names avoid "elife", "pmc", "plos" and "biorxiv", which select scoring
+# rules in EndToEndEvaluation.
+PARQUET_CORPORA = {
+    "ORE_94": ("elifepathways/sciencebeam-dataset-ore", "v2.0.0", "pdf-jats/test"),
+    "SciELO-preprints_209": ("elifepathways/sciencebeam-dataset-scielo-preprints", "v3.0.0", "pdf-jats/test"),
+}
 # how long a download waits, in total, for the Hugging Face rate limits to reset
 RATE_LIMIT_WAIT = 60 * 60
 
@@ -114,9 +130,88 @@ def download(repo, revision, path, output, deadline):
     )
 
 
+def article_name(document_id):
+    """Directory and file name of a document, from its opaque id."""
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", document_id)
+    if name in ("", ".", ".."):
+        raise ValueError(f"Document id {document_id!r} gives no usable file name")
+    return name
+
+
+def fetch_parquet_corpus(args, deadline):
+    """Write one shard of a corpus of PARQUET_CORPORA under <output>/<dataset>/<article>/."""
+    import pyarrow.parquet as pq
+
+    repo, revision, split = PARQUET_CORPORA[args.dataset]
+    api = HfApi()
+    files = with_retries(
+        f"listing of {repo}@{revision}/{split}",
+        lambda: sorted(
+            entry.path
+            for entry in api.list_repo_tree(repo, path_in_repo=split, repo_type="dataset", revision=revision)
+            if entry.path.endswith(".parquet")
+        ),
+        deadline,
+    )
+    if not files:
+        sys.exit(f"No parquet file under {split} in {repo}@{revision}")
+
+    cache = os.path.join(args.output, f".parquet-{args.dataset}")
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        local_files = list(executor.map(lambda path: download(repo, revision, path, cache, deadline), files))
+
+    # the shards are dealt over the sorted names, as for the other corpora
+    names = {}
+    for local in local_files:
+        for document_id in pq.read_table(local, columns=["id"]).column("id").to_pylist():
+            name = article_name(document_id)
+            if name in names:
+                sys.exit(f"Documents {names[name]!r} and {document_id!r} of {repo} map to the same name {name}")
+            names[name] = document_id
+    if not names:
+        sys.exit(f"No document in {split} of {repo}@{revision}")
+    selected = {names[name] for i, name in enumerate(sorted(names)) if i % args.shards == args.shard}
+
+    print(
+        f"{args.dataset}: {repo}@{revision}, shard {args.shard + 1}/{args.shards}, "
+        f"{len(selected)} of {len(names)} articles"
+    )
+
+    columns = ["id", "xml"] + (["pdf"] if args.content == "all" else [])
+    written = 0
+    for local in local_files:
+        parquet = pq.ParquetFile(local)
+        # one row group at a time: the PDFs of a split take hundreds of MB
+        for group in range(parquet.num_row_groups):
+            for row in parquet.read_row_group(group, columns=columns).to_pylist():
+                if row["id"] not in selected:
+                    continue
+                name = article_name(row["id"])
+                if not row["xml"] or (args.content == "all" and not row["pdf"]):
+                    sys.exit(f"Document {row['id']!r} of {repo} has no PDF or no XML")
+                directory = os.path.join(args.output, args.dataset, name)
+                os.makedirs(directory, exist_ok=True)
+                with open(os.path.join(directory, name + ".xml"), "w", encoding="utf-8") as f:
+                    f.write(row["xml"])
+                if args.content == "all":
+                    with open(os.path.join(directory, name + ".pdf"), "wb") as f:
+                        f.write(row["pdf"])
+                written += 1
+    if written != len(selected):
+        sys.exit(f"Wrote {written} of the {len(selected)} articles of the shard")
+    # the parquet files hold the PDFs a second time
+    shutil.rmtree(cache)
+
+    print(f"Written under {os.path.join(args.output, args.dataset)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--dataset", required=True, help="corpus directory in the dataset, e.g. PMC_sample_1943")
+    parser.add_argument(
+        "--dataset",
+        required=True,
+        help="corpus directory in the dataset, e.g. PMC_sample_1943, or a corpus of PARQUET_CORPORA",
+    )
     parser.add_argument("--output", required=True, help="directory under which <dataset>/ is created")
     parser.add_argument("--repo", default=DEFAULT_REPO, help=f"Hugging Face dataset (default: {DEFAULT_REPO})")
     parser.add_argument("--revision", default="main", help="branch, tag or commit of the dataset (default: main)")
@@ -134,8 +229,12 @@ def main():
     if args.shards < 1 or not 0 <= args.shard < args.shards:
         parser.error(f"--shard must be in [0, {args.shards}), got {args.shard}")
 
-    api = HfApi()
     deadline = time.monotonic() + RATE_LIMIT_WAIT
+    if args.dataset in PARQUET_CORPORA:
+        fetch_parquet_corpus(args, deadline)
+        return
+
+    api = HfApi()
     articles = with_retries(
         f"listing of {args.dataset}", lambda: list_articles(api, args.repo, args.revision, args.dataset), deadline
     )
