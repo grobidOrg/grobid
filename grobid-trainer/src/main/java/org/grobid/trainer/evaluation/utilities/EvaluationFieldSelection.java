@@ -68,7 +68,6 @@ public class EvaluationFieldSelection {
             "authors",
             "first_author",
             "authors_fullname",
-            "first_author_fullname",
             LinkedAffiliationEvaluator.AFFILIATION_LINKED_LABEL,
             "abstract",
             "keywords",
@@ -109,8 +108,7 @@ public class EvaluationFieldSelection {
             "title",
             "authors",
             "first_author",
-            "authors_fullname",
-            "first_author_fullname");
+            "authors_fullname");
 
     private static final EvaluationFieldSelection DEFAULT = new EvaluationFieldSelection(
             DEFAULT_HEADER, DEFAULT_FULLTEXT, DEFAULT_CITATIONS);

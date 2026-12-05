@@ -89,7 +89,6 @@ public class FieldSpecificationTest {
                                 "authors",
                                 "first_author",
                                 "authors_fullname",
-                                "first_author_fullname",
                                 "affiliation_linked",
                                 "abstract",
                                 "keywords",
@@ -135,8 +134,7 @@ public class FieldSpecificationTest {
                 "title",
                 "authors",
                 "first_author",
-                "authors_fullname",
-                "first_author_fullname");
+                "authors_fullname");
 
         EvaluationFieldSelection light = EvaluationFieldSelection.forFlavor(GrobidModels.Flavor.ARTICLE_LIGHT);
         assertThat(light.getHeaderFieldNames(), is(expectedHeader));
