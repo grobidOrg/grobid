@@ -60,6 +60,12 @@ public class FieldSpecification {
     public boolean mergeMultipleValues = false;
 
     /**
+     * When true, the paths select person elements (TEI {@code persName}, JATS {@code name}) and
+     * each one is read as its full name, see {@link PersonNameValue}, instead of as a text node.
+     */
+    public boolean isPersonName = false;
+
+    /**
      * When non-null, this field is scored by the given strategy instead of the generic
      * extract-and-string-compare path, and its {@code *Path} lists are never read.
      */
@@ -101,6 +107,11 @@ public class FieldSpecification {
 
     private FieldSpecification textual() {
         this.isTextual = true;
+        return this;
+    }
+
+    private FieldSpecification personName() {
+        this.isPersonName = true;
         return this;
     }
 
@@ -175,6 +186,21 @@ public class FieldSpecification {
                         .nlm(
                                 "/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name/surname/text()")
                         .pdfx("/pdfx/article/front/contrib-group/contrib[@contrib-type=\"author\"][1]/name/text()"));
+
+        // full names (given names + surname + suffix) of the same authors: insensitive to where the
+        // given names end and the surname starts, which publishers do not encode consistently
+        // (e.g. Iberian double family names), see PersonNameValue.
+        register(
+                catalogue,
+                field("authors_fullname").textual().personName()
+                        .grobid("//sourceDesc/biblStruct/analytic/author/persName")
+                        .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"]/name"));
+
+        register(
+                catalogue,
+                field("first_author_fullname").textual().personName()
+                        .grobid("//sourceDesc/biblStruct/analytic/author[1]/persName")
+                        .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name"));
 
         // flat affiliation extraction: concatenates all affiliation text across all authors,
         // so it measures extraction only, not author-to-affiliation linking. Superseded by

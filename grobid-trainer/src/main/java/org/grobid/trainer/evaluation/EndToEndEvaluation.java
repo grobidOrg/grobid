@@ -63,6 +63,7 @@ import org.grobid.core.utilities.counters.impl.CntManagerReportRepresentation;
 import org.grobid.trainer.evaluation.utilities.EvaluationFieldSelection;
 import org.grobid.trainer.evaluation.utilities.FieldSpecification;
 import org.grobid.trainer.evaluation.utilities.NamespaceContextMap;
+import org.grobid.trainer.evaluation.utilities.PersonNameValue;
 
 //import org.apache.log4j.xml.DOMConfigurator;
 
@@ -1086,7 +1087,11 @@ public class EndToEndEvaluation {
                                 NodeList nodeList = (NodeList) xp.compile(path)
                                         .evaluate(tei.getDocumentElement(), XPathConstants.NODESET);
                                 for (int i = 0; i < nodeList.getLength(); i++) {
-                                    grobidResults.add((nodeList.item(i).getNodeValue().replaceAll(" +", " ")));
+                                    Node node = nodeList.item(i);
+                                    String value = field.isPersonName
+                                            ? PersonNameValue.fullName(node)
+                                            : node.getNodeValue();
+                                    grobidResults.add(value.replaceAll(" +", " "));
                                 }
                             }
                             //if (!field.hasMultipleValue)
@@ -1131,7 +1136,11 @@ public class EndToEndEvaluation {
                                 //System.out.println(path + ": " + nodeList.getLength() + " nodes");
                                 nbGoldResults = nodeList.getLength();
                                 for (int i = 0; i < nodeList.getLength(); i++) {
-                                    goldResults.add(nodeList.item(i).getNodeValue().replaceAll(" +", " "));
+                                    Node node = nodeList.item(i);
+                                    String value = field.isPersonName
+                                            ? PersonNameValue.fullName(node)
+                                            : node.getNodeValue();
+                                    goldResults.add(value.replaceAll(" +", " "));
                                 }
                             }
 
