@@ -192,13 +192,15 @@ public class FieldSpecification {
         // (e.g. Iberian double family names), see PersonNameValue.
         register(
                 catalogue,
-                field("authors_fullname").textual().personName()
+                field("authors_fullname").textual()
+                        .personName()
                         .grobid("//sourceDesc/biblStruct/analytic/author/persName")
                         .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"]/name"));
 
         register(
                 catalogue,
-                field("first_author_fullname").textual().personName()
+                field("first_author_fullname").textual()
+                        .personName()
                         .grobid("//sourceDesc/biblStruct/analytic/author[1]/persName")
                         .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name"));
 

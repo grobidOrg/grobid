@@ -132,7 +132,11 @@ public class FieldSpecificationTest {
     @Test
     public void testLightFlavors_haveReducedHeaderAndNoAffiliation() {
         List<String> expectedHeader = Arrays.asList(
-                "title", "authors", "first_author", "authors_fullname", "first_author_fullname");
+                "title",
+                "authors",
+                "first_author",
+                "authors_fullname",
+                "first_author_fullname");
 
         EvaluationFieldSelection light = EvaluationFieldSelection.forFlavor(GrobidModels.Flavor.ARTICLE_LIGHT);
         assertThat(light.getHeaderFieldNames(), is(expectedHeader));

@@ -45,27 +45,30 @@ public class PersonNameValueTest {
     @Test
     public void testTeiPersName_sameFullNameAsJatsWithADifferentSplit() throws Exception {
         assertThat(
-                fullName("<persName xmlns=\"http://www.tei-c.org/ns/1.0\">"
-                        + "<forename type=\"first\">José</forename>"
-                        + "<surname>Gomes dos Santos</surname></persName>"),
+                fullName(
+                        "<persName xmlns=\"http://www.tei-c.org/ns/1.0\">"
+                                + "<forename type=\"first\">José</forename>"
+                                + "<surname>Gomes dos Santos</surname></persName>"),
                 is("José Gomes dos Santos"));
     }
 
     @Test
     public void testTeiPersName_middleNamesAndGenNameKept_roleNameDropped() throws Exception {
         assertThat(
-                fullName("<persName><roleName>Dr</roleName>"
-                        + "<forename type=\"first\">João</forename>"
-                        + "<forename type=\"middle\">Carlos</forename>"
-                        + "<surname>Silva</surname><genName>Filho</genName></persName>"),
+                fullName(
+                        "<persName><roleName>Dr</roleName>"
+                                + "<forename type=\"first\">João</forename>"
+                                + "<forename type=\"middle\">Carlos</forename>"
+                                + "<surname>Silva</surname><genName>Filho</genName></persName>"),
                 is("João Carlos Silva Filho"));
     }
 
     @Test
     public void testJatsName_suffixKept_prefixDropped() throws Exception {
         assertThat(
-                fullName("<name><surname>Silva</surname><given-names>João</given-names>"
-                        + "<prefix>Prof.</prefix><suffix>Júnior</suffix></name>"),
+                fullName(
+                        "<name><surname>Silva</surname><given-names>João</given-names>"
+                                + "<prefix>Prof.</prefix><suffix>Júnior</suffix></name>"),
                 is("João Silva Júnior"));
     }
 
