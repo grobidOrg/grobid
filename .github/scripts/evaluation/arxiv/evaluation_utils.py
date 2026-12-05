@@ -39,11 +39,18 @@ class EvaluationMetrics:
         )
 
 
+# Letters that NFKD does not decompose into a base letter + accent: without this they would be
+# removed by the [^a-z0-9] filter and split their word ("Wołk" -> "wo k")
+_NON_DECOMPOSABLE = str.maketrans({
+    'ł': 'l', 'ø': 'o', 'đ': 'd', 'ð': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ı': 'i', 'þ': 'th',
+})
+
+
 def aggressive_normalize(text: str) -> str:
     if not text:
         return ""
 
-    text = text.lower()
+    text = text.lower().translate(_NON_DECOMPOSABLE)
     text = unicodedata.normalize('NFKD', text)
     text = ''.join([c for c in text if not unicodedata.combining(c)])
     text = re.sub(r'[^a-z0-9\s]', ' ', text)
@@ -51,6 +58,34 @@ def aggressive_normalize(text: str) -> str:
     text = text.strip()
 
     return text
+
+
+_HONORIFICS = {'dr', 'prof', 'professor', 'mr', 'mrs', 'ms', 'sir'}
+
+
+def person_name_key(text: str) -> str:
+    """Normalised person name, independent of how the name is written: a note of several words
+    in parentheses ("(for the CDF Collaboration)") and leading honorifics ("Dr.", "Prof.") are
+    dropped, consecutive initials are joined ("R. Y." and "RY" -> "ry"), and the parts are
+    sorted, so that "Sun Wenxiang" and "Wenxiang Sun", or "Abramowicz, M.A." and
+    "M. A. Abramowicz", give the same key."""
+    if not text:
+        return ""
+    # a note of several words in parentheses is dropped, a single word (nickname) is kept
+    text = re.sub(r"\(([^)]*)\)", lambda m: m.group(1) if len(m.group(1).split()) == 1 else " ", text)
+    tokens = aggressive_normalize(text).split()
+    while len(tokens) > 1 and tokens[0] in _HONORIFICS:
+        tokens = tokens[1:]
+    parts: List[str] = []
+    previous_initial = False
+    for token in tokens:
+        initial = len(token) == 1
+        if initial and previous_initial:
+            parts[-1] += token
+        else:
+            parts.append(token)
+        previous_initial = initial
+    return " ".join(sorted(parts))
 
 
 def calculate_edit_distance(str1: str, str2: str) -> int:

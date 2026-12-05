@@ -12,6 +12,7 @@ field_eval_rules:
   name:
     match_type: fuzzy
     normalization: true
+    person_name: true
     similarity_threshold: 0.95
   affiliations:
     match_type: fuzzy
