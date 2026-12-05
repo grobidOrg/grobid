@@ -215,18 +215,20 @@ It is also possible to set a ratio of evaluation data to be used expressed as a 
 
 ### Authors and affiliations of the arXiv corpus
 
-The PDFs of `COMET_arxiv_1091` are processed with `jatsEval`, as above (it finds no JATS gold file and scores nothing), and the TEI is then scored with `.github/scripts/evaluation/score_arxiv.py`, which needs `numpy`, `scipy`, `rapidfuzz` and `pyyaml`:
+The PDFs of `COMET_arxiv_1091` are processed with `jatsEval`, as above (it finds no JATS gold file and scores nothing), with the raw text of each affiliation in the TEI (`-PincludeRawAffiliations=1`), and the TEI is then scored with `.github/scripts/evaluation/score_arxiv.py`, which needs `numpy`, `scipy`, `rapidfuzz` and `pyyaml`:
 
 ```bash
-> ./gradlew jatsEval -Pp2t=ABS_PATH_TO/COMET_arxiv_1091 -Prun=1 -PconsolidateHeader=0
+> ./gradlew jatsEval -Pp2t=ABS_PATH_TO/COMET_arxiv_1091 -Prun=1 -PconsolidateHeader=0 -PincludeRawAffiliations=1
 > python .github/scripts/evaluation/score_arxiv.py --data ABS_PATH_TO/COMET_arxiv_1091 --output report-COMET_arxiv_1091.md --json arxiv-eval.json
 ```
 
 The scorer is the one of ScienciaLAB/grobid-affiliation-evaluation, vendored under `.github/scripts/evaluation/arxiv/` (see its README). The authors of an article are matched one to one with the gold authors on their normalised full name, exactly (_strict_) or with a similarity of at least 0.95 (_fuzzy_), and three scores are reported per matching:
 
 * `author`: the authors found;
-* `affiliations`: the affiliations of the matched authors, matched the same way (the affiliations of the authors not matched being false positives or false negatives);
+* `affiliations`: the affiliations of the matched authors, matched the same way (the affiliations of the authors not matched being false positives or false negatives) on their raw text (`note[@type="raw_affiliation"]`) without the leading marker, as printed in the PDF like the gold;
 * `combined`: the authors found with all their affiliations.
+
+The affiliations are not scored on their structured fields (`orgName`, `address`): rebuilt into one string, their parts come in a fixed order (department, institution, laboratory, then the address) instead of the printed one, and a second institution or laboratory is lost, so that a correct affiliation would count as both missed and wrong. A TEI with an author affiliation without its raw text stops the scoring. Scores of the arXiv affiliations before this change (structured fields) are about 20 points lower and not comparable.
 
 An article without TEI counts as an article where GROBID found no author. The report has the layout of the `jatsEval` reports, and `--json` writes the matches of every article. `--authors-only` scores the authors alone and leaves the affiliations out of the report: the workflow passes it for the `article/light` and `article/light-ref` flavors, which do not extract affiliations.
 

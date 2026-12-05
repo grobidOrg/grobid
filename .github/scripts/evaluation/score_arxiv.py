@@ -11,6 +11,13 @@ ScienciaLAB/grobid-affiliation-evaluation, vendored under arxiv/ (see arxiv/READ
 article without TEI counts as an article where GROBID found no author: all its authors and
 affiliations are false negatives.
 
+The affiliations are matched on their raw text, as printed in the PDF without the leading
+marker, like the gold: the TEI must be produced with the raw affiliations
+(`jatsEval -PincludeRawAffiliations=1`), and an affiliation without its
+note[@type="raw_affiliation"] stops the scoring. The structured fields (orgName, address) are
+not used: rebuilt into a string, their order and the orgName of a second institution or
+laboratory would be lost, and a correct affiliation would count as both missed and wrong.
+
 The Markdown report has the layout of the `jatsEval` reports, so that compare_reports.py renders
 it and compares it with a baseline the same way. --json writes the full output of the scorer,
 with the matches of each article. --authors-only scores the authors alone and leaves the
@@ -26,7 +33,7 @@ from pathlib import Path
 SCORER_DIR = Path(__file__).resolve().parent / "arxiv"
 sys.path.insert(0, str(SCORER_DIR))
 
-from grobid_xml_to_json import GrobidXMLParser  # noqa: E402
+from grobid_xml_to_json import TEI_NS, GrobidXMLParser  # noqa: E402
 from run_evaluation import evaluate_dataset, load_config  # noqa: E402
 
 CONFIG = SCORER_DIR / "author_affiliation_eval_config.yaml"
@@ -46,8 +53,9 @@ CATEGORIES_AUTHORS_ONLY = {"entity:author": "author"}
 
 
 def load_corpus(data):
-    """Return (gold records, {doc id: predicted authors}, ids of the articles without TEI)."""
-    gold, predictions, without_tei = [], {}, []
+    """Return (gold records, {doc id: predicted authors}, ids of the articles without TEI,
+    ids of the articles whose TEI has an author affiliation without its raw text)."""
+    gold, predictions, without_tei, without_raw = [], {}, [], []
     for gold_path in sorted(data.glob("*/*.gold.json")):
         record = json.loads(gold_path.read_text(encoding="utf-8"))
         doc_id = record["arxiv_id"]
@@ -59,9 +67,14 @@ def load_corpus(data):
             without_tei.append(doc_id)
             predictions[doc_id] = []
             continue
-        parser = GrobidXMLParser(tei[0].read_text(encoding="utf-8"), affiliation_mode="hybrid")
+        parser = GrobidXMLParser(tei[0].read_text(encoding="utf-8"), affiliation_mode="raw")
         predictions[doc_id] = parser.parse()
-    return gold, predictions, without_tei
+        if parser.tei_header is not None and any(
+            affiliation.find("tei:note[@type='raw_affiliation']", TEI_NS) is None
+            for affiliation in parser.tei_header.findall(".//tei:author/tei:affiliation", TEI_NS)
+        ):
+            without_raw.append(doc_id)
+    return gold, predictions, without_tei, without_raw
 
 
 def number(value):
@@ -78,6 +91,8 @@ def write_report(result, documents, without_tei, authors_only, out):
     )
     if authors_only:
         out.write("The affiliations are not scored: the models evaluated do not extract them.\n")
+    else:
+        out.write("The affiliations are matched on their raw text, without the leading marker.\n")
     for mode, title in MATCHINGS.items():
         scores = result["reports"].get(mode, {})
         out.write(f"\n#### {title}\n\n**Field-level results**\n\n")
@@ -113,11 +128,16 @@ def main():
     )
     args = parser.parse_args()
 
-    gold, predictions, without_tei = load_corpus(args.data)
+    gold, predictions, without_tei, without_raw = load_corpus(args.data)
     if not gold:
         sys.exit(f"No gold record (*/*.gold.json) under {args.data}")
     if len(without_tei) == len(gold):
         sys.exit(f"No TEI (*/*.fulltext.tei.xml) under {args.data}")
+    if without_raw and not args.authors_only:
+        sys.exit(
+            f"{len(without_raw)} TEI have author affiliations without their raw text, e.g. {without_raw[0]}: "
+            "process the PDFs with the raw affiliations (jatsEval -PincludeRawAffiliations=1)"
+        )
 
     with tempfile.TemporaryDirectory() as tmp:
         gold_path, predictions_path = Path(tmp, "gold.json"), Path(tmp, "predictions.json")

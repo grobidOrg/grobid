@@ -499,6 +499,8 @@ jobs:
           ARGS=(-Pp2t="${PWD}/data/${DATASET}" -Prun=1 -Pprogressbar=simple)
           [ -n "${FLAVOR}" ] && ARGS+=(-Pflavor="${FLAVOR}")
           [ "${CONSOLIDATION}" = "none" ] && ARGS+=(-PconsolidateHeader=0)
+          # score_arxiv.py matches the affiliations on their raw text
+          [ "${DATASET}" = "COMET_arxiv_1091" ] && ARGS+=(-PincludeRawAffiliations=1)
           ./gradlew --console=plain jatsEval "${ARGS[@]}" | tee predict.log
 
       - name: Collect the TEI
