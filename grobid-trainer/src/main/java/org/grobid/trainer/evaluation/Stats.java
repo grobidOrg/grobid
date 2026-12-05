@@ -58,8 +58,21 @@ public final class Stats {
     // another field already scores, such as the authors by full name next to the authors by surname.
     private Set<String> excludedFromAverages = new HashSet<>();
 
+    /** Appended to the label of a row left out of the averages, see {@link #setExcludedFromAverages}. */
+    public static final String EXCLUDED_FROM_AVERAGES_MARK = " \u2020";
+
+    public static final String EXCLUDED_FROM_AVERAGES_LEGEND = "\u2020 not counted in the averages nor in their support total\n";
+
     public Stats() {
         this.labelStats = new TreeMap<>();
+    }
+
+    private boolean hasExcludedRows() {
+        return getLabels().stream().anyMatch(excludedFromAverages::contains);
+    }
+
+    private String displayLabel(String label) {
+        return excludedFromAverages.contains(label) ? label + EXCLUDED_FROM_AVERAGES_MARK : label;
     }
 
     /** Leaves the given labels out of the averages; their own per-label results are unchanged. */
@@ -400,7 +413,7 @@ public final class Stats {
             report.append(
                     String.format(
                             "%-20s %-12s %-12s %-12s %-12s %-7s\n",
-                            label,
+                            displayLabel(label),
                             TextUtilities.formatTwoDecimals(labelStat.getAccuracy() * 100),
                             TextUtilities.formatTwoDecimals(labelStat.getPrecision() * 100),
                             TextUtilities.formatTwoDecimals(labelStat.getRecall() * 100),
@@ -434,6 +447,10 @@ public final class Stats {
                         TextUtilities.formatTwoDecimals(getMacroAverageF1() * 100),
                         String.valueOf(supportSum)));
 
+        if (hasExcludedRows()) {
+            report.append("\n").append(EXCLUDED_FROM_AVERAGES_LEGEND);
+        }
+
         return report.toString();
     }
 
@@ -455,7 +472,7 @@ public final class Stats {
             long support = supportOverride.getOrDefault(label, labelStat.getSupport());
             report.append(
                     "| "
-                            + label
+                            + displayLabel(label)
                             + " | "
                             +
                             TextUtilities.formatTwoDecimals(labelStat.getPrecision() * 100)
@@ -505,6 +522,10 @@ public final class Stats {
                         +
                         String.valueOf(supportSum)
                         + " |\n\n");
+
+        if (hasExcludedRows()) {
+            report.append(EXCLUDED_FROM_AVERAGES_LEGEND).append("\n");
+        }
 
         return report.toString();
     }
