@@ -66,6 +66,13 @@ public class FieldSpecification {
     public boolean isPersonName = false;
 
     /**
+     * When true, the field is reported on its own row but left out of the averages and of the
+     * instance-level results: it scores again something another field already scores (e.g. the
+     * authors, by full name instead of by surname), which would otherwise be counted twice.
+     */
+    public boolean excludedFromAverages = false;
+
+    /**
      * When non-null, this field is scored by the given strategy instead of the generic
      * extract-and-string-compare path, and its {@code *Path} lists are never read.
      */
@@ -115,6 +122,11 @@ public class FieldSpecification {
         return this;
     }
 
+    private FieldSpecification excludedFromAverages() {
+        this.excludedFromAverages = true;
+        return this;
+    }
+
     private FieldSpecification merged() {
         this.mergeMultipleValues = true;
         return this;
@@ -157,6 +169,11 @@ public class FieldSpecification {
             // note: there is nothing beyond that in pdfx xml results!
             .pdfx("//ref-list/ref");
 
+    private static final String FULLNAME_NOTE = "\nNote: \"authors_fullname\" and \"first_author_fullname\" "
+            + "score the same authors as \"authors\" and \"first_author\", by full name (given names, "
+            + "surname, suffix) instead of by surname. They are not counted in the micro/macro averages "
+            + "nor in the instance-level results, so that the authors are not counted twice.\n";
+
     private static final Map<String, FieldSpecification> HEADER = buildHeaderCatalogue();
     private static final Map<String, FieldSpecification> FULLTEXT = buildFulltextCatalogue();
     private static final Map<String, FieldSpecification> CITATION = buildCitationCatalogue();
@@ -187,13 +204,16 @@ public class FieldSpecification {
                                 "/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name/surname/text()")
                         .pdfx("/pdfx/article/front/contrib-group/contrib[@contrib-type=\"author\"][1]/name/text()"));
 
-        // full names (given names + surname + suffix) of the same authors: insensitive to where the
+        // full names (given names + surname + suffix) of the same authors, reported next to the
+        // surname fields but not counted in the averages, so that the authors are not counted twice;: insensitive to where the
         // given names end and the surname starts, which publishers do not encode consistently
         // (e.g. Iberian double family names), see PersonNameValue.
         register(
                 catalogue,
                 field("authors_fullname").textual()
                         .personName()
+                        .excludedFromAverages()
+                        .note(FULLNAME_NOTE)
                         .grobid("//sourceDesc/biblStruct/analytic/author/persName")
                         .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"]/name"));
 
@@ -201,6 +221,8 @@ public class FieldSpecification {
                 catalogue,
                 field("first_author_fullname").textual()
                         .personName()
+                        .excludedFromAverages()
+                        .note(FULLNAME_NOTE)
                         .grobid("//sourceDesc/biblStruct/analytic/author[1]/persName")
                         .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name"));
 
