@@ -171,8 +171,9 @@ public class FieldSpecification {
 
     private static final String FULLNAME_NOTE = "\nNote: \"authors_fullname\" and \"first_author_fullname\" "
             + "score the same authors as \"authors\" and \"first_author\", by full name (given names, "
-            + "surname, suffix) instead of by surname. They are not counted in the micro/macro averages "
-            + "nor in the instance-level results, so that the authors are not counted twice.\n";
+            + "surname, suffix) instead of by surname. They are marked \u2020 and are not counted in the "
+            + "micro/macro averages nor in the instance-level results, so that the authors are not "
+            + "counted twice.\n";
 
     private static final Map<String, FieldSpecification> HEADER = buildHeaderCatalogue();
     private static final Map<String, FieldSpecification> FULLTEXT = buildFulltextCatalogue();

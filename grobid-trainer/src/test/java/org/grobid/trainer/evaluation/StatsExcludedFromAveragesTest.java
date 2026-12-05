@@ -55,7 +55,16 @@ public class StatsExcludedFromAveragesTest {
         stats.setExcludedFromAverages(Collections.singleton("authors_fullname"));
 
         String report = stats.getMarkDownReport();
-        assertThat(report, containsString("| authors_fullname | 0 | 0 | 0 | 2 |"));
+        assertThat(report, containsString("| authors_fullname \u2020 | 0 | 0 | 0 | 2 |"));
+        assertThat(report, containsString("| title | 50 | 50 | 50 | 2 |"));
         assertThat(report, containsString("| **all fields (micro avg.)** | **50** | **50** | **50** | 2 |"));
+        assertThat(report, containsString(Stats.EXCLUDED_FROM_AVERAGES_LEGEND));
+        assertThat(stats.getTextReport(), containsString("authors_fullname \u2020"));
+    }
+
+    @Test
+    public void testNoExcludedLabel_noMarkNorLegend() {
+        String report = stats().getMarkDownReport();
+        assertThat(report.contains("\u2020"), is(false));
     }
 }
