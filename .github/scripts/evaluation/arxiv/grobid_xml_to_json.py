@@ -248,6 +248,10 @@ class GrobidXMLParser:
 
         surname = pers_name.findtext(
             "tei:surname", default="", namespaces=TEI_NS).strip()
+        # generational suffix ("Jr", "III"), part of the name in the gold
+        gen_name = pers_name.findtext("tei:genName", default="", namespaces=TEI_NS).strip()
+        if gen_name:
+            surname = f"{surname} {gen_name}".strip()
 
         if not surname and not forenames:
             return None
