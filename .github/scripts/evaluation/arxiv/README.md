@@ -11,7 +11,11 @@ from [cometadata/arxiv-author-affiliations](https://huggingface.co/datasets/come
 `../score_arxiv.py` is the entry point. The other files are copied, unchanged, from
 ScienciaLAB/grobid-affiliation-evaluation (commit 45babb7, plus its uncommitted change of
 `grobid_xml_to_json.py` that strips the leading markers of the raw affiliations: `1`, `a)`, `*`,
-`†`, `(1)`, mathematical italic letters...), so that the scores are the same as with that tool:
+`†`, `(1)`, mathematical italic letters...), so that the scores are the same as with that tool,
+with one exception: `GrobidXMLParser._format_name` in `grobid_xml_to_json.py` keeps all the
+forenames in full, where the original reduces the forenames after the first to an initial
+("Lynn Redding Carlson" becoming "Lynn R Carlson"), so that correct names failed to match the
+gold, which writes them in full:
 
 | file | in grobid-affiliation-evaluation |
 |---|---|

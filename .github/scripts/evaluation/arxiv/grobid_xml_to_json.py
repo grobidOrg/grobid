@@ -262,20 +262,10 @@ class GrobidXMLParser:
         }
 
     def _format_name(self, forenames: List[str], surname: str) -> str:
-        if not forenames:
-            return surname
-
-        if len(forenames) == 1:
-            return f"{forenames[0]} {surname}"
-        elif len(forenames) == 2:
-            return f"{forenames[0]} {forenames[1][0]} {surname}"
-        else:
-            name_parts = [forenames[0]]
-            for fname in forenames[1:]:
-                if fname:
-                    name_parts.append(fname[0])
-            name_parts.append(surname)
-            return " ".join(name_parts)
+        # All forenames in full: the gold names are written in full, so reducing the
+        # forenames after the first to an initial ("Lynn Redding Carlson" -> "Lynn R
+        # Carlson") made correct names fail the match
+        return " ".join([f for f in forenames if f] + ([surname] if surname else []))
 
     def _get_author_affiliations(self, author_elem) -> List[str]:
         affiliations = []
