@@ -58,18 +58,18 @@ public final class PersonNameValue {
                 continue;
             }
             switch (localName(child)) {
-                case "forename":
-                case "given-names":
+                case "forename" :
+                case "given-names" :
                     given.add(text.trim());
                     break;
-                case "surname":
+                case "surname" :
                     surname.add(text.trim());
                     break;
-                case "genName":
-                case "suffix":
+                case "genName" :
+                case "suffix" :
                     suffix.add(text.trim());
                     break;
-                default:
+                default :
                     break;
             }
         }
