@@ -63,6 +63,7 @@ import org.grobid.core.utilities.counters.impl.CntManagerReportRepresentation;
 import org.grobid.trainer.evaluation.utilities.EvaluationFieldSelection;
 import org.grobid.trainer.evaluation.utilities.FieldSpecification;
 import org.grobid.trainer.evaluation.utilities.NamespaceContextMap;
+import org.grobid.trainer.evaluation.utilities.PersonNameValue;
 
 //import org.apache.log4j.xml.DOMConfigurator;
 
@@ -1080,13 +1081,23 @@ public class EndToEndEvaluation {
                             }
 
                             String fieldName = field.fieldName;
+                            // a field left out of the averages does not take part in the
+                            // instance-level "all good" flags either: restored after scoring
+                            boolean allGoodStrictBefore = allGoodStrict;
+                            boolean allGoodSoftBefore = allGoodSoft;
+                            boolean allGoodLevenshteinBefore = allGoodLevenshtein;
+                            boolean allGoodRatcliffObershelpBefore = allGoodRatcliffObershelp;
 
                             List<String> grobidResults = new ArrayList<>();
                             for (String path : field.grobidPath) {
                                 NodeList nodeList = (NodeList) xp.compile(path)
                                         .evaluate(tei.getDocumentElement(), XPathConstants.NODESET);
                                 for (int i = 0; i < nodeList.getLength(); i++) {
-                                    grobidResults.add((nodeList.item(i).getNodeValue().replaceAll(" +", " ")));
+                                    Node node = nodeList.item(i);
+                                    String value = field.isPersonName
+                                            ? PersonNameValue.fullName(node)
+                                            : node.getNodeValue();
+                                    grobidResults.add(value.replaceAll(" +", " "));
                                 }
                             }
                             //if (!field.hasMultipleValue)
@@ -1131,7 +1142,11 @@ public class EndToEndEvaluation {
                                 //System.out.println(path + ": " + nodeList.getLength() + " nodes");
                                 nbGoldResults = nodeList.getLength();
                                 for (int i = 0; i < nodeList.getLength(); i++) {
-                                    goldResults.add(nodeList.item(i).getNodeValue().replaceAll(" +", " "));
+                                    Node node = nodeList.item(i);
+                                    String value = field.isPersonName
+                                            ? PersonNameValue.fullName(node)
+                                            : node.getNodeValue();
+                                    goldResults.add(value.replaceAll(" +", " "));
                                 }
                             }
 
@@ -1269,6 +1284,12 @@ public class EndToEndEvaluation {
                                     }
                                 }
                                 g++;
+                            }
+                            if (field.excludedFromAverages) {
+                                allGoodStrict = allGoodStrictBefore;
+                                allGoodSoft = allGoodSoftBefore;
+                                allGoodLevenshtein = allGoodLevenshteinBefore;
+                                allGoodRatcliffObershelp = allGoodRatcliffObershelpBefore;
                             }
                             p++;
                         }
@@ -1959,6 +1980,20 @@ public class EndToEndEvaluation {
             softStats.setSupportOverride(supportOverrides);
             levenshteinStats.setSupportOverride(supportOverrides);
             ratcliffObershelpStats.setSupportOverride(supportOverrides);
+        }
+        // fields that score again something another field already scores are reported on their
+        // own rows, but left out of the averages (see FieldSpecification.excludedFromAverages)
+        Set<String> excludedFromAverages = new HashSet<>();
+        for (FieldSpecification field : fields) {
+            if (field.excludedFromAverages) {
+                excludedFromAverages.add(field.fieldName);
+            }
+        }
+        if (!excludedFromAverages.isEmpty()) {
+            strictStats.setExcludedFromAverages(excludedFromAverages);
+            softStats.setExcludedFromAverages(excludedFromAverages);
+            levenshteinStats.setExcludedFromAverages(excludedFromAverages);
+            ratcliffObershelpStats.setExcludedFromAverages(excludedFromAverages);
         }
         int totalObservedInstances = mergedResult.totalObservedInstances;
         int totalCorrectInstancesStrict = mergedResult.totalCorrectInstancesStrict;

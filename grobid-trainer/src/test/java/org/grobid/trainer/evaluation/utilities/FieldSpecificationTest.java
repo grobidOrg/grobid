@@ -88,6 +88,7 @@ public class FieldSpecificationTest {
                                 "title",
                                 "authors",
                                 "first_author",
+                                "authors_fullname",
                                 "affiliation_linked",
                                 "abstract",
                                 "keywords",
@@ -129,7 +130,11 @@ public class FieldSpecificationTest {
     /** The light flavors keep only the bibliographic core, and evaluate no affiliations. */
     @Test
     public void testLightFlavors_haveReducedHeaderAndNoAffiliation() {
-        List<String> expectedHeader = Arrays.asList("title", "authors", "first_author");
+        List<String> expectedHeader = Arrays.asList(
+                "title",
+                "authors",
+                "first_author",
+                "authors_fullname");
 
         EvaluationFieldSelection light = EvaluationFieldSelection.forFlavor(GrobidModels.Flavor.ARTICLE_LIGHT);
         assertThat(light.getHeaderFieldNames(), is(expectedHeader));

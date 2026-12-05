@@ -60,6 +60,19 @@ public class FieldSpecification {
     public boolean mergeMultipleValues = false;
 
     /**
+     * When true, the paths select person elements (TEI {@code persName}, JATS {@code name}) and
+     * each one is read as its full name, see {@link PersonNameValue}, instead of as a text node.
+     */
+    public boolean isPersonName = false;
+
+    /**
+     * When true, the field is reported on its own row but left out of the averages and of the
+     * instance-level results: it scores again something another field already scores (e.g. the
+     * authors, by full name instead of by surname), which would otherwise be counted twice.
+     */
+    public boolean excludedFromAverages = false;
+
+    /**
      * When non-null, this field is scored by the given strategy instead of the generic
      * extract-and-string-compare path, and its {@code *Path} lists are never read.
      */
@@ -101,6 +114,16 @@ public class FieldSpecification {
 
     private FieldSpecification textual() {
         this.isTextual = true;
+        return this;
+    }
+
+    private FieldSpecification personName() {
+        this.isPersonName = true;
+        return this;
+    }
+
+    private FieldSpecification excludedFromAverages() {
+        this.excludedFromAverages = true;
         return this;
     }
 
@@ -146,6 +169,11 @@ public class FieldSpecification {
             // note: there is nothing beyond that in pdfx xml results!
             .pdfx("//ref-list/ref");
 
+    private static final String FULLNAME_NOTE = "\nNote: \"authors_fullname\" scores the same authors as "
+            + "\"authors\", by full name (given names, surname, suffix) instead of by surname. It is "
+            + "marked \u2020 and is not counted in the micro/macro averages nor in the instance-level "
+            + "results, so that the authors are not counted twice.\n";
+
     private static final Map<String, FieldSpecification> HEADER = buildHeaderCatalogue();
     private static final Map<String, FieldSpecification> FULLTEXT = buildFulltextCatalogue();
     private static final Map<String, FieldSpecification> CITATION = buildCitationCatalogue();
@@ -175,6 +203,20 @@ public class FieldSpecification {
                         .nlm(
                                 "/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name/surname/text()")
                         .pdfx("/pdfx/article/front/contrib-group/contrib[@contrib-type=\"author\"][1]/name/text()"));
+
+        // full names (given names + surname + suffix) of the same authors as "authors": insensitive
+        // to where the given names end and the surname starts, which publishers do not encode
+        // consistently (e.g. Iberian double family names), see PersonNameValue. Reported next to
+        // the surname fields but not counted in the averages, so that the authors are not counted
+        // twice.
+        register(
+                catalogue,
+                field("authors_fullname").textual()
+                        .personName()
+                        .excludedFromAverages()
+                        .note(FULLNAME_NOTE)
+                        .grobid("//sourceDesc/biblStruct/analytic/author/persName")
+                        .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"]/name"));
 
         // flat affiliation extraction: concatenates all affiliation text across all authors,
         // so it measures extraction only, not author-to-affiliation linking. Superseded by

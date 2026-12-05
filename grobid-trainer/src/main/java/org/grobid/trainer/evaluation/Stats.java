@@ -16,6 +16,7 @@
 package org.grobid.trainer.evaluation;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -52,8 +53,32 @@ public final class Stats {
     // articles - the same unit as the other header fields - rather than its raw per-link count.
     private Map<String, Long> supportOverride = new HashMap<>();
 
+    // Labels reported on their own rows but left out of the micro/macro averages (and of the
+    // true-negative counts the accuracy is derived from): fields that score again something
+    // another field already scores, such as the authors by full name next to the authors by surname.
+    private Set<String> excludedFromAverages = new HashSet<>();
+
+    /** Appended to the label of a row left out of the averages, see {@link #setExcludedFromAverages}. */
+    public static final String EXCLUDED_FROM_AVERAGES_MARK = " \u2020";
+
+    public static final String EXCLUDED_FROM_AVERAGES_LEGEND = "\u2020 not counted in the averages nor in their support total\n";
+
     public Stats() {
         this.labelStats = new TreeMap<>();
+    }
+
+    private boolean hasExcludedRows() {
+        return getLabels().stream().anyMatch(excludedFromAverages::contains);
+    }
+
+    private String displayLabel(String label) {
+        return excludedFromAverages.contains(label) ? label + EXCLUDED_FROM_AVERAGES_MARK : label;
+    }
+
+    /** Leaves the given labels out of the averages; their own per-label results are unchanged. */
+    public void setExcludedFromAverages(Set<String> labels) {
+        this.excludedFromAverages = (labels == null) ? new HashSet<>() : new HashSet<>(labels);
+        requiredToRecomputeMetrics = true;
     }
 
     /**
@@ -191,8 +216,24 @@ public final class Stats {
         if (!requiredToRecomputeMetrics)
             return;
 
+        // start from zero: the metrics can be recomputed, e.g. after the labels left out of the
+        // averages are set
+        cumulated_tp = 0;
+        cumulated_fp = 0;
+        cumulated_tn = 0;
+        cumulated_fn = 0;
+        cumulated_f1 = 0.0;
+        cumulated_accuracy = 0.0;
+        cumulated_precision = 0.0;
+        cumulated_recall = 0.0;
+        cumulated_expected = 0;
+        totalValidFields = 0;
+
         int totalFields = 0;
         for (String label : getLabels()) {
+            if (excludedFromAverages.contains(label)) {
+                continue;
+            }
             LabelStat labelStat = getLabelStat(label);
             totalFields += labelStat.getObserved();
             totalFields += labelStat.getFalseNegative();
@@ -211,6 +252,10 @@ public final class Stats {
             int tn = totalFields - tp - (fp + fn); // true negatives
             labelStat.setTrueNegative(tn);
             int expected = labelStat.getExpected(); // all expected
+
+            if (excludedFromAverages.contains(label)) {
+                continue;
+            }
 
             if (expected != 0) {
                 totalValidFields++;
@@ -368,14 +413,16 @@ public final class Stats {
             report.append(
                     String.format(
                             "%-20s %-12s %-12s %-12s %-12s %-7s\n",
-                            label,
+                            displayLabel(label),
                             TextUtilities.formatTwoDecimals(labelStat.getAccuracy() * 100),
                             TextUtilities.formatTwoDecimals(labelStat.getPrecision() * 100),
                             TextUtilities.formatTwoDecimals(labelStat.getRecall() * 100),
                             TextUtilities.formatTwoDecimals(labelStat.getF1Score() * 100),
                             String.valueOf(support)));
 
-            supportSum += support;
+            if (!excludedFromAverages.contains(label)) {
+                supportSum += support;
+            }
         }
 
         report.append("\n");
@@ -400,6 +447,10 @@ public final class Stats {
                         TextUtilities.formatTwoDecimals(getMacroAverageF1() * 100),
                         String.valueOf(supportSum)));
 
+        if (hasExcludedRows()) {
+            report.append("\n").append(EXCLUDED_FROM_AVERAGES_LEGEND);
+        }
+
         return report.toString();
     }
 
@@ -421,7 +472,7 @@ public final class Stats {
             long support = supportOverride.getOrDefault(label, labelStat.getSupport());
             report.append(
                     "| "
-                            + label
+                            + displayLabel(label)
                             + " | "
                             +
                             TextUtilities.formatTwoDecimals(labelStat.getPrecision() * 100)
@@ -435,7 +486,9 @@ public final class Stats {
                             +
                             String.valueOf(support)
                             + " |\n");
-            supportSum += support;
+            if (!excludedFromAverages.contains(label)) {
+                supportSum += support;
+            }
         }
 
         report.append("|                  |            |           |            |         |\n");
@@ -469,6 +522,10 @@ public final class Stats {
                         +
                         String.valueOf(supportSum)
                         + " |\n\n");
+
+        if (hasExcludedRows()) {
+            report.append(EXCLUDED_FROM_AVERAGES_LEGEND).append("\n");
+        }
 
         return report.toString();
     }
