@@ -42,6 +42,7 @@ public class GrobidConfig {
 
         public DelftParameters delft;
         public WapitiParameters wapiti;
+        public LayoutDetectionParameters layoutDetection;
         public List<ModelParameters> models;
     }
 
@@ -90,6 +91,26 @@ public class GrobidConfig {
          */
         public String install;
         public String pythonVirtualEnv;
+    }
+
+    public static class LayoutDetectionParameters {
+        /**
+         * Layout detector run on the PDF when a request carries no typed areas: its figure,
+         * table and paratext regions become the typed areas of the request. "none" (default)
+         * or "paddle" (PaddleOCR LayoutDetection, called through JEP in the DeLFT Python
+         * environment).
+         */
+        public String engine = "none";
+        /** PaddleOCR layout model name, e.g. PP-DocLayout-L */
+        public String modelName = "PP-DocLayout-L";
+        /** directory of the model files; empty to let PaddleX resolve modelName in its model cache */
+        public String modelDir;
+        /** resolution the pages are rendered at for the detector */
+        public int dpi = 72;
+        /** pages per inference batch */
+        public int batchSize = 8;
+        /** detection score threshold; 0 or less keeps the model default */
+        public double threshold = 0;
     }
 
     public static class WapitiParameters {

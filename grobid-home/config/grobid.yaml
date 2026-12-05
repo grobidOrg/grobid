@@ -87,6 +87,24 @@ grobid:
     install: "../delft"
     pythonVirtualEnv:
 
+  layoutDetection:
+    # layout detector run on the PDF when a fulltext request carries no typedAreas: its figure, table
+    # and paratext regions are then used as the typed areas of the request (figure and table regions
+    # go to the figure and table models, all of them are kept out of the fulltext model).
+    # "none" (default) or "paddle": a PaddleOCR LayoutDetection model, called through JEP in the
+    # Python environment of DeLFT (delft.pythonVirtualEnv), which then needs paddlepaddle and paddleocr
+    engine: "none"
+    modelName: "PP-DocLayout-L"
+    # directory of the model files, empty to let PaddleX find modelName in its cache (~/.paddlex)
+    # and download it the first time
+    modelDir:
+    # resolution the pages are rendered at for the detector, 72 gives boxes directly in PDF points
+    dpi: 72
+    # pages per inference batch
+    batchSize: 8
+    # detection score threshold, 0 keeps the model default
+    threshold: 0
+
   wapiti:
     # Wapiti global parameters
     # number of threads for training the wapiti models (0 to use all available processors)

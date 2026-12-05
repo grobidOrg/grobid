@@ -270,6 +270,46 @@ Figures and tables from typed areas are output like any other figure and table: 
 3. **Overlapping areas**: a token belongs to the first area of the list that contains it.
 4. **Cost**: the figure and table models run once per area, on top of the usual processing.
 
+## Built-in Layout Detection
+
+Instead of sending `typedAreas` with each request, GROBID can detect them itself with a
+PaddleOCR layout model (PP-DocLayout), run in the GROBID process through JEP. When it is
+enabled, every fulltext request that carries no `typedAreas` gets the areas found by the
+detector; a request that carries `typedAreas` keeps its own.
+
+```yaml
+grobid:
+  layoutDetection:
+    engine: "paddle"           # "none" (default) disables it
+    modelName: "PP-DocLayout-L"
+    modelDir:                  # empty: PaddleX model cache, downloaded the first time
+    dpi: 72
+    batchSize: 8
+    threshold: 0               # 0 keeps the model default
+```
+
+The detector boxes become typed areas as follows:
+
+- `image`, `chart` and `figure` boxes are grouped around their nearest `figure_title` or
+  `chart_title` box on the same page: all the boxes of a caption and the caption itself make
+  one `figure` area. A box with no caption within 400 points stays an area of its own.
+- `table` boxes are grouped the same way around `table_title` boxes into `table` areas.
+- Boxes smaller than 3,000 square points, and boxes contained in a larger box of the same
+  kind, are dropped before grouping.
+- `header`, `header_image`, `footer` and `number` boxes become `paratext` areas.
+
+Requirements, in the Python environment used for DeLFT (`delft.pythonVirtualEnv`):
+
+- `paddlepaddle` and `paddleocr` (tested with paddlepaddle 3.2.0 and paddleocr 3.4.0, next to
+  DeLFT 1.3.0 and PyTorch 2.11 on CPU)
+- `pdf2image`, and the poppler utilities (`pdftoppm`) on the system: the pages are rendered with
+  poppler at 72 dpi and go through a JPEG round trip, as in the pipeline the detector was
+  evaluated with. Other renderers move many boxes by a few points.
+
+Detection runs on a single worker thread, so concurrent requests wait for each other at that
+step. If the detector is enabled but cannot be loaded, or fails on a document, the request
+fails: it is never processed silently without detection.
+
 ## Migration from Legacy ignoreAreas
 
 The legacy `ignoreAreas` parameter has been **removed**. The `typedAreas` parameter is now the only supported way to define areas for processing.

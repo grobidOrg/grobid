@@ -651,6 +651,45 @@ public class GrobidProperties {
         return grobidConfig.grobid.pdf.pdfalto.discardClippedText;
     }
 
+    public static final String LAYOUT_DETECTION_NONE = "none";
+    public static final String LAYOUT_DETECTION_PADDLE = "paddle";
+
+    /**
+     * The layout detection parameters, defaults when the configuration has none.
+     */
+    public static GrobidConfig.LayoutDetectionParameters getLayoutDetectionParameters() {
+        if (grobidConfig == null || grobidConfig.grobid == null || grobidConfig.grobid.layoutDetection == null) {
+            return new GrobidConfig.LayoutDetectionParameters();
+        }
+        return grobidConfig.grobid.layoutDetection;
+    }
+
+    /**
+     * The layout detection engine, "none" or "paddle". An unknown value is a configuration
+     * error, not a reason to run without detection.
+     */
+    public static String getLayoutDetectionEngine() {
+        String engine = getLayoutDetectionParameters().engine;
+        if (engine == null || engine.isBlank()) {
+            return LAYOUT_DETECTION_NONE;
+        }
+        engine = engine.trim().toLowerCase();
+        if (!LAYOUT_DETECTION_NONE.equals(engine) && !LAYOUT_DETECTION_PADDLE.equals(engine)) {
+            throw new GrobidPropertyException("Unknown layoutDetection engine '"
+                    + engine
+                    + "', expected '"
+                    + LAYOUT_DETECTION_NONE
+                    + "' or '"
+                    + LAYOUT_DETECTION_PADDLE
+                    + "'");
+        }
+        return engine;
+    }
+
+    public static boolean isLayoutDetectionEnabled() {
+        return !LAYOUT_DETECTION_NONE.equals(getLayoutDetectionEngine());
+    }
+
     public static ModelParameters getGrobidModelParameters(final String modelName) {
         ModelParameters param = modelMap.get(modelName);
         // if we have a flavor of the model, we can fall back to the configuration
