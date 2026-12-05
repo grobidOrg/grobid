@@ -1081,6 +1081,12 @@ public class EndToEndEvaluation {
                             }
 
                             String fieldName = field.fieldName;
+                            // a field left out of the averages does not take part in the
+                            // instance-level "all good" flags either: restored after scoring
+                            boolean allGoodStrictBefore = allGoodStrict;
+                            boolean allGoodSoftBefore = allGoodSoft;
+                            boolean allGoodLevenshteinBefore = allGoodLevenshtein;
+                            boolean allGoodRatcliffObershelpBefore = allGoodRatcliffObershelp;
 
                             List<String> grobidResults = new ArrayList<>();
                             for (String path : field.grobidPath) {
@@ -1278,6 +1284,12 @@ public class EndToEndEvaluation {
                                     }
                                 }
                                 g++;
+                            }
+                            if (field.excludedFromAverages) {
+                                allGoodStrict = allGoodStrictBefore;
+                                allGoodSoft = allGoodSoftBefore;
+                                allGoodLevenshtein = allGoodLevenshteinBefore;
+                                allGoodRatcliffObershelp = allGoodRatcliffObershelpBefore;
                             }
                             p++;
                         }
@@ -1968,6 +1980,20 @@ public class EndToEndEvaluation {
             softStats.setSupportOverride(supportOverrides);
             levenshteinStats.setSupportOverride(supportOverrides);
             ratcliffObershelpStats.setSupportOverride(supportOverrides);
+        }
+        // fields that score again something another field already scores are reported on their
+        // own rows, but left out of the averages (see FieldSpecification.excludedFromAverages)
+        Set<String> excludedFromAverages = new HashSet<>();
+        for (FieldSpecification field : fields) {
+            if (field.excludedFromAverages) {
+                excludedFromAverages.add(field.fieldName);
+            }
+        }
+        if (!excludedFromAverages.isEmpty()) {
+            strictStats.setExcludedFromAverages(excludedFromAverages);
+            softStats.setExcludedFromAverages(excludedFromAverages);
+            levenshteinStats.setExcludedFromAverages(excludedFromAverages);
+            ratcliffObershelpStats.setExcludedFromAverages(excludedFromAverages);
         }
         int totalObservedInstances = mergedResult.totalObservedInstances;
         int totalCorrectInstancesStrict = mergedResult.totalCorrectInstancesStrict;
