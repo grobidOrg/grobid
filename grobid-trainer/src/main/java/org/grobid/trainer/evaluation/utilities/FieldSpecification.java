@@ -169,11 +169,10 @@ public class FieldSpecification {
             // note: there is nothing beyond that in pdfx xml results!
             .pdfx("//ref-list/ref");
 
-    private static final String FULLNAME_NOTE = "\nNote: \"authors_fullname\" and \"first_author_fullname\" "
-            + "score the same authors as \"authors\" and \"first_author\", by full name (given names, "
-            + "surname, suffix) instead of by surname. They are marked \u2020 and are not counted in the "
-            + "micro/macro averages nor in the instance-level results, so that the authors are not "
-            + "counted twice.\n";
+    private static final String FULLNAME_NOTE = "\nNote: \"authors_fullname\" scores the same authors as "
+            + "\"authors\", by full name (given names, surname, suffix) instead of by surname. It is "
+            + "marked \u2020 and is not counted in the micro/macro averages nor in the instance-level "
+            + "results, so that the authors are not counted twice.\n";
 
     private static final Map<String, FieldSpecification> HEADER = buildHeaderCatalogue();
     private static final Map<String, FieldSpecification> FULLTEXT = buildFulltextCatalogue();
@@ -205,10 +204,11 @@ public class FieldSpecification {
                                 "/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name/surname/text()")
                         .pdfx("/pdfx/article/front/contrib-group/contrib[@contrib-type=\"author\"][1]/name/text()"));
 
-        // full names (given names + surname + suffix) of the same authors, reported next to the
-        // surname fields but not counted in the averages, so that the authors are not counted twice;: insensitive to where the
-        // given names end and the surname starts, which publishers do not encode consistently
-        // (e.g. Iberian double family names), see PersonNameValue.
+        // full names (given names + surname + suffix) of the same authors as "authors": insensitive
+        // to where the given names end and the surname starts, which publishers do not encode
+        // consistently (e.g. Iberian double family names), see PersonNameValue. Reported next to
+        // the surname fields but not counted in the averages, so that the authors are not counted
+        // twice.
         register(
                 catalogue,
                 field("authors_fullname").textual()
@@ -217,15 +217,6 @@ public class FieldSpecification {
                         .note(FULLNAME_NOTE)
                         .grobid("//sourceDesc/biblStruct/analytic/author/persName")
                         .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"]/name"));
-
-        register(
-                catalogue,
-                field("first_author_fullname").textual()
-                        .personName()
-                        .excludedFromAverages()
-                        .note(FULLNAME_NOTE)
-                        .grobid("//sourceDesc/biblStruct/analytic/author[1]/persName")
-                        .nlm("/article/front/article-meta/contrib-group/contrib[@contrib-type=\"author\"][1]/name"));
 
         // flat affiliation extraction: concatenates all affiliation text across all authors,
         // so it measures extraction only, not author-to-affiliation linking. Superseded by
