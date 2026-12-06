@@ -14,8 +14,10 @@
 
 """PP-DocLayout layout detection, run inside GROBID through JEP.
 
-PaddleLayoutDetector executes this file once in its JEP interpreter, then calls
-grobid_layout_init() and grobid_layout_detect().
+PaddleLayoutDetector executes this file in the JEP interpreter of each of its workers, then
+calls grobid_layout_init() and grobid_layout_detect() with the number of the worker. Every
+worker has its own model; they all share one Python process (JEP SharedInterpreter), so what
+must be shared between them lives in the _grobid_layout_state module.
 
 The pages are rendered the way the evaluated pipeline (grobid-alignment, lm-inference
 local/paddle_inference.py) rendered them: poppler through pdf2image at 72 dpi, then a JPEG
@@ -32,6 +34,8 @@ import io
 import json
 import os
 import signal
+import sys
+import types
 
 # skip PaddleX's check of the model hosting sites at import: a server should not probe the
 # network at start-up, and a model already in the cache does not need it
@@ -64,28 +68,40 @@ def _restore_signal_handlers(saved):
             raise OSError(ctypes.get_errno(), "sigaction failed to restore the handler of signal %d" % sig)
 
 
-_host_signal_handlers = _save_signal_handlers()
+# State shared by the workers. The JVM signal handlers are saved by the first worker only:
+# the workers are loaded one after the other and restore the handlers after loading Paddle,
+# but a later worker could otherwise save the handlers Paddle installs while another worker
+# is running a prediction.
+_state = sys.modules.get("_grobid_layout_state")
+if _state is None:
+    _state = types.ModuleType("_grobid_layout_state")
+    _state.host_signal_handlers = _save_signal_handlers()
+    _state.models = {}
+    _state.thresholds = {}
+    sys.modules["_grobid_layout_state"] = _state
 
 import numpy as np  # noqa: E402
 from paddleocr import LayoutDetection  # noqa: E402
 from pdf2image import convert_from_path  # noqa: E402
 from PIL import Image  # noqa: E402
 
-_restore_signal_handlers(_host_signal_handlers)
-
-_grobid_layout_model = None
-_grobid_layout_threshold = None
+_restore_signal_handlers(_state.host_signal_handlers)
 
 
-def grobid_layout_init(model_name, model_dir, threshold):
-    """Load the detector. model_dir empty: PaddleX resolves model_name in its model cache."""
-    global _grobid_layout_model, _grobid_layout_threshold
+def grobid_layout_init(worker, model_name, model_dir, threshold):
+    """Load the model of a worker. model_dir empty: PaddleX resolves model_name in its model cache."""
     kwargs = {"model_name": model_name}
     if model_dir:
         kwargs["model_dir"] = model_dir
-    _grobid_layout_model = LayoutDetection(**kwargs)
-    _restore_signal_handlers(_host_signal_handlers)
-    _grobid_layout_threshold = threshold if threshold and threshold > 0 else None
+    try:
+        _state.models[worker] = LayoutDetection(**kwargs)
+    finally:
+        _restore_signal_handlers(_state.host_signal_handlers)
+    _state.thresholds[worker] = threshold if threshold and threshold > 0 else None
+
+
+def grobid_layout_release(worker):
+    _state.models.pop(worker, None)
 
 
 def _render_pages(pdf_path, dpi):
@@ -100,24 +116,25 @@ def _render_pages(pdf_path, dpi):
     return pages
 
 
-def grobid_layout_detect(pdf_path, dpi, batch_size):
+def grobid_layout_detect(worker, pdf_path, dpi, batch_size):
     """Detect the layout regions of every page of pdf_path.
 
     Returns a JSON list of {page, label, score, x, y, width, height}, page 1-based,
     coordinates in PDF points with the origin at the top-left corner of the page.
     """
-    if _grobid_layout_model is None:
-        raise RuntimeError("grobid_layout_init() was not called")
+    model = _state.models.get(worker)
+    if model is None:
+        raise RuntimeError("grobid_layout_init() was not called for worker %d" % worker)
     pages = _render_pages(pdf_path, dpi)
     if not pages:
         return "[]"
     options = {"batch_size": batch_size, "layout_nms": True}
-    if _grobid_layout_threshold is not None:
-        options["threshold"] = _grobid_layout_threshold
+    if _state.thresholds[worker] is not None:
+        options["threshold"] = _state.thresholds[worker]
     try:
-        results = _grobid_layout_model.predict(pages, **options)
+        results = model.predict(pages, **options)
     finally:
-        _restore_signal_handlers(_host_signal_handlers)
+        _restore_signal_handlers(_state.host_signal_handlers)
     scale = 72.0 / dpi
     regions = []
     for page_number, result in enumerate(results, 1):

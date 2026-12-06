@@ -111,6 +111,11 @@ public class GrobidConfig {
         public int batchSize = 8;
         /** detection score threshold; 0 or less keeps the model default */
         public double threshold = 0;
+        /**
+         * number of detector instances, each with its own model on its own thread, so that
+         * this many documents are detected at the same time
+         */
+        public int workers = 1;
     }
 
     public static class WapitiParameters {

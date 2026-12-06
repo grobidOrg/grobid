@@ -104,6 +104,10 @@ grobid:
     batchSize: 8
     # detection score threshold, 0 keeps the model default
     threshold: 0
+    # detector instances, each with its own copy of the model, detecting one document at a time.
+    # With 1, concurrent requests wait for each other at this step. On a 12-core CPU, 6 workers
+    # detect 2.4 times as many pages per second as 1, for about 8 GB more memory; more barely helps.
+    workers: 1
 
   wapiti:
     # Wapiti global parameters

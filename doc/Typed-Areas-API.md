@@ -286,6 +286,7 @@ grobid:
     dpi: 72
     batchSize: 8
     threshold: 0               # 0 keeps the model default
+    workers: 1                 # detector instances, each detects one document at a time
 ```
 
 The detector boxes become typed areas as follows:
@@ -306,9 +307,23 @@ Requirements, in the Python environment used for DeLFT (`delft.pythonVirtualEnv`
   poppler at 72 dpi and go through a JPEG round trip, as in the pipeline the detector was
   evaluated with. Other renderers move many boxes by a few points.
 
-Detection runs on a single worker thread, so concurrent requests wait for each other at that
-step. If the detector is enabled but cannot be loaded, or fails on a document, the request
-fails: it is never processed silently without detection.
+Detection takes about 0.75 to 1 s per page on a 12-core CPU, 4 to 5 times the rest of the
+fulltext processing. Each of the `workers` detector instances has its own copy of the model and
+detects one document at a time, so with the default of one worker concurrent requests wait for
+each other at that step. All the instances are loaded at the first request. One inference does
+not keep the CPU busy, so several workers detect more pages per second, up to about half the
+cores. Measured on 30 PLOS, bioRxiv and eLife papers (605 pages) on 12 cores (24 hardware
+threads), detection alone:
+
+| workers | pages per second | peak memory |
+|---------|------------------|-------------|
+| 1       | 1.2              | 4.6 GB      |
+| 6       | 2.8              | 12.5 GB     |
+| 8       | 2.9              | 15.7 GB     |
+| 12      | 2.9              | 18.8 GB     |
+
+If the detector is enabled but cannot be loaded, or fails on a document, the request fails: it
+is never processed silently without detection.
 
 ## Migration from Legacy ignoreAreas
 
