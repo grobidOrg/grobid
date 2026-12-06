@@ -91,13 +91,20 @@ grobid:
     # layout detector run on the PDF when a fulltext request carries no typedAreas: its figure, table
     # and paratext regions are then used as the typed areas of the request (figure and table regions
     # go to the figure and table models, all of them are kept out of the fulltext model).
-    # "none" (default) or "paddle": a PaddleOCR LayoutDetection model, called through JEP in the
+    # "none" (default) or "paddle": a PaddleX layout model (PP-DocLayout), called through JEP in the
     # Python environment of DeLFT (delft.pythonVirtualEnv), which then needs paddlepaddle and paddleocr
     engine: "none"
     modelName: "PP-DocLayout-L"
     # directory of the model files, empty to let PaddleX find modelName in its cache (~/.paddlex)
     # and download it the first time
     modelDir:
+    # what runs the model: "onnxruntime" (default) or "paddle". Both give the same boxes; ONNX Runtime
+    # is about 2.5 times faster on CPU but needs `paddlex --install hpi-cpu` and
+    # `paddlex --install paddle2onnx`, and converts the model to ONNX (inference.onnx, next to the
+    # model files) the first time it is loaded
+    runtime: "onnxruntime"
+    # ONNX Runtime threads of each worker, 0 keeps the PaddleX default (10)
+    threads: 0
     # resolution the pages are rendered at for the detector, 72 gives boxes directly in PDF points
     dpi: 72
     # pages per inference batch
@@ -105,8 +112,9 @@ grobid:
     # detection score threshold, 0 keeps the model default
     threshold: 0
     # detector instances, each with its own copy of the model, detecting one document at a time.
-    # With 1, concurrent requests wait for each other at this step. On a 12-core CPU, 6 workers
-    # detect 2.4 times as many pages per second as 1, for about 8 GB more memory; more barely helps.
+    # With "paddle", 6 workers detect 2.4 times as many pages per second as 1 on a 12-core CPU, for
+    # about 8 GB more memory. With "onnxruntime", one worker already uses 10 threads and the
+    # inference holds the Python lock, so a second worker adds about 10% and more add nothing.
     workers: 1
 
   wapiti:

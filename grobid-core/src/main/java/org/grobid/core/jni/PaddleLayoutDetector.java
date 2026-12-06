@@ -47,13 +47,14 @@ import org.grobid.core.utilities.GrobidConfig;
 import org.grobid.core.utilities.GrobidProperties;
 
 /**
- * Layout detection with a PaddleOCR LayoutDetection model (PP-DocLayout), called in-process
- * through JEP, in the Python environment used for DeLFT.
+ * Layout detection with a PaddleX layout model (PP-DocLayout), called in-process through JEP,
+ * in the Python environment used for DeLFT. The model runs on ONNX Runtime (default) or on
+ * Paddle Inference, see {@code layoutDetection.runtime}.
  *
  * A JEP interpreter must be used by the thread that created it, so each detector instance
  * (worker) is a dedicated thread with its own interpreter and its own copy of the model, and a
  * detection is run by an idle worker. With {@code workers} instances, that many documents are
- * detected at the same time; the Paddle inference releases the Python lock, so the instances
+ * detected at the same time; the inference releases the Python lock, so the instances
  * really run in parallel. All the instances are loaded, one after the other, at the first
  * detection.
  *
@@ -69,6 +70,7 @@ public class PaddleLayoutDetector {
     private static volatile PaddleLayoutDetector instance;
 
     private final GrobidConfig.LayoutDetectionParameters parameters;
+    private final String runtime;
     private final List<Worker> workers = new ArrayList<>();
     private final BlockingQueue<Worker> idle = new LinkedBlockingQueue<>();
     private volatile boolean started = false;
@@ -89,6 +91,7 @@ public class PaddleLayoutDetector {
             throw new GrobidException("layoutDetection.workers must be at least 1, got " + parameters.workers);
         }
         this.parameters = parameters;
+        this.runtime = GrobidProperties.getLayoutDetectionRuntime();
         for (int i = 0; i < parameters.workers; i++) {
             workers.add(new Worker(i));
         }
@@ -239,16 +242,19 @@ public class PaddleLayoutDetector {
                         id,
                         parameters.modelName,
                         parameters.modelDir == null ? "" : parameters.modelDir,
-                        parameters.threshold);
+                        parameters.threshold,
+                        runtime,
+                        parameters.threads);
             } catch (RuntimeException e) {
                 created.close();
                 throw e;
             }
             jep = created;
             LOGGER.info(
-                    "Layout detection worker {}: model {} loaded in {} ms",
+                    "Layout detection worker {}: model {} loaded on {} in {} ms",
                     id,
                     parameters.modelName,
+                    runtime,
                     System.currentTimeMillis() - begin);
         }
 

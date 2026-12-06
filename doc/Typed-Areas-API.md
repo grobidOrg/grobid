@@ -273,7 +273,7 @@ Figures and tables from typed areas are output like any other figure and table: 
 ## Built-in Layout Detection
 
 Instead of sending `typedAreas` with each request, GROBID can detect them itself with a
-PaddleOCR layout model (PP-DocLayout), run in the GROBID process through JEP. When it is
+PaddleX layout model (PP-DocLayout), run in the GROBID process through JEP. When it is
 enabled, every fulltext request that carries no `typedAreas` gets the areas found by the
 detector; a request that carries `typedAreas` keeps its own.
 
@@ -283,6 +283,8 @@ grobid:
     engine: "paddle"           # "none" (default) disables it
     modelName: "PP-DocLayout-L"
     modelDir:                  # empty: PaddleX model cache, downloaded the first time
+    runtime: "onnxruntime"     # or "paddle"
+    threads: 0                 # ONNX Runtime threads per worker, 0: PaddleX default (10)
     dpi: 72
     batchSize: 8
     threshold: 0               # 0 keeps the model default
@@ -301,26 +303,37 @@ The detector boxes become typed areas as follows:
 
 Requirements, in the Python environment used for DeLFT (`delft.pythonVirtualEnv`):
 
-- `paddlepaddle` and `paddleocr` (tested with paddlepaddle 3.2.0 and paddleocr 3.4.0, next to
-  DeLFT 1.3.0 and PyTorch 2.11 on CPU)
+- `paddlepaddle` and `paddleocr` (tested with paddlepaddle 3.2.0, paddleocr 3.4.0 and paddlex
+  3.4.3, next to DeLFT 1.3.0 and PyTorch 2.11 on CPU)
+- for the default `onnxruntime` runtime, PaddleX's high-performance inference plugin and
+  Paddle2ONNX: `paddlex --install hpi-cpu` and `paddlex --install paddle2onnx` (tested with
+  ultra-infer-python 1.2.0 and paddle2onnx 2.0.2rc3). The first time the model is loaded it is
+  converted to ONNX, about a minute, and saved next to the model files as `inference.onnx`, so
+  that directory must be writable then. Without these packages, set `runtime: "paddle"`.
 - `pdf2image`, and the poppler utilities (`pdftoppm`) on the system: the pages are rendered with
   poppler at 72 dpi and go through a JPEG round trip, as in the pipeline the detector was
   evaluated with. Other renderers move many boxes by a few points.
 
-Detection takes about 0.75 to 1 s per page on a 12-core CPU, 4 to 5 times the rest of the
-fulltext processing. Each of the `workers` detector instances has its own copy of the model and
-detects one document at a time, so with the default of one worker concurrent requests wait for
-each other at that step. All the instances are loaded at the first request. One inference does
-not keep the CPU busy, so several workers detect more pages per second, up to about half the
-cores. Measured on 30 PLOS, bioRxiv and eLife papers (605 pages) on 12 cores (24 hardware
-threads), detection alone:
+The two runtimes give the same boxes (all 5,955 boxes of the 605 pages below are identical).
+Measured on 30 PLOS, bioRxiv and eLife papers (605 pages) on 12 cores (24 hardware threads),
+detection alone, rendering included:
 
-| workers | pages per second | peak memory |
-|---------|------------------|-------------|
-| 1       | 1.2              | 4.6 GB      |
-| 6       | 2.8              | 12.5 GB     |
-| 8       | 2.9              | 15.7 GB     |
-| 12      | 2.9              | 18.8 GB     |
+| runtime     | workers | pages per second | peak memory |
+|-------------|---------|------------------|-------------|
+| onnxruntime | 1       | 2.9              | 2.4 GB      |
+| onnxruntime | 2       | 3.3              | 4.1 GB      |
+| onnxruntime | 4       | 3.4              | 7.0 GB      |
+| paddle      | 1       | 1.2              | 4.6 GB      |
+| paddle      | 6       | 2.8              | 12.5 GB     |
+| paddle      | 12      | 2.9              | 18.8 GB     |
+
+With `onnxruntime`, detection takes about 0.35 s per page, with `paddle` 0.75 to 1 s. Each of the
+`workers` detector instances has its own copy of the model and detects one document at a time,
+so with one worker concurrent requests wait for each other at that step. All the instances are
+loaded at the first request. With `paddle`, one inference does not keep the CPU busy and several
+workers detect more pages per second, up to about half the cores. With `onnxruntime`, one worker
+already uses 10 threads and the inference holds the Python lock, so a second worker only overlaps
+the page rendering, and further ones add nothing; fewer threads per worker are slower.
 
 If the detector is enabled but cannot be loaded, or fails on a document, the request fails: it
 is never processed silently without detection.

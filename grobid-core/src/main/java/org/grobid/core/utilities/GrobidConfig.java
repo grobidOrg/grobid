@@ -116,6 +116,14 @@ public class GrobidConfig {
          * this many documents are detected at the same time
          */
         public int workers = 1;
+        /**
+         * what runs the model: "onnxruntime" (default; needs the PaddleX high-performance
+         * inference plugin and Paddle2ONNX) or "paddle" (Paddle Inference). Both give the same
+         * boxes; ONNX Runtime is about 2.5 times faster on CPU.
+         */
+        public String runtime = "onnxruntime";
+        /** ONNX Runtime threads of each worker; 0 or less keeps the PaddleX default (10) */
+        public int threads = 0;
     }
 
     public static class WapitiParameters {

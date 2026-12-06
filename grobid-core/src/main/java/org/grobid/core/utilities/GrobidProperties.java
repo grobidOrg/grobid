@@ -686,6 +686,31 @@ public class GrobidProperties {
         return engine;
     }
 
+    public static final String LAYOUT_DETECTION_RUNTIME_ONNX = "onnxruntime";
+    public static final String LAYOUT_DETECTION_RUNTIME_PADDLE = "paddle";
+
+    /**
+     * What runs the layout detection model, "onnxruntime" (default) or "paddle". An unknown
+     * value is a configuration error.
+     */
+    public static String getLayoutDetectionRuntime() {
+        String runtime = getLayoutDetectionParameters().runtime;
+        if (runtime == null || runtime.isBlank()) {
+            return LAYOUT_DETECTION_RUNTIME_ONNX;
+        }
+        runtime = runtime.trim().toLowerCase();
+        if (!LAYOUT_DETECTION_RUNTIME_ONNX.equals(runtime) && !LAYOUT_DETECTION_RUNTIME_PADDLE.equals(runtime)) {
+            throw new GrobidPropertyException("Unknown layoutDetection runtime '"
+                    + runtime
+                    + "', expected '"
+                    + LAYOUT_DETECTION_RUNTIME_ONNX
+                    + "' or '"
+                    + LAYOUT_DETECTION_RUNTIME_PADDLE
+                    + "'");
+        }
+        return runtime;
+    }
+
     public static boolean isLayoutDetectionEnabled() {
         return !LAYOUT_DETECTION_NONE.equals(getLayoutDetectionEngine());
     }

@@ -25,6 +25,12 @@ round trip. The detector is sensitive to it: on PLOS documents this gives the pi
 boxes exactly, while pypdfium2 or poppler without JPEG move a large share of the boxes by
 a few points. This needs pdf2image and the poppler utilities (pdftoppm).
 
+The model runs either on ONNX Runtime (default) or on Paddle Inference, both through PaddleX.
+They give the same boxes; ONNX Runtime is about 2.5 times faster on CPU. It needs PaddleX's
+high-performance inference plugin (`paddlex --install hpi-cpu`) and Paddle2ONNX
+(`paddlex --install paddle2onnx`). The Paddle model is converted to ONNX once, next to the
+Paddle files (inference.onnx), the first time it is loaded.
+
 Only the raw detector boxes are returned: grouping figure and table boxes with their
 captions into typed areas is done on the Java side (LayoutRegionGrouper).
 """
@@ -81,20 +87,94 @@ if _state is None:
     sys.modules["_grobid_layout_state"] = _state
 
 import numpy as np  # noqa: E402
-from paddleocr import LayoutDetection  # noqa: E402
+from paddlex import create_predictor  # noqa: E402
 from pdf2image import convert_from_path  # noqa: E402
 from PIL import Image  # noqa: E402
 
 _restore_signal_handlers(_state.host_signal_handlers)
 
+_RUNTIMES = ("onnxruntime", "paddle")
 
-def grobid_layout_init(worker, model_name, model_dir, threshold):
-    """Load the model of a worker. model_dir empty: PaddleX resolves model_name in its model cache."""
-    kwargs = {"model_name": model_name}
+
+def _resolve_model_dir(model_name, model_dir):
+    """The model directory: model_dir, or the model_name entry of the PaddleX model cache."""
     if model_dir:
-        kwargs["model_dir"] = model_dir
+        return model_dir
+    from paddlex.inference.utils.official_models import official_models
+
+    return str(official_models[model_name])
+
+
+def _ensure_onnx_model(model_dir):
+    """Convert the Paddle model of model_dir to ONNX (model_dir/inference.onnx) if not done yet.
+
+    PaddleX converts on its own, but by calling the paddlex and paddle2onnx command-line tools,
+    which need not be on the PATH of the JVM: the Python API of Paddle2ONNX does the same
+    conversion (identical graph and weights).
+    """
+    from paddlex.inference.utils.model_paths import get_model_paths
+
+    paths = get_model_paths(model_dir)
+    if "onnx" in paths:
+        return
+    if "paddle" not in paths:
+        raise RuntimeError("No Paddle inference model (inference.json or .pdmodel, .pdiparams) in %s" % model_dir)
     try:
-        _state.models[worker] = LayoutDetection(**kwargs)
+        import paddle2onnx
+    except ImportError as e:
+        raise RuntimeError(
+            "The onnxruntime layout detection runtime needs Paddle2ONNX to convert the model: "
+            "run `paddlex --install paddle2onnx` in the Python environment of GROBID"
+        ) from e
+    model_file, params_file = paths["paddle"]
+    target = os.path.join(model_dir, "inference.onnx")
+    partial = target + ".partial"
+    # written aside then renamed, so that an interrupted conversion never leaves a truncated model
+    paddle2onnx.export(str(model_file), str(params_file), partial, opset_version=7)
+    os.replace(partial, target)
+
+
+def _create_model(model_name, model_dir, runtime, threads):
+    if runtime == "paddle":
+        # through PaddleOCR, whose CPU defaults (oneDNN, threads) the evaluation was run with
+        from paddleocr import LayoutDetection
+
+        return LayoutDetection(model_name=model_name, model_dir=model_dir)
+    try:
+        import ultra_infer  # noqa: F401
+    except ImportError as e:
+        raise RuntimeError(
+            "The onnxruntime layout detection runtime needs the PaddleX high-performance inference "
+            "plugin: run `paddlex --install hpi-cpu` in the Python environment of GROBID, or set "
+            "layoutDetection.runtime to paddle"
+        ) from e
+    model_dir = _resolve_model_dir(model_name, model_dir)
+    _ensure_onnx_model(model_dir)
+    backend_config = {"cpu_num_threads": threads} if threads > 0 else {}
+    return create_predictor(
+        model_name=model_name,
+        model_dir=model_dir,
+        device="cpu",
+        use_hpip=True,
+        hpi_config={
+            "backend": "onnxruntime",
+            "backend_config": backend_config,
+            "auto_config": False,
+            "auto_paddle2onnx": False,
+        },
+    )
+
+
+def grobid_layout_init(worker, model_name, model_dir, threshold, runtime, threads):
+    """Load the model of a worker.
+
+    model_dir empty: PaddleX resolves model_name in its model cache. runtime: onnxruntime or
+    paddle. threads: ONNX Runtime threads of this worker, 0 for the PaddleX default (10).
+    """
+    if runtime not in _RUNTIMES:
+        raise ValueError("Unknown layout detection runtime %r, expected one of %s" % (runtime, ", ".join(_RUNTIMES)))
+    try:
+        _state.models[worker] = _create_model(model_name, model_dir or None, runtime, threads)
     finally:
         _restore_signal_handlers(_state.host_signal_handlers)
     _state.thresholds[worker] = threshold if threshold and threshold > 0 else None
@@ -132,7 +212,7 @@ def grobid_layout_detect(worker, pdf_path, dpi, batch_size):
     if _state.thresholds[worker] is not None:
         options["threshold"] = _state.thresholds[worker]
     try:
-        results = model.predict(pages, **options)
+        results = list(model.predict(pages, **options))
     finally:
         _restore_signal_handlers(_state.host_signal_handlers)
     scale = 72.0 / dpi
