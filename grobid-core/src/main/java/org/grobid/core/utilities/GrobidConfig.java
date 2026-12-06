@@ -96,8 +96,9 @@ public class GrobidConfig {
     public static class LayoutDetectionParameters {
         /**
          * Layout detector run on the PDF when a request carries no typed areas: its figure,
-         * table and paratext regions become the typed areas of the request. "none" (default)
-         * or "paddle" (PaddleOCR LayoutDetection, called through JEP in the DeLFT Python
+         * table and paratext regions become the typed areas of the request. "none" (default),
+         * "onnx" (the model exported to ONNX, run in Java with ONNX Runtime, pages rendered
+         * by poppler's pdftoppm) or "paddle" (PaddleX, called through JEP in the DeLFT Python
          * environment).
          */
         public String engine = "none";
@@ -112,18 +113,24 @@ public class GrobidConfig {
         /** detection score threshold; 0 or less keeps the model default */
         public double threshold = 0;
         /**
-         * number of detector instances, each with its own model on its own thread, so that
-         * this many documents are detected at the same time
+         * engine paddle: number of detector instances, each with its own model on its own
+         * thread, so that this many documents are detected at the same time. Engine onnx:
+         * number of inferences run at the same time on the one shared model.
          */
         public int workers = 1;
         /**
-         * what runs the model: "onnxruntime" (default; needs the PaddleX high-performance
+         * engine paddle: what runs the model: "onnxruntime" (default; needs the PaddleX high-performance
          * inference plugin and Paddle2ONNX) or "paddle" (Paddle Inference). Both give the same
          * boxes; ONNX Runtime is about 2.5 times faster on CPU.
          */
         public String runtime = "onnxruntime";
-        /** ONNX Runtime threads of each worker; 0 or less keeps the PaddleX default (10) */
+        /**
+         * ONNX Runtime threads of each inference; 0 or less keeps the default (engine onnx:
+         * ONNX Runtime's, one per physical core; engine paddle: PaddleX's, 10)
+         */
         public int threads = 0;
+        /** engine onnx: the pdftoppm executable (poppler-utils) rendering the pages */
+        public String pdftoppm = "pdftoppm";
     }
 
     public static class WapitiParameters {

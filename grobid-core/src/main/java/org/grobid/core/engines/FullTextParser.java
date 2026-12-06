@@ -3981,7 +3981,10 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
             return typedAreas;
         }
         long start = System.currentTimeMillis();
-        List<LayoutRegion> regions = PaddleLayoutDetector.getInstance().detect(documentSource.getPdfFile());
+        LayoutDetector detector = GrobidProperties.LAYOUT_DETECTION_ONNX.equals(GrobidProperties.getLayoutDetectionEngine())
+                ? OnnxLayoutDetector.getInstance()
+                : PaddleLayoutDetector.getInstance();
+        List<LayoutRegion> regions = detector.detect(documentSource.getPdfFile());
         List<TypedArea> detected = LayoutRegionGrouper.toTypedAreas(regions);
         LOGGER.info("Layout detection: {} regions, {} typed areas in {} ms",
                 regions.size(), detected.size(), System.currentTimeMillis() - start);

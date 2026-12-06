@@ -653,6 +653,7 @@ public class GrobidProperties {
 
     public static final String LAYOUT_DETECTION_NONE = "none";
     public static final String LAYOUT_DETECTION_PADDLE = "paddle";
+    public static final String LAYOUT_DETECTION_ONNX = "onnx";
 
     /**
      * The layout detection parameters, defaults when the configuration has none.
@@ -665,8 +666,8 @@ public class GrobidProperties {
     }
 
     /**
-     * The layout detection engine, "none" or "paddle". An unknown value is a configuration
-     * error, not a reason to run without detection.
+     * The layout detection engine, "none", "onnx" or "paddle". An unknown value is a
+     * configuration error, not a reason to run without detection.
      */
     public static String getLayoutDetectionEngine() {
         String engine = getLayoutDetectionParameters().engine;
@@ -674,11 +675,15 @@ public class GrobidProperties {
             return LAYOUT_DETECTION_NONE;
         }
         engine = engine.trim().toLowerCase();
-        if (!LAYOUT_DETECTION_NONE.equals(engine) && !LAYOUT_DETECTION_PADDLE.equals(engine)) {
+        if (!LAYOUT_DETECTION_NONE.equals(engine)
+                && !LAYOUT_DETECTION_PADDLE.equals(engine)
+                && !LAYOUT_DETECTION_ONNX.equals(engine)) {
             throw new GrobidPropertyException("Unknown layoutDetection engine '"
                     + engine
                     + "', expected '"
                     + LAYOUT_DETECTION_NONE
+                    + "', '"
+                    + LAYOUT_DETECTION_ONNX
                     + "' or '"
                     + LAYOUT_DETECTION_PADDLE
                     + "'");

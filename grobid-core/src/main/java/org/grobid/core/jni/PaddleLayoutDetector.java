@@ -42,6 +42,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.grobid.core.exceptions.GrobidException;
+import org.grobid.core.layout.LayoutDetector;
 import org.grobid.core.layout.LayoutRegion;
 import org.grobid.core.utilities.GrobidConfig;
 import org.grobid.core.utilities.GrobidProperties;
@@ -61,7 +62,7 @@ import org.grobid.core.utilities.GrobidProperties;
  * There is no fallback: when the detector is configured but cannot be loaded or fails on a
  * document, the error is propagated, so a request is never silently processed without it.
  */
-public class PaddleLayoutDetector {
+public class PaddleLayoutDetector implements LayoutDetector {
     private static final Logger LOGGER = LoggerFactory.getLogger(PaddleLayoutDetector.class);
 
     private static final String SCRIPT = "paddle_layout.py";
@@ -103,6 +104,7 @@ public class PaddleLayoutDetector {
      *
      * @return the detector boxes, page 1-based, in PDF points from the top-left page corner
      */
+    @Override
     public List<LayoutRegion> detect(File pdfFile) {
         String pdfPath = pdfFile.getAbsolutePath();
         start();

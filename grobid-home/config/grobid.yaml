@@ -91,19 +91,29 @@ grobid:
     # layout detector run on the PDF when a fulltext request carries no typedAreas: its figure, table
     # and paratext regions are then used as the typed areas of the request (figure and table regions
     # go to the figure and table models, all of them are kept out of the fulltext model).
-    # "none" (default) or "paddle": a PaddleX layout model (PP-DocLayout), called through JEP in the
-    # Python environment of DeLFT (delft.pythonVirtualEnv), which then needs paddlepaddle and paddleocr
+    # "none" (default), "onnx" or "paddle", both running a PaddleX layout model (PP-DocLayout):
+    # - "onnx": the model exported to ONNX, run in Java with ONNX Runtime; needs poppler's pdftoppm
+    #   and the model directory with inference.yml and inference.onnx (no Python)
+    # - "paddle": PaddleX called through JEP in the Python environment of DeLFT
+    #   (delft.pythonVirtualEnv), which then needs paddlepaddle and paddleocr
+    # Both give the same boxes as the evaluated pipeline.
     engine: "none"
     modelName: "PP-DocLayout-L"
-    # directory of the model files, empty to let PaddleX find modelName in its cache (~/.paddlex)
-    # and download it the first time
+    # directory of the model files, relative to grobid-home when not absolute. Empty: the PaddleX
+    # cache entry of modelName (~/.paddlex/official_models/modelName), which "paddle" downloads the
+    # first time. "onnx" needs inference.onnx there: run once
+    # `paddlex --paddle2onnx --paddle_model_dir DIR --onnx_model_dir DIR`, or let "paddle" with
+    # runtime "onnxruntime" convert it
     modelDir:
-    # what runs the model: "onnxruntime" (default) or "paddle". Both give the same boxes; ONNX Runtime
-    # is about 2.5 times faster on CPU but needs `paddlex --install hpi-cpu` and
+    # engine "onnx": the pdftoppm executable (poppler-utils) rendering the pages
+    pdftoppm: "pdftoppm"
+    # engine "paddle": what runs the model, "onnxruntime" (default) or "paddle". Both give the same
+    # boxes; ONNX Runtime is about 2.5 times faster on CPU but needs `paddlex --install hpi-cpu` and
     # `paddlex --install paddle2onnx`, and converts the model to ONNX (inference.onnx, next to the
     # model files) the first time it is loaded
     runtime: "onnxruntime"
-    # ONNX Runtime threads of each worker, 0 keeps the PaddleX default (10)
+    # ONNX Runtime threads of each inference, 0 for the default ("onnx": one per physical core;
+    # "paddle": PaddleX's 10)
     threads: 0
     # resolution the pages are rendered at for the detector, 72 gives boxes directly in PDF points
     dpi: 72
@@ -111,10 +121,12 @@ grobid:
     batchSize: 8
     # detection score threshold, 0 keeps the model default
     threshold: 0
-    # detector instances, each with its own copy of the model, detecting one document at a time.
-    # With "paddle", 6 workers detect 2.4 times as many pages per second as 1 on a 12-core CPU, for
-    # about 8 GB more memory. With "onnxruntime", one worker already uses 10 threads and the
-    # inference holds the Python lock, so a second worker adds about 10% and more add nothing.
+    # engine "onnx": inferences run at the same time on the one model. On a 12-core CPU, 4 detect
+    # 1.6 times as many pages per second as 1 (5.0 against 3.0), for about 7 GB more memory.
+    # Engine "paddle": detector instances, each with its own copy of the model, detecting one
+    # document at a time; with runtime "paddle", 6 workers detect 2.4 times as many pages per second
+    # as 1; with "onnxruntime", the inference holds the Python lock, so a second worker adds about
+    # 10% and more add nothing.
     workers: 1
 
   wapiti:

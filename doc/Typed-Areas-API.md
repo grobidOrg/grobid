@@ -273,22 +273,27 @@ Figures and tables from typed areas are output like any other figure and table: 
 ## Built-in Layout Detection
 
 Instead of sending `typedAreas` with each request, GROBID can detect them itself with a
-PaddleX layout model (PP-DocLayout), run in the GROBID process through JEP. When it is
-enabled, every fulltext request that carries no `typedAreas` gets the areas found by the
-detector; a request that carries `typedAreas` keeps its own.
+PaddleX layout model (PP-DocLayout). When it is enabled, every fulltext request that carries no
+`typedAreas` gets the areas found by the detector; a request that carries `typedAreas` keeps its
+own. Two engines run the same model and give the same boxes:
+
+- `onnx` (recommended): the model exported to ONNX, run in Java with ONNX Runtime. No Python;
+  the pages are rendered by poppler's `pdftoppm`.
+- `paddle`: PaddleX called in the GROBID process through JEP, in the Python environment of DeLFT.
 
 ```yaml
 grobid:
   layoutDetection:
-    engine: "paddle"           # "none" (default) disables it
+    engine: "onnx"             # "none" (default) disables it, "paddle" runs PaddleX through JEP
     modelName: "PP-DocLayout-L"
-    modelDir:                  # empty: PaddleX model cache, downloaded the first time
-    runtime: "onnxruntime"     # or "paddle"
-    threads: 0                 # ONNX Runtime threads per worker, 0: PaddleX default (10)
+    modelDir:                  # empty: PaddleX model cache, ~/.paddlex/official_models/<modelName>
+    pdftoppm: "pdftoppm"       # engine onnx: poppler's page renderer
+    runtime: "onnxruntime"     # engine paddle: "onnxruntime" or "paddle"
+    threads: 0                 # ONNX Runtime threads per inference, 0: default
     dpi: 72
     batchSize: 8
     threshold: 0               # 0 keeps the model default
-    workers: 1                 # detector instances, each detects one document at a time
+    workers: 1                 # onnx: concurrent inferences; paddle: detector instances
 ```
 
 The detector boxes become typed areas as follows:
@@ -301,7 +306,23 @@ The detector boxes become typed areas as follows:
   kind, are dropped before grouping.
 - `header`, `header_image`, `footer` and `number` boxes become `paratext` areas.
 
-Requirements, in the Python environment used for DeLFT (`delft.pythonVirtualEnv`):
+Requirements of the `onnx` engine:
+
+- the model directory (`modelDir`, by default `~/.paddlex/official_models/PP-DocLayout-L`) with
+  PaddleX's `inference.yml` and the model exported to ONNX as `inference.onnx`. Convert it once
+  with `paddlex --paddle2onnx --paddle_model_dir DIR --onnx_model_dir DIR`, or by loading it once
+  with the `paddle` engine and its `onnxruntime` runtime, which writes it there.
+- poppler's `pdftoppm` (poppler-utils): pages are rendered at `dpi` as JPEG, which gives exactly
+  the pixels of the pipeline the detector was evaluated with (poppler, then a JPEG round trip).
+  Other renderers move many boxes by a few points.
+
+The Java code reproduces PaddleX's resizing (OpenCV's bicubic arithmetic) and post-processing
+(score threshold, layout NMS, removal of page-sized images). On the 605 pages below it finds the
+same 5,955 boxes as PaddleX, with the same labels; 99.4% are identical, the others move by at
+most 0.05 point (from the resize, which differs from OpenCV's on about 3 in a million values).
+
+Requirements of the `paddle` engine, in the Python environment used for DeLFT
+(`delft.pythonVirtualEnv`):
 
 - `paddlepaddle` and `paddleocr` (tested with paddlepaddle 3.2.0, paddleocr 3.4.0 and paddlex
   3.4.3, next to DeLFT 1.3.0 and PyTorch 2.11 on CPU)
@@ -310,30 +331,29 @@ Requirements, in the Python environment used for DeLFT (`delft.pythonVirtualEnv`
   ultra-infer-python 1.2.0 and paddle2onnx 2.0.2rc3). The first time the model is loaded it is
   converted to ONNX, about a minute, and saved next to the model files as `inference.onnx`, so
   that directory must be writable then. Without these packages, set `runtime: "paddle"`.
-- `pdf2image`, and the poppler utilities (`pdftoppm`) on the system: the pages are rendered with
-  poppler at 72 dpi and go through a JPEG round trip, as in the pipeline the detector was
-  evaluated with. Other renderers move many boxes by a few points.
+- `pdf2image`, and the poppler utilities (`pdftoppm`) on the system.
 
-The two runtimes give the same boxes (all 5,955 boxes of the 605 pages below are identical).
 Measured on 30 PLOS, bioRxiv and eLife papers (605 pages) on 12 cores (24 hardware threads),
 detection alone, rendering included:
 
-| runtime     | workers | pages per second | peak memory |
-|-------------|---------|------------------|-------------|
-| onnxruntime | 1       | 2.9              | 2.4 GB      |
-| onnxruntime | 2       | 3.3              | 4.1 GB      |
-| onnxruntime | 4       | 3.4              | 7.0 GB      |
-| paddle      | 1       | 1.2              | 4.6 GB      |
-| paddle      | 6       | 2.8              | 12.5 GB     |
-| paddle      | 12      | 2.9              | 18.8 GB     |
+| engine | runtime     | workers | pages per second | peak memory |
+|--------|-------------|---------|------------------|-------------|
+| onnx   |             | 1       | 3.0              | 3.3 GB      |
+| onnx   |             | 2       | 4.1              | 5.4 GB      |
+| onnx   |             | 3       | 4.8              | 8.4 GB      |
+| onnx   |             | 4       | 5.0              | 10.1 GB     |
+| paddle | onnxruntime | 1       | 2.9              | 2.4 GB      |
+| paddle | onnxruntime | 4       | 3.4              | 7.0 GB      |
+| paddle | paddle      | 1       | 1.2              | 4.6 GB      |
+| paddle | paddle      | 6       | 2.8              | 12.5 GB     |
 
-With `onnxruntime`, detection takes about 0.35 s per page, with `paddle` 0.75 to 1 s. Each of the
-`workers` detector instances has its own copy of the model and detects one document at a time,
-so with one worker concurrent requests wait for each other at that step. All the instances are
-loaded at the first request. With `paddle`, one inference does not keep the CPU busy and several
-workers detect more pages per second, up to about half the cores. With `onnxruntime`, one worker
-already uses 10 threads and the inference holds the Python lock, so a second worker only overlaps
-the page rendering, and further ones add nothing; fewer threads per worker are slower.
+The detector takes 0.3 s per page with ONNX Runtime and 0.75 to 1 s with Paddle; the model is
+loaded at the first request. With the `onnx` engine one model serves all requests and `workers`
+inferences run at the same time, each on all the cores by default (fewer threads per inference
+are slower). With the `paddle` engine each worker has its own copy of the model and detects one
+document at a time; with the `paddle` runtime several workers help up to about half the cores,
+while with `onnxruntime` the inference holds the Python lock, so a second worker only overlaps
+the page rendering and further ones add nothing.
 
 If the detector is enabled but cannot be loaded, or fails on a document, the request fails: it
 is never processed silently without detection.
