@@ -17,6 +17,7 @@ package org.grobid.core.layout;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -35,7 +36,16 @@ import java.util.TreeMap;
  *
  * This is the "grouping" strategy of the caption merging step of the grobid-alignment
  * pipeline (lm-inference local/caption_merging.py), with the same label sets and limits,
- * so detection inside GROBID produces the areas that were evaluated with that pipeline.
+ * plus two rules the pipeline does not have:
+ * <ul>
+ * <li>a figure caption lying mostly inside a figure box is the title of a panel, not the
+ * caption of the figure: it stays in the panel and the panels group with the captions
+ * outside the boxes (when the page has some), so a chart with titled panels is not split
+ * from its "Fig. N" caption;</li>
+ * <li>paratext boxes on the same line are joined when nothing else was detected between
+ * them, so the text between a running header and its page number ("8:2 • H.-T. Lee et al.")
+ * does not reach the fulltext model.</li>
+ * </ul>
  */
 public class LayoutRegionGrouper {
 
@@ -44,6 +54,9 @@ public class LayoutRegionGrouper {
 
     /** Farthest a caption can be from a box, edge to edge in points, to take it in its area. */
     public static final double MAX_CAPTION_DISTANCE = 400.0;
+
+    /** Share of a caption's area inside a figure box above which it is the title of a panel. */
+    public static final double PANEL_TITLE_INSIDE_RATIO = 0.5;
 
     static final Set<String> FIGURE_LABELS = Set.of("figure", "image", "chart");
     static final Set<String> FIGURE_CAPTION_LABELS = Set.of("figure_title", "chart_title");
@@ -82,6 +95,17 @@ public class LayoutRegionGrouper {
             return x1 <= inner.x1 && y1 <= inner.y1 && x2 >= inner.x2 && y2 >= inner.y2;
         }
 
+        /** Area shared with another box, 0 when they do not overlap. */
+        double overlap(Box other) {
+            double w = Math.min(x2, other.x2) - Math.max(x1, other.x1);
+            double h = Math.min(y2, other.y2) - Math.max(y1, other.y1);
+            return w > 0 && h > 0 ? w * h : 0.0;
+        }
+
+        boolean sameLine(Box other) {
+            return page == other.page && Math.min(y2, other.y2) > Math.max(y1, other.y1);
+        }
+
         /** Edge-to-edge distance, 0 when the boxes touch or overlap. */
         double gap(Box other) {
             double dx = Math.max(0.0, Math.max(other.x1 - x2, x1 - other.x2));
@@ -103,9 +127,15 @@ public class LayoutRegionGrouper {
         List<Box> tables = new ArrayList<>();
         List<Box> tableCaptions = new ArrayList<>();
         List<Box> paratexts = new ArrayList<>();
+        List<Box> others = new ArrayList<>();
         for (LayoutRegion region : regions) {
             String label = region.getLabel() == null ? "" : region.getLabel().toLowerCase();
             Box box = Box.of(region);
+            if (PARATEXT_LABELS.contains(label)) {
+                paratexts.add(box);
+                continue;
+            }
+            others.add(box);
             if (FIGURE_LABELS.contains(label)) {
                 figures.add(box);
             } else if (FIGURE_CAPTION_LABELS.contains(label)) {
@@ -114,19 +144,18 @@ public class LayoutRegionGrouper {
                 tables.add(box);
             } else if (TABLE_CAPTION_LABELS.contains(label)) {
                 tableCaptions.add(box);
-            } else if (PARATEXT_LABELS.contains(label)) {
-                paratexts.add(box);
             }
         }
 
         List<TypedArea> areas = new ArrayList<>();
-        for (Box box : group(figures, figureCaptions)) {
+        List<Box> keptFigures = prefilter(figures);
+        for (Box box : group(keptFigures, withoutPanelTitles(keptFigures, figureCaptions))) {
             areas.add(box.toTypedArea(AreaType.FIGURE));
         }
-        for (Box box : group(tables, tableCaptions)) {
+        for (Box box : group(prefilter(tables), tableCaptions)) {
             areas.add(box.toTypedArea(AreaType.TABLE));
         }
-        for (Box box : paratexts) {
+        for (Box box : joinLines(paratexts, others)) {
             areas.add(box.toTypedArea(AreaType.PARATEXT));
         }
         // stable: areas at the same height keep the figure, table, paratext order
@@ -134,11 +163,92 @@ public class LayoutRegionGrouper {
         return areas;
     }
 
+    /**
+     * The captions to group the figure boxes with: on each page, the captions mostly inside a
+     * figure box are titles of panels and are left out, unless the page has no other caption.
+     * Their text stays in the area of the panel that holds them.
+     */
+    private static List<Box> withoutPanelTitles(List<Box> figures, List<Box> captions) {
+        Set<Box> panelTitles = new HashSet<>();
+        Set<Integer> pagesWithOutside = new HashSet<>();
+        for (Box caption : captions) {
+            if (isPanelTitle(caption, figures)) {
+                panelTitles.add(caption);
+            } else {
+                pagesWithOutside.add(caption.page);
+            }
+        }
+        List<Box> result = new ArrayList<>();
+        for (Box caption : captions) {
+            if (!panelTitles.contains(caption) || !pagesWithOutside.contains(caption.page)) {
+                result.add(caption);
+            }
+        }
+        return result;
+    }
+
+    private static boolean isPanelTitle(Box caption, List<Box> figures) {
+        double area = caption.area();
+        if (area <= 0) {
+            return false;
+        }
+        for (Box figure : figures) {
+            if (figure.page == caption.page && figure.overlap(caption) >= PANEL_TITLE_INSIDE_RATIO * area) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Joins the paratext boxes that share a line when no other detected box lies between them.
+     * The detector often boxes a running header and its page number separately, leaving out what
+     * separates them (a bullet, a bar), which would otherwise reach the fulltext model.
+     */
+    private static List<Box> joinLines(List<Box> paratexts, List<Box> others) {
+        List<Box> boxes = new ArrayList<>(paratexts);
+        boolean joined = true;
+        while (joined) {
+            joined = false;
+            for (int i = 0; i < boxes.size() && !joined; i++) {
+                for (int j = i + 1; j < boxes.size() && !joined; j++) {
+                    Box a = boxes.get(i);
+                    Box b = boxes.get(j);
+                    if (!a.sameLine(b)) {
+                        continue;
+                    }
+                    Box between = new Box(
+                            a.page,
+                            Math.min(a.x2, b.x2),
+                            Math.max(a.y1, b.y1),
+                            Math.max(a.x1, b.x1),
+                            Math.min(a.y2, b.y2));
+                    if (between.x2 > between.x1 && hits(between, others)) {
+                        continue;
+                    }
+                    boxes.set(i, union(List.of(a, b)));
+                    boxes.remove(j);
+                    joined = true;
+                }
+            }
+        }
+        return boxes;
+    }
+
+    private static boolean hits(Box box, List<Box> others) {
+        for (Box other : others) {
+            if (other.page == box.page && box.overlap(other) > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** One box per caption holding all the boxes nearest to it, then the boxes with no caption. */
     private static List<Box> group(List<Box> boxes, List<Box> captions) {
         Map<Integer, List<Box>> groups = new TreeMap<>();
         List<Box> orphans = new ArrayList<>();
-        for (Box box : prefilter(boxes)) {
+        for (Box box : boxes) {
             int best = -1;
             double bestDistance = 0;
             for (int i = 0; i < captions.size(); i++) {

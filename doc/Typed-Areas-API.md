@@ -301,10 +301,16 @@ The detector boxes become typed areas as follows:
 - `image`, `chart` and `figure` boxes are grouped around their nearest `figure_title` or
   `chart_title` box on the same page: all the boxes of a caption and the caption itself make
   one `figure` area. A box with no caption within 400 points stays an area of its own.
+- A caption lying mostly inside a figure box is the title of a panel (e.g. "(a) …" under a
+  chart): it is not used for grouping, unless the page has no other caption, so the panels
+  group with the figure caption below them.
 - `table` boxes are grouped the same way around `table_title` boxes into `table` areas.
 - Boxes smaller than 3,000 square points, and boxes contained in a larger box of the same
   kind, are dropped before grouping.
-- `header`, `header_image`, `footer` and `number` boxes become `paratext` areas.
+- `header`, `header_image`, `footer` and `number` boxes become `paratext` areas. Those on the
+  same line are joined when no other box was detected between them, so what separates a
+  running header from its page number (e.g. the bullet of "8:2 • H.-T. Lee et al.") is
+  excluded too.
 
 Requirements of the `onnx` engine:
 
