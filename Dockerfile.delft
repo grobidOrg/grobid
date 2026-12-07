@@ -106,7 +106,7 @@ ENV LANG=C.UTF-8
 # install system dependencies and Python 3.11 via deadsnakes PPA
 RUN apt-get update && \
     apt-get -y --no-install-recommends install \
-    bash build-essential gcc libxml2 libfontconfig unzip curl git \
+    bash build-essential gcc libxml2 libfontconfig poppler-utils unzip curl git \
     musl gfortran software-properties-common && \
     add-apt-repository ppa:deadsnakes/ppa && \
     apt-get update && \

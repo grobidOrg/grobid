@@ -82,7 +82,7 @@ FROM eclipse-temurin:21.0.13.1_2-jre-noble
 
 RUN apt-get update && \
     apt-get -y upgrade && \
-    apt-get -y --no-install-recommends install libxml2 libfontconfig && \
+    apt-get -y --no-install-recommends install libxml2 libfontconfig poppler-utils && \
     rm -rf /var/lib/apt/lists/*
 
 ARG TARGETARCH
