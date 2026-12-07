@@ -28,12 +28,18 @@ import java.nio.file.Paths;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.exceptions.GrobidException;
 import org.grobid.core.utilities.GrobidConfig;
+import org.grobid.core.utilities.GrobidProperties;
 
 public class OnnxLayoutDetectorTest {
+    @BeforeClass
+    public static void init() {
+        GrobidProperties.getInstance();
+    }
 
     // the Preprocess section of PP-DocLayout-L's inference.yml (PaddleX 3.4)
     private static final String PP_DOCLAYOUT_L = String.join(
@@ -88,7 +94,7 @@ public class OnnxLayoutDetectorTest {
         try {
             Files.writeString(dir.resolve(OnnxLayoutDetector.CONFIG_FILE), "label_list: [text]\n");
             GrobidException e = assertThrows(GrobidException.class, () -> OnnxLayoutDetector.Model.load(dir, 0));
-            assertThat(e.getMessage(), containsString("paddle2onnx"));
+            assertThat(e.getMessage(), containsString("export_layout_model.py"));
         } finally {
             Files.deleteIfExists(dir.resolve(OnnxLayoutDetector.CONFIG_FILE));
             Files.deleteIfExists(dir);
@@ -96,11 +102,11 @@ public class OnnxLayoutDetectorTest {
     }
 
     @Test
-    public void testDefaultModelDirectoryIsThePaddleXCache() {
+    public void testDefaultModelDirectoryIsInGrobidHome() {
         GrobidConfig.LayoutDetectionParameters parameters = new GrobidConfig.LayoutDetectionParameters();
         assertThat(
                 OnnxLayoutDetector.modelDirectory(parameters),
-                is(Paths.get(System.getProperty("user.home"), ".paddlex", "official_models", "PP-DocLayout-L")));
+                is(GrobidProperties.getGrobidHome().toPath().resolve("models").resolve("PP-DocLayout-L")));
     }
 
     @Test

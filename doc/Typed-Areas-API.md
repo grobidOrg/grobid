@@ -286,7 +286,7 @@ grobid:
   layoutDetection:
     engine: "onnx"             # "none" (default) disables it, "paddle" runs PaddleX through JEP
     modelName: "PP-DocLayout-L"
-    modelDir:                  # empty: PaddleX model cache, ~/.paddlex/official_models/<modelName>
+    modelDir:                  # empty: onnx grobid-home/models/<modelName>, paddle the PaddleX cache
     pdftoppm: "pdftoppm"       # engine onnx: poppler's page renderer
     runtime: "onnxruntime"     # engine paddle: "onnxruntime" or "paddle"
     threads: 0                 # ONNX Runtime threads per inference, 0: default
@@ -308,13 +308,25 @@ The detector boxes become typed areas as follows:
 
 Requirements of the `onnx` engine:
 
-- the model directory (`modelDir`, by default `~/.paddlex/official_models/PP-DocLayout-L`) with
-  PaddleX's `inference.yml` and the model exported to ONNX as `inference.onnx`. Convert it once
-  with `paddlex --paddle2onnx --paddle_model_dir DIR --onnx_model_dir DIR`, or by loading it once
-  with the `paddle` engine and its `onnxruntime` runtime, which writes it there.
-- poppler's `pdftoppm` (poppler-utils): pages are rendered at `dpi` as JPEG, which gives exactly
-  the pixels of the pipeline the detector was evaluated with (poppler, then a JPEG round trip).
-  Other renderers move many boxes by a few points.
+- the model directory (`modelDir`, by default `grobid-home/models/PP-DocLayout-L`) with
+  PaddleX's `inference.yml` and the model exported to ONNX as `inference.onnx`. The Docker images
+  include them. Elsewhere, export them once with Python 3.11 (Python is needed only for this
+  step):
+
+  ```shell
+  pip install -r grobid-home/scripts/export_layout_model-requirements.txt
+  python grobid-home/scripts/export_layout_model.py    # writes grobid-home/models/PP-DocLayout-L
+  ```
+
+  The script downloads the model from Hugging Face (PaddlePaddle/PP-DocLayout-L, at the revision
+  checked here) and converts it with Paddle2ONNX, as PaddleX does for its ONNX Runtime backend.
+- poppler's `pdftoppm` (poppler-utils, included in the Docker images): pages are rendered at `dpi`
+  as JPEG, which gives exactly the pixels of the pipeline the detector was evaluated with
+  (poppler, then a JPEG round trip). Other renderers move many boxes by a few points.
+- the fonts poppler draws the fonts a PDF does not embed with: on Debian and Ubuntu
+  `fonts-urw-base35` (Times, Helvetica, Courier, Symbol) and `poppler-data`, both in the Docker
+  images. Without them such pages are drawn differently and some boxes change (3 of the 30
+  documents below).
 
 The Java code reproduces PaddleX's resizing (OpenCV's bicubic arithmetic) and post-processing
 (score threshold, layout NMS, removal of page-sized images). On the 605 pages below it finds the

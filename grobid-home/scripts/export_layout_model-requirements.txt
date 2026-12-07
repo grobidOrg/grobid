@@ -1,0 +1,14 @@
+# Python packages of export_layout_model.py, at the versions whose export was checked against
+# PaddleX (same ONNX graph and weights). Paddle2ONNX folds constants with Polygraphy, which needs
+# onnx, onnx_graphsurgeon, onnxruntime and sympy and tries to pip-install them when they are
+# missing: they are pinned here so that the export never installs anything itself.
+paddlepaddle==3.2.0
+paddle2onnx==2.0.2rc3
+huggingface_hub==2.2.0
+numpy==2.2.6
+protobuf==6.33.4
+setuptools==84.0.0
+onnx==1.17.0
+onnx_graphsurgeon==0.6.1
+onnxruntime==1.32.0
+sympy==1.14.0

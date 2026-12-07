@@ -104,7 +104,11 @@ public class GrobidConfig {
         public String engine = "none";
         /** PaddleOCR layout model name, e.g. PP-DocLayout-L */
         public String modelName = "PP-DocLayout-L";
-        /** directory of the model files; empty to let PaddleX resolve modelName in its model cache */
+        /**
+         * directory of the model files, relative to GROBID home when not absolute. Empty: engine
+         * onnx reads models/modelName in GROBID home, engine paddle lets PaddleX resolve
+         * modelName in its model cache.
+         */
         public String modelDir;
         /** resolution the pages are rendered at for the detector */
         public int dpi = 72;

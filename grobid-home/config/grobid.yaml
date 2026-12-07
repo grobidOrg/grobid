@@ -99,11 +99,11 @@ grobid:
     # Both give the same boxes as the evaluated pipeline.
     engine: "none"
     modelName: "PP-DocLayout-L"
-    # directory of the model files, relative to grobid-home when not absolute. Empty: the PaddleX
-    # cache entry of modelName (~/.paddlex/official_models/modelName), which "paddle" downloads the
-    # first time. "onnx" needs inference.onnx there: run once
-    # `paddlex --paddle2onnx --paddle_model_dir DIR --onnx_model_dir DIR`, or let "paddle" with
-    # runtime "onnxruntime" convert it
+    # directory of the model files, relative to grobid-home when not absolute. Empty:
+    # - "onnx": grobid-home/models/modelName, with inference.yml and inference.onnx, which
+    #   grobid-home/scripts/export_layout_model.py writes (once; the Docker images include them)
+    # - "paddle": the PaddleX cache entry of modelName (~/.paddlex/official_models/modelName),
+    #   downloaded the first time
     modelDir:
     # engine "onnx": the pdftoppm executable (poppler-utils) rendering the pages
     pdftoppm: "pdftoppm"

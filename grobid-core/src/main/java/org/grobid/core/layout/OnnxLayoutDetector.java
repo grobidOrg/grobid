@@ -156,7 +156,7 @@ public class OnnxLayoutDetector implements LayoutDetector {
 
     /**
      * The model directory: modelDir, relative to GROBID home when not absolute, or by default
-     * the PaddleX model cache entry of modelName (~/.paddlex/official_models/modelName).
+     * models/modelName in GROBID home, where grobid-home/scripts/export_layout_model.py writes it.
      */
     static Path modelDirectory(GrobidConfig.LayoutDetectionParameters parameters) {
         if (parameters.modelDir != null && !parameters.modelDir.isBlank()) {
@@ -166,7 +166,7 @@ public class OnnxLayoutDetector implements LayoutDetector {
             }
             return dir;
         }
-        return Paths.get(System.getProperty("user.home"), ".paddlex", "official_models", parameters.modelName);
+        return GrobidProperties.getGrobidHome().toPath().resolve("models").resolve(parameters.modelName);
     }
 
     /** The ONNX Runtime session and what PaddleX's inference.yml says about the model. */
@@ -197,19 +197,17 @@ public class OnnxLayoutDetector implements LayoutDetector {
         static Model load(Path dir, int threads) {
             Path onnx = dir.resolve(MODEL_FILE);
             Path config = dir.resolve(CONFIG_FILE);
-            if (!Files.isRegularFile(config)) {
-                throw new GrobidException("No " + CONFIG_FILE + " in the layout model directory " + dir);
-            }
-            if (!Files.isRegularFile(onnx)) {
-                throw new GrobidException("No "
+            if (!Files.isRegularFile(onnx) || !Files.isRegularFile(config)) {
+                throw new GrobidException("The layout model directory "
+                        + dir
+                        + " needs "
                         + MODEL_FILE
-                        + " in the layout model directory "
+                        + " and "
+                        + CONFIG_FILE
+                        + ": export the PaddleX model to ONNX once, with `python grobid-home/scripts/export_layout_model.py"
+                        + " --output "
                         + dir
-                        + ": convert the PaddleX model once, e.g. with `paddlex --paddle2onnx --paddle_model_dir "
-                        + dir
-                        + " --onnx_model_dir "
-                        + dir
-                        + "`");
+                        + "` (see the script for its Python requirements)");
             }
             JsonNode yml;
             try {

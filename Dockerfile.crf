@@ -76,13 +76,34 @@ RUN unzip -o /opt/grobid-source/grobid-home/build/distributions/grobid-home-*.zi
 RUN rm -rf grobid-source
 
 # -------------------
+# layout detection model
+# -------------------
+# PP-DocLayout-L exported to ONNX for the layout detection engine "onnx" (layoutDetection in
+# grobid.yaml): downloaded from Hugging Face and converted with Paddle2ONNX in a stage of its own,
+# so that neither Paddle nor Python ends up in the image. Only the script and its pinned
+# requirements key this stage, so it stays cached across ordinary source changes.
+FROM python:3.11-slim-bookworm AS layout-model
+
+# Paddle needs OpenMP (libgomp), which the slim image does not have
+RUN apt-get update && \
+    apt-get -y --no-install-recommends install libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+COPY grobid-home/scripts/export_layout_model.py grobid-home/scripts/export_layout_model-requirements.txt /export/
+RUN pip install --no-cache-dir -r /export/export_layout_model-requirements.txt && \
+    python /export/export_layout_model.py --output /layout-model/PP-DocLayout-L
+
+# -------------------
 # build runtime image
 # -------------------
 FROM eclipse-temurin:21.0.13.1_2-jre-noble
 
+# poppler-utils (pdftoppm) renders the pages for the layout detection engine "onnx"; with
+# fonts-urw-base35 and poppler-data, the PDF fonts that are not embedded (Times, Helvetica, ...)
+# are drawn as on the machines the detector was checked on: without them, the pages of such
+# PDFs change and so do some of the boxes. pdfalto's output does not depend on them.
 RUN apt-get update && \
     apt-get -y upgrade && \
-    apt-get -y --no-install-recommends install libxml2 libfontconfig poppler-utils && \
+    apt-get -y --no-install-recommends install libxml2 libfontconfig poppler-utils fonts-urw-base35 poppler-data && \
     rm -rf /var/lib/apt/lists/*
 
 ARG TARGETARCH
@@ -96,6 +117,10 @@ ENTRYPOINT ["/tini", "-s", "--"]
 WORKDIR /opt/grobid
 
 COPY --from=builder /opt/grobid .
+
+# the layout detection model (see the layout-model stage), where the engine "onnx" looks for it
+# by default; read-only, so the group-0 permissions of the rest are not needed
+COPY --from=layout-model /layout-model/ /opt/grobid/grobid-home/models/
 
 ENV LD_LIBRARY_PATH=grobid-home/lib/lin-64:grobid-home/lib/lin_arm-64
 ENV GROBID_SERVICE_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
