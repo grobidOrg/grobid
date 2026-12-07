@@ -6,7 +6,7 @@ default threshold) and inference.onnx. By default it is grobid-home/models/<mode
 engine looks when layoutDetection.modelDir is empty.
 
 Requirements (only for the export; GROBID itself does not need Python for this engine), with
-Python 3.11:
+Python 3.12:
     pip install -r export_layout_model-requirements.txt
 
 Usage:

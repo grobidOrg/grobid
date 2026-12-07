@@ -310,7 +310,7 @@ Requirements of the `onnx` engine:
 
 - the model directory (`modelDir`, by default `grobid-home/models/PP-DocLayout-L`) with
   PaddleX's `inference.yml` and the model exported to ONNX as `inference.onnx`. The Docker images
-  include them. Elsewhere, export them once with Python 3.11 (Python is needed only for this
+  include them. Elsewhere, export them once with Python 3.12 (Python is needed only for this
   step):
 
   ```shell

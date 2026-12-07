@@ -93,7 +93,7 @@ RUN rm -rf grobid-source
 # grobid.yaml): downloaded from Hugging Face and converted with Paddle2ONNX in a stage of its own,
 # so that neither Paddle nor Python ends up in the image. Only the script and its pinned
 # requirements key this stage, so it stays cached across ordinary source changes.
-FROM python:3.11-slim-bookworm AS layout-model
+FROM python:3.12-slim-bookworm AS layout-model
 
 # Paddle needs OpenMP (libgomp), which the slim image does not have
 RUN apt-get update && \
