@@ -4,11 +4,14 @@ Write the grobid.yaml used by an end-to-end evaluation run.
 
     configure_grobid.py --profile crf
     configure_grobid.py --profile delft --delft-install ~/delft
+    configure_grobid.py --profile delft-paddle --delft-install ~/delft
     configure_grobid.py --profile crf   --consolidation glutton --glutton-url http://glutton:8080
 
 The `delft` profile starts from grobid-evaluation.yaml, the preset behind the published
-benchmarks. The `crf` profile starts from the default grobid.yaml, so every model keeps
-the engine it ships with.
+benchmarks. The `delft-paddle` profile is the `delft` one with the layout detection of
+PP-DocLayout-L (engine "onnx", model in grobid-home/models/PP-DocLayout-L, exported with
+grobid-home/scripts/export_layout_model.py). The `crf` profile starts from the default
+grobid.yaml, so every model keeps the engine it ships with.
 
 By default (`--consolidation none`), the consolidation settings of the preset are left as
 they are: the evaluation is then run with `-PconsolidateHeader=0`, which calls no
@@ -24,7 +27,11 @@ import os
 import yaml
 
 CONFIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "grobid-home", "config")
-PRESETS = {"crf": "grobid.yaml", "delft": "grobid-evaluation.yaml"}
+PRESETS = {"crf": "grobid.yaml", "delft": "grobid-evaluation.yaml", "delft-paddle": "grobid-evaluation.yaml"}
+
+# the delft-paddle profile: the delft one plus the layout detection of PP-DocLayout-L, run in Java
+# (engine "onnx") with the model exported to grobid-home/models/PP-DocLayout-L
+LAYOUT_DETECTION = {"engine": "onnx", "modelName": "PP-DocLayout-L", "workers": 2}
 
 
 def main():
@@ -64,6 +71,8 @@ def main():
     if args.delft_install:
         grobid["delft"]["install"] = os.path.abspath(os.path.expanduser(args.delft_install))
     grobid["concurrency"] = args.concurrency
+    if args.profile == "delft-paddle":
+        grobid["layoutDetection"] = {**(grobid.get("layoutDetection") or {}), **LAYOUT_DETECTION}
 
     target = os.path.join(args.config_dir, "grobid.yaml")
     with open(target, "w") as f:
@@ -75,6 +84,7 @@ def main():
     else:
         print("  consolidation: disabled (run the evaluation with -PconsolidateHeader=0)")
     print(f"  concurrency: {grobid['concurrency']}")
+    print(f"  layout detection: {(grobid.get('layoutDetection') or {}).get('engine', 'none')}")
     print(f"  delft install: {grobid['delft']['install']}")
     for model in grobid["models"]:
         if model.get("engine") == "delft":

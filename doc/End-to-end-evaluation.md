@@ -330,18 +330,19 @@ On a pull request, the corpora are selected with labels too:
 | `corpus:scielo-preprints` | `SciELO-preprints_209` |
 | `corpus:scielo-br` | `SciELO-BR_133` |
 
-Adding `evaluation:crf` or `evaluation:delft` evaluates the corpora labelled on the pull request, or all of them if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.
+Adding `evaluation:crf`, `evaluation:delft` or `evaluation:delft-paddle` evaluates the corpora labelled on the pull request, or all of them if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.
 
 The [flavors](#flavors) are selected the same way, with the labels `flavor:article/light` and `flavor:article/light-ref`. Each flavor label evaluates its flavor over the labelled corpora, with its own report, comment and baseline; a pull request with both labels evaluates both flavors in the same run. Without a flavor label, the full models are evaluated. Adding a `flavor:*` label to a pull request that has `evaluation:crf` or `evaluation:delft` evaluates that flavor alone; added before, it only selects the flavors of the next runs.
 
 The arXiv corpus is in a private Hugging Face dataset, read with the repository secret `HF_TOKEN_COMET`, a Hugging Face token that can read `sciencialab/pdfs-arxiv-author-affiliations`. Pull requests from forks get no secret: their runs leave arXiv out of `corpus:all` (with a notice), and fail at once with `corpus:arxiv`.
 
-Two profiles are available:
+Three profiles are available:
 
 | Profile | Configuration | Comparable to the published benchmarks |
 |---|---|---|
 | `crf` | the default `grobid.yaml`, every model with the engine it ships with | no |
 | `delft` | the `grobid-evaluation.yaml` preset (see [Configuration for evaluation](#configuration-for-evaluation)), the Deep Learning models running on CPU | only with biblio-glutton |
+| `delft-paddle` | `delft` plus the layout detection of PP-DocLayout-L (`layoutDetection.engine: onnx`, see [Typed areas](Typed-Areas-API.md)): its figure, table and paratext regions become the typed areas of each PDF. The model is exported to ONNX in each job, and twice as many jobs per corpus are used | no: it is compared with the baseline of the `delft` profile, so the deltas are those of the layout detection |
 
 A manual run can also be restricted to one corpus, select a [flavor](#flavors), consolidate with biblio-glutton and set the number of parallel jobs per corpus.
 
