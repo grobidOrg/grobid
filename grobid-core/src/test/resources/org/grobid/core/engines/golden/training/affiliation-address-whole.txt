@@ -1,0 +1,63 @@
+# 1 I-<marker> | Department I-<department> | of <department> | Physics <department> | , I-<other> | Optics I-<laboratory> | Laboratory <laboratory> | , I-<other> | University I-<institution> | of <institution> | Somewhere <institution> | , I-<other> | LINESTART 12 I-<addrLine> | Main <addrLine> | Street <addrLine> | , I-<other> | PO I-<postBox> | Box <postBox> | 34 <postBox> | , I-<other> | 75005 I-<postCode> | Paris I-<settlement> | , I-<other> | Ile I-<region> | de <region> | France <region> | , I-<other> | France I-<country>
+						<affiliation>
+							<marker>1</marker>
+							<orgName type="department">Department of Physics</orgName> ,
+							<orgName type="laboratory">Optics Laboratory</orgName> ,
+							<orgName type="institution">University of Somewhere</orgName> ,
+							<address>
+								<addrLine>12 Main Street</addrLine> ,
+								<postBox>PO Box 34</postBox> ,
+								<postCode>75005</postCode>
+								<settlement>Paris</settlement> ,
+								<region>Ile de France</region> ,
+								<country>France</country>
+							</address>
+						</affiliation>
+
+# Tokyo I-<settlement> | Japan I-<country> | a I-<marker> | Riken I-<institution> | LINESTART Wako I-<settlement> | b I-<marker> | Institute I-<institution> | of <institution> | Science <institution> | LINESTART Group I-<laboratory> | Japan I-<country>
+						<affiliation>
+							<address>
+								<settlement>Tokyo</settlement>
+								<country>Japan</country>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>a</marker>
+							<orgName type="institution">Riken</orgName>
+							<address>
+								<settlement>Wako</settlement>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>b</marker>
+							<orgName type="institution">Institute of Science</orgName>
+							<lb/>
+							<orgName type="laboratory">Group</orgName>
+							<address>
+								<country>Japan</country>
+							</address>
+						</affiliation>
+
+# Inria I-<institution> | Paris I-<settlement> | CNRS I-<institution> | Lyon I-<settlement> | France I-<country> | and I-<other> | MIT I-<institution>
+						<affiliation>
+							<orgName type="institution">Inria</orgName>
+							<address>
+								<settlement>Paris</settlement>
+							</address>
+							<orgName type="institution">CNRS</orgName>
+							<address>
+								<settlement>Lyon</settlement>
+								<country>France</country> and
+							</address>
+							<orgName type="institution">MIT</orgName>
+						</affiliation>
+
+# AT <institution> | & <institution> | T <institution> | Labs <laboratory> | USA <country>
+						<affiliation>
+							<orgName type="institution">AT &amp; T</orgName>
+							<orgName type="laboratory">Labs</orgName>
+							<address>
+								<country>USA</country>
+							</address>
+						</affiliation>
+

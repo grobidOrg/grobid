@@ -1,0 +1,1966 @@
+# alpha I-<marker>
+						<affiliation>
+							<marker>alpha</marker>
+						</affiliation>
+
+# alpha I-<marker> | beta <marker>
+						<affiliation>
+							<marker>alpha beta</marker>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<marker>
+						<affiliation>
+							<marker>alpha</marker>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<marker>
+						<affiliation>
+							<marker>alpha</marker>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<institution>
+						<affiliation>
+							<marker>alpha</marker>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<institution>
+						<affiliation>
+							<marker>alpha</marker>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<department>
+						<affiliation>
+							<marker>alpha</marker>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<department>
+						<affiliation>
+							<marker>alpha</marker>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<laboratory>
+						<affiliation>
+							<marker>alpha</marker>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<marker>alpha</marker>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<addrLine>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<postCode>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<postCode>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<postBox>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<postBox>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<region>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<region>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<settlement>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<settlement>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<country>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<country>
+						<affiliation>
+							<marker>alpha</marker>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<marker> | beta I-<other>
+						<affiliation>
+							<marker>alpha</marker> beta
+						</affiliation>
+
+# alpha I-<marker> | LINESTART beta I-<other>
+						<affiliation>
+							<marker>alpha</marker> beta
+						</affiliation>
+
+# alpha I-<institution>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+						</affiliation>
+
+# alpha I-<institution> | beta <institution>
+						<affiliation>
+							<orgName type="institution">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<marker>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<marker>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<institution>
+						<affiliation>
+							<orgName type="institution">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<institution>
+						<affiliation>
+							<orgName type="institution">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<department>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<department>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<laboratory>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<addrLine>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<postCode>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<postCode>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<postBox>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<postBox>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<region>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<region>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<settlement>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<settlement>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<country>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<country>
+						<affiliation>
+							<orgName type="institution">alpha</orgName>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<institution> | beta I-<other>
+						<affiliation>
+							<orgName type="institution">alpha</orgName> beta
+						</affiliation>
+
+# alpha I-<institution> | LINESTART beta I-<other>
+						<affiliation>
+							<orgName type="institution">alpha</orgName> beta
+						</affiliation>
+
+# alpha I-<department>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+						</affiliation>
+
+# alpha I-<department> | beta <department>
+						<affiliation>
+							<orgName type="department">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | beta I-<marker>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<marker>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<department> | beta I-<institution>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<institution>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | beta I-<department>
+						<affiliation>
+							<orgName type="department">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<department>
+						<affiliation>
+							<orgName type="department">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | beta I-<laboratory>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<department> | beta I-<addrLine>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | beta I-<postCode>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<postCode>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | beta I-<postBox>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<postBox>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | beta I-<region>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<region>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | beta I-<settlement>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<settlement>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | beta I-<country>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<country>
+						<affiliation>
+							<orgName type="department">alpha</orgName>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<department> | beta I-<other>
+						<affiliation>
+							<orgName type="department">alpha</orgName> beta
+						</affiliation>
+
+# alpha I-<department> | LINESTART beta I-<other>
+						<affiliation>
+							<orgName type="department">alpha</orgName> beta
+						</affiliation>
+
+# alpha I-<laboratory>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | beta <laboratory>
+						<affiliation>
+							<orgName type="laboratory">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<marker>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<marker>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<institution>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<institution>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<department>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<department>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<laboratory>
+						<affiliation>
+							<orgName type="laboratory">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<orgName type="laboratory">alpha beta</orgName>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<addrLine>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<postCode>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<postCode>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<postBox>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<postBox>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<region>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<region>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<settlement>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<settlement>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<country>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<country>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<laboratory> | beta I-<other>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName> beta
+						</affiliation>
+
+# alpha I-<laboratory> | LINESTART beta I-<other>
+						<affiliation>
+							<orgName type="laboratory">alpha</orgName> beta
+						</affiliation>
+
+# alpha I-<addrLine>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta <addrLine>
+						<affiliation>
+							<address>
+								<addrLine>alpha beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<marker>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<marker>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<institution>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<institution>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<department>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<department>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<laboratory>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<addrLine>
+						<affiliation>
+							<address>
+								<addrLine>alpha beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<address>
+								<addrLine>alpha beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<postCode>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<postCode>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<postBox>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<postBox>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<region>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<region>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<settlement>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<settlement>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<country>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<country>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | beta I-<other>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine> beta
+							</address>
+						</affiliation>
+
+# alpha I-<addrLine> | LINESTART beta I-<other>
+						<affiliation>
+							<address>
+								<addrLine>alpha</addrLine> beta
+							</address>
+						</affiliation>
+
+# alpha I-<postCode>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta <postCode>
+						<affiliation>
+							<address>
+								<postCode>alpha beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<marker>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<marker>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<institution>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<institution>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<department>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<department>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<laboratory>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<addrLine>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<postCode>
+						<affiliation>
+							<address>
+								<postCode>alpha beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<postCode>
+						<affiliation>
+							<address>
+								<postCode>alpha beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<postBox>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<postBox>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<region>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<region>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<settlement>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<settlement>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<country>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<country>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | beta I-<other>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode> beta
+							</address>
+						</affiliation>
+
+# alpha I-<postCode> | LINESTART beta I-<other>
+						<affiliation>
+							<address>
+								<postCode>alpha</postCode> beta
+							</address>
+						</affiliation>
+
+# alpha I-<postBox>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta <postBox>
+						<affiliation>
+							<address>
+								<postBox>alpha beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<marker>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<marker>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<institution>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<institution>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<department>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<department>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<laboratory>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<addrLine>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<postCode>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<postCode>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<postBox>
+						<affiliation>
+							<address>
+								<postBox>alpha beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<postBox>
+						<affiliation>
+							<address>
+								<postBox>alpha beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<region>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<region>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<settlement>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<settlement>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<country>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<country>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | beta I-<other>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox> beta
+							</address>
+						</affiliation>
+
+# alpha I-<postBox> | LINESTART beta I-<other>
+						<affiliation>
+							<address>
+								<postBox>alpha</postBox> beta
+							</address>
+						</affiliation>
+
+# alpha I-<region>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta <region>
+						<affiliation>
+							<address>
+								<region>alpha beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<marker>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<marker>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<region> | beta I-<institution>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<institution>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<region> | beta I-<department>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<department>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<region> | beta I-<laboratory>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<region> | beta I-<addrLine>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<postCode>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<postCode>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<postBox>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<postBox>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<region>
+						<affiliation>
+							<address>
+								<region>alpha beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<region>
+						<affiliation>
+							<address>
+								<region>alpha beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<settlement>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<settlement>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<country>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<country>
+						<affiliation>
+							<address>
+								<region>alpha</region>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<region> | beta I-<other>
+						<affiliation>
+							<address>
+								<region>alpha</region> beta
+							</address>
+						</affiliation>
+
+# alpha I-<region> | LINESTART beta I-<other>
+						<affiliation>
+							<address>
+								<region>alpha</region> beta
+							</address>
+						</affiliation>
+
+# alpha I-<settlement>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta <settlement>
+						<affiliation>
+							<address>
+								<settlement>alpha beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<marker>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<marker>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<institution>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<institution>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<department>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<department>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<laboratory>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<addrLine>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<postCode>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<postCode>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<postBox>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<postBox>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<region>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<region>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<settlement>
+						<affiliation>
+							<address>
+								<settlement>alpha beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<settlement>
+						<affiliation>
+							<address>
+								<settlement>alpha beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<country>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<country>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | beta I-<other>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement> beta
+							</address>
+						</affiliation>
+
+# alpha I-<settlement> | LINESTART beta I-<other>
+						<affiliation>
+							<address>
+								<settlement>alpha</settlement> beta
+							</address>
+						</affiliation>
+
+# alpha I-<country>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta <country>
+						<affiliation>
+							<address>
+								<country>alpha beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<marker>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<marker>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<country> | beta I-<institution>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<institution>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<country> | beta I-<department>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<department>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<country> | beta I-<laboratory>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<laboratory>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+							</address>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<country> | beta I-<addrLine>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<addrLine>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<postCode>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<postCode>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<postBox>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<postBox>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<region>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<region>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<settlement>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<settlement>
+						<affiliation>
+							<address>
+								<country>alpha</country>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<country>
+						<affiliation>
+							<address>
+								<country>alpha beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<country>
+						<affiliation>
+							<address>
+								<country>alpha beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<country> | beta I-<other>
+						<affiliation>
+							<address>
+								<country>alpha</country> beta
+							</address>
+						</affiliation>
+
+# alpha I-<country> | LINESTART beta I-<other>
+						<affiliation>
+							<address>
+								<country>alpha</country> beta
+							</address>
+						</affiliation>
+
+# alpha I-<other>
+alpha
+						</affiliation>
+
+# alpha I-<other> | beta <other>
+alpha beta
+						</affiliation>
+
+# alpha I-<other> | beta I-<marker>
+alpha
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<marker>
+alpha
+						<affiliation>
+							<marker>beta</marker>
+						</affiliation>
+
+# alpha I-<other> | beta I-<institution>
+alpha
+						<affiliation>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<institution>
+alpha
+						<affiliation>
+							<orgName type="institution">beta</orgName>
+						</affiliation>
+
+# alpha I-<other> | beta I-<department>
+alpha
+						<affiliation>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<department>
+alpha
+						<affiliation>
+							<orgName type="department">beta</orgName>
+						</affiliation>
+
+# alpha I-<other> | beta I-<laboratory>
+alpha
+						<affiliation>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<laboratory>
+alpha
+						<affiliation>
+							<orgName type="laboratory">beta</orgName>
+						</affiliation>
+
+# alpha I-<other> | beta I-<addrLine>
+alpha
+						<affiliation>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<addrLine>
+alpha
+						<affiliation>
+							<address>
+								<addrLine>beta</addrLine>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | beta I-<postCode>
+alpha
+						<affiliation>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<postCode>
+alpha
+						<affiliation>
+							<address>
+								<postCode>beta</postCode>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | beta I-<postBox>
+alpha
+						<affiliation>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<postBox>
+alpha
+						<affiliation>
+							<address>
+								<postBox>beta</postBox>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | beta I-<region>
+alpha
+						<affiliation>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<region>
+alpha
+						<affiliation>
+							<address>
+								<region>beta</region>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | beta I-<settlement>
+alpha
+						<affiliation>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<settlement>
+alpha
+						<affiliation>
+							<address>
+								<settlement>beta</settlement>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | beta I-<country>
+alpha
+						<affiliation>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<country>
+alpha
+						<affiliation>
+							<address>
+								<country>beta</country>
+							</address>
+						</affiliation>
+
+# alpha I-<other> | beta I-<other>
+alpha beta
+						</affiliation>
+
+# alpha I-<other> | LINESTART beta I-<other>
+alpha beta
+						</affiliation>
+
