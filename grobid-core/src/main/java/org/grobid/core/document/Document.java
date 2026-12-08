@@ -1926,6 +1926,35 @@ public class Document implements Serializable {
         return filtered;
     }
 
+    /**
+     * Pieces covering the given tokens of this document, one per run of consecutive tokens, so that
+     * an arbitrary token selection (e.g. the content of a typed area) can be featured like any other
+     * part of the document.
+     */
+    public SortedSet<DocumentPiece> toDocumentPieces(List<LayoutToken> tokens) {
+        SortedSet<DocumentPiece> pieces = new TreeSet<>();
+        if (CollectionUtils.isEmpty(tokens) || CollectionUtils.isEmpty(tokenizations)) {
+            return pieces;
+        }
+        Set<LayoutToken> selected = Collections.newSetFromMap(new IdentityHashMap<>());
+        selected.addAll(tokens);
+        int runStart = -1;
+        for (int i = 0; i < tokenizations.size(); i++) {
+            if (selected.contains(tokenizations.get(i))) {
+                if (runStart == -1) {
+                    runStart = i;
+                }
+            } else if (runStart != -1) {
+                pieces.add(createPiece(runStart, i - 1));
+                runStart = -1;
+            }
+        }
+        if (runStart != -1) {
+            pieces.add(createPiece(runStart, tokenizations.size() - 1));
+        }
+        return pieces;
+    }
+
     private DocumentPiece createPiece(int startTokenDocPos, int endTokenDocPos) {
         int startBlock = tokenizations.get(startTokenDocPos).getBlockPtr();
         int endBlock = tokenizations.get(endTokenDocPos).getBlockPtr();
