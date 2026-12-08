@@ -93,6 +93,10 @@ public class EndToEndEvaluation {
     // set with -PconsolidateHeader; citations and funders are never consolidated
     private static int consolidateHeader = 1;
 
+    // raw text of each affiliation in the TEI (note[@type="raw_affiliation"]), set with
+    // -PincludeRawAffiliations=1: the arXiv scorer matches the affiliations on it
+    private static boolean includeRawAffiliations = false;
+
     // the list of labels considered for the evaluation
     // the list of fields considered for the evaluation
     private List<FieldSpecification> headerFields = null;
@@ -122,6 +126,7 @@ public class EndToEndEvaluation {
                         .consolidateHeader(consolidateHeader)
                         .consolidateCitations(0)
                         .consolidateFunders(0)
+                        .includeRawAffiliations(includeRawAffiliations)
                         .withPreprocessImages(true)
                         .withSentenceSegmentation(false)
                         .flavor(flavor)
@@ -2306,6 +2311,14 @@ public class EndToEndEvaluation {
             System.exit(1);
         }
         System.out.println("Header consolidation: " + consolidateHeader);
+
+        String rawAffiliations = System.getProperty("grobid.evaluation.includeRawAffiliations", "0").trim();
+        if (!rawAffiliations.equals("0") && !rawAffiliations.equals("1")) {
+            System.err.println("Invalid includeRawAffiliations '" + rawAffiliations + "', must be 0 or 1");
+            System.exit(1);
+        }
+        includeRawAffiliations = rawAffiliations.equals("1");
+        System.out.println("Raw affiliations: " + includeRawAffiliations);
 
         GrobidModels.Flavor parsedFlavor = null;
         if (args.length > 4) {

@@ -7,11 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- BlingFire sentence segmentation rules customised for scientific and technical text, with one model per language (English, German and French) under `grobid-home/sentence-segmentation/blingfire/`: additional abbreviations ("Fig.", "Vol.", "Proc.", German and French abbreviations) and no break after a bullet or number starting a paragraph. With BlingFire selected, a missing model file is an error
 - Header `doi` field in the end-to-end evaluation of the full model. It is part of the header instance-level results, which are therefore not comparable with the benchmarks published before it was evaluated
 - arXiv corpus (`COMET_arxiv_1091`, authors and affiliations of arXiv preprints, test split of cometadata/arxiv-author-affiliations) in the end-to-end evaluation workflow, scored with the vendored author/affiliation scorer (`.github/scripts/evaluation/score_arxiv.py`) and selected with the label `corpus:arxiv`; the light flavors, which extract no affiliation, are scored on their authors only
 - Labels `flavor:article/light` and `flavor:article/light-ref` of the end-to-end evaluation workflow, which evaluate the light flavors of a pull request, each with its own report, comment and baseline
 
 ### Changed
+- End-to-end evaluation, arXiv corpus: the affiliations are scored on their raw text (`jatsEval -PincludeRawAffiliations=1`, new option) instead of a string rebuilt from the structured fields, whose fixed order and dropped second institution or laboratory counted correct affiliations as both missed and wrong. The authors are matched on all their forenames in full, no longer reduced to an initial after the first ("Lynn Redding Carlson" was compared as "Lynn R Carlson" with the gold full name), with their suffix ("Jr", "III"), and whatever the order of the name parts, honorifics, notes in parentheses or spacing of the initials ("Sun Wenxiang", "Abramowicz, M.A.", "Dr. Marco Baldan", "RY Chiao" now match). The affiliation and combined scores of `COMET_arxiv_1091` rise by about 20 points, the author scores by a few points, and are not comparable with earlier runs
 - Updated pdfalto to 0.7.0. An accent drawn as a separate glyph (TeX OT1 and many Type 1 subsets) no longer splits its word: "Müller" was tokenised as "M" + "üller" and "François" as "Franc" + "¸ois", garbling author names on 79 of 7,500 ICML, arXiv and bioRxiv papers. Accents with no precomposed character (a hat over a Greek letter, a bar over a math symbol) are kept instead of dropped, and subscripts after an accented math symbol are now separate tokens. Line-number columns with sparse or accumulated numbering are recognised and removed, while footnote and reference numbers at the margin are kept (kermitt2/pdfalto#241). Every token of a superscript run that opens a line is now detected, not only the first, so the `<SP>` of multi-token affiliation markers and callouts (`1, 2, *`) lands after the whole run (kermitt2/pdfalto#252). The bundled xpdf moves to 4.06 (security fixes; a more robust font ascent heuristic gives a different `VPOS`/`HEIGHT` to some glyphs of math and symbol fonts, which can regroup a few blocks), and the bundled static libraries are updated. The command-line options GROBID passes are unchanged <!-- codespell:ignore ois -->
 
 ### Changed
@@ -20,6 +22,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - A DeLFT model is loaded from `grobid-home/models/<name>-<architecture>[-<suffix>]`, the suffix being set by the new optional `delft.suffix` model parameter (unset for the shipped models) and inherited by flavors. A missing model directory is now an error naming the directory.
 - Training a DeLFT model passes `--embedding` (`delft.embeddings_name`) and `--suffix` (`delft.suffix`, when set) to DeLFT, so that the trained model lands in the directory it is loaded from.
 - Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
+
+### Fixed
+- BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence
 
 ### Removed
 - `useELMo` for training, which DeLFT 1.x does not support.

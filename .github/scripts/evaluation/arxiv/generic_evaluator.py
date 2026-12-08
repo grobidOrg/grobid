@@ -5,6 +5,7 @@ from evaluation_utils import (
     DocumentEvaluationResult,
     EvaluationMetrics,
     get_normalized,
+    person_name_key,
     resolve_entity_category_key,
 )
 from matcher import StrictMatcher, FuzzyMatcher, Match
@@ -163,6 +164,13 @@ class GenericEvaluator:
 
         gt_keys = [str(e.get(self.key_field, "")) for e in self.gt_entities]
         pd_keys = [str(e.get(self.key_field, "")) for e in self.pred_entities]
+        # names as written; with person_name, the strict match is on the person name key and
+        # the fuzzy match tries the names as written, then the keys
+        key_variants = [(gt_keys, pd_keys)]
+        if key_rules.get("person_name", False):
+            gt_keys = [person_name_key(k) for k in gt_keys]
+            pd_keys = [person_name_key(k) for k in pd_keys]
+            key_variants.append((gt_keys, pd_keys))
 
         strict_matcher = StrictMatcher(normalization=norm, cache=self.cache)
         strict_matches, um_gt, um_pd = strict_matcher.match_lists(
@@ -174,19 +182,19 @@ class GenericEvaluator:
 
         fuzzy_pairs: List[Tuple[int, int]] = []
         if match_type == "fuzzy":
-            gt_left = [gt_keys[i] for i in um_gt]
-            pd_left = [pd_keys[j] for j in um_pd]
+            fuzzy_unmatched_gt = um_gt[:]
+            fuzzy_unmatched_pred = um_pd[:]
             fuzzy_matcher = FuzzyMatcher(
                 normalization=norm, threshold=threshold, cache=self.cache)
-            f_matches, f_um_gt_local, f_um_pd_local = fuzzy_matcher.match_lists(
-                gt_left, pd_left)
-            for m in f_matches:
-                gt_idx = um_gt[m.gt_index]
-                pd_idx = um_pd[m.pred_index]
-                fuzzy_pairs.append((gt_idx, pd_idx))
-
-            fuzzy_unmatched_gt = [um_gt[i] for i in f_um_gt_local]
-            fuzzy_unmatched_pred = [um_pd[i] for i in f_um_pd_local]
+            for gt_variant, pd_variant in key_variants:
+                gt_left = [gt_variant[i] for i in fuzzy_unmatched_gt]
+                pd_left = [pd_variant[j] for j in fuzzy_unmatched_pred]
+                f_matches, f_um_gt_local, f_um_pd_local = fuzzy_matcher.match_lists(
+                    gt_left, pd_left)
+                for m in f_matches:
+                    fuzzy_pairs.append((fuzzy_unmatched_gt[m.gt_index], fuzzy_unmatched_pred[m.pred_index]))
+                fuzzy_unmatched_gt = [fuzzy_unmatched_gt[i] for i in f_um_gt_local]
+                fuzzy_unmatched_pred = [fuzzy_unmatched_pred[i] for i in f_um_pd_local]
         else:
             fuzzy_unmatched_gt = strict_unmatched_gt[:]
             fuzzy_unmatched_pred = strict_unmatched_pred[:]

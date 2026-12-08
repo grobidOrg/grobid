@@ -12,7 +12,7 @@ For actual benchmarks, see the [Benchmarking page](benchmarks/Benchmarking.md). 
 
 ## Datasets
 
-The corpus used for the end-to-end evaluation of Grobid are all available in a single Hugging Face dataset: [https://huggingface.co/datasets/sciencialab/grobid-evaluation](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (DOI: [10.57967/hf/9553](https://doi.org/10.57967/hf/9553)). Some of these datasets have been further annotated to make the evaluation of certain sub-structures possible (in particular code and data availability sections & funding sections).
+The corpus used for the end-to-end evaluation of Grobid are all available in a single Hugging Face dataset: [https://huggingface.co/datasets/sciencialab/grobid-evaluation](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (DOI: [10.57967/hf/9553](https://doi.org/10.57967/hf/9553)), apart from the arXiv corpus and [the elifepathways corpora](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil), which are read from their own datasets. Some of these datasets have been further annotated to make the evaluation of certain sub-structures possible (in particular code and data availability sections & funding sections).
 
 *Previously, these datasets were archived on Zenodo at [https://zenodo.org/record/7708580](https://zenodo.org/record/7708580). The Hugging Face repository is now the canonical source.*
 
@@ -81,6 +81,27 @@ The gold data is not JATS but one JSON record per article, `<article>.gold.json`
 ```
 
 `jatsEval -Prun=1` processes the PDFs, but does not score this gold data: `.github/scripts/evaluation/score_arxiv.py` does, see [Authors and affiliations of the arXiv corpus](#authors-and-affiliations-of-the-arxiv-corpus). The arXiv PDFs are not ours to redistribute, so this corpus is in a separate, private Hugging Face dataset, `sciencialab/pdfs-arxiv-author-affiliations`.
+
+### The elifepathways corpora (Open Research Europe, SciELO Preprints, SciELO Brazil)
+
+Three more JATS corpora are read directly from the public datasets published by [elifepathways](https://huggingface.co/elifepathways), and are not copied into `sciencialab/grobid-evaluation`:
+
+| corpus | dataset | release | articles |
+| --- | --- | --- | ---: |
+| `ORE_94` | [elifepathways/sciencebeam-dataset-ore](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-ore) | v2.0.0 | 94 |
+| `SciELO-preprints_209` | [elifepathways/sciencebeam-dataset-scielo-preprints](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-preprints) | v3.0.0 | 209 |
+| `SciELO-BR_133` | [elifepathways/sciencebeam-dataset-scielo-br](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-br) | v4.0.0 | 133 |
+
+* Only the `test` split is used: the dataset holds it out as a benchmark. The train and validation splits are left out.
+* Each dataset stores one parquet row per article, holding the PDF and its JATS. `.github/scripts/evaluation/fetch_dataset.py` writes them into the [directory structure](#directory-structure) below. Use `<id>/<id>.pdf` and `<id>/<id>.xml`; characters other than letters, digits, `.`, `_` and `-` in the id become `_`. The release is pinned in the script (`PARQUET_CORPORA`), so that scores stay comparable when the datasets are updated.
+* The gold is the `xml` column. It holds the JATS as corrected by the publishers of the dataset (the publisher's original is in `xml_upstream`).
+* The SciELO Preprints are mostly in Portuguese and Spanish. Their gold abstracts start with their heading (`Resumo`, `Resumen`), which, unlike `Abstract`, is not stripped from the gold. This keeps their strict abstract scores low.
+* Some SciELO Brazil articles carry a translation of the main article, as `<sub-article article-type="translation">`. Their PDF holds only the main article, so `fetch_dataset.py` removes the translations from the gold: otherwise their sections, paragraphs and figures would count as text that GROBID missed. Release v4.0.0 removed the articles whose PDF was the translation rather than the main article.
+* The Open Research Europe PDFs include their reviewer reports, which the JATS carries as `<sub-article article-type="reviewer-report">`: their references are part of the gold.
+* The corpus names avoid `elife`, `pmc`, `plos` and `biorxiv`, which select [scoring rules](#statement-sections-author-contributions-and-competing-interests) meant for the other corpora.
+* The elifepathways dataset `sciencebeam-dataset-biorxiv` is left out, because `biorxiv-10k-test-2000` already covers bioRxiv.
+
+The articles are published by their authors under CC BY 4.0. To credit one, give its authors, title, DOI and licence. The `attributions.csv` of each dataset lists them.
 
 ## Getting publisher gold-standard data
 
@@ -194,18 +215,20 @@ It is also possible to set a ratio of evaluation data to be used expressed as a 
 
 ### Authors and affiliations of the arXiv corpus
 
-The PDFs of `COMET_arxiv_1091` are processed with `jatsEval`, as above (it finds no JATS gold file and scores nothing), and the TEI is then scored with `.github/scripts/evaluation/score_arxiv.py`, which needs `numpy`, `scipy`, `rapidfuzz` and `pyyaml`:
+The PDFs of `COMET_arxiv_1091` are processed with `jatsEval`, as above (it finds no JATS gold file and scores nothing), with the raw text of each affiliation in the TEI (`-PincludeRawAffiliations=1`), and the TEI is then scored with `.github/scripts/evaluation/score_arxiv.py`, which needs `numpy`, `scipy`, `rapidfuzz` and `pyyaml`:
 
 ```bash
-> ./gradlew jatsEval -Pp2t=ABS_PATH_TO/COMET_arxiv_1091 -Prun=1 -PconsolidateHeader=0
+> ./gradlew jatsEval -Pp2t=ABS_PATH_TO/COMET_arxiv_1091 -Prun=1 -PconsolidateHeader=0 -PincludeRawAffiliations=1
 > python .github/scripts/evaluation/score_arxiv.py --data ABS_PATH_TO/COMET_arxiv_1091 --output report-COMET_arxiv_1091.md --json arxiv-eval.json
 ```
 
-The scorer is the one of ScienciaLAB/grobid-affiliation-evaluation, vendored under `.github/scripts/evaluation/arxiv/` (see its README). The authors of an article are matched one to one with the gold authors on their normalised full name, exactly (_strict_) or with a similarity of at least 0.95 (_fuzzy_), and three scores are reported per matching:
+The scorer is the one of ScienciaLAB/grobid-affiliation-evaluation, copied under `.github/scripts/evaluation/arxiv/` (see its README). The authors of an article are matched one to one with the gold authors on their normalised full name (all the forenames in full, the surname and its suffix such as "Jr"; honorifics and notes in parentheses left out, the parts compared in any order and the initials with or without spaces), exactly (_strict_) or with a similarity of at least 0.95 (_fuzzy_), and three scores are reported per matching:
 
 * `author`: the authors found;
-* `affiliations`: the affiliations of the matched authors, matched the same way (the affiliations of the authors not matched being false positives or false negatives);
+* `affiliations`: the affiliations of the matched authors, matched the same way (the affiliations of the authors not matched being false positives or false negatives) on their raw text (`note[@type="raw_affiliation"]`) without the leading marker, as printed in the PDF like the gold;
 * `combined`: the authors found with all their affiliations.
+
+The affiliations are not scored on their structured fields (`orgName`, `address`): rebuilt into one string, their parts come in a fixed order (department, institution, laboratory, then the address) instead of the printed one, and a second institution or laboratory is lost, so that a correct affiliation would count as both missed and wrong. A TEI with an author affiliation without its raw text stops the scoring. Scores of the arXiv affiliations before this change (structured fields) are about 20 points lower and not comparable. The forenames after the first were also reduced to an initial before, and names written in another order or form ("Sun Wenxiang", "Abramowicz, M.A.", "Dr. Marco Baldan", "RY Chiao") did not match, which made about 5% of the correct authors fail to match.
 
 An article without TEI counts as an article where GROBID found no author. The report has the layout of the `jatsEval` reports, and `--json` writes the matches of every article. `--authors-only` scores the authors alone and leaves the affiliations out of the report: the workflow passes it for the `article/light` and `article/light-ref` flavors, which do not extract affiliations.
 
@@ -303,6 +326,9 @@ On a pull request, the corpora are selected with labels too:
 | `corpus:plos` | `PLOS_1000` |
 | `corpus:elife` | `eLife_984` |
 | `corpus:arxiv` | `COMET_arxiv_1091` |
+| `corpus:ore` <!-- codespell:ignore ore --> | `ORE_94` |
+| `corpus:scielo-preprints` | `SciELO-preprints_209` |
+| `corpus:scielo-br` | `SciELO-BR_133` |
 
 Adding `evaluation:crf` or `evaluation:delft` evaluates the corpora labelled on the pull request, or all of them if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.
 
@@ -321,11 +347,11 @@ A manual run can also be restricted to one corpus, select a [flavor](#flavors), 
 
 The runners have 4 CPU, no GPU, and stop a job after 6 hours, so each corpus is cut into shards:
 
-1. `predict` — one job per shard downloads its articles from the [Hugging Face dataset](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (`sciencialab/pdfs-arxiv-author-affiliations` for arXiv), runs the [pre-flight configuration check](#pre-flight-configuration-check) and processes the PDFs. The shards of a corpus are disjoint and the same on every run.
+1. `predict` — one job per shard downloads its articles from the [Hugging Face dataset](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (`sciencialab/pdfs-arxiv-author-affiliations` for arXiv, the [elifepathways datasets](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil) for their three corpora), runs the [pre-flight configuration check](#pre-flight-configuration-check) and processes the PDFs. The shards of a corpus are disjoint and the same on every run.
 
 2. `score` — one job per corpus gathers the TEI and the gold data of all its shards and runs `jatsEval` with `-Prun=0` (`score_arxiv.py` for arXiv), so the report is computed over the whole corpus exactly as by a local run. A corpus is not scored if one of its shards failed.
 
-3. `report` — the reports are compared with those of the latest successful run of the workflow on the default branch with the same profile, flavor and consolidation (named by its artifact, and checked against the overview inside it). The scores are written to the run summary and, for a pull request, posted as a comment. For each corpus, a table gives the micro-average F1 of the header, citation and fulltext per matching (for arXiv, the F1 of the authors, of the affiliations and of the authors with all their affiliations; the authors only for the light flavors), followed by the full report, collapsed, laid out as in the [benchmark pages](benchmarks/Benchmarking.md) (field-level precision, recall, F1 and support per section and matching, then the instance-level results and the citation contexts). Each score that moved is followed by its delta against the baseline, in brackets. The reports are also kept as the artifact `evaluation-reports-<profile>` (`evaluation-reports-<profile>-<flavor>` for a flavor, with `/` replaced by `_`) for 90 days: this artifact is the baseline of the later runs, so **run the workflow on the default branch to set or refresh the baseline**, with the same profile, flavor and consolidation. Without a baseline, the scores are reported without deltas.
+3. `report` — the reports are compared with those of the latest successful run of the workflow on the default branch with the same profile, flavor and consolidation (named by its artifact, and checked against the overview inside it). The scores are written to the run summary and, for a pull request, posted as a comment. A comment holds at most 65,536 characters: when the scores are longer, they are posted as several comments (numbered in their title), each holding whole corpora, and a corpus whose full report alone exceeds a comment keeps only its table there. For each corpus, a table gives the micro-average F1 of the header, citation and fulltext per matching (for arXiv, the F1 of the authors, of the affiliations and of the authors with all their affiliations; the authors only for the light flavors), followed by the full report, collapsed, laid out as in the [benchmark pages](benchmarks/Benchmarking.md) (field-level precision, recall, F1 and support per section and matching, then the instance-level results and the citation contexts). Each score that moved is followed by its delta against the baseline, in brackets. The reports are also kept as the artifact `evaluation-reports-<profile>` (`evaluation-reports-<profile>-<flavor>` for a flavor, with `/` replaced by `_`) for 90 days: this artifact is the baseline of the later runs, so **run the workflow on the default branch to set or refresh the baseline**, with the same profile, flavor and consolidation. Without a baseline, the scores are reported without deltas.
 
 #### Consolidation and biblio-glutton
 
@@ -337,6 +363,7 @@ The scripts used by the workflow are under `.github/scripts/evaluation/`. `fetch
 
 ```bash
 > python .github/scripts/evaluation/fetch_dataset.py --dataset PLOS_1000 --output ABS_PATH_TO/grobid-eval-datasets
+> python .github/scripts/evaluation/fetch_dataset.py --dataset SciELO-preprints_209 --output ABS_PATH_TO/grobid-eval-datasets
 > python .github/scripts/evaluation/compare_reports.py --reports ./reports --baseline ./reports-master
 ```
 

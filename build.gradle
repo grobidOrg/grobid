@@ -18,7 +18,7 @@ buildscript {
             }
         }
         constraints {
-            classpath('org.codehaus.plexus:plexus-utils:4.1.0') {
+            classpath('org.codehaus.plexus:plexus-utils:4.2.0') {
                 because 'CVE-2025-67030: directory traversal in extractFile, fixed in plexus-utils 4.0.3'
             }
         }
@@ -235,7 +235,7 @@ subprojects {
         // JUnit 4 API (run via the vintage engine above). Previously pulled in transitively by
         // powermock-module-junit4; declared explicitly now that PowerMock is removed.
         testImplementation 'junit:junit:4.13.2'
-        testImplementation 'org.easymock:easymock:5.6.0'
+        testImplementation 'org.easymock:easymock:5.7.0'
         testImplementation "org.mockito:mockito-core:5.24.0"
         mockitoAgent("org.mockito:mockito-core:5.24.0") { transitive = false }
         testImplementation "org.xmlunit:xmlunit-matchers:2.14.0"
@@ -487,7 +487,7 @@ project(":grobid-service") {
         // Dropwizard 5.0.1 ships Jetty 12.1.5, but CVE-2026-2332 (HTTP request smuggling) is only fixed
         // on the 12.1.x line at 12.1.7+. Import the Jetty BOMs at 12.1.9 so every Jetty artifact is
         // forced past the vulnerable version (Gradle picks the higher of the two BOM-managed versions).
-        implementation platform('org.eclipse.jetty:jetty-bom:12.1.15')
+        implementation platform('org.eclipse.jetty:jetty-bom:12.1.16')
         implementation platform('org.eclipse.jetty.ee10:jetty-ee10-bom:12.1.14')
 
         implementation 'io.dropwizard:dropwizard-bom:5.0.2'
@@ -513,7 +513,7 @@ project(":grobid-service") {
         // still has CVE-2026-10532 (object injection through HardenedObjectInputStream, fixed in
         // 1.5.34): align the service on the same 1.5.38 as grobid-core and grobid-trainer.
         constraints {
-            implementation('org.apache.httpcomponents.core5:httpcore5:5.4.3') {
+            implementation('org.apache.httpcomponents.core5:httpcore5:5.5') {
                 because 'CVE-2026-54399 and CVE-2026-54428: header-based DoS, fixed in httpcore5 5.4.3'
             }
             implementation('org.apache.httpcomponents.core5:httpcore5-h2:5.4.3') {
@@ -742,6 +742,7 @@ project(":grobid-trainer") {
     // ./gradlew jatsEval -Pp2t=/path/to/goldenSet
     // ./gradlew jatsEval -Pp2t=/path/to/goldenSet -Prun=1 -PfileRatio=0.1
     // ./gradlew jatsEval -Pp2t=/path/to/goldenSet -Prun=1 -PconsolidateHeader=0   (no consolidation)
+    // ./gradlew jatsEval -Pp2t=/path/to/goldenSet -Prun=1 -PincludeRawAffiliations=1   (raw affiliation text in the TEI)
     // ./gradlew teiEval -Pp2t=/path/to/goldenSet
     // ./gradlew PrepareDOIMatching -Pp2t=ABS_PATH_TO_PMC/PMC_sample_1943
     // ./gradlew EvaluateDOIMatching -Pp2t=ABS_PATH_TO_PMC/PMC_sample_1943
@@ -782,6 +783,7 @@ project(":grobid-trainer") {
         systemProperty "java.library.path", "${javaLibraryPath}"
         systemProperty "grobid.progressbar", getArg('progressbar', 'auto')
         systemProperty "grobid.evaluation.consolidateHeader", getArg('consolidateHeader', '1')
+        systemProperty "grobid.evaluation.includeRawAffiliations", getArg('includeRawAffiliations', '0')
     }
 
     task(teiEval, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
