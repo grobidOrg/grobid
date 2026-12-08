@@ -1207,6 +1207,67 @@ public class Document implements Serializable {
         return differences;
     }
 
+    /**
+     * Simple graphic assignment used when typed areas are given, in place of
+     * {@link #assignGraphicObjectsToFigures()}: each figure gets the nearest free graphic object
+     * (a valid bitmap or a vector box) of its page, measured from its caption, if one lies within
+     * {@link #MAX_FIG_BOX_DISTANCE}. Figures are otherwise left untouched (tokens, head, caption) and
+     * no figure is created. Graphic objects inside a typed area belong to that area and are skipped,
+     * as are those overlapping the caption.
+     */
+    public void assignGraphicObjectsToFiguresWithTypedAreas() {
+        List<TypedArea> typedAreas = new ArrayList<>();
+        typedAreas.addAll(figureAreas);
+        typedAreas.addAll(tableAreas);
+        typedAreas.addAll(ignoredAreas);
+
+        for (Figure figure : figures) {
+            if (CollectionUtils.isNotEmpty(figure.getGraphicObjects())) {
+                continue;
+            }
+            List<LayoutToken> captionTokens = CollectionUtils.isNotEmpty(figure.getCaptionLayoutTokens())
+                    ? figure.getCaptionLayoutTokens()
+                    : figure.getLayoutTokens();
+            if (CollectionUtils.isEmpty(captionTokens)) {
+                continue;
+            }
+            BoundingBox captionBox = BoundingBoxCalculator.calculateOneBox(captionTokens, true);
+            if (captionBox == null) {
+                continue;
+            }
+
+            GraphicObject bestGo = null;
+            double minDist = MAX_FIG_BOX_DISTANCE;
+            for (GraphicObject go : imagesPerPage.get(captionBox.getPage())) {
+                if (go.isUsed() || go.getBoundingBox() == null) {
+                    continue;
+                }
+                BoundingBox goBox = go.getBoundingBox();
+                if (go.getType() == GraphicObjectType.BITMAP) {
+                    if (!isValidBitmapGraphicObject(go)) {
+                        continue;
+                    }
+                } else if (go.getType() != GraphicObjectType.VECTOR_BOX) {
+                    continue;
+                }
+                if (goBox.intersect(captionBox) || typedAreas.stream().anyMatch(area -> area.intersects(goBox))) {
+                    continue;
+                }
+                double dist = captionBox.distanceTo(goBox);
+                if (dist <= minDist) {
+                    minDist = dist;
+                    bestGo = go;
+                }
+            }
+
+            if (bestGo != null) {
+                bestGo.setUsed(true);
+                figure.setGraphicObjects(Lists.newArrayList(bestGo));
+                Engine.getCntManager().i("FigureCounters", "ASSIGNED_GRAPHICS_TO_FIGURES");
+            }
+        }
+    }
+
     private boolean badStandaloneFigure(GraphicObject o) {
         if (o.getBoundingBox().area() < 50000) {
             Engine.getCntManager().i(FigureCounters.SKIPPED_SMALL_STANDALONE_FIGURES);
