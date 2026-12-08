@@ -1001,14 +1001,11 @@ public class Document implements Serializable {
                     oldFigure.setTextArea(f.getTextArea());
                     f.setTextArea(BoundingBoxCalculator.calculate(realCaptionTokens));
                     oldFigure.setCaption(new StringBuilder(f.getCaption()));
-                    // the caption block starts with the head ("Figure 1."), which the figure model has
-                    // already given to <head> and <label>: keep it in the figure area, not in the caption
-                    List<LayoutToken> captionTokens = Figure.withoutLeadingHead(realCaptionTokens, f.getHeader());
                     f.setCaption(
                             new StringBuilder(
-                                    LayoutTokensUtil.toText(LayoutTokensUtil.dehyphenize(captionTokens))));
+                                    LayoutTokensUtil.toText(LayoutTokensUtil.dehyphenize(realCaptionTokens))));
                     oldFigure.setCaptionLayoutTokens(f.getCaptionLayoutTokens());
-                    f.setCaptionLayoutTokens(captionTokens);
+                    f.setCaptionLayoutTokens(realCaptionTokens);
                     pageFigures.add(f);
                     differences
                             .add(org.apache.commons.lang3.tuple.Triple.of(oldFigure, f, figureLayoutTokens.getRight()));
