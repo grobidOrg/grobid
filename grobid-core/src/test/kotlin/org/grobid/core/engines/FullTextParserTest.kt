@@ -553,6 +553,84 @@ class FullTextParserTest {
         assertThat(tablesCount, `is`(0))
     }
 
+    private enum class SecondLine { BELOW, BESIDE, OWN_BLOCK }
+
+    /** A list of two entries, each on two lines, taken as one figure and reverted. */
+    private fun revertListOfEntries(paragraphPerBlock: Boolean, secondLine: SecondLine = SecondLine.BELOW): List<String> {
+        val texts = listOf("Before", ".", "S1", "File", ".", "Data", ".", "S2", "File", ".", "Codebook", ".", "After", ".")
+        val tokens = texts.map { LayoutToken(it) }
+        // one block per entry; "S1 File" and "S2 File" on a first line, the rest on a second one
+        val blocks = listOf(0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3)
+        val secondLines = setOf(4, 5, 6, 9, 10, 11)
+        tokens.forEachIndexed { i, token ->
+            token.blockPtr = blocks[i]
+            token.height = 8.0
+            token.y = 10.0 * i
+            if (i in secondLines) {
+                when (secondLine) {
+                    SecondLine.BELOW -> token.y = 10.0 * (i - 2) + 10.0
+                    SecondLine.BESIDE -> token.y = 10.0 * (i - 2)
+                    SecondLine.OWN_BLOCK -> token.blockPtr = blocks[i] + 10
+                }
+            } else if (i > 2) {
+                token.y = 10.0 * (if (i < 7) 2 else 7)
+            }
+        }
+        val labels = listOf(
+            Triple.of("I-<paragraph>", 0, 1),
+            Triple.of("<paragraph>", 1, 2),
+            Triple.of("I-<figure>", 2, 3),
+            Triple.of("<figure>", 3, 12),
+            Triple.of("I-<paragraph>", 12, 13),
+            Triple.of("<paragraph>", 13, 14),
+        )
+        val wapitiResults = GrobidTestUtils.getWapitiResult(texts, labels, "\t")
+        val itemTokens = tokens.subList(2, 12).toMutableList()
+        itemTokens.add(2, LayoutToken("\n"))
+        itemTokens.add(8, LayoutToken("\n"))
+        val list = Figure()
+        list.layoutTokens = itemTokens
+
+        val output = FullTextParser.revertResultsForBadItems(listOf(list), wapitiResults, true, paragraphPerBlock)
+
+        return convertResultsToList(output).map { it[1] }
+    }
+
+    @Test
+    fun testRevertResultsForBadItems_paragraphPerBlock_shouldStartAParagraphAtEachBlock() {
+        val labels = revertListOfEntries(true)
+
+        assertThat(labels[2], `is`("I-<paragraph>"))
+        assertThat(labels[3], `is`("<paragraph>"))
+        assertThat(labels[7], `is`("I-<paragraph>"))
+        assertThat(labels[11], `is`("<paragraph>"))
+        assertThat(labels[12], `is`("I-<paragraph>"))
+    }
+
+    @Test
+    fun testRevertResultsForBadItems_paragraphPerBlock_aLineBesideAnotherIsNotASecondLine() {
+        val labels = revertListOfEntries(true, SecondLine.BESIDE)
+
+        assertThat(labels[2], `is`("I-<paragraph>"))
+        assertThat(labels.subList(3, 12).all { it == "<paragraph>" }, `is`(true))
+    }
+
+    @Test
+    fun testRevertResultsForBadItems_paragraphPerBlock_aBlockPerLineGivesOneParagraph() {
+        val labels = revertListOfEntries(true, SecondLine.OWN_BLOCK)
+
+        assertThat(labels[2], `is`("I-<paragraph>"))
+        assertThat(labels.subList(3, 12).all { it == "<paragraph>" }, `is`(true))
+    }
+
+    @Test
+    fun testRevertResultsForBadItems_withoutParagraphPerBlock_shouldKeepOneParagraph() {
+        val labels = revertListOfEntries(false)
+
+        assertThat(labels[2], `is`("I-<paragraph>"))
+        assertThat(labels.subList(3, 12).all { it == "<paragraph>" }, `is`(true))
+    }
+
     @Test
     fun testRevertResultsForBadItems_mixedFiguresTables_shouldRemoveOneFiguresAndOneTable() {
         val sequence = "This article solves the problem where some of our interaction are fauly. " +

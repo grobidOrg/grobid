@@ -323,7 +323,8 @@ public class FullTextParser extends AbstractParser {
                 bodyResults = revertResultsForBadItems(
                     badBodyFigures,
                     bodyResults,
-                    !(nbBodyFigures > numberFiguresFulltextModel)
+                    !(nbBodyFigures > numberFiguresFulltextModel),
+                    typedAreaMerger != null
                 );
                 bodyResults = revertDiscardedTokensInMainResults(
                     bodyFigureMerge.fragmentsToRevert, bodyResults, FIGURE_LABEL);
@@ -355,7 +356,8 @@ public class FullTextParser extends AbstractParser {
 
                 List<Table> badBodyTables = getBadTables(bodyTables);
                 addMissing(badBodyTables, bodyTableMerge.toRevert, Table.class);
-                bodyResults = revertResultsForBadItems(badBodyTables, bodyResults, !(nbBodyTables > numberTablesFulltextModel));
+                bodyResults = revertResultsForBadItems(
+                    badBodyTables, bodyResults, !(nbBodyTables > numberTablesFulltextModel), typedAreaMerger != null);
                 bodyResults = revertDiscardedTokensInMainResults(
                     bodyTableMerge.fragmentsToRevert, bodyResults, TaggingLabels.TABLE_LABEL);
 
@@ -412,7 +414,8 @@ public class FullTextParser extends AbstractParser {
                 annexResults = revertResultsForBadItems(
                     badAnnexFigures,
                     annexResults,
-                    !(nbAnnexFigures > numberFiguresInAnnex)
+                    !(nbAnnexFigures > numberFiguresInAnnex),
+                    typedAreaMerger != null
                 );
                 annexResults = revertDiscardedTokensInMainResults(
                     annexFigureMerge.fragmentsToRevert, annexResults, FIGURE_LABEL);
@@ -444,7 +447,8 @@ public class FullTextParser extends AbstractParser {
                 annexResults = revertResultsForBadItems(
                     badAnnexTables,
                     annexResults,
-                    !(nbAnnexTables > numberTablesInAnnex)
+                    !(nbAnnexTables > numberTablesInAnnex),
+                    typedAreaMerger != null
                 );
                 annexResults = revertDiscardedTokensInMainResults(
                     annexTableMerge.fragmentsToRevert, annexResults, TaggingLabels.TABLE_LABEL);
@@ -686,6 +690,19 @@ public class FullTextParser extends AbstractParser {
      * At the moment the algorithm does not consider possible reference markers in the sequence of tokens.
      */
     static String revertResultsForBadItems(List<? extends Figure> badFiguresOrTables, String resultBody, boolean strict) {
+        return revertResultsForBadItems(badFiguresOrTables, resultBody, strict, false);
+    }
+
+    /**
+     * As {@link #revertResultsForBadItems(List, String, boolean)}; with {@code paragraphPerBlock}, each
+     * PDF text block of several lines in a reverted item starts a new paragraph, so that, e.g., a list
+     * of supplementary files taken as one figure goes back as one paragraph per entry.
+     */
+    static String revertResultsForBadItems(
+        List<? extends Figure> badFiguresOrTables,
+        String resultBody,
+        boolean strict,
+        boolean paragraphPerBlock) {
         //LF: we update the resultBody sequence by reverting these figure or tables as <paragraph> elements
         if (CollectionUtils.isNotEmpty(badFiguresOrTables)) {
 
@@ -716,6 +733,14 @@ public class FullTextParser extends AbstractParser {
                     .map(StringUtils::strip)
                     .filter(StringUtils::isNotBlank)
                     .collect(Collectors.toList());
+                // the tokens of the sequence above, one per result line
+                List<LayoutToken> printedTokens = layoutTokenItem.stream()
+                    .filter(token -> StringUtils.isNotBlank(StringUtils.strip(token.getText())))
+                    .collect(Collectors.toList());
+                // a block of several lines starts a paragraph; one-line blocks continue it (a PDF can
+                // have a block per line)
+                Set<Integer> multiLineBlocks = paragraphPerBlock
+                    ? multiLineBlocks(layoutTokenItem) : Collections.emptySet();
 
                 //TODO: reduce candidate indexes after matching one sequence
                 int resultIndexCandidate = consolidateResultCandidateThroughSequence(candidateIndexes, labelledResultsAsList, sequenceTokenItemWithoutSpaces);
@@ -725,14 +750,21 @@ public class FullTextParser extends AbstractParser {
                     for (int i = resultIndexCandidate; i < Math.min(resultIndexCandidate + sequenceTokenItemWithoutSpaces.size(), labelledResultsAsList.size()); i++) {
                         List<String> line = labelledResultsAsList.get(i);
                         String label = Iterables.getLast(line);
+                        String paragraphLabel = label.replace(itemLabel, TaggingLabels.PARAGRAPH_LABEL);
                         if (first) {
                             first = false;
                         } else {
                             if (label.startsWith("I-")) {
                                 break;
                             }
+                            int k = i - resultIndexCandidate;
+                            if (k < printedTokens.size()
+                                && printedTokens.get(k).getBlockPtr() != printedTokens.get(k - 1).getBlockPtr()
+                                && multiLineBlocks.contains(printedTokens.get(k).getBlockPtr())) {
+                                paragraphLabel = "I-" + TaggingLabels.PARAGRAPH_LABEL;
+                            }
                         }
-                        line.set(line.size() - 1, label.replace(itemLabel, TaggingLabels.PARAGRAPH_LABEL));
+                        line.set(line.size() - 1, paragraphLabel);
                     }
                 } else {
                     LOGGER.warn("Cannot find the result index candidate for fixing the figure/table. Tokens: " + LayoutTokensUtil.toText(layoutTokenItem));
@@ -746,6 +778,29 @@ public class FullTextParser extends AbstractParser {
             resultBody = updatedResultBody;
         }
         return resultBody;
+    }
+
+    /**
+     * The PDF text blocks holding several lines of these tokens, one below the other: a line beside
+     * another one (e.g. a line number) does not count.
+     */
+    static Set<Integer> multiLineBlocks(List<LayoutToken> tokens) {
+        Set<Integer> blocks = new HashSet<>();
+        LayoutToken previous = null;
+        boolean lineEnd = false;
+        for (LayoutToken token : tokens) {
+            if ("\n".equals(token.getText())) {
+                lineEnd = true;
+            } else if (StringUtils.isNotBlank(token.getText())) {
+                if (lineEnd && previous != null && previous.getBlockPtr() == token.getBlockPtr()
+                    && token.getY() >= previous.getY() + previous.getHeight()) {
+                    blocks.add(token.getBlockPtr());
+                }
+                previous = token;
+                lineEnd = false;
+            }
+        }
+        return blocks;
     }
 
     static String revertDiscardedTokensInMainResults(List<List<LayoutToken>> layoutTokenPieces, String resultBody) {
