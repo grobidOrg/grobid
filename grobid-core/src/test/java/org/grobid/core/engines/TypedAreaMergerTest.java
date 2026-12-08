@@ -24,8 +24,13 @@ import static org.junit.Assert.assertTrue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -33,11 +38,14 @@ import org.junit.Test;
 import org.grobid.core.data.Figure;
 import org.grobid.core.data.Table;
 import org.grobid.core.factory.GrobidFactory;
+import org.grobid.core.layout.AreaType;
 import org.grobid.core.layout.BoundingBox;
 import org.grobid.core.layout.GraphicObject;
 import org.grobid.core.layout.GraphicObjectType;
 import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.layout.TypedArea;
 import org.grobid.core.main.LibraryLoader;
+import org.grobid.core.utilities.LayoutTokensUtil;
 
 public class TypedAreaMergerTest {
 
@@ -229,6 +237,44 @@ public class TypedAreaMergerTest {
         return object;
     }
 
+    private static final Map<Integer, double[]> LETTER_PAGES = new HashMap<>();
+
+    static {
+        for (int page = 1; page <= 20; page++) {
+            LETTER_PAGES.put(page, new double[]{612, 792});
+        }
+    }
+
+    private static TypedAreaMerger merger(List<? extends Figure> typedObjects, Figure... bitmapRegions) {
+        List<Figure> figures = new ArrayList<>();
+        List<Table> tables = new ArrayList<>();
+        for (Figure object : typedObjects) {
+            if (object instanceof Table) {
+                tables.add((Table) object);
+            } else {
+                figures.add(object);
+            }
+        }
+        return new TypedAreaMerger(figures, tables, Arrays.asList(bitmapRegions), LETTER_PAGES);
+    }
+
+    private static Figure bitmapRegion(int page, double x, double y, double width, double height) {
+        BoundingBox box = BoundingBox.fromPointAndDimensions(page, x, y, width, height);
+        return TypedAreaMerger.freeBitmapRegions(
+                Collections.singletonList(new GraphicObject(box, GraphicObjectType.BITMAP)),
+                Collections.emptyList(),
+                LETTER_PAGES).get(0);
+    }
+
+    private static List<LayoutToken> concat(List<LayoutToken> first, List<LayoutToken> second) {
+        List<LayoutToken> tokens = new ArrayList<>(first);
+        LayoutToken newline = new LayoutToken("\n");
+        newline.setPage(first.get(first.size() - 1).getPage());
+        tokens.add(newline);
+        tokens.addAll(second);
+        return tokens;
+    }
+
     @Test
     public void tableNotesLabelledAsAFigureGoToTheNotesOfTheTypedTable() {
         Table typedTable = typedObject(new Table(), 6, 61, 62, 235, 122);
@@ -239,9 +285,8 @@ public class TypedAreaMergerTest {
                 null,
                 "Sequences for Infants 5 and 7");
 
-        TypedAreaMerger.AttachResult result = TypedAreaMerger.attachToTypedObjects(
-                Collections.singletonList(notes),
-                Collections.singletonList(typedTable));
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
+                .merge(Collections.singletonList(notes), true);
 
         assertEquals(1, result.attached.size());
         assertEquals(1, result.asNote);
@@ -259,11 +304,23 @@ public class TypedAreaMergerTest {
                 "Lower abundance.");
         caption.appendLabel("1");
 
-        TypedAreaMerger.AttachResult result = TypedAreaMerger.attachToTypedObjects(
-                Collections.singletonList(caption),
-                Collections.singletonList(typedFigure));
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(caption), true);
 
         assertEquals(1, result.asCaption);
+        assertEquals("Figure 1.", typedFigure.getHeader());
+        assertEquals("1", typedFigure.getLabel());
+        assertEquals("Lower abundance.", typedFigure.getCaption());
+    }
+
+    @Test
+    public void theLabelReadFromTheTextIsNotRepeatedInTheCaption() {
+        Figure typedFigure = typedObject(new Figure(), 3, 54, 58, 499, 300);
+        // the model labelled the whole caption as text, with no head
+        Figure caption = modelItem(new Figure(), line(3, 54, 364, "Figure", "1.", "Lower", "abundance."), null, null);
+
+        merger(Collections.singletonList(typedFigure)).merge(Collections.singletonList(caption), true);
+
         assertEquals("Figure 1.", typedFigure.getHeader());
         assertEquals("1", typedFigure.getLabel());
         assertEquals("Lower abundance.", typedFigure.getCaption());
@@ -275,9 +332,8 @@ public class TypedAreaMergerTest {
         typedFigure.appendCaption("Lower abundance.");
         Figure doi = modelItem(new Figure(), line(3, 54, 362, "doi:10.1371/journal.pone.0027858.g001"), null, null);
 
-        TypedAreaMerger.AttachResult result = TypedAreaMerger.attachToTypedObjects(
-                Collections.singletonList(doi),
-                Collections.singletonList(typedFigure));
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(doi), true);
 
         assertEquals(1, result.asCaptionText);
         assertEquals("Lower abundance. doi:10.1371/journal.pone.0027858.g001", typedFigure.getCaption());
@@ -285,29 +341,52 @@ public class TypedAreaMergerTest {
     }
 
     @Test
-    public void anItemTooFarBelowStaysUnattached() {
-        Table typedTable = typedObject(new Table(), 6, 61, 62, 235, 122);
-        // 8-point lines: at most 16 points between the table and the item
-        Figure far = modelItem(new Figure(), line(6, 61, 210, "Far", "away"), null, "Far away");
+    public void textJustAboveACaptionedTypedObjectGoesBackToText() {
+        Table typedTable = typedObject(new Table(), 6, 61, 200, 235, 122);
+        typedTable.appendHeader("Table 3.");
+        Figure text = modelItem(new Figure(), line(6, 61, 188, "running", "text"), null, "running text");
 
-        TypedAreaMerger.AttachResult result = TypedAreaMerger.attachToTypedObjects(
-                Collections.singletonList(far),
-                Collections.singletonList(typedTable));
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
+                .merge(Collections.singletonList(text), true);
 
-        assertEquals(1, result.unattached.size());
+        assertEquals(Collections.singletonList(text), result.toRevert);
         assertTrue(typedTable.getNote().isEmpty());
     }
 
     @Test
-    public void anItemInTheOtherColumnStaysUnattached() {
+    public void anItemTooFarBelowGoesBackToText() {
         Table typedTable = typedObject(new Table(), 6, 61, 62, 235, 122);
-        Figure otherColumn = modelItem(new Figure(), line(6, 320, 190, "Other", "column"), null, "Other column");
+        // 8-point lines: at most 16 points between the table and the item
+        Figure far = modelItem(new Figure(), line(6, 61, 210, "far", "away"), null, "far away");
 
-        TypedAreaMerger.AttachResult result = TypedAreaMerger.attachToTypedObjects(
-                Collections.singletonList(otherColumn),
-                Collections.singletonList(typedTable));
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
+                .merge(Collections.singletonList(far), true);
 
-        assertEquals(1, result.unattached.size());
+        assertEquals(Collections.singletonList(far), result.toRevert);
+        assertTrue(typedTable.getNote().isEmpty());
+    }
+
+    @Test
+    public void anItemInTheOtherColumnGoesBackToText() {
+        Table typedTable = typedObject(new Table(), 6, 61, 62, 235, 122);
+        Figure otherColumn = modelItem(new Figure(), line(6, 320, 190, "other", "column"), null, "other column");
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
+                .merge(Collections.singletonList(otherColumn), true);
+
+        assertEquals(Collections.singletonList(otherColumn), result.toRevert);
+    }
+
+    @Test
+    public void unattachedItemsAreKeptWhenNoAreaOfTheirTypeWasGiven() {
+        Table typedTable = typedObject(new Table(), 6, 61, 62, 235, 122);
+        Figure far = modelItem(new Figure(), line(6, 61, 400, "far", "away"), null, "far away");
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
+                .merge(Collections.singletonList(far), false);
+
+        assertTrue(result.toRevert.isEmpty());
+        assertTrue(result.attached.isEmpty());
     }
 
     @Test
@@ -319,5 +398,303 @@ public class TypedAreaMergerTest {
         Figure notes = modelItem(new Figure(), line(4, 54, 306, "Some", "text"), null, "Some text");
 
         assertSame(below, TypedAreaMerger.findAttachTarget(notes, Arrays.asList(above, below)));
+    }
+
+    @Test
+    public void aLabelledCaptionWithNothingNextToItIsKept() {
+        Figure typedFigure = typedObject(new Figure(), 3, 54, 58, 499, 300);
+        typedFigure.appendHeader("Figure 1.");
+        Figure caption = modelItem(new Figure(), line(5, 54, 600, "Figure", "2.", "Alone."), "Figure 2.", "Alone.");
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(caption), true);
+
+        assertEquals(1, result.keptLabelled);
+        assertTrue(result.toRevert.isEmpty());
+        assertTrue(result.attached.isEmpty());
+    }
+
+    @Test
+    public void runningTextMentioningAFigureIsNotACaption() {
+        Figure typedFigure = typedObject(new Figure(), 3, 54, 58, 499, 300);
+        Figure text = modelItem(new Figure(), line(5, 54, 600, "Figure", "3", "shows", "that"), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(text), true);
+
+        assertEquals(Collections.singletonList(text), result.toRevert);
+    }
+
+    @Test
+    public void aLabelledCaptionDoesNotJoinAnObjectWithAnotherLabel() {
+        Figure typedFigure = typedObject(new Figure(), 3, 54, 58, 499, 300);
+        typedFigure.appendHeader("Figure 1.");
+        typedFigure.appendCaption("First.");
+        Figure caption = modelItem(new Figure(), line(3, 54, 364, "Figure", "2.", "Second."), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(caption), true);
+
+        assertEquals("First.", typedFigure.getCaption());
+        assertEquals(1, result.keptLabelled);
+    }
+
+    @Test
+    public void aContinuedCaptionJoinsTheFigureWithItsNumber() {
+        Figure first = typedObject(new Figure(), 3, 54, 58, 499, 600);
+        first.appendHeader("Figure 1.");
+        first.appendCaption("First part.");
+        Figure second = typedObject(new Figure(), 4, 54, 100, 499, 300);
+        second.appendHeader("Figure 2.");
+        second.appendCaption("Second.");
+        // at the top of page 4, just above figure 2
+        Figure continued = modelItem(
+                new Figure(), line(4, 54, 88, "Figure", "1", "continued", "second", "part."), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Arrays.asList(first, second))
+                .merge(Collections.singletonList(continued), true);
+
+        assertEquals(1, result.byNumber);
+        assertEquals("First part. second part.", first.getCaption());
+        assertEquals("Second.", second.getCaption());
+    }
+
+    @Test
+    public void legendCaptionsJoinTheCaptionlessFiguresInOrder() {
+        Figure firstFigure = typedObject(new Figure(), 10, 54, 58, 499, 300);
+        Figure secondFigure = typedObject(new Figure(), 11, 54, 58, 499, 300);
+        Figure secondCaption = modelItem(new Figure(), line(5, 54, 400, "Figure", "2", "Second", "legend."), null, null);
+        Figure firstCaption = modelItem(new Figure(), line(5, 54, 300, "Figure", "1", "First", "legend."), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Arrays.asList(secondFigure, firstFigure))
+                .merge(Arrays.asList(secondCaption, firstCaption), true);
+
+        assertEquals(2, result.byOrder);
+        assertEquals("1", firstFigure.getLabel());
+        assertEquals("First legend.", firstFigure.getCaption());
+        assertEquals("2", secondFigure.getLabel());
+        assertEquals("Second legend.", secondFigure.getCaption());
+        // the legend is on another page: it stays out of the coordinates of the figure
+        assertTrue(CollectionUtils.isEmpty(firstFigure.getLayoutTokens()));
+        firstFigure.getCoordinates();
+    }
+
+    @Test
+    public void legendCaptionsAreNotBoundWhenTheCountsDiffer() {
+        Figure onlyFigure = typedObject(new Figure(), 10, 54, 58, 499, 300);
+        Figure first = modelItem(new Figure(), line(5, 54, 300, "Figure", "1", "First", "legend."), null, null);
+        Figure second = modelItem(new Figure(), line(5, 54, 400, "Figure", "2", "Second", "legend."), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(onlyFigure))
+                .merge(Arrays.asList(first, second), true);
+
+        assertEquals(0, result.byOrder);
+        assertEquals(2, result.keptLabelled);
+        assertTrue(StringUtils.isBlank(onlyFigure.getCaption()));
+    }
+
+    @Test
+    public void aCaptionUnderAFreeBitmapMakesAFigure() {
+        Figure region = bitmapRegion(7, 58, 61, 496, 552);
+        Figure caption = modelItem(new Figure(), line(7, 58, 625, "Figure", "5.", "The", "impact."), null, null);
+
+        TypedAreaMerger merger = merger(Collections.emptyList(), region);
+        TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(caption), true);
+
+        assertEquals(1, result.toBitmap);
+        assertEquals(Collections.singletonList(region), merger.boundBitmapFigures());
+        assertEquals("Figure 5.", region.getHeader());
+        assertEquals("The impact.", region.getCaption());
+        assertEquals(1, region.getGraphicObjects().size());
+    }
+
+    @Test
+    public void aFreeBitmapWithoutCaptionIsNotAFigure() {
+        Figure region = bitmapRegion(7, 58, 61, 496, 552);
+        Figure text = modelItem(new Figure(), line(7, 58, 625, "running", "text"), null, null);
+
+        TypedAreaMerger merger = merger(Collections.emptyList(), region);
+        TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(text), true);
+
+        assertTrue(merger.boundBitmapFigures().isEmpty());
+        assertEquals(Collections.singletonList(text), result.toRevert);
+    }
+
+    @Test
+    public void onlyLargeBitmapsOutsideTheAreasAndSmallerThanThePageAreRegions() {
+        List<GraphicObject> graphics = Arrays.asList(
+                new GraphicObject(BoundingBox.fromPointAndDimensions(1, 56, 747, 20, 19), GraphicObjectType.BITMAP),
+                new GraphicObject(BoundingBox.fromPointAndDimensions(1, 0, 0, 612, 792), GraphicObjectType.BITMAP),
+                new GraphicObject(BoundingBox.fromPointAndDimensions(1, 58, 61, 300, 200), GraphicObjectType.VECTOR_BOX),
+                new GraphicObject(BoundingBox.fromPointAndDimensions(2, 58, 61, 300, 200), GraphicObjectType.BITMAP),
+                new GraphicObject(BoundingBox.fromPointAndDimensions(3, 58, 61, 300, 200), GraphicObjectType.BITMAP));
+        List<TypedArea> areas = Collections.singletonList(new TypedArea(2, 50, 50, 400, 300, AreaType.FIGURE));
+
+        List<Figure> regions = TypedAreaMerger.freeBitmapRegions(graphics, areas, LETTER_PAGES);
+
+        assertEquals(1, regions.size());
+        assertEquals(3, regions.get(0).getPage());
+    }
+
+    @Test
+    public void aModelItemIsSplitAtAPageBreak() {
+        Figure region = bitmapRegion(7, 58, 61, 496, 552);
+        List<LayoutToken> captionPart = line(7, 58, 625, "Figure", "5.", "The", "impact.");
+        List<LayoutToken> bodyPart = line(8, 58, 140, "running", "text");
+        Figure item = modelItem(new Figure(), concat(captionPart, bodyPart), null, null);
+
+        TypedAreaMerger merger = merger(Collections.emptyList(), region);
+        TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(item), true);
+
+        assertEquals(1, result.fragments);
+        assertEquals("The impact.", region.getCaption());
+        assertEquals(1, result.fragmentsToRevert.size());
+        assertEquals("running text", LayoutTokensUtil.toText(result.fragmentsToRevert.get(0)).trim());
+        assertEquals(Collections.singletonList(item), result.attached);
+    }
+
+    @Test
+    public void aCaptionCutAtTheBottomOfAPageContinuesAtTheTopOfTheNext() {
+        Figure typedFigure = typedObject(new Figure(), 7, 58, 61, 496, 552);
+        typedFigure.appendHeader("Figure 5.");
+        typedFigure.appendCaption("first words");
+        typedFigure.setCaptionLayoutTokens(line(7, 58, 720, "first", "words"));
+        Table continuation = modelItem(new Table(), line(8, 58, 64, "other", "words"), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(continuation), true);
+
+        assertEquals(1, result.nextPage);
+        assertEquals("first words other words", typedFigure.getCaption());
+    }
+
+    @Test
+    public void aCaptionEndingWithAContinuedMarkerIsContinuedAtTheTopOfTheNextPage() {
+        Figure typedFigure = typedObject(new Figure(), 7, 58, 61, 496, 552);
+        typedFigure.appendHeader("Figure 3.");
+        typedFigure.appendCaption("from the bootstrap Figure 3. Continued on next page");
+        typedFigure.setCaptionLayoutTokens(line(7, 58, 720,
+                "from", "the", "bootstrap", "Figure", "3.", "Continued", "on", "next", "page"));
+        Table continuation = modelItem(new Table(), line(8, 58, 64,
+                "distribution).", "(E)", "The", "firing", "rate", "during", "both", "trials"), null, null);
+
+        TypedAreaMerger merger = merger(Collections.singletonList(typedFigure));
+        TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(continuation), true);
+        merger.removeContinuedMarkers();
+
+        assertEquals(1, result.nextPage);
+        assertEquals("from the bootstrap distribution). (E) The firing rate during both trials", typedFigure.getCaption());
+    }
+
+    @Test
+    public void aCompleteCaptionAtTheBottomOfAPageIsNotContinued() {
+        Figure typedFigure = typedObject(new Figure(), 7, 58, 61, 496, 552);
+        typedFigure.appendHeader("Figure 5.");
+        typedFigure.appendCaption("first words.");
+        typedFigure.setCaptionLayoutTokens(line(7, 58, 720, "first", "words."));
+        Table text = modelItem(new Table(), line(8, 58, 64, "other", "words"), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Collections.singletonList(text), true);
+
+        assertEquals(0, result.nextPage);
+        assertEquals(Collections.singletonList(text), result.toRevert);
+    }
+
+    @Test
+    public void aContinuedOnNextPageLineJoinsItsFigureWithoutLeavingText() {
+        Table typedTable = typedObject(new Table(), 7, 58, 61, 496, 552);
+        typedTable.appendHeader("Table 2.");
+        typedTable.appendCaption("Strains.");
+        Figure marker = modelItem(
+                new Figure(), line(9, 58, 720, "Table", "2", "continued", "on", "next", "page"), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
+                .merge(Collections.singletonList(marker), true);
+
+        assertEquals(1, result.byNumber);
+        assertEquals("Strains.", typedTable.getCaption());
+    }
+
+    @Test
+    public void theContinuedOnNextPageLinesAreRemovedFromTheCaptions() {
+        Figure typedFigure = typedObject(new Figure(), 7, 58, 61, 496, 552);
+        typedFigure.appendHeader("Figure 9.");
+        typedFigure.appendCaption("Some caption. Figure 9 continued on next page");
+        typedFigure.setCaptionLayoutTokens(line(7, 58, 720,
+                "Some", "caption.", "Figure", "9", "continued", "on", "next", "page"));
+
+        merger(Collections.singletonList(typedFigure)).removeContinuedMarkers();
+
+        assertEquals("Some caption.", typedFigure.getCaption());
+    }
+
+    @Test
+    public void unlabelledTextNextToACaptionlessTableGoesToItsNotes() {
+        Table typedTable = typedObject(new Table(), 13, 38, 54, 512, 600);
+        Figure marker = modelItem(new Figure(), line(13, 38, 660, "Continued", "on", "next", "page"), null, null);
+
+        TypedAreaMerger merger = merger(Collections.singletonList(typedTable));
+        TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(marker), true);
+        merger.removeContinuedMarkers();
+
+        assertEquals(1, result.asNote);
+        assertTrue(StringUtils.isBlank(typedTable.getCaption()));
+        assertEquals("", typedTable.getNote());
+    }
+
+    @Test
+    public void aLabelledCaptionJoinsACaptionlessFigureAFewLinesAway() {
+        Figure typedFigure = typedObject(new Figure(), 31, 113, 51, 385, 125);
+        // 28 points under the figure: further than two lines, within six
+        Figure caption = modelItem(new Figure(), line(31, 120, 204, "Figure", "1", "|", "The", "systems."), null, null);
+        // unlabelled text at the same distance stays out
+        Figure text = modelItem(new Figure(), line(31, 120, 23, "running", "text"), null, null);
+
+        TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
+                .merge(Arrays.asList(caption, text), true);
+
+        assertEquals("1", typedFigure.getLabel());
+        assertEquals(Collections.singletonList(text), result.toRevert);
+    }
+
+    @Test
+    public void readsTheLabelsOfCaptions() {
+        TypedAreaMerger.ItemLabel legend = TypedAreaMerger.readLabel("Figure 1 Distinct expression");
+        assertEquals("1", legend.number);
+        assertTrue(legend.captionLike);
+        assertFalse(legend.table);
+
+        TypedAreaMerger.ItemLabel supplementary = TypedAreaMerger.readLabel("Table S2: Primers");
+        assertTrue(supplementary.table);
+        assertEquals("S2", supplementary.number);
+        assertTrue(supplementary.captionLike);
+
+        TypedAreaMerger.ItemLabel continued = TypedAreaMerger.readLabel("Figure 2 continued (see file)");
+        assertTrue(continued.continued);
+
+        assertFalse(TypedAreaMerger.readLabel("Figure 3 shows that").captionLike);
+        assertNull(TypedAreaMerger.readLabel("Tablet 3"));
+        // a section title followed by a line number
+        assertNull(TypedAreaMerger.readLabel("Figures 384 Figure 1 The systems"));
+        assertNull(TypedAreaMerger.readLabel("The figure 3"));
+    }
+
+    @Test
+    public void figuresAreSortedAndNumberedInReadingOrder() {
+        Figure late = typedObject(new Figure(), 7, 58, 61, 100, 100);
+        Figure early = typedObject(new Figure(), 3, 58, 400, 100, 100);
+        Figure earliest = typedObject(new Figure(), 3, 58, 61, 100, 100);
+        Figure annex = typedObject(new Figure(), 12, 58, 61, 100, 100);
+        List<Figure> body = new ArrayList<>(Arrays.asList(late, early, earliest));
+        List<Figure> annexes = new ArrayList<>(Collections.singletonList(annex));
+
+        TypedAreaMerger.sortByPosition(body);
+        TypedAreaMerger.numberInOrder(body, annexes);
+
+        assertEquals(Arrays.asList(earliest, early, late), body);
+        assertEquals("0", earliest.getId());
+        assertEquals("2", late.getId());
+        assertEquals("3", annex.getId());
     }
 }
