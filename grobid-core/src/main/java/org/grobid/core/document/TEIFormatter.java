@@ -379,28 +379,10 @@ public class TEIFormatter {
                 }
                 tei.append("</date>\n");
             } else if ((biblio.getYear() != null) && (biblio.getYear().length() > 0)) {
-                String when = "";
-                if (biblio.getYear().length() == 1)
-                    when += "000" + biblio.getYear();
-                else if (biblio.getYear().length() == 2)
-                    when += "00" + biblio.getYear();
-                else if (biblio.getYear().length() == 3)
-                    when += "0" + biblio.getYear();
-                else if (biblio.getYear().length() == 4)
-                    when += biblio.getYear();
-
-                if ((biblio.getMonth() != null) && (biblio.getMonth().length() > 0)) {
-                    if (biblio.getMonth().length() == 1)
-                        when += "-0" + biblio.getMonth();
-                    else
-                        when += "-" + biblio.getMonth();
-                    if ((biblio.getDay() != null) && (biblio.getDay().length() > 0)) {
-                        if (biblio.getDay().length() == 1)
-                            when += "-0" + biblio.getDay();
-                        else
-                            when += "-" + biblio.getDay();
-                    }
-                }
+                String when = Date.toISOString(
+                        biblio.getYear(),
+                        StringUtils.defaultIfEmpty(biblio.getMonth(), null),
+                        StringUtils.defaultIfEmpty(biblio.getDay(), null));
                 tei.append("\t\t\t\t<date type=\"published\" when=\"");
                 tei.append(when + "\">");
                 if (biblio.getPublicationDate() != null) {
@@ -410,29 +392,7 @@ public class TEIFormatter {
                 }
                 tei.append("</date>\n");
             } else if (biblio.getE_Year() != null) {
-                String when = "";
-                if (biblio.getE_Year().length() == 1)
-                    when += "000" + biblio.getE_Year();
-                else if (biblio.getE_Year().length() == 2)
-                    when += "00" + biblio.getE_Year();
-                else if (biblio.getE_Year().length() == 3)
-                    when += "0" + biblio.getE_Year();
-                else if (biblio.getE_Year().length() == 4)
-                    when += biblio.getE_Year();
-
-                if (biblio.getE_Month() != null) {
-                    if (biblio.getE_Month().length() == 1)
-                        when += "-0" + biblio.getE_Month();
-                    else
-                        when += "-" + biblio.getE_Month();
-
-                    if (biblio.getE_Day() != null) {
-                        if (biblio.getE_Day().length() == 1)
-                            when += "-0" + biblio.getE_Day();
-                        else
-                            when += "-" + biblio.getE_Day();
-                    }
-                }
+                String when = Date.toISOString(biblio.getE_Year(), biblio.getE_Month(), biblio.getE_Day());
                 tei.append("\t\t\t\t<date type=\"ePublished\" when=\"");
                 tei.append(when + "\">");
                 if (biblio.getPublicationDate() != null) {
@@ -730,28 +690,7 @@ public class TEIFormatter {
                         }
                     }
                 } else if (biblio.getYear() != null) {
-                    String when = "";
-                    if (biblio.getYear().length() == 1)
-                        when += "000" + biblio.getYear();
-                    else if (biblio.getYear().length() == 2)
-                        when += "00" + biblio.getYear();
-                    else if (biblio.getYear().length() == 3)
-                        when += "0" + biblio.getYear();
-                    else if (biblio.getYear().length() == 4)
-                        when += biblio.getYear();
-
-                    if (biblio.getMonth() != null) {
-                        if (biblio.getMonth().length() == 1)
-                            when += "-0" + biblio.getMonth();
-                        else
-                            when += "-" + biblio.getMonth();
-                        if (biblio.getDay() != null) {
-                            if (biblio.getDay().length() == 1)
-                                when += "-0" + biblio.getDay();
-                            else
-                                when += "-" + biblio.getDay();
-                        }
-                    }
+                    String when = Date.toISOString(biblio.getYear(), biblio.getMonth(), biblio.getDay());
                     if (biblio.getPublicationDate() != null) {
                         tei.append("\t\t\t\t\t\t\t<date type=\"published\" when=\"");
                         tei.append(when + "\">");
@@ -763,29 +702,7 @@ public class TEIFormatter {
                         tei.append(when + "\" />\n");
                     }
                 } else if (biblio.getE_Year() != null) {
-                    String when = "";
-                    if (biblio.getE_Year().length() == 1)
-                        when += "000" + biblio.getE_Year();
-                    else if (biblio.getE_Year().length() == 2)
-                        when += "00" + biblio.getE_Year();
-                    else if (biblio.getE_Year().length() == 3)
-                        when += "0" + biblio.getE_Year();
-                    else if (biblio.getE_Year().length() == 4)
-                        when += biblio.getE_Year();
-
-                    if (biblio.getE_Month() != null) {
-                        if (biblio.getE_Month().length() == 1)
-                            when += "-0" + biblio.getE_Month();
-                        else
-                            when += "-" + biblio.getE_Month();
-
-                        if (biblio.getE_Day() != null) {
-                            if (biblio.getE_Day().length() == 1)
-                                when += "-0" + biblio.getE_Day();
-                            else
-                                when += "-" + biblio.getE_Day();
-                        }
-                    }
+                    String when = Date.toISOString(biblio.getE_Year(), biblio.getE_Month(), biblio.getE_Day());
                     tei.append("\t\t\t\t\t\t\t<date type=\"ePublished\" when=\"");
                     tei.append(when + "\" />\n");
                 } else if (biblio.getPublicationDate() != null) {

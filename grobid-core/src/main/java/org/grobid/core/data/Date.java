@@ -201,6 +201,37 @@ public class Date implements Comparable<Date> {
     }
 
     /**
+     * ISO form of a date given as strings: the year is padded to four digits, month and day
+     * to two. The month is only considered with a year, and the day with a month. A year
+     * longer than four characters is left out.
+     */
+    public static String toISOString(String year, String month, String day) {
+        String when = "";
+        if (year.length() == 1)
+            when += "000" + year;
+        else if (year.length() == 2)
+            when += "00" + year;
+        else if (year.length() == 3)
+            when += "0" + year;
+        else if (year.length() == 4)
+            when += year;
+
+        if (month != null) {
+            if (month.length() == 1)
+                when += "-0" + month;
+            else
+                when += "-" + month;
+            if (day != null) {
+                if (day.length() == 1)
+                    when += "-0" + day;
+                else
+                    when += "-" + day;
+            }
+        }
+        return when;
+    }
+
+    /**
      * Return a new date instance by merging the date information from a first date with
      * the date information from a second date.
      * The merging follows the year, month, day sequence. If the years

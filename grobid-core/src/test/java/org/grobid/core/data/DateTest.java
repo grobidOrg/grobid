@@ -205,4 +205,31 @@ public class DateTest {
 
         assertThat(Date.toISOString(date), is(""));
     }
+
+    @Test
+    public void toISOString_yearStrings_shouldPadToFourDigits() {
+        assertThat(Date.toISOString("7", null, null), is("0007"));
+        assertThat(Date.toISOString("79", null, null), is("0079"));
+        assertThat(Date.toISOString("979", null, null), is("0979"));
+        assertThat(Date.toISOString("1979", null, null), is("1979"));
+    }
+
+    @Test
+    public void toISOString_monthAndDayStrings_shouldPadToTwoDigits() {
+        assertThat(Date.toISOString("2010", "3", null), is("2010-03"));
+        assertThat(Date.toISOString("2010", "11", null), is("2010-11"));
+        assertThat(Date.toISOString("2010", "3", "5"), is("2010-03-05"));
+        assertThat(Date.toISOString("2010", "11", "27"), is("2010-11-27"));
+    }
+
+    @Test
+    public void toISOString_dayWithoutMonth_shouldIgnoreTheDay() {
+        assertThat(Date.toISOString("2010", null, "27"), is("2010"));
+    }
+
+    @Test
+    public void toISOString_yearLongerThanFourCharacters_shouldLeaveTheYearOut() {
+        assertThat(Date.toISOString("20100", null, null), is(""));
+        assertThat(Date.toISOString("20100", "3", null), is("-03"));
+    }
 }

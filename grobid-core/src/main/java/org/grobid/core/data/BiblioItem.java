@@ -2274,6 +2274,52 @@ public class BiblioItem {
         return toTEI(n, indent, GrobidAnalysisConfig.defaultInstance());
     }
 
+    /** The publication date as a date element of the imprint, normalized when possible. */
+    private void appendPublishedDate(StringBuilder tei, int indent) {
+        if (normalized_publication_date != null) {
+            if (normalized_publication_date.getYear() != -1) {
+                String when = Date.toISOString(normalized_publication_date);
+                if (when != null) {
+                    tei.append(tabs(indent + 3));
+                    tei.append("<date type=\"published\" when=\"");
+                    tei.append(when + "\"");
+
+                    if (publication_date != null && publication_date.length() > 0) {
+                        tei.append(">");
+                        tei.append(TextUtilities.HTMLEncode(publication_date));
+                        tei.append("</date>\n");
+                    } else {
+                        tei.append(" />\n");
+                    }
+                }
+            } else if (this.getYear() != null) {
+                String when = Date.toISOString(this.getYear(), this.getMonth(), this.getDay());
+                tei.append(tabs(indent + 3));
+                tei.append("<date type=\"published\" when=\"");
+                tei.append(when + "\"");
+
+                if (publication_date != null && publication_date.length() > 0) {
+                    tei.append(">");
+                    tei.append(TextUtilities.HTMLEncode(publication_date));
+                    tei.append("</date>\n");
+                } else {
+                    tei.append(" />\n");
+                }
+            } else {
+                tei.append(tabs(indent + 3));
+                tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
+            }
+        } else if (publication_date != null) {
+            tei.append(tabs(indent + 3));
+            tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
+        }
+    }
+
+    /** Tabulations for the given indentation level, nothing when it is not positive. */
+    private static String tabs(int level) {
+        return level > 0 ? "\t".repeat(level) : "";
+    }
+
     /**
      * Export the bibliographical item into a TEI BiblStruct string
      *
@@ -2285,9 +2331,7 @@ public class BiblioItem {
         boolean generateIDs = config.isGenerateTeiIds();
         try {
             // we just produce here xml strings
-            for (int i = 0; i < indent; i++) {
-                tei.append("\t");
-            }
+            tei.append(tabs(indent));
             tei.append("<biblStruct");
             boolean withCoords = (config.getGenerateTeiCoordinates() != null)
                     && (config.getGenerateTeiCoordinates().contains("biblStruct"));
@@ -2321,23 +2365,17 @@ public class BiblioItem {
             if (((bookTitle == null) && (journal == null) && (serieTitle == null)) ||
                     ((bookTitle != null) && (title == null) && (articleTitle == null) && (journal == null)
                             && (serieTitle == null))) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<monogr>\n");
             } else {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<analytic>\n");
                 openAnalytic = true;
             }
 
             // title
             if (title != null) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<title");
                 if ((bookTitle == null) && (journal == null) && (serieTitle == null)) {
                     tei.append(" level=\"m\" type=\"main\"");
@@ -2385,9 +2423,7 @@ public class BiblioItem {
                             .append("</title>\n");
                 }
             } else if (bookTitle == null) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<title/>\n");
             }
             boolean hasEnglishTitle = false;
@@ -2398,9 +2434,7 @@ public class BiblioItem {
                     String resL = resLang.getLang();
                     if (resL.equals(Language.EN)) {
                         hasEnglishTitle = true;
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("<title");
                         if ((bookTitle == null) && (journal == null)) {
                             tei.append(" level=\"m\"");
@@ -2423,99 +2457,71 @@ public class BiblioItem {
             tei.append(toTEIAuthorBlock(2, config));
 
             if (!StringUtils.isEmpty(doi)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"DOI\">" + TextUtilities.HTMLEncode(doi) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(halId)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"HALid\">" + TextUtilities.HTMLEncode(halId) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(arXivId)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"arXiv\">" + TextUtilities.HTMLEncode(arXivId) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(PMID)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"PMID\">" + TextUtilities.HTMLEncode(PMID) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(PMCID)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"PMCID\">" + TextUtilities.HTMLEncode(PMCID) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(PII)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"PII\">" + TextUtilities.HTMLEncode(PII) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(ark)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"ark\">" + TextUtilities.HTMLEncode(ark) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(istexId)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno type=\"istexId\">" + TextUtilities.HTMLEncode(istexId) + "</idno>\n");
             }
 
             if (!StringUtils.isEmpty(pubnum)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<idno>").append(TextUtilities.HTMLEncode(pubnum)).append("</idno>\n");
             }
 
             if (!StringUtils.isEmpty(oaUrl)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<ptr type=\"open-access\" target=\"")
                         .append(TextUtilities.HTMLEncode(oaUrl))
                         .append("\" />\n");
             }
 
             if (!StringUtils.isEmpty(web)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<ptr target=\"").append(TextUtilities.HTMLEncode(web)).append("\" />\n");
             }
 
             if (openAnalytic) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("</analytic>\n");
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<monogr>\n");
             }
 
             if (bookTitle != null) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<title level=\"m\"");
                 if (generateIDs) {
                     String divID = KeyGen.getKey().substring(0, 7);
@@ -2535,9 +2541,7 @@ public class BiblioItem {
 
                 if (!StringUtils.isEmpty(serieTitle)) {
                     // in case the book is part of an indicated series
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("<title level=\"s\"");
                     if (generateIDs) {
                         String divID = KeyGen.getKey().substring(0, 7);
@@ -2564,19 +2568,13 @@ public class BiblioItem {
                         if (localString == null || localString.length() == 0)
                             continue;
 
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("<editor>\n");
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
 
                         localString = localString.replace(" xmlns=\"http://www.tei-c.org/ns/1.0\"", "");
                         tei.append(localString).append("\n");
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("</editor>\n");
                     }
                 } else if (!StringUtils.isEmpty(editors)) {
@@ -2588,16 +2586,12 @@ public class BiblioItem {
                             String editor = st.nextToken();
                             if (editor != null)
                                 editor = editor.trim();
-                            for (int i = 0; i < indent + 2; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 2));
                             tei.append("<editor>" + TextUtilities.HTMLEncode(editor) + "</editor>\n");
                         }
                     } else {
                         if (editors != null)
-                            for (int i = 0; i < indent + 2; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 2));
                         tei.append("<editor>" + TextUtilities.HTMLEncode(editors) + "</editor>\n");
                     }
                 }
@@ -2614,9 +2608,7 @@ public class BiblioItem {
                             meeting = meeting.replace(prefix, "");
                             meeting = meeting.trim();
                             meeting = TextUtilities.cleanField(meeting, false);
-                            for (int i = 0; i < indent + 2; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 2));
                             tei.append("<meeting>" + TextUtilities.HTMLEncode(meeting));
                             if ((location != null) || (town != null) || (country != null)) {
                                 tei.append("<address>");
@@ -2640,9 +2632,7 @@ public class BiblioItem {
                 }
 
                 if (((location != null) || (town != null) || (country != null)) && (!meetLoc)) {
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("<meeting>");
                     tei.append("<address>");
                     if (town != null) {
@@ -2658,92 +2648,21 @@ public class BiblioItem {
                     tei.append("</meeting>\n");
                 }
 
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 if ((publication_date != null) || (pageRange != null) || (publisher != null) || (volumeBlock != null)) {
                     tei.append("<imprint>\n");
                 } else
                     tei.append("<imprint/>\n");
 
                 if (publisher != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 3));
                     tei.append("<publisher>" + TextUtilities.HTMLEncode(publisher) + "</publisher>\n");
                 }
 
-                if (normalized_publication_date != null) {
-                    if (normalized_publication_date.getYear() != -1) {
-                        String when = Date.toISOString(normalized_publication_date);
-                        if (when != null) {
-                            for (int i = 0; i < indent + 3; i++) {
-                                tei.append("\t");
-                            }
-                            tei.append("<date type=\"published\" when=\"");
-                            tei.append(when + "\"");
-
-                            if (publication_date != null && publication_date.length() > 0) {
-                                tei.append(">");
-                                tei.append(TextUtilities.HTMLEncode(publication_date));
-                                tei.append("</date>\n");
-                            } else {
-                                tei.append(" />\n");
-                            }
-                        }
-                    } else if (this.getYear() != null) {
-                        String when = "";
-                        if (this.getYear().length() == 1)
-                            when += "000" + this.getYear();
-                        else if (this.getYear().length() == 2)
-                            when += "00" + this.getYear();
-                        else if (this.getYear().length() == 3)
-                            when += "0" + this.getYear();
-                        else if (this.getYear().length() == 4)
-                            when += this.getYear();
-
-                        if (this.getMonth() != null) {
-                            if (this.getMonth().length() == 1)
-                                when += "-0" + this.getMonth();
-                            else
-                                when += "-" + this.getMonth();
-                            if (this.getDay() != null) {
-                                if (this.getDay().length() == 1)
-                                    when += "-0" + this.getDay();
-                                else
-                                    when += "-" + this.getDay();
-                            }
-                        }
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
-                        tei.append("<date type=\"published\" when=\"");
-                        tei.append(when + "\"");
-
-                        if (publication_date != null && publication_date.length() > 0) {
-                            tei.append(">");
-                            tei.append(TextUtilities.HTMLEncode(publication_date));
-                            tei.append("</date>\n");
-                        } else {
-                            tei.append(" />\n");
-                        }
-                    } else {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
-                        tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
-                    }
-                } else if (publication_date != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
-                    tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
-                }
+                appendPublishedDate(tei, indent);
 
                 if (volumeBlock != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 3));
                     tei.append(
                             "<biblScope unit=\"volume\">" + TextUtilities.HTMLEncode(volumeBlock) + "</biblScope>\n");
                 }
@@ -2751,9 +2670,7 @@ public class BiblioItem {
                 if (!StringUtils.isEmpty(pageRange)) {
                     StringTokenizer st = new StringTokenizer(pageRange, "--");
                     if (st.countTokens() == 2) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append(
                                 "<biblScope unit=\"page\" from=\""
                                         + TextUtilities.HTMLEncode(st.nextToken())
@@ -2761,23 +2678,17 @@ public class BiblioItem {
                                         + TextUtilities.HTMLEncode(st.nextToken())
                                         + "\" />\n");
                     } else {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append(
                                 "<biblScope unit=\"page\">" + TextUtilities.HTMLEncode(pageRange) + "</biblScope>\n");
                     }
                 }
                 if ((publication_date != null) || (pageRange != null) || (publisher != null) || (volumeBlock != null)) {
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("</imprint>\n");
                 }
             } else if (!StringUtils.isEmpty(journal) || !StringUtils.isEmpty(serieTitle)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 if (!StringUtils.isEmpty(journal)) {
                     tei.append("<title level=\"j\"");
                     if (generateIDs) {
@@ -2799,9 +2710,7 @@ public class BiblioItem {
                     tei.append(">" + TextUtilities.HTMLEncode(journal) + "</title>\n");
 
                     if (!StringUtils.isEmpty(getJournalAbbrev())) {
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append(
                                 "<title level=\"j\" type=\"abbrev\">"
                                         + TextUtilities.HTMLEncode(getJournalAbbrev())
@@ -2830,19 +2739,13 @@ public class BiblioItem {
 
                 if (fullEditors != null && fullEditors.size() > 0) {
                     for (Person editor : fullEditors) {
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("<editor>\n");
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         String localString = editor.toTEI(false);
                         localString = localString.replace(" xmlns=\"http://www.tei-c.org/ns/1.0\"", "");
                         tei.append(localString).append("\n");
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("</editor>\n");
                     }
                 } else if (!StringUtils.isEmpty(editors)) {
@@ -2853,66 +2756,50 @@ public class BiblioItem {
                         while (st.hasMoreTokens()) {
                             String editor = st.nextToken();
                             if (editor != null) {
-                                for (int i = 0; i < indent + 2; i++) {
-                                    tei.append("\t");
-                                }
+                                tei.append(tabs(indent + 2));
                                 editor = editor.trim();
                                 tei.append("<editor>" + TextUtilities.HTMLEncode(editor) + "</editor>\n");
                             }
                         }
                     } else {
                         if (!StringUtils.isEmpty(editors)) {
-                            for (int i = 0; i < indent + 2; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 2));
                             tei.append("<editor>" + TextUtilities.HTMLEncode(editors) + "</editor>\n");
                         }
                     }
                 }
 
                 if (!StringUtils.isEmpty(getISSN())) {
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("<idno type=\"ISSN\">" + TextUtilities.HTMLEncode(getISSN()) + "</idno>\n");
                 }
 
                 if (!StringUtils.isEmpty(getISSNe())) {
                     if (!getISSNe().equals(getISSN())) {
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("<idno type=\"ISSNe\">" + TextUtilities.HTMLEncode(getISSNe()) + "</idno>\n");
                     }
                 }
 
                 if ((volumeBlock != null) | (issue != null) || (pageRange != null) || (publication_date != null)
                         || (publisher != null)) {
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("<imprint>\n");
                     if (volumeBlock != null) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append(
                                 "<biblScope unit=\"volume\">"
                                         + TextUtilities.HTMLEncode(volumeBlock)
                                         + "</biblScope>\n");
                     }
                     if (issue != null) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append("<biblScope unit=\"issue\">" + TextUtilities.HTMLEncode(issue) + "</biblScope>\n");
                     }
                     if (pageRange != null) {
                         StringTokenizer st = new StringTokenizer(pageRange, "--");
                         if (st.countTokens() == 2) {
-                            for (int i = 0; i < indent + 3; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 3));
                             tei.append(
                                     "<biblScope unit=\"page\" from=\""
                                             +
@@ -2922,9 +2809,7 @@ public class BiblioItem {
                                             TextUtilities.HTMLEncode(st.nextToken())
                                             + "\" />\n");
                         } else {
-                            for (int i = 0; i < indent + 3; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 3));
                             tei.append(
                                     "<biblScope unit=\"page\">"
                                             + TextUtilities.HTMLEncode(pageRange)
@@ -2933,95 +2818,22 @@ public class BiblioItem {
                     }
 
                     // date
-                    if (normalized_publication_date != null) {
-                        if (normalized_publication_date.getYear() != -1) {
-                            String when = Date.toISOString(normalized_publication_date);
-                            if (when != null) {
-                                for (int i = 0; i < indent + 3; i++) {
-                                    tei.append("\t");
-                                }
-                                tei.append("<date type=\"published\" when=\"");
-                                tei.append(when + "\"");
-
-                                if (publication_date != null && publication_date.length() > 0) {
-                                    tei.append(">");
-                                    tei.append(TextUtilities.HTMLEncode(publication_date));
-                                    tei.append("</date>\n");
-                                } else {
-                                    tei.append(" />\n");
-                                }
-                            }
-                        } else if (this.getYear() != null) {
-                            String when = "";
-                            if (this.getYear().length() == 1)
-                                when += "000" + this.getYear();
-                            else if (this.getYear().length() == 2)
-                                when += "00" + this.getYear();
-                            else if (this.getYear().length() == 3)
-                                when += "0" + this.getYear();
-                            else if (this.getYear().length() == 4)
-                                when += this.getYear();
-
-                            if (this.getMonth() != null) {
-                                if (this.getMonth().length() == 1)
-                                    when += "-0" + this.getMonth();
-                                else
-                                    when += "-" + this.getMonth();
-                                if (this.getDay() != null) {
-                                    if (this.getDay().length() == 1)
-                                        when += "-0" + this.getDay();
-                                    else
-                                        when += "-" + this.getDay();
-                                }
-                            }
-                            for (int i = 0; i < indent + 3; i++) {
-                                tei.append("\t");
-                            }
-                            tei.append("<date type=\"published\" when=\"");
-                            tei.append(when + "\"");
-
-                            if (publication_date != null && publication_date.length() > 0) {
-                                tei.append(">");
-                                tei.append(TextUtilities.HTMLEncode(publication_date));
-                                tei.append("</date>\n");
-                            } else {
-                                tei.append(" />\n");
-                            }
-                        } else {
-                            for (int i = 0; i < indent + 3; i++) {
-                                tei.append("\t");
-                            }
-                            tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
-                        }
-                    } else if (publication_date != null) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
-                        tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
-                    }
+                    appendPublishedDate(tei, indent);
 
                     if (getPublisher() != null) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append("<publisher>" + TextUtilities.HTMLEncode(getPublisher()) + "</publisher>\n");
                     }
 
                     if (location != null && location.length() > 0) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append("<pubPlace>" + TextUtilities.HTMLEncode(location) + "</pubPlace>\n");
                     }
 
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("</imprint>\n");
                 } else {
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("<imprint/>\n");
                 }
             } else {
@@ -3035,25 +2847,19 @@ public class BiblioItem {
                             String editor = st.nextToken();
                             if (editor != null) {
                                 editor = editor.trim();
-                                for (int i = 0; i < indent + 2; i++) {
-                                    tei.append("\t");
-                                }
+                                tei.append(tabs(indent + 2));
                                 tei.append("<editor>" + TextUtilities.HTMLEncode(editor) + "</editor>\n");
                             }
                         }
                     } else {
                         if (editors != null) {
-                            for (int i = 0; i < indent + 2; i++) {
-                                tei.append("\t");
-                            }
+                            tei.append(tabs(indent + 2));
                             tei.append("<editor>" + TextUtilities.HTMLEncode(editors) + "</editor>\n");
                         }
                     }
                 }
 
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 if (normalized_publication_date != null ||
                         publication_date != null ||
                         pageRange != null ||
@@ -3065,92 +2871,21 @@ public class BiblioItem {
                     tei.append("<imprint/>\n");
                 }
                 // date
-                if (normalized_publication_date != null) {
-                    if (normalized_publication_date.getYear() != -1) {
-                        String when = Date.toISOString(normalized_publication_date);
-                        if (when != null) {
-                            for (int i = 0; i < indent + 3; i++) {
-                                tei.append("\t");
-                            }
-                            tei.append("<date type=\"published\" when=\"");
-                            tei.append(when + "\"");
-
-                            if (publication_date != null && publication_date.length() > 0) {
-                                tei.append(">");
-                                tei.append(TextUtilities.HTMLEncode(publication_date));
-                                tei.append("</date>\n");
-                            } else {
-                                tei.append(" />\n");
-                            }
-                        }
-                    } else if (this.getYear() != null) {
-                        String when = "";
-                        if (this.getYear().length() == 1)
-                            when += "000" + this.getYear();
-                        else if (this.getYear().length() == 2)
-                            when += "00" + this.getYear();
-                        else if (this.getYear().length() == 3)
-                            when += "0" + this.getYear();
-                        else if (this.getYear().length() == 4)
-                            when += this.getYear();
-
-                        if (this.getMonth() != null) {
-                            if (this.getMonth().length() == 1)
-                                when += "-0" + this.getMonth();
-                            else
-                                when += "-" + this.getMonth();
-                            if (this.getDay() != null) {
-                                if (this.getDay().length() == 1)
-                                    when += "-0" + this.getDay();
-                                else
-                                    when += "-" + this.getDay();
-                            }
-                        }
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
-                        tei.append("<date type=\"published\" when=\"");
-                        tei.append(when + "\"");
-
-                        if (publication_date != null && publication_date.length() > 0) {
-                            tei.append(">");
-                            tei.append(TextUtilities.HTMLEncode(publication_date));
-                            tei.append("</date>\n");
-                        } else {
-                            tei.append(" />\n");
-                        }
-                    } else {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
-                        tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
-                    }
-                } else if (publication_date != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
-                    tei.append("<date>" + TextUtilities.HTMLEncode(publication_date) + "</date>\n");
-                }
+                appendPublishedDate(tei, indent);
 
                 if (publisher != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 3));
                     tei.append("<publisher>" + TextUtilities.HTMLEncode(publisher) + "</publisher>\n");
                 }
                 if (volumeBlock != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 3));
                     tei.append(
                             "<biblScope unit=\"volume\">" + TextUtilities.HTMLEncode(volumeBlock) + "</biblScope>\n");
                 }
                 if (pageRange != null) {
                     StringTokenizer st = new StringTokenizer(pageRange, "--");
                     if (st.countTokens() == 2) {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append(
                                 "<biblScope unit=\"page\" from=\""
                                         +
@@ -3160,106 +2895,74 @@ public class BiblioItem {
                                         + TextUtilities.HTMLEncode(st.nextToken())
                                         + "\" />\n");
                     } else {
-                        for (int i = 0; i < indent + 3; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 3));
                         tei.append(
                                 "<biblScope unit=\"page\">" + TextUtilities.HTMLEncode(pageRange) + "</biblScope>\n");
                     }
                 }
                 if (location != null) {
-                    for (int i = 0; i < indent + 3; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 3));
                     tei.append("<pubPlace>" + TextUtilities.HTMLEncode(location) + "</pubPlace>\n");
                 }
 
                 if ((publication_date != null) || (pageRange != null) || (location != null) || (publisher != null)
                         || (volumeBlock != null)) {
-                    for (int i = 0; i < indent + 2; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 2));
                     tei.append("</imprint>\n");
                 }
             }
 
             if (!StringUtils.isEmpty(institution)) {
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("<respStmt>\n");
-                for (int i = 0; i < indent + 3; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 3));
                 tei.append("<orgName>" + TextUtilities.HTMLEncode(institution) + "</orgName>\n");
-                for (int i = 0; i < indent + 2; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 2));
                 tei.append("</respStmt>\n");
             }
 
-            for (int i = 0; i < indent + 1; i++) {
-                tei.append("\t");
-            }
+            tei.append(tabs(indent + 1));
             tei.append("</monogr>\n");
 
             if (submission != null) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<note type=\"submission\">" + TextUtilities.HTMLEncode(submission) + "</note>\n");
             }
             if (getSubmissionDate() != null) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<date type=\"submission\">" + TextUtilities.HTMLEncode(getSubmissionDate()) + "</date>\n");
             }
             if (getDownloadDate() != null) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<date type=\"download\">" + TextUtilities.HTMLEncode(getDownloadDate()) + "</date>\n");
             }
 
             if (dedication != null) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<note type=\"dedication\">" + TextUtilities.HTMLEncode(dedication) + "</note>\n");
             }
 
             if (book_type != null) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<note type=\"report_type\">" + TextUtilities.HTMLEncode(book_type) + "</note>\n");
             }
 
             if (note != null) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<note>" + TextUtilities.HTMLEncode(note) + "</note>\n");
             }
 
             if ((english_title != null) && (!hasEnglishTitle)) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 tei.append("<note>" + TextUtilities.HTMLEncode(english_title) + "</note>\n");
             }
 
             if (subjects != null) {
                 if (subjects.size() > 0) {
-                    for (int i = 0; i < indent + 1; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 1));
                     tei.append("<keywords scheme=\"hal\"><list>\n");
                     for (String subject : subjects) {
-                        for (int i = 0; i < indent + 2; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 2));
                         tei.append("<item>" + TextUtilities.HTMLEncode(subject) + "</item>\n");
                     }
                     tei.append("</list></keywords>\n");
@@ -3274,76 +2977,56 @@ public class BiblioItem {
                     if (start != -1) {
                         String keywords1 = keywords.substring(0, start - 1);
                         String keywords2 = keywords.substring(start + 9, keywords.length());
-                        for (int i = 0; i < indent + 1; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 1));
                         tei.append(
                                 "<keywords type=\"subject-headers\">"
                                         + TextUtilities.HTMLEncode(keywords1)
                                         + "</keywords>\n");
-                        for (int i = 0; i < indent + 1; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 1));
                         tei.append("<keywords>" + TextUtilities.HTMLEncode(keywords2) + "</keywords>\n");
                     } else {
-                        for (int i = 0; i < indent + 1; i++) {
-                            tei.append("\t");
-                        }
+                        tei.append(tabs(indent + 1));
                         tei.append("<keywords>" + TextUtilities.HTMLEncode(getKeyword()) + "</keywords>\n");
                     }
                 } else
-                    for (int i = 0; i < indent + 1; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 1));
                 tei.append("<keywords>" + TextUtilities.HTMLEncode(getKeyword()) + "</keywords>\n");
             }
 
             if (uri != null) {
                 /*if (uri.startsWith("http://hal.") || ) {
-                    for (int i = 0; i < indent + 1; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 1));
                     tei.append("<idno type=\"HALid\">" + TextUtilities.HTMLEncode(uri) + "</idno>\n");
                 } else */
                 {
-                    for (int i = 0; i < indent + 1; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 1));
                     tei.append("<idno>" + TextUtilities.HTMLEncode(uri) + "</idno>\n");
                 }
             }
 
             if (url != null) {
                 if (url.startsWith("http://hal.") || url.startsWith("https://hal.")) {
-                    for (int i = 0; i < indent + 1; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 1));
                     tei.append("<idno type=\"HALFile\">" + TextUtilities.HTMLEncode(url) + "</idno>\n");
                 }
             }
 
             if (abstract_ != null) {
                 if (abstract_.length() > 0) {
-                    for (int i = 0; i < indent + 1; i++) {
-                        tei.append("\t");
-                    }
+                    tei.append(tabs(indent + 1));
                     tei.append("<div type=\"abstract\">" + TextUtilities.HTMLEncode(abstract_) + "</div>\n");
                 }
             }
 
             if (config.getIncludeRawCitations() && !StringUtils.isEmpty(reference)) {
-                for (int i = 0; i < indent + 1; i++) {
-                    tei.append("\t");
-                }
+                tei.append(tabs(indent + 1));
                 String localReference = TextUtilities.HTMLEncode(reference);
                 localReference = localReference.replace("\n", " ");
                 localReference = localReference.replaceAll("( )+", " ");
                 tei.append("<note type=\"raw_reference\">" + localReference + "</note>\n");
             }
 
-            for (int i = 0; i < indent; i++) {
-                tei.append("\t");
-            }
+            tei.append(tabs(indent));
             tei.append("</biblStruct>\n");
         } catch (Exception e) {
             throw new GrobidException("Cannot convert  bibliographical item into a TEI, "
