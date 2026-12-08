@@ -16,6 +16,7 @@
 package org.grobid.core.layout;
 
 import java.io.IOException;
+import java.util.Locale;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -254,7 +255,7 @@ public class BoundingBox implements Comparable {
 
     @Override
     public String toString() {
-        return String.format("%d,%.2f,%.2f,%.2f,%.2f", page, x, y, width, height);
+        return String.format(Locale.ROOT, "%d,%.2f,%.2f,%.2f,%.2f", page, x, y, width, height);
     }
 
     public String toJson() {
