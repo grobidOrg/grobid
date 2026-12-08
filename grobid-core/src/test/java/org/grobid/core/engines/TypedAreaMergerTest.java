@@ -36,7 +36,7 @@ import org.grobid.core.layout.GraphicObject;
 import org.grobid.core.layout.GraphicObjectType;
 import org.grobid.core.main.LibraryLoader;
 
-public class FullTextParserFigureDedupTest {
+public class TypedAreaMergerTest {
 
     @BeforeClass
     public static void init() {
@@ -48,7 +48,7 @@ public class FullTextParserFigureDedupTest {
     public void dropsCaptionlessFigureCoveredByCaptionedFigure() {
         Figure captioned = figure(1, 10, 10, 200, 200, "Figure 1. A useful caption");
         Figure captionless = figure(1, 50, 50, 50, 50, null);
-        Set<Figure> duplicates = FullTextParser.findCaptionlessDuplicateFigures(
+        Set<Figure> duplicates = TypedAreaMerger.findCaptionlessDuplicateFigures(
                 Arrays.asList(captioned, captionless));
         assertTrue(duplicates.contains(captionless));
         assertFalse(duplicates.contains(captioned));
@@ -59,7 +59,7 @@ public class FullTextParserFigureDedupTest {
         Figure captioned = figure(1, 10, 10, 50, 50, "Figure 1. A useful caption");
         Figure captionless = figure(1, 100, 100, 50, 50, null);
         assertTrue(
-                FullTextParser.findCaptionlessDuplicateFigures(
+                TypedAreaMerger.findCaptionlessDuplicateFigures(
                         Arrays.asList(captioned, captionless)).isEmpty());
     }
 
@@ -68,7 +68,7 @@ public class FullTextParserFigureDedupTest {
         Figure first = figure(1, 10, 10, 100, 100, "Figure 1. First caption");
         Figure second = figure(1, 20, 20, 100, 100, "Figure 2. Second caption");
         assertTrue(
-                FullTextParser.findCaptionlessDuplicateFigures(
+                TypedAreaMerger.findCaptionlessDuplicateFigures(
                         Arrays.asList(first, second)).isEmpty());
     }
 
@@ -77,7 +77,7 @@ public class FullTextParserFigureDedupTest {
         Figure captioned = figure(1, 0, 0, 100, 100, "Figure 1. A useful caption");
         Figure belowThreshold = figure(1, 90, 0, 100, 100, null);
         Figure atThreshold = figure(1, 50, 0, 100, 100, null);
-        Set<Figure> duplicates = FullTextParser.findCaptionlessDuplicateFigures(
+        Set<Figure> duplicates = TypedAreaMerger.findCaptionlessDuplicateFigures(
                 Arrays.asList(captioned, belowThreshold, atThreshold));
         assertFalse(duplicates.contains(belowThreshold));
         assertTrue(duplicates.contains(atThreshold));
@@ -96,7 +96,7 @@ public class FullTextParserFigureDedupTest {
                 BoundingBox.fromPointAndDimensions(1, 0, 0, 10, 10),
                 BoundingBox.fromPointAndDimensions(1, 90, 0, 10, 10));
         Figure captionless = figure(1, 40, 0, 20, 10, null);
-        Set<Figure> duplicates = FullTextParser.findCaptionlessDuplicateFigures(
+        Set<Figure> duplicates = TypedAreaMerger.findCaptionlessDuplicateFigures(
                 Arrays.asList(captioned, captionless));
         assertTrue(duplicates.contains(captionless));
         assertFalse(duplicates.contains(captioned));
@@ -111,7 +111,7 @@ public class FullTextParserFigureDedupTest {
                 BoundingBox.fromPointAndDimensions(2, 90, 0, 10, 10));
         Figure captionless = figure(2, 40, 0, 20, 10, null);
         assertTrue(
-                FullTextParser.findCaptionlessDuplicateFigures(
+                TypedAreaMerger.findCaptionlessDuplicateFigures(
                         Arrays.asList(captioned, captionless)).isEmpty());
     }
 
@@ -152,7 +152,7 @@ public class FullTextParserFigureDedupTest {
         Figure nativeAnnex = withId("2");
         Figure typedAnnex = withId(null);
 
-        FullTextParser.assignMissingIds(
+        TypedAreaMerger.assignMissingIds(
                 Arrays.asList(nativeBody0, nativeBody1, typedBody),
                 Arrays.asList(nativeAnnex, typedAnnex));
 
@@ -168,7 +168,7 @@ public class FullTextParserFigureDedupTest {
         Table first = new Table();
         Table second = new Table();
 
-        FullTextParser.assignMissingIds(Arrays.asList(first, second), null);
+        TypedAreaMerger.assignMissingIds(Arrays.asList(first, second), null);
 
         assertEquals("0", first.getId());
         assertEquals("1", second.getId());
