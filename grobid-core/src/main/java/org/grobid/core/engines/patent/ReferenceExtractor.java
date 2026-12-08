@@ -319,6 +319,153 @@ public class ReferenceExtractor implements Closeable {
     }
 
     /**
+     * Compute the feature vector of each non-space token of a patent text segment, flagging the tokens
+     * covered by the given gazetteer matches.
+     */
+    private static List<String> patentFeatureVectors(
+            List<LayoutToken> tokenizations,
+            List<OffsetPosition> journalPositions,
+            List<OffsetPosition> abbrevJournalPositions,
+            List<OffsetPosition> conferencePositions,
+            List<OffsetPosition> publisherPositions) {
+        List<String> vectors = new ArrayList<>();
+        boolean isJournalToken = false;
+        boolean isAbbrevJournalToken = false;
+        boolean isConferenceToken = false;
+        boolean isPublisherToken = false;
+        int currentJournalPositions = 0;
+        int currentAbbrevJournalPositions = 0;
+        int currentConferencePositions = 0;
+        int currentPublisherPositions = 0;
+        boolean skipTest = false;
+        int posit = 0;
+        for (LayoutToken token : tokenizations) {
+            String tok = token.getText();
+            isJournalToken = false;
+            isAbbrevJournalToken = false;
+            isConferenceToken = false;
+            isPublisherToken = false;
+            skipTest = false;
+            if ((tok.trim().length() == 0) ||
+                    (tok.equals(" ")) ||
+                    (tok.equals("\t")) ||
+                    (tok.equals("\n")) ||
+                    (tok.equals("\r"))) {
+                posit++;
+                continue;
+            }
+
+            // check the position of matches for journals
+            if (journalPositions != null) {
+                if (currentJournalPositions == journalPositions.size() - 1) {
+                    if (journalPositions.get(currentJournalPositions).end < posit) {
+                        skipTest = true;
+                    }
+                }
+                if (!skipTest) {
+                    for (int i = currentJournalPositions; i < journalPositions.size(); i++) {
+                        if ((journalPositions.get(i).start <= posit) &&
+                                (journalPositions.get(i).end >= posit)) {
+                            isJournalToken = true;
+                            currentJournalPositions = i;
+                            break;
+                        } else if (journalPositions.get(i).start > posit) {
+                            isJournalToken = false;
+                            currentJournalPositions = i;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // check the position of matches for abbreviated journals
+            skipTest = false;
+            if (abbrevJournalPositions != null) {
+                if (currentAbbrevJournalPositions == abbrevJournalPositions.size() - 1) {
+                    if (abbrevJournalPositions.get(currentAbbrevJournalPositions).end < posit) {
+                        skipTest = true;
+                    }
+                }
+                if (!skipTest) {
+                    for (int i = currentAbbrevJournalPositions; i < abbrevJournalPositions.size(); i++) {
+                        if ((abbrevJournalPositions.get(i).start <= posit) &&
+                                (abbrevJournalPositions.get(i).end >= posit)) {
+                            isAbbrevJournalToken = true;
+                            currentAbbrevJournalPositions = i;
+                            break;
+                        } else if (abbrevJournalPositions.get(i).start > posit) {
+                            isAbbrevJournalToken = false;
+                            currentAbbrevJournalPositions = i;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // check the position of matches for conference names
+            skipTest = false;
+            if (conferencePositions != null) {
+                if (currentConferencePositions == conferencePositions.size() - 1) {
+                    if (conferencePositions.get(currentConferencePositions).end < posit) {
+                        skipTest = true;
+                    }
+                }
+                if (!skipTest) {
+                    for (int i = currentConferencePositions; i < conferencePositions.size(); i++) {
+                        if ((conferencePositions.get(i).start <= posit) &&
+                                (conferencePositions.get(i).end >= posit)) {
+                            isConferenceToken = true;
+                            currentConferencePositions = i;
+                            break;
+                        } else if (conferencePositions.get(i).start > posit) {
+                            isConferenceToken = false;
+                            currentConferencePositions = i;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // check the position of matches for publisher names
+            skipTest = false;
+            if (publisherPositions != null) {
+                if (currentPublisherPositions == publisherPositions.size() - 1) {
+                    if (publisherPositions.get(currentPublisherPositions).end < posit) {
+                        skipTest = true;
+                    }
+                }
+                if (!skipTest) {
+                    for (int i = currentPublisherPositions; i < publisherPositions.size(); i++) {
+                        if ((publisherPositions.get(i).start <= posit) &&
+                                (publisherPositions.get(i).end >= posit)) {
+                            isPublisherToken = true;
+                            currentPublisherPositions = i;
+                            break;
+                        } else if (publisherPositions.get(i).start > posit) {
+                            isPublisherToken = false;
+                            currentPublisherPositions = i;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            FeaturesVectorReference featureVector = FeaturesVectorReference.addFeaturesPatentReferences(
+                    new LayoutToken(tok),
+                    null,
+                    tokenizations.size(),
+                    posit,
+                    isJournalToken,
+                    isAbbrevJournalToken,
+                    isConferenceToken,
+                    isPublisherToken);
+            vectors.add(featureVector.printVector());
+            posit++;
+        }
+        return vectors;
+    }
+
+    /**
      * Extract all reference from a simple piece of text or a list of text segments, and return results in an XML document.
      */
     /*public String extractAllReferencesString(String text,
@@ -435,139 +582,14 @@ public class ReferenceExtractor implements Closeable {
                 conferencePositions = lexicon.tokenPositionsConferenceNames(tokenizations);
                 publisherPositions = lexicon.tokenPositionsPublisherNames(tokenizations);
 
-                boolean isJournalToken = false;
-                boolean isAbbrevJournalToken = false;
-                boolean isConferenceToken = false;
-                boolean isPublisherToken = false;
-                int currentJournalPositions = 0;
-                int currentAbbrevJournalPositions = 0;
-                int currentConferencePositions = 0;
-                int currentPublisherPositions = 0;
-                boolean skipTest = false;
-                int posit = 0;
-                for (LayoutToken token : tokenizations) {
-                    String tok = token.getText();
-                    isJournalToken = false;
-                    isAbbrevJournalToken = false;
-                    isConferenceToken = false;
-                    isPublisherToken = false;
-                    skipTest = false;
-                    if ((tok.trim().length() == 0) ||
-                            (tok.equals(" ")) ||
-                            (tok.equals("\t")) ||
-                            (tok.equals("\n")) ||
-                            (tok.equals("\r"))) {
-                        posit++;
-                        continue;
-                    }
-
-                    // check the position of matches for journals
-                    if (journalPositions != null) {
-                        if (currentJournalPositions == journalPositions.size() - 1) {
-                            if (journalPositions.get(currentJournalPositions).end < posit) {
-                                skipTest = true;
-                            }
-                        }
-                        if (!skipTest) {
-                            for (int i = currentJournalPositions; i < journalPositions.size(); i++) {
-                                if ((journalPositions.get(i).start <= posit) &&
-                                        (journalPositions.get(i).end >= posit)) {
-                                    isJournalToken = true;
-                                    currentJournalPositions = i;
-                                    break;
-                                } else if (journalPositions.get(i).start > posit) {
-                                    isJournalToken = false;
-                                    currentJournalPositions = i;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    // check the position of matches for abbreviated journals
-                    skipTest = false;
-                    if (abbrevJournalPositions != null) {
-                        if (currentAbbrevJournalPositions == abbrevJournalPositions.size() - 1) {
-                            if (abbrevJournalPositions.get(currentAbbrevJournalPositions).end < posit) {
-                                skipTest = true;
-                            }
-                        }
-                        if (!skipTest) {
-                            for (int i = currentAbbrevJournalPositions; i < abbrevJournalPositions.size(); i++) {
-                                if ((abbrevJournalPositions.get(i).start <= posit) &&
-                                        (abbrevJournalPositions.get(i).end >= posit)) {
-                                    isAbbrevJournalToken = true;
-                                    currentAbbrevJournalPositions = i;
-                                    break;
-                                } else if (abbrevJournalPositions.get(i).start > posit) {
-                                    isAbbrevJournalToken = false;
-                                    currentAbbrevJournalPositions = i;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    // check the position of matches for conference names
-                    skipTest = false;
-                    if (conferencePositions != null) {
-                        if (currentConferencePositions == conferencePositions.size() - 1) {
-                            if (conferencePositions.get(currentConferencePositions).end < posit) {
-                                skipTest = true;
-                            }
-                        }
-                        if (!skipTest) {
-                            for (int i = currentConferencePositions; i < conferencePositions.size(); i++) {
-                                if ((conferencePositions.get(i).start <= posit) &&
-                                        (conferencePositions.get(i).end >= posit)) {
-                                    isConferenceToken = true;
-                                    currentConferencePositions = i;
-                                    break;
-                                } else if (conferencePositions.get(i).start > posit) {
-                                    isConferenceToken = false;
-                                    currentConferencePositions = i;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    // check the position of matches for publisher names
-                    skipTest = false;
-                    if (publisherPositions != null) {
-                        if (currentPublisherPositions == publisherPositions.size() - 1) {
-                            if (publisherPositions.get(currentPublisherPositions).end < posit) {
-                                skipTest = true;
-                            }
-                        }
-                        if (!skipTest) {
-                            for (int i = currentPublisherPositions; i < publisherPositions.size(); i++) {
-                                if ((publisherPositions.get(i).start <= posit) &&
-                                        (publisherPositions.get(i).end >= posit)) {
-                                    isPublisherToken = true;
-                                    currentPublisherPositions = i;
-                                    break;
-                                } else if (publisherPositions.get(i).start > posit) {
-                                    isPublisherToken = false;
-                                    currentPublisherPositions = i;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-
-                    FeaturesVectorReference featureVector = FeaturesVectorReference.addFeaturesPatentReferences(
-                            new LayoutToken(tok),
-                            null,
-                            tokenizations.size(),
-                            posit,
-                            isJournalToken,
-                            isAbbrevJournalToken,
-                            isConferenceToken,
-                            isPublisherToken);
-                    patentBlocks.append(featureVector.printVector());
+                for (String vector : patentFeatureVectors(
+                        tokenizations,
+                        journalPositions,
+                        abbrevJournalPositions,
+                        conferencePositions,
+                        publisherPositions)) {
+                    patentBlocks.append(vector);
                     patentBlocks.append("\n");
-                    posit++;
                 }
 
                 patentBlocks.append("\n\n");
@@ -1002,143 +1024,13 @@ public class ReferenceExtractor implements Closeable {
                 publisherPositions = lexicon.tokenPositionsPublisherNames(text);
             }
 
-            boolean isJournalToken = false;
-            boolean isAbbrevJournalToken = false;
-            boolean isConferenceToken = false;
-            boolean isPublisherToken = false;
-            int currentJournalPositions = 0;
-            int currentAbbrevJournalPositions = 0;
-            int currentConferencePositions = 0;
-            int currentPublisherPositions = 0;
-            boolean skipTest = false;
-            //st = new StringTokenizer(text, " (["+ TextUtilities.punctuations, true);
-            //st = new StringTokenizer(text, delimiters, true);
-            int posit = 0;
-            //while (st.hasMoreTokens()) {
-            for (LayoutToken token : tokenizations) {
-                String tok = token.getText();
-                isJournalToken = false;
-                isAbbrevJournalToken = false;
-                isConferenceToken = false;
-                isPublisherToken = false;
-                skipTest = false;
-                //String tok = st.nextToken();
-                if ((tok.trim().length() == 0) ||
-                        (tok.equals(" ")) ||
-                        (tok.equals("\t")) ||
-                        (tok.equals("\n")) ||
-                        (tok.equals("\r"))) {
-                    posit++;
-                    continue;
-                }
-
-                // check the position of matches for journals
-                if (journalPositions != null) {
-                    if (currentJournalPositions == journalPositions.size() - 1) {
-                        if (journalPositions.get(currentJournalPositions).end < posit) {
-                            skipTest = true;
-                        }
-                    }
-                    if (!skipTest) {
-                        for (int i = currentJournalPositions; i < journalPositions.size(); i++) {
-                            if ((journalPositions.get(i).start <= posit) &&
-                                    (journalPositions.get(i).end >= posit)) {
-                                isJournalToken = true;
-                                currentJournalPositions = i;
-                                break;
-                            } else if (journalPositions.get(i).start > posit) {
-                                isJournalToken = false;
-                                currentJournalPositions = i;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                // check the position of matches for abbreviated journals
-                skipTest = false;
-                if (abbrevJournalPositions != null) {
-                    if (currentAbbrevJournalPositions == abbrevJournalPositions.size() - 1) {
-                        if (abbrevJournalPositions.get(currentAbbrevJournalPositions).end < posit) {
-                            skipTest = true;
-                        }
-                    }
-                    if (!skipTest) {
-                        for (int i = currentAbbrevJournalPositions; i < abbrevJournalPositions.size(); i++) {
-                            if ((abbrevJournalPositions.get(i).start <= posit) &&
-                                    (abbrevJournalPositions.get(i).end >= posit)) {
-                                isAbbrevJournalToken = true;
-                                currentAbbrevJournalPositions = i;
-                                break;
-                            } else if (abbrevJournalPositions.get(i).start > posit) {
-                                isAbbrevJournalToken = false;
-                                currentAbbrevJournalPositions = i;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                // check the position of matches for conference names
-                skipTest = false;
-                if (conferencePositions != null) {
-                    if (currentConferencePositions == conferencePositions.size() - 1) {
-                        if (conferencePositions.get(currentConferencePositions).end < posit) {
-                            skipTest = true;
-                        }
-                    }
-                    if (!skipTest) {
-                        for (int i = currentConferencePositions; i < conferencePositions.size(); i++) {
-                            if ((conferencePositions.get(i).start <= posit) &&
-                                    (conferencePositions.get(i).end >= posit)) {
-                                isConferenceToken = true;
-                                currentConferencePositions = i;
-                                break;
-                            } else if (conferencePositions.get(i).start > posit) {
-                                isConferenceToken = false;
-                                currentConferencePositions = i;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                // check the position of matches for publisher names
-                skipTest = false;
-                if (publisherPositions != null) {
-                    if (currentPublisherPositions == publisherPositions.size() - 1) {
-                        if (publisherPositions.get(currentPublisherPositions).end < posit) {
-                            skipTest = true;
-                        }
-                    }
-                    if (!skipTest) {
-                        for (int i = currentPublisherPositions; i < publisherPositions.size(); i++) {
-                            if ((publisherPositions.get(i).start <= posit) &&
-                                    (publisherPositions.get(i).end >= posit)) {
-                                isPublisherToken = true;
-                                currentPublisherPositions = i;
-                                break;
-                            } else if (publisherPositions.get(i).start > posit) {
-                                isPublisherToken = false;
-                                currentPublisherPositions = i;
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                FeaturesVectorReference featureVector = FeaturesVectorReference.addFeaturesPatentReferences(
-                        new LayoutToken(tok),
-                        null,
-                        tokenizations.size(),
-                        posit,
-                        isJournalToken,
-                        isAbbrevJournalToken,
-                        isConferenceToken,
-                        isPublisherToken);
-                patentBlocks.add(featureVector.printVector());
-                posit++;
-            }
+            patentBlocks.addAll(
+                    patentFeatureVectors(
+                            tokenizations,
+                            journalPositions,
+                            abbrevJournalPositions,
+                            conferencePositions,
+                            publisherPositions));
 
             patentBlocks.add("\n");
 
