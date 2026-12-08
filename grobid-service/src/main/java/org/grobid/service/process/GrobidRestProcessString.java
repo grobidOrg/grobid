@@ -21,7 +21,6 @@ import java.util.NoSuchElementException;
 
 import com.google.inject.Singleton;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.core.HttpHeaders;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
@@ -57,40 +56,24 @@ public class GrobidRestProcessString {
     }
 
     /**
-     * Parse a raw date and return the corresponding normalized date.
-     *
-     * @param date raw date string
-     * @return a response object containing the structured xml representation of
-     *         the date
+     * The processing specific to a service, once an engine is borrowed.
      */
-    public Response processDate(String date) {
+    @FunctionalInterface
+    private interface EngineProcessing {
+        Response process(Engine engine) throws Exception;
+    }
+
+    /**
+     * Skeleton shared by the services: borrow an engine, run the processing and map the failures to a
+     * response. Whatever happens, the engine goes back to the pool.
+     */
+    private Response processWithEngine(EngineProcessing processing) {
         LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
+        Response response;
         Engine engine = null;
         try {
-            LOGGER.debug(">> set raw date for stateless service'...");
-
             engine = Engine.getEngine(true);
-            date = date.replaceAll("\\n", " ").replaceAll("\\t", " ");
-            List<Date> dates = engine.processDate(date);
-            if (dates != null) {
-                for (Date theDate : dates) {
-                    if (retVal == null) {
-                        retVal = "";
-                    }
-                    retVal += theDate.toTEI();
-                }
-            }
-
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN + "; charset=UTF-8")
-                        .build();
-            }
+            response = processing.process(engine);
         } catch (NoSuchElementException nseExp) {
             LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
             response = Response.status(Status.SERVICE_UNAVAILABLE).build();
@@ -104,6 +87,28 @@ public class GrobidRestProcessString {
         }
         LOGGER.debug(methodLogOut());
         return response;
+    }
+
+    /**
+     * Parse a raw date and return the corresponding normalized date.
+     *
+     * @param date raw date string
+     * @return a response object containing the structured xml representation of
+     *         the date
+     */
+    public Response processDate(String date) {
+        LOGGER.debug(">> set raw date for stateless service'...");
+        return processWithEngine(engine -> {
+            List<Date> dates = engine.processDate(date.replaceAll("\\n", " ").replaceAll("\\t", " "));
+            StringBuilder retVal = new StringBuilder();
+            if (dates != null) {
+                for (Date theDate : dates) {
+                    retVal.append(theDate.toTEI());
+                }
+            }
+
+            return GrobidRestUtils.textResponse(retVal.toString(), MediaType.TEXT_PLAIN);
+        });
     }
 
     /**
@@ -115,48 +120,19 @@ public class GrobidRestProcessString {
      *         the authors
      */
     public Response processNamesHeader(String names) {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
-        Engine engine = null;
-        try {
-            LOGGER.debug(">> set raw header author sequence for stateless service'...");
-
-            engine = Engine.getEngine(true);
-            names = names.replaceAll("\\n", " ").replaceAll("\\t", " ");
-            List<Person> authors = engine.processAuthorsHeader(names);
-
+        LOGGER.debug(">> set raw header author sequence for stateless service'...");
+        return processWithEngine(engine -> {
+            List<Person> authors = engine
+                    .processAuthorsHeader(names.replaceAll("\\n", " ").replaceAll("\\t", " "));
+            StringBuilder retVal = new StringBuilder();
             if (authors != null) {
                 for (Person person : authors) {
-                    if (retVal == null) {
-                        retVal = "";
-                    }
-                    retVal += person.toTEI(false);
+                    retVal.append(person.toTEI(false));
                 }
             }
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                //response = Response.status(Status.OK).entity(retVal).type(MediaType.TEXT_PLAIN).build();
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal.toString(), MediaType.TEXT_PLAIN);
+        });
     }
 
     /**
@@ -168,47 +144,19 @@ public class GrobidRestProcessString {
      *         the authors
      */
     public Response processNamesCitation(String names) {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
-        Engine engine = null;
-        try {
-            LOGGER.debug(">> set raw citation author sequence for stateless service'...");
-
-            engine = Engine.getEngine(true);
-            names = names.replaceAll("\\n", " ").replaceAll("\\t", " ");
-            List<Person> authors = engine.processAuthorsCitation(names);
-
+        LOGGER.debug(">> set raw citation author sequence for stateless service'...");
+        return processWithEngine(engine -> {
+            List<Person> authors = engine
+                    .processAuthorsCitation(names.replaceAll("\\n", " ").replaceAll("\\t", " "));
+            StringBuilder retVal = new StringBuilder();
             if (authors != null) {
                 for (Person person : authors) {
-                    if (retVal == null) {
-                        retVal = "";
-                    }
-                    retVal += person.toTEI(false);
+                    retVal.append(person.toTEI(false));
                 }
             }
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal.toString(), MediaType.TEXT_PLAIN);
+        });
     }
 
     /**
@@ -220,53 +168,24 @@ public class GrobidRestProcessString {
      *         the affiliation
      */
     public Response processAffiliations(String affiliation) {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
-        Engine engine = null;
-        try {
-            LOGGER.debug(">> set raw affiliation + address blocks for stateless service'...");
-
-            engine = Engine.getEngine(true);
-            affiliation = affiliation.replaceAll("\\t", " ");
-            List<Affiliation> affiliationList = engine.processAffiliation(affiliation);
-
+        LOGGER.debug(">> set raw affiliation + address blocks for stateless service'...");
+        return processWithEngine(engine -> {
+            List<Affiliation> affiliationList = engine.processAffiliation(affiliation.replaceAll("\\t", " "));
+            StringBuilder retVal = new StringBuilder();
             if (affiliationList != null) {
-                if (retVal == null) {
-                    retVal = "";
-                }
                 if (affiliationList.size() == 1) {
-                    retVal += Affiliation.toTEI(affiliationList.get(0), 0);
+                    retVal.append(Affiliation.toTEI(affiliationList.get(0), 0));
                 } else {
-                    retVal += "<xml>\n";
+                    retVal.append("<xml>\n");
                     for (Affiliation affi : affiliationList) {
-                        retVal += Affiliation.toTEI(affi, 1);
+                        retVal.append(Affiliation.toTEI(affi, 1));
                     }
-                    retVal += "</xml>\n";
+                    retVal.append("</xml>\n");
                 }
             }
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                //response = Response.status(Status.OK).entity(retVal).type(MediaType.TEXT_PLAIN).build();
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+
+            return GrobidRestUtils.textResponse(retVal.toString(), MediaType.TEXT_PLAIN);
+        });
     }
 
     /**
@@ -284,40 +203,19 @@ public class GrobidRestProcessString {
             String citation,
             GrobidAnalysisConfig config,
             ExpectedResponseType expectedResponseType) {
-        LOGGER.debug(methodLogIn());
-        Response response;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            //citation = citation.replaceAll("\\n", " ").replaceAll("\\t", " ");
+        return processWithEngine(engine -> {
             BiblioItem biblioItem = engine.processRawReference(citation, config.getConsolidateCitations());
 
             if (biblioItem == null) {
-                response = Response.status(Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             } else if (expectedResponseType == ExpectedResponseType.BIBTEX) {
-                response = Response.status(Status.OK)
-                        .entity(biblioItem.toBibTeX(biblioItem.generateBibTeXKey(), config))
-                        .header(HttpHeaders.CONTENT_TYPE, BibTexMediaType.MEDIA_TYPE + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(
+                        biblioItem.toBibTeX(biblioItem.generateBibTeXKey(), config),
+                        BibTexMediaType.MEDIA_TYPE);
             } else {
-                response = Response.status(Status.OK)
-                        .entity(biblioItem.toTEI(-1, config))
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(biblioItem.toTEI(-1, config), MediaType.APPLICATION_XML);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -335,15 +233,11 @@ public class GrobidRestProcessString {
             List<String> citations,
             GrobidAnalysisConfig config,
             ExpectedResponseType expectedResponseType) {
-        LOGGER.debug(methodLogIn());
-        Response response;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
+        return processWithEngine(engine -> {
             List<BiblioItem> biblioItems = engine.processRawReferences(citations, config.getConsolidateCitations());
 
             if (biblioItems == null || biblioItems.size() == 0) {
-                response = Response.status(Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             } else if (expectedResponseType == ExpectedResponseType.BIBTEX) {
                 StringBuilder responseContent = new StringBuilder();
                 int n = 0;
@@ -356,10 +250,7 @@ public class GrobidRestProcessString {
                     }
                     n++;
                 }
-                response = Response.status(Status.OK)
-                        .entity(responseContent.toString())
-                        .header(HttpHeaders.CONTENT_TYPE, BibTexMediaType.MEDIA_TYPE + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(responseContent.toString(), BibTexMediaType.MEDIA_TYPE);
             } else {
                 StringBuilder responseContent = new StringBuilder();
                 // add some TEI envelop
@@ -384,24 +275,9 @@ public class GrobidRestProcessString {
                     n++;
                 }
                 responseContent.append("\t\t\t\t</listBibl>\n\t\t\t</div>\n\t\t</back>\n\t</text>\n</TEI>\n");
-                response = Response.status(Status.OK)
-                        .entity(responseContent.toString())
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(responseContent.toString(), MediaType.APPLICATION_XML);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -416,40 +292,22 @@ public class GrobidRestProcessString {
      *         the affiliation
      */
     public Response processCitationPatentTXT(String text, int consolidate, boolean includeRawCitations) {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-
+        return processWithEngine(engine -> {
             List<PatentItem> patents = new ArrayList<PatentItem>();
             List<BibDataSet> articles = new ArrayList<BibDataSet>();
-            text = text.replaceAll("\\t", " ");
-            String result = engine
-                    .processAllCitationsInPatent(text, articles, patents, consolidate, includeRawCitations);
+            String result = engine.processAllCitationsInPatent(
+                    text.replaceAll("\\t", " "),
+                    articles,
+                    patents,
+                    consolidate,
+                    includeRawCitations);
 
             if (result == null) {
-                response = Response.status(Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             } else {
-                //response = Response.status(Status.OK).entity(result).type(MediaType.APPLICATION_XML).build();
-                response = Response.status(Status.OK)
-                        .entity(result)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(result, MediaType.APPLICATION_XML);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -463,42 +321,22 @@ public class GrobidRestProcessString {
      *         the acknowledgement / funding section
      */
     public Response processFundingAcknowledgement(String text, boolean generateIDs, boolean segmentSentences) {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-
-            text = text.replaceAll("\\t", " ");
+        return processWithEngine(engine -> {
+            String cleanedText = text.replaceAll("\\t", " ");
             // starts conversion process
             GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
                     .generateTeiIds(generateIDs)
                     .withSentenceSegmentation(segmentSentences)
                     .build();
 
-            String result = engine.processFundingAcknowledgement(text, config);
+            String result = engine.processFundingAcknowledgement(cleanedText, config);
 
             if (result == null) {
-                response = Response.status(Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             } else {
-                response = Response.status(Status.OK)
-                        .entity(result)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(result, MediaType.APPLICATION_JSON);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception e) {
-            LOGGER.error("An unexpected exception occurs. ", e);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     public String methodLogIn() {

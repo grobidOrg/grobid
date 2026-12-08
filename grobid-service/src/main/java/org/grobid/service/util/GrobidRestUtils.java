@@ -15,6 +15,8 @@
  */
 package org.grobid.service.util;
 
+import jakarta.ws.rs.core.HttpHeaders;
+import jakarta.ws.rs.core.Response;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,6 +36,26 @@ public class GrobidRestUtils {
      */
     public static boolean isResultNullOrEmpty(String result) {
         return StringUtils.isBlank(result);
+    }
+
+    /**
+     * A 200 response with the given entity, declared with the given media type in UTF-8.
+     */
+    public static Response okResponse(Object entity, String mediaType) {
+        return Response.status(Response.Status.OK)
+                .entity(entity)
+                .header(HttpHeaders.CONTENT_TYPE, mediaType + "; charset=UTF-8")
+                .build();
+    }
+
+    /**
+     * A 200 response with the given text, or a 204 response when the text is null or blank.
+     */
+    public static Response textResponse(String result, String mediaType) {
+        if (isResultNullOrEmpty(result)) {
+            return Response.status(Response.Status.NO_CONTENT).build();
+        }
+        return okResponse(result, mediaType);
     }
 
     public static Annotation getAnnotationFor(int type) {

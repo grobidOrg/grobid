@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
+import java.util.concurrent.Callable;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -91,6 +92,87 @@ public class GrobidRestProcessFiles {
                 .entity(body)
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.TEXT_PLAIN + "; charset=UTF-8")
                 .build();
+    }
+
+    private static final String INPUT_NOT_WRITTEN = "The input file cannot be written.";
+
+    /**
+     * The processing specific to a service, once an engine is borrowed and the input is written to a
+     * temporary file.
+     */
+    @FunctionalInterface
+    private interface InputFileProcessing {
+        Response process(Engine engine, File originFile, String md5Str) throws Exception;
+    }
+
+    /**
+     * Skeleton shared by the services: borrow an engine, write the input to a temporary file, run the
+     * processing and map the failures to a response. Whatever happens, the temporary file is removed
+     * and the engine goes back to the pool.
+     *
+     * @param withMd5           if true, the MD5 digest of the input is computed and given to the processing
+     * @param notWrittenMessage message of the failure when the input cannot be written
+     */
+    private Response processInputFile(
+            InputStream inputStream,
+            boolean withMd5,
+            String notWrittenMessage,
+            InputFileProcessing processing) {
+        LOGGER.debug(methodLogIn());
+        Response response;
+        File originFile = null;
+        Engine engine = null;
+        try {
+            // if no engine is free in the pool a NoSuchElementException is thrown
+            engine = Engine.getEngine(true);
+
+            String md5Str = null;
+            if (withMd5) {
+                MessageDigest md = MessageDigest.getInstance("MD5");
+                originFile = IOUtilities.writeInputFile(new DigestInputStream(inputStream, md));
+                md5Str = DatatypeConverter.printHexBinary(md.digest()).toUpperCase();
+            } else {
+                originFile = IOUtilities.writeInputFile(inputStream);
+            }
+            if (originFile == null) {
+                LOGGER.error("The input file cannot be written.");
+                throw new GrobidServiceException(notWrittenMessage, Status.INTERNAL_SERVER_ERROR);
+            }
+
+            response = processing.process(engine, originFile, md5Str);
+        } catch (NoSuchElementException nseExp) {
+            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
+            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
+        } catch (Exception exp) {
+            LOGGER.error("An unexpected exception occurs. ", exp);
+            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
+        } finally {
+            if (originFile != null)
+                IOUtilities.removeTempFile(originFile);
+
+            if (engine != null) {
+                GrobidPoolingFactory.returnEngine(engine);
+            }
+        }
+
+        LOGGER.debug(methodLogOut());
+        return response;
+    }
+
+    /**
+     * Run an engine call, capturing the labeling of the models when the debug mode is on.
+     */
+    private static <T> T withDebugCapture(boolean debugMode, Callable<T> engineCall) throws Exception {
+        if (debugMode) {
+            DebugCaptureContext.activate();
+        }
+        try {
+            return engineCall.call();
+        } finally {
+            if (debugMode) {
+                DebugCaptureContext.clear();
+            }
+        }
     }
 
     /**
@@ -170,37 +252,10 @@ public class GrobidRestProcessFiles {
             ExpectedResponseType expectedResponseType,
             final boolean debugMode,
             final String modelsParam) {
-        LOGGER.debug(methodLogIn());
-
         Set<String> modelsFilter = debugMode ? GrobidDebugUtils.parseModelsFilter(modelsParam) : null;
-
-        String retVal = null;
-        Response response = null;
-        File originFile = null;
-        Engine engine = null;
         DebugLabelingCollector debugCollector = debugMode ? new DebugLabelingCollector() : null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
 
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written. ", Status.INTERNAL_SERVER_ERROR);
-            }
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN + " ", (engine, originFile, md5Str) -> {
             BiblioItem result = new BiblioItem();
 
             GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
@@ -214,49 +269,22 @@ public class GrobidRestProcessFiles {
                     .build();
 
             // starts conversion process
-            if (debugMode) {
-                DebugCaptureContext.activate();
-            }
-            try {
-                retVal = engine.processHeader(originFile.getAbsolutePath(), md5Str, config, result);
-            } finally {
-                if (debugMode) {
-                    DebugCaptureContext.clear();
-                }
-            }
+            String retVal = withDebugCapture(
+                    debugMode,
+                    () -> engine.processHeader(originFile.getAbsolutePath(), md5Str, config, result));
 
             if (debugMode) {
-                response = buildDebugResponse(debugCollector, modelsFilter);
+                return buildDebugResponse(debugCollector, modelsFilter);
             } else if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Response.Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             } else if (expectedResponseType == ExpectedResponseType.BIBTEX) {
-                response = Response.status(Response.Status.OK)
-                        .entity(result.toBibTeX(result.generateBibTeXKey()))
-                        .header(HttpHeaders.CONTENT_TYPE, BibTexMediaType.MEDIA_TYPE + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(
+                        result.toBibTeX(result.generateBibTeXKey()),
+                        BibTexMediaType.MEDIA_TYPE);
             } else {
-                response = Response.status(Response.Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(retVal, MediaType.APPLICATION_XML);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -276,35 +304,9 @@ public class GrobidRestProcessFiles {
             final boolean includeRawAffiliations,
             final boolean includeRawCopyrights,
             final boolean includeDiscardedText) {
-        LOGGER.debug(methodLogIn());
-        String retVal = null;
-        Response response = null;
-        File originFile = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
-
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written. ", Status.INTERNAL_SERVER_ERROR);
-            }
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN + " ", (engine, originFile, md5Str) -> {
             // starts conversion process
-            retVal = engine.processHeaderFunding(
+            String retVal = engine.processHeaderFunding(
                     originFile,
                     md5Str,
                     consolidateHeader,
@@ -313,32 +315,8 @@ public class GrobidRestProcessFiles {
                     includeRawCopyrights,
                     includeDiscardedText);
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Response.Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Response.Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
-            }
-
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal, MediaType.APPLICATION_XML);
+        });
     }
 
     /**
@@ -410,38 +388,12 @@ public class GrobidRestProcessFiles {
             final List<String> teiCoordinates,
             final boolean debugMode,
             final String modelsParam) throws Exception {
-        LOGGER.debug(methodLogIn());
-
         // Validate the models filter up front so a bad request fails fast with a 400
         // before we burn engine + parsing time.
         Set<String> modelsFilter = debugMode ? GrobidDebugUtils.parseModelsFilter(modelsParam) : null;
-
-        String retVal = null;
-        Response response = null;
-        File originFile = null;
-        Engine engine = null;
         DebugLabelingCollector debugCollector = debugMode ? new DebugLabelingCollector() : null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
 
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // starts conversion process
             GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
                     .consolidateHeader(consolidateHeader)
@@ -460,44 +412,15 @@ public class GrobidRestProcessFiles {
                     .debugLabelingCollector(debugCollector)
                     .build();
 
-            if (debugMode) {
-                DebugCaptureContext.activate();
-            }
-            try {
-                retVal = engine.fullTextToTEI(originFile, flavor, md5Str, config);
-            } finally {
-                if (debugMode) {
-                    DebugCaptureContext.clear();
-                }
-            }
+            String retVal = withDebugCapture(
+                    debugMode,
+                    () -> engine.fullTextToTEI(originFile, flavor, md5Str, config));
 
             if (debugMode) {
-                response = buildDebugResponse(debugCollector, modelsFilter);
-            } else if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Response.Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Response.Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
+                return buildDebugResponse(debugCollector, modelsFilter);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal, MediaType.APPLICATION_XML);
+        });
     }
 
     public Response processFulltextDocumentBlank(
@@ -507,33 +430,7 @@ public class GrobidRestProcessFiles {
             final boolean generateIDs,
             final boolean segmentSentences,
             final List<String> teiCoordinates) throws Exception {
-        LOGGER.debug(methodLogIn());
-
-        String retVal = null;
-        Response response = null;
-        File originFile = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
-
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // starts conversion process
             GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
                     .startPage(startPage)
@@ -543,33 +440,10 @@ public class GrobidRestProcessFiles {
                     .withSentenceSegmentation(segmentSentences)
                     .build();
 
-            retVal = engine.fullTextToBlank(originFile, md5Str, config);
+            String retVal = engine.fullTextToBlank(originFile, md5Str, config);
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Response.Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Response.Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal, MediaType.APPLICATION_XML);
+        });
     }
 
     /**
@@ -639,75 +513,40 @@ public class GrobidRestProcessFiles {
             final List<String> teiCoordinates,
             final boolean debugMode,
             final String modelsParam) throws Exception {
-
-        LOGGER.debug(methodLogIn());
-
         Set<String> modelsFilter = debugMode ? GrobidDebugUtils.parseModelsFilter(modelsParam) : null;
-
-        Response response = null;
-        String retVal = null;
-        File originFile = null;
-        Engine engine = null;
-        String assetPath = null;
         DebugLabelingCollector debugCollector = debugMode ? new DebugLabelingCollector() : null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
 
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // set the path for the asset files
-            assetPath = GrobidProperties.getTempPath().getPath() + File.separator + KeyGen.getKey();
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
-            // starts conversion process
-            GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
-                    .consolidateHeader(consolidateHeader)
-                    .consolidateCitations(consolidateCitations)
-                    .consolidateFunders(consolidateFunders)
-                    .includeRawAffiliations(includeRawAffiliations)
-                    .includeRawCitations(includeRawCitations)
-                    .includeRawCopyrights(includeRawCopyrights)
-                    .startPage(startPage)
-                    .endPage(endPage)
-                    .generateTeiIds(generateIDs)
-                    .generateTeiCoordinates(teiCoordinates)
-                    .pdfAssetPath(new File(assetPath))
-                    .withSentenceSegmentation(segmentSentences)
-                    .flavor(flavor)
-                    .debugLabelingCollector(debugCollector)
-                    .build();
-
-            if (debugMode) {
-                DebugCaptureContext.activate();
-            }
+            String assetPath = GrobidProperties.getTempPath().getPath() + File.separator + KeyGen.getKey();
             try {
-                retVal = engine.fullTextToTEI(originFile, flavor, md5Str, config);
-            } finally {
-                if (debugMode) {
-                    DebugCaptureContext.clear();
-                }
-            }
+                // starts conversion process
+                GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
+                        .consolidateHeader(consolidateHeader)
+                        .consolidateCitations(consolidateCitations)
+                        .consolidateFunders(consolidateFunders)
+                        .includeRawAffiliations(includeRawAffiliations)
+                        .includeRawCitations(includeRawCitations)
+                        .includeRawCopyrights(includeRawCopyrights)
+                        .startPage(startPage)
+                        .endPage(endPage)
+                        .generateTeiIds(generateIDs)
+                        .generateTeiCoordinates(teiCoordinates)
+                        .pdfAssetPath(new File(assetPath))
+                        .withSentenceSegmentation(segmentSentences)
+                        .flavor(flavor)
+                        .debugLabelingCollector(debugCollector)
+                        .build();
 
-            if (debugMode) {
-                response = buildDebugResponse(debugCollector, modelsFilter);
-            } else if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
+                String retVal = withDebugCapture(
+                        debugMode,
+                        () -> engine.fullTextToTEI(originFile, flavor, md5Str, config));
+
+                if (debugMode) {
+                    return buildDebugResponse(debugCollector, modelsFilter);
+                } else if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
+                    return Response.status(Status.NO_CONTENT).build();
+                }
 
                 ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
                 ZipOutputStream out = new ZipOutputStream(outputStream);
@@ -742,35 +581,18 @@ public class GrobidRestProcessFiles {
                 }
                 out.finish();
 
-                response = Response
+                Response response = Response
                         .ok()
                         .type("application/zip")
                         .entity(outputStream.toByteArray())
                         .header("Content-Disposition", "attachment; filename=\"result.zip\"")
                         .build();
                 out.close();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (assetPath != null) {
+                return response;
+            } finally {
                 IOUtilities.removeTempDirectory(assetPath);
             }
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -784,61 +606,19 @@ public class GrobidRestProcessFiles {
             final InputStream inputStream,
             final int consolidate,
             final boolean includeRawCitations) throws Exception {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
-        File originFile = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
-
-            originFile = IOUtilities.writeInputFile(inputStream);
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
+        return processInputFile(inputStream, false, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // starts conversion process
             List<PatentItem> patents = new ArrayList<>();
             List<BibDataSet> articles = new ArrayList<>();
-            retVal = engine.processAllCitationsInPDFPatent(
+            String retVal = engine.processAllCitationsInPDFPatent(
                     originFile.getAbsolutePath(),
                     articles,
                     patents,
                     consolidate,
                     includeRawCitations);
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal, MediaType.APPLICATION_XML);
+        });
     }
 
     /**
@@ -852,62 +632,19 @@ public class GrobidRestProcessFiles {
             final InputStream inputStream,
             final int consolidate,
             final boolean includeRawCitations) throws Exception {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
-        File originFile = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
-
-            originFile = IOUtilities.writeInputFile(inputStream);
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
+        return processInputFile(inputStream, false, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // starts conversion process
             List<PatentItem> patents = new ArrayList<>();
             List<BibDataSet> articles = new ArrayList<>();
-            retVal = engine.processAllCitationsInXMLPatent(
+            String retVal = engine.processAllCitationsInXMLPatent(
                     originFile.getAbsolutePath(),
                     articles,
                     patents,
                     consolidate,
                     includeRawCitations);
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                //response = Response.status(Status.OK).entity(retVal).type(MediaType.APPLICATION_XML).build();
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal, MediaType.APPLICATION_XML);
+        });
     }
 
     /**
@@ -941,55 +678,22 @@ public class GrobidRestProcessFiles {
             ExpectedResponseType expectedResponseType,
             final boolean debugMode,
             final String modelsParam) {
-        LOGGER.debug(methodLogIn());
-
         Set<String> modelsFilter = debugMode ? GrobidDebugUtils.parseModelsFilter(modelsParam) : null;
-
-        Response response;
-        File originFile = null;
-        Engine engine = null;
         DebugLabelingCollector debugCollector = debugMode ? new DebugLabelingCollector() : null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
 
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // starts conversion process
             GrobidAnalysisConfig debugConfig = debugMode
                     ? GrobidAnalysisConfig.builder().debugLabelingCollector(debugCollector).build()
                     : null;
-            List<BibDataSet> bibDataSetList;
-            if (debugMode) {
-                DebugCaptureContext.activate();
-            }
-            try {
-                bibDataSetList = engine.processReferences(originFile, md5Str, consolidate, debugConfig);
-            } finally {
-                if (debugMode) {
-                    DebugCaptureContext.clear();
-                }
-            }
+            List<BibDataSet> bibDataSetList = withDebugCapture(
+                    debugMode,
+                    () -> engine.processReferences(originFile, md5Str, consolidate, debugConfig));
 
             if (debugMode) {
-                response = buildDebugResponse(debugCollector, modelsFilter);
+                return buildDebugResponse(debugCollector, modelsFilter);
             } else if (bibDataSetList.isEmpty()) {
-                response = Response.status(Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             } else if (expectedResponseType == ExpectedResponseType.BIBTEX) {
                 StringBuilder result = new StringBuilder();
                 GrobidAnalysisConfig config = new GrobidAnalysisConfig.GrobidAnalysisConfigBuilder()
@@ -1000,10 +704,7 @@ public class GrobidRestProcessFiles {
                     result.append(bib.toBibTeX(bib.generateBibTeXKey(), config));
                     result.append("\n");
                 }
-                response = Response.status(Status.OK)
-                        .entity(result.toString())
-                        .header(HttpHeaders.CONTENT_TYPE, BibTexMediaType.MEDIA_TYPE + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(result.toString(), BibTexMediaType.MEDIA_TYPE);
             } else {
                 StringBuilder result = new StringBuilder();
                 // dummy header
@@ -1024,28 +725,9 @@ public class GrobidRestProcessFiles {
                     p++;
                 }
                 result.append("\t\t\t\t</listBibl>\n\t\t\t</div>\n\t\t</back>\n\t</text>\n</TEI>\n");
-                response = Response.status(Status.OK)
-                        .entity(result.toString())
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML + "; charset=UTF-8")
-                        .build();
+                return GrobidRestUtils.okResponse(result.toString(), MediaType.APPLICATION_XML);
             }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -1071,11 +753,6 @@ public class GrobidRestProcessFiles {
         Engine engine = null;
         try {
             engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
 
             originFile = IOUtilities.writeInputFile(inputStream);
             if (originFile == null) {
@@ -1145,31 +822,7 @@ public class GrobidRestProcessFiles {
             final int consolidateCitations,
             final boolean includeRawCitations,
             final boolean includeFiguresTables) throws Exception {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        File originFile = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
-
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            DigestInputStream dis = new DigestInputStream(inputStream, md);
-
-            originFile = IOUtilities.writeInputFile(dis);
-            byte[] digest = md.digest();
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
-            String md5Str = DatatypeConverter.printHexBinary(digest).toUpperCase();
-
+        return processInputFile(inputStream, true, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             List<String> elementWithCoords = new ArrayList<>();
             elementWithCoords.add("ref");
             elementWithCoords.add("biblStruct");
@@ -1184,31 +837,11 @@ public class GrobidRestProcessFiles {
             String json = CitationsVisualizer.getJsonAnnotations(teiDoc, null, includeFiguresTables);
 
             if (json != null) {
-                response = Response
-                        .ok()
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                        .entity(json)
-                        .build();
+                return GrobidRestUtils.okResponse(json, MediaType.APPLICATION_JSON);
             } else {
-                response = Response.status(Status.NO_CONTENT).build();
+                return Response.status(Status.NO_CONTENT).build();
             }
-
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+        });
     }
 
     /**
@@ -1222,54 +855,13 @@ public class GrobidRestProcessFiles {
             final InputStream inputStream,
             final int consolidate,
             final boolean includeRawCitations) throws Exception {
-        LOGGER.debug(methodLogIn());
-        Response response = null;
-        String retVal = null;
-        File originFile = null;
-        Engine engine = null;
-        try {
-            engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
-
-            originFile = IOUtilities.writeInputFile(inputStream);
-            if (originFile == null) {
-                LOGGER.error("The input file cannot be written.");
-                throw new GrobidServiceException(
-                        "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
-            }
-
+        return processInputFile(inputStream, false, INPUT_NOT_WRITTEN, (engine, originFile, md5Str) -> {
             // starts conversion process
-            retVal = engine
+            String retVal = engine
                     .annotateAllCitationsInPDFPatent(originFile.getAbsolutePath(), consolidate, includeRawCitations);
 
-            if (GrobidRestUtils.isResultNullOrEmpty(retVal)) {
-                response = Response.status(Status.NO_CONTENT).build();
-            } else {
-                response = Response.status(Status.OK)
-                        .entity(retVal)
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                        .build();
-            }
-        } catch (NoSuchElementException nseExp) {
-            LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
-            response = Response.status(Status.SERVICE_UNAVAILABLE).build();
-        } catch (Exception exp) {
-            LOGGER.error("An unexpected exception occurs. ", exp);
-            response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
-        } finally {
-            if (originFile != null)
-                IOUtilities.removeTempFile(originFile);
-
-            if (engine != null) {
-                GrobidPoolingFactory.returnEngine(engine);
-            }
-        }
-        LOGGER.debug(methodLogOut());
-        return response;
+            return GrobidRestUtils.textResponse(retVal, MediaType.APPLICATION_JSON);
+        });
     }
 
     public String methodLogIn() {
