@@ -666,8 +666,9 @@ public class HeaderParser extends AbstractParser {
                         features.lineStatus = "LINESTART";
                         features.blockStatus = "BLOCKSTART";
                     } else if ((n == tokens.size() - 1) || (n + 1 > dp2.getTokenDocPos() - block.getStartToken())) {
-                        // end of block
-                        features.lineStatus = "LINEEND";
+                        // end of block; a token starting a line keeps LINESTART (one-token last line)
+                        if (!newline)
+                            features.lineStatus = "LINEEND";
                         previousNewline = true;
                         features.blockStatus = "BLOCKEND";
                         endblock = true;
@@ -870,8 +871,12 @@ public class HeaderParser extends AbstractParser {
                 }
 
                 if (previousFeatures != null) {
-                    previousFeatures.blockStatus = "BLOCKEND";
-                    previousFeatures.lineStatus = "LINEEND";
+                    // last token of the block: start statuses win, so a one-token line keeps LINESTART
+                    // and a one-token block keeps BLOCKSTART
+                    if (!"BLOCKSTART".equals(previousFeatures.blockStatus))
+                        previousFeatures.blockStatus = "BLOCKEND";
+                    if (!"LINESTART".equals(previousFeatures.lineStatus))
+                        previousFeatures.lineStatus = "LINEEND";
                     header.append(previousFeatures.printVector());
                     previousFeatures = null;
                 }
