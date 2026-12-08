@@ -120,6 +120,64 @@ public class GrobidRestProcessTrainingTasksTest {
         assertTrue("JSON response must contain 'tokens' key", body.contains("\"tokens\""));
     }
 
+    @Test
+    public void allTraining_shouldDeclareJsonAndCorsHeaders() {
+        Response response = target.allTraining();
+
+        assertJsonWithCorsHeaders(response);
+    }
+
+    @Test
+    public void killTraining_shouldReturnStatusAsJsonWithCorsHeaders() throws Exception {
+        String token = createTokenWithStatus("done");
+
+        Response response = target.killTraining(token);
+
+        assertEquals("{\"status\": \"done\"}", response.getEntity());
+        assertJsonWithCorsHeaders(response);
+    }
+
+    @Test
+    public void resultTraining_shouldReturnOngoingStatusAsJsonWithCorsHeaders() throws Exception {
+        String token = createTokenWithStatus("ongoing");
+
+        Response response = target.resultTraining(token);
+
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+        assertEquals("{\"status\": \"ongoing\"}", response.getEntity());
+        assertJsonWithCorsHeaders(response);
+    }
+
+    @Test
+    public void resultTraining_shouldReturnStatusAndReportAsJsonWithCorsHeaders() throws Exception {
+        String token = createTokenWithStatus("done");
+        FileUtils.writeStringToFile(
+                new File(getTrainingHistoryDirectory(), token + "/report.txt"),
+                "f1 \"micro\"\n90.5",
+                "UTF-8");
+
+        Response response = target.resultTraining(token);
+
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+        assertEquals("{\"status\": \"done\", \"report\": \"f1 \\\"micro\\\"\\n90.5\"}", response.getEntity());
+        assertJsonWithCorsHeaders(response);
+    }
+
+    @Test
+    public void resultTraining_shouldReturnBadRequestWithoutReport() throws Exception {
+        String token = createTokenWithStatus("done");
+
+        Response response = target.resultTraining(token);
+
+        assertEquals(Response.Status.BAD_REQUEST.getStatusCode(), response.getStatus());
+    }
+
+    private static void assertJsonWithCorsHeaders(Response response) {
+        assertEquals("application/json; charset=UTF-8", response.getHeaderString("Content-Type"));
+        assertEquals("*", response.getHeaderString("Access-Control-Allow-Origin"));
+        assertEquals("GET, POST, DELETE, PUT", response.getHeaderString("Access-Control-Allow-Methods"));
+    }
+
     private String createTokenWithStatus(String status) throws IOException {
         String token = "unit-training-" + System.nanoTime();
         File tokenDirectory = new File(getTrainingHistoryDirectory(), token);
