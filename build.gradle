@@ -307,11 +307,9 @@ subprojects {
 
         def javaLibraryPath = getJavaLibraryPath()
 
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs "--add-opens", "java.base/java.util.stream=ALL-UNNAMED",
-                "--add-opens", "java.base/java.io=ALL-UNNAMED",
-                "--add-opens", "java.xml/jdk.xml.internal=ALL-UNNAMED"
-        }
+        jvmArgs "--add-opens", "java.base/java.util.stream=ALL-UNNAMED",
+            "--add-opens", "java.base/java.io=ALL-UNNAMED",
+            "--add-opens", "java.xml/jdk.xml.internal=ALL-UNNAMED"
 
         // Attach Mockito explicitly so its inline mock maker (used for mockStatic) does not
         // rely on self-attaching, which JDK 21+ warns about and will eventually disallow.
@@ -460,9 +458,7 @@ project(":grobid-service") {
     tasks.run {
         def javaLibraryPath = getJavaLibraryPath()
 
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-        }
+        jvmArgs "--add-opens", "java.base/java.lang=ALL-UNNAMED"
         workingDir = rootProject.rootDir
 
         systemProperty "java.library.path", "${javaLibraryPath}"
@@ -672,37 +668,17 @@ project(":grobid-trainer") {
         "train_fulltext_article_light_ref"    : ["org.grobid.trainer.FulltextTrainer", "article/light-ref"],
     ]
 
-    def libraries = ""
-    if (Os.isFamily(Os.FAMILY_MAC)) {
-        if (Os.OS_ARCH.equals("aarch64")) {
-            libraries = "${file("../grobid-home/lib/mac_arm-64").absolutePath}"
-        } else {
-            libraries = "${file("../grobid-home/lib/mac-64").absolutePath}"
-        }
-    } else if (Os.isFamily(Os.FAMILY_UNIX)) {
-        if (Os.OS_ARCH.equals("aarch64")) {
-            libraries = "${file("../grobid-home/lib/lin_arm-64/jep").absolutePath}:" +
-            "${file("../grobid-home/lib/lin_arm-64").absolutePath}:"
-        } else {
-            libraries = "${file("../grobid-home/lib/lin-64/jep").absolutePath}:" +
-            "${file("../grobid-home/lib/lin-64").absolutePath}:"
-        }
-
-    } else {
-        throw new RuntimeException("Unsupported platform!")
+    // JVM settings shared by the training and evaluation tasks
+    def configureGrobidExec = { JavaExec execTask, String maxHeap ->
+        execTask.jvmArgs maxHeap, "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+        execTask.systemProperty "java.library.path", "${getJavaLibraryPath()}"
     }
 
     trainerTasks.each { taskName, mainClassName ->
         tasks.create(name: taskName, type: JavaExec, group: 'modeltraining') {
             mainClass = mainClassName
             classpath = sourceSets.main.runtimeClasspath
-            def javaLibraryPath = getJavaLibraryPath()
-            if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-                jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-            } else {
-                jvmArgs '-Xmx3072m'
-            }
-            systemProperty "java.library.path", "${javaLibraryPath}"
+            configureGrobidExec(delegate, '-Xmx3072m')
         }
     }
 
@@ -710,13 +686,7 @@ project(":grobid-trainer") {
         tasks.create(name: taskName, type: JavaExec, group: 'modeltraining') {
             mainClass = mainClassNameAndArgs[0]
             classpath = sourceSets.main.runtimeClasspath
-            def javaLibraryPath = getJavaLibraryPath()
-            if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-                jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-            } else {
-                jvmArgs '-Xmx3072m'
-            }
-            systemProperty "java.library.path", "${javaLibraryPath}"
+            configureGrobidExec(delegate, '-Xmx3072m')
             args mainClassNameAndArgs[1]
         }
     }
@@ -761,26 +731,14 @@ project(":grobid-trainer") {
         if (getArg('checkConsolidation', 'true') == 'false') {
             args 'skip-consolidation'
         }
-        def javaLibraryPath = getJavaLibraryPath()
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs '-Xmx1024m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-        } else {
-            jvmArgs '-Xmx1024m'
-        }
-        systemProperty "java.library.path", "${javaLibraryPath}"
+        configureGrobidExec(delegate, '-Xmx1024m')
     }
 
     task(jatsEval, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
         mainClass = 'org.grobid.trainer.evaluation.EndToEndEvaluation'
         classpath = sourceSets.main.runtimeClasspath
         args 'nlm', getArg('p2t', '.'), getArg('run', '0'), getArg('fileRatio', '1.0'), getArg('flavor', '')
-        def javaLibraryPath = getJavaLibraryPath()
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-        } else {
-            jvmArgs '-Xmx3072m'
-        }
-        systemProperty "java.library.path", "${javaLibraryPath}"
+        configureGrobidExec(delegate, '-Xmx3072m')
         systemProperty "grobid.progressbar", getArg('progressbar', 'auto')
         systemProperty "grobid.evaluation.consolidateHeader", getArg('consolidateHeader', '1')
         systemProperty "grobid.evaluation.includeRawAffiliations", getArg('includeRawAffiliations', '0')
@@ -790,14 +748,7 @@ project(":grobid-trainer") {
         mainClass = 'org.grobid.trainer.evaluation.EndToEndEvaluation'
         classpath = sourceSets.main.runtimeClasspath
         args 'tei', getArg('p2t', '.'), getArg('run', '0'), getArg('fileRatio', '1.0'), getArg('flavor', '')
-        def javaLibraryPath = getJavaLibraryPath()
-
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-        } else {
-            jvmArgs '-Xmx3072m'
-        }
-        systemProperty "java.library.path", "${javaLibraryPath}"
+        configureGrobidExec(delegate, '-Xmx3072m')
         systemProperty "grobid.progressbar", getArg('progressbar', 'auto')
         systemProperty "grobid.evaluation.consolidateHeader", getArg('consolidateHeader', '1')
     }
@@ -806,15 +757,7 @@ project(":grobid-trainer") {
         mainClass = 'org.grobid.trainer.evaluation.EvaluationDOIMatching'
         classpath = sourceSets.main.runtimeClasspath
         args 'data', getArg('p2t', '.')
-        def javaLibraryPath = getJavaLibraryPath()
-
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-        } else {
-            jvmArgs '-Xmx3072m'
-        }
-
-        systemProperty "java.library.path", "${javaLibraryPath}"
+        configureGrobidExec(delegate, '-Xmx3072m')
     }
 
     task(EvaluateDOIMatching, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
@@ -822,15 +765,7 @@ project(":grobid-trainer") {
         classpath = sourceSets.main.runtimeClasspath
         args 'eval', getArg('p2t', '.')
 
-        def javaLibraryPath = getJavaLibraryPath()
-
-        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-        } else {
-            jvmArgs '-Xmx3072m'
-        }
-
-        systemProperty "java.library.path", "${javaLibraryPath}"
+        configureGrobidExec(delegate, '-Xmx3072m')
     }
 }
 
