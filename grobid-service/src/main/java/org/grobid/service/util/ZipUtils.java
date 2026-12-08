@@ -34,13 +34,13 @@ public class ZipUtils {
     public static InputStream decompressStream(InputStream input) throws Exception {
         PushbackInputStream pb = new PushbackInputStream(input, 2); //we need a pushbackstream to look ahead
         byte[] signature = new byte[2];
-        try {
-            pb.read(signature); //read the signature
-            pb.unread(signature); //push back the signature to the stream
-        } catch (Exception e) {
-
+        // read the signature: fewer than 2 bytes are returned only at the end of the stream
+        int read = pb.readNBytes(signature, 0, signature.length);
+        if (read > 0) {
+            pb.unread(signature, 0, read); //push back only what was read
         }
-        if (signature[0] == (byte) 0x1f && signature[1] == (byte) 0x8b) //check if matches standard gzip maguc number
+        //check if matches standard gzip magic number
+        if (read == signature.length && signature[0] == (byte) 0x1f && signature[1] == (byte) 0x8b)
             return new GZIPInputStream(pb);
         else
             return pb;
