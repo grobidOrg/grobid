@@ -3,6 +3,7 @@ name: Build and push the full docker images
 # Three full images (DeLFT + PyTorch), from Dockerfile.delft with a different TORCH_BUILD:
 #   <version>-full-cpu        TORCH_BUILD=cpu    linux/amd64 + linux/arm64
 #   <version>-full-gpu        TORCH_BUILD=cu128  linux/amd64 (Turing and newer GPUs)
+#                                                + linux/arm64 (Ampere and newer: GH200, GB200, DGX Spark...)
 #   <version>-full-gpu-cu126  TORCH_BUILD=cu126  linux/amd64 (also pre-Turing GPUs: V100, P100)
 # <version>-full stays as an alias of <version>-full-gpu.
 
@@ -61,6 +62,10 @@ jobs:
             arch: amd64
             runner: ubuntu-latest
             cache_ref: lfoppiano/grobid:buildcache
+          - torch: cu128
+            arch: arm64
+            runner: ubuntu-24.04-arm
+            cache_ref: lfoppiano/grobid:buildcache-arm64-cu128
           - torch: cu126
             arch: amd64
             runner: ubuntu-latest
@@ -246,8 +251,8 @@ jobs:
             echo "|-----|---------------|-----------|"
             for prefix in ${prefixes}; do
               echo "| \`${prefix}-full-cpu\` | CPU only | linux/amd64, linux/arm64 |"
-              echo "| \`${prefix}-full-gpu\` | CUDA 12.8 (Turing and newer) | linux/amd64 |"
-              echo "| \`${prefix}-full\` | alias of \`${prefix}-full-gpu\` | linux/amd64 |"
+              echo "| \`${prefix}-full-gpu\` | CUDA 12.8 (amd64: Turing and newer, arm64: Ampere and newer) | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full\` | alias of \`${prefix}-full-gpu\` | linux/amd64, linux/arm64 |"
               echo "| \`${prefix}-full-gpu-cu126\` | CUDA 12.6 (also V100, P100) | linux/amd64 |"
             done
             echo ""

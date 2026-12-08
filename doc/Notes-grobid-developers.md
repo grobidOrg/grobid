@@ -149,7 +149,7 @@ For each release, dispatch the following workflows from the `<X.Y.Z>` tag:
    - `version_tag` input: `<X.Y.Z>`; keep `push_latest` on.
    - Pushes, under both `<X.Y.Z>-` and `latest-`:
      - `full-cpu` (CPU PyTorch, linux/amd64 + linux/arm64)
-     - `full-gpu` and its alias `full` (CUDA 12.8, linux/amd64)
+     - `full-gpu` and its alias `full` (CUDA 12.8, linux/amd64 + linux/arm64)
      - `full-gpu-cu126` (CUDA 12.6 for pre-Turing GPUs such as V100, linux/amd64)
    - For a test build from a branch, use another `version_tag` (e.g. `test-<branch>`) with `push_latest` off: the `latest-full*` tags are left alone.
 

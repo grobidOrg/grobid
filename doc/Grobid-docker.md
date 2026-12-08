@@ -15,7 +15,7 @@ For convenience, we provide two docker images:
 
     | Tag | PyTorch build | For | Platforms |
     |-----|---------------|-----|-----------|
-    | `{version}-full-gpu` (also `{version}-full`) | CUDA 12.8 | NVIDIA GPUs from Turing on (T4, RTX 20xx and newer, A100, L40S, H100...) | linux/amd64 |
+    | `{version}-full-gpu` (also `{version}-full`) | CUDA 12.8 | NVIDIA GPUs from Turing on (T4, RTX 20xx and newer, A100, L40S, H100...) on amd64; from Ampere on (A100, L4, L40S, GH200, GB200, DGX Spark...) on arm64 | linux/amd64, linux/arm64 |
     | `{version}-full-gpu-cu126` | CUDA 12.6 | also the older, pre-Turing NVIDIA GPUs (V100, P100), on which the CUDA 12.8 build crashes | linux/amd64 |
     | `{version}-full-cpu` | CPU only | machines without NVIDIA GPU; smaller, as it carries no CUDA libraries (more than 3GB) | linux/amd64, linux/arm64 |
 
@@ -23,7 +23,7 @@ For convenience, we provide two docker images:
 
 - a **lightweight image** (using the convention `{version}-crf` e.g. `grobid/grobid:{version}-crf` or `lfoppiano/grobid:{version}-crf`) with only CRF models (~500MB): this image offers best performance in terms of runtime and memory usage, as well as limiting the size of the image, but it does not use some of the best performing models by accuracy. If possible, use the above full image. 
 
-The lightweight image and the `-full-cpu` image are built for both linux/amd64 and linux/arm64 (e.g. Apple Silicon, AWS Graviton), the GPU variants of the full image for linux/amd64 only.
+The lightweight image, the `-full-cpu` image and the `-full-gpu` image are built for both linux/amd64 and linux/arm64 (e.g. Apple Silicon, AWS Graviton, NVIDIA Grace), the `-full-gpu-cu126` image for linux/amd64 only.
 
 We assume in the following that docker is installed and working on your system. Note that the default memory available for your container might need to be increased for using all the available GROBID services, in particular on `macos`, see the Troubleshooting section below.
 
@@ -75,6 +75,8 @@ You can run the image on CPU by omitting the `-gpus` parameters.
 The GPU images carry PyTorch with CUDA: 12.8 for `-full-gpu`, 12.6 for `-full-gpu-cu126`. The CUDA libraries are in the image, the host only needs the NVIDIA driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). `nvidia-smi` on the host shows the highest CUDA version supported by its driver, which should be at least the one of the image (12.8, or 12.6). If the GPU is not usable, the models run on the CPU.
 
 The CUDA 12.8 build of PyTorch has no kernels for GPUs older than Turing (compute capability below 7.5): on a V100 (7.0) or P100 (6.0), `-full-gpu` fails at the first model call with `no kernel image is available for execution on the device`. Use `-full-gpu-cu126` on those cards. On them, DeLFT also turns cuDNN off by itself (cuDNN 9 requires compute capability 7.5), which it logs at start.
+
+On arm64, the CUDA 12.8 build of PyTorch starts one generation later, at Ampere (compute capability 8.0): `-full-gpu` runs on GH200, GB200, DGX Spark and arm64 servers with Ampere or newer cards, but not on Turing ones, such as the T4G of the AWS g5g instances. Jetson boards need NVIDIA's own JetPack builds of PyTorch, which none of these images carries.
 
 On CPU, each Deep Learning model call uses 4 threads (`OMP_NUM_THREADS=4` and `MKL_NUM_THREADS=4` in the image), which measured best when many documents are processed in parallel. To change it, pass the variables to `docker run`, e.g. `-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8`. See [CPU threads](Deep-Learning-models.md#cpu-threads).
 
@@ -258,11 +260,11 @@ The image does not need a GPU to be built. The PyTorch build installed with DeLF
 
 | `TORCH_BUILD` | PyTorch build | DeLFT extra | Published as | Platforms |
 |---------------|---------------|-------------|--------------|-----------|
-| `cu128` (default) | CUDA 12.8 | `gpu` | `{version}-full-gpu`, `{version}-full` | amd64 |
+| `cu128` (default) | CUDA 12.8 | `gpu` | `{version}-full-gpu`, `{version}-full` | amd64, arm64 |
 | `cu126` | CUDA 12.6 | `gpu-pre-turing` | `{version}-full-gpu-cu126` | amd64 |
 | `cpu` | CPU | none | `{version}-full-cpu` | amd64, arm64 |
 
-A CUDA build is only possible on amd64: on arm64, pass `--build-arg TORCH_BUILD=cpu`, otherwise the build stops. The build also stops if pip installed another PyTorch build than the one asked for. The value is recorded in the image label `org.grobid.torch-build`.
+`cu126` is only possible on amd64: on arm64 it stops the build. The build also stops if pip installed another PyTorch build than the one asked for. The value is recorded in the image label `org.grobid.torch-build`.
 
 DeLFT is installed from PyPI, at the version set by `ARG DELFT_VERSION` in `Dockerfile.delft`, with the `tensorflow-models` extra that loads the shipped models (trained with DeLFT 0.4.x). It can be changed at build time with `--build-arg DELFT_VERSION=<version>`; the models under `grobid-home/models/` must then be loadable by this DeLFT version (1.3.0 or later for the models of DeLFT 0.4.x).
 
