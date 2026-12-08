@@ -76,6 +76,14 @@ final class TypedAreaMerger {
     private static final double MIN_BITMAP_SIDE = 50.0;
     /** Smallest share of the page covered by a PDF bitmap taken as a figure region. */
     private static final double MIN_BITMAP_PAGE_SHARE = 0.02;
+    /** Largest gap, in points, between two aligned typed figure areas that are panels of one figure. */
+    private static final double MAX_PANEL_GAP = 30.0;
+    /**
+     * Largest size of a graphic shared by typed figure areas, as a multiple of the box around all
+     * the areas sharing it: a larger one is a page frame or background, not a graphic of the figure.
+     */
+    private static final double MAX_SHARED_GRAPHIC_RATIO = 1.2;
+
     /** Largest share of the page covered by a PDF bitmap taken as a figure region (page backgrounds, scans). */
     private static final double MAX_BITMAP_PAGE_SHARE = 0.9;
 
@@ -474,6 +482,170 @@ final class TypedAreaMerger {
         return result;
     }
 
+    /** The typed figures, not the tables. */
+    private List<Figure> typedFigures() {
+        return typedObjects.stream().filter(object -> !(object instanceof Table)).collect(Collectors.toList());
+    }
+
+    /**
+     * Merge the typed figures, and bitmap regions with a caption, that are panels of one figure (see
+     * {@link #panelGroups}) into the one with the caption, or the first one: it takes the graphics,
+     * tokens and box of the others. Returns the figures merged into another one.
+     */
+    List<Figure> mergePanels() {
+        List<Figure> figures = typedFigures();
+        figures.addAll(boundBitmapRegions);
+        List<Figure> absorbed = new ArrayList<>();
+        for (List<Figure> group : panelGroups(figures)) {
+            if (group.size() < 2) {
+                continue;
+            }
+            Figure lead = group.stream().filter(TypedAreaMerger::hasCaption).findFirst().orElse(group.get(0));
+            for (Figure panel : group) {
+                if (panel != lead) {
+                    absorb(lead, panel);
+                    absorbed.add(panel);
+                }
+            }
+        }
+        Set<Figure> gone = Collections.newSetFromMap(new IdentityHashMap<>());
+        gone.addAll(absorbed);
+        typedObjects.removeIf(gone::contains);
+        boundBitmapRegions.removeIf(gone::contains);
+        return absorbed;
+    }
+
+    /** Add the graphics, tokens and box of a panel to the figure it belongs to. */
+    private static void absorb(Figure lead, Figure panel) {
+        List<GraphicObject> graphics = lead.getGraphicObjects() != null
+                ? new ArrayList<>(lead.getGraphicObjects()) : new ArrayList<>();
+        Set<GraphicObject> present = Collections.newSetFromMap(new IdentityHashMap<>());
+        present.addAll(graphics);
+        if (panel.getGraphicObjects() != null) {
+            for (GraphicObject graphic : panel.getGraphicObjects()) {
+                if (present.add(graphic)) {
+                    graphics.add(graphic);
+                }
+            }
+        }
+        lead.setGraphicObjects(graphics);
+        if (CollectionUtils.isNotEmpty(panel.getLayoutTokens())) {
+            lead.addLayoutTokens(panel.getLayoutTokens());
+        }
+        if (lead.getTypedAreaBox() != null && panel.getTypedAreaBox() != null) {
+            lead.setTypedAreaBox(lead.getTypedAreaBox().boundBox(panel.getTypedAreaBox()));
+        }
+    }
+
+    /**
+     * Groups of figures that are panels of one figure, each in reading order, groups in the order of
+     * their first figure. Two figures on the same page are linked when they share a graphic (no larger
+     * than all the figures sharing it) or are aligned with at most {@link #MAX_PANEL_GAP} between them; links
+     * are taken from the closest, and a group never gets two figures with a caption: two captions
+     * are two figures.
+     */
+    static List<List<Figure>> panelGroups(List<Figure> figures) {
+        List<Figure> sorted = new ArrayList<>(figures);
+        sorted.sort(POSITION_ORDER);
+        int size = sorted.size();
+        int[] parent = new int[size];
+        int[] captions = new int[size];
+        for (int i = 0; i < size; i++) {
+            parent[i] = i;
+            captions[i] = hasCaption(sorted.get(i)) ? 1 : 0;
+        }
+        Map<GraphicObject, BoundingBox> sharingBoxes = sharingBoxes(sorted);
+        List<double[]> links = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            BoundingBox first = sorted.get(i).getTypedAreaBox();
+            for (int j = i + 1; j < size; j++) {
+                BoundingBox second = sorted.get(j).getTypedAreaBox();
+                if (first == null || second == null || first.getPage() != second.getPage()) {
+                    continue;
+                }
+                double gap = alignedGap(first, second);
+                if (gap <= MAX_PANEL_GAP) {
+                    links.add(new double[]{gap, i, j});
+                } else if (shareGraphic(sorted.get(i), sorted.get(j), sharingBoxes)) {
+                    links.add(new double[]{Double.MAX_VALUE, i, j});
+                }
+            }
+        }
+        links.sort(Comparator.comparingDouble(link -> link[0]));
+        for (double[] link : links) {
+            int first = root(parent, (int) link[1]);
+            int second = root(parent, (int) link[2]);
+            if (first != second && captions[first] + captions[second] <= 1) {
+                parent[second] = first;
+                captions[first] += captions[second];
+            }
+        }
+        Map<Integer, List<Figure>> groups = new LinkedHashMap<>();
+        for (int i = 0; i < size; i++) {
+            groups.computeIfAbsent(root(parent, i), key -> new ArrayList<>()).add(sorted.get(i));
+        }
+        List<List<Figure>> result = new ArrayList<>(groups.values());
+        result.sort(Comparator.comparing(group -> group.get(0), POSITION_ORDER));
+        return result;
+    }
+
+    private static int root(int[] parent, int i) {
+        while (parent[i] != i) {
+            parent[i] = parent[parent[i]];
+            i = parent[i];
+        }
+        return i;
+    }
+
+    /**
+     * Gap between two boxes overlapping on one axis, along the other axis (0 when they overlap);
+     * infinite when they do not overlap on either axis.
+     */
+    private static double alignedGap(BoundingBox first, BoundingBox second) {
+        double horizontalOverlap = Math.min(first.getX2(), second.getX2()) - Math.max(first.getX(), second.getX());
+        double verticalOverlap = Math.min(first.getY2(), second.getY2()) - Math.max(first.getY(), second.getY());
+        if (horizontalOverlap > 0) {
+            return verticalGap(first, second);
+        }
+        if (verticalOverlap > 0) {
+            return Math.max(0, Math.max(second.getX() - first.getX2(), first.getX() - second.getX2()));
+        }
+        return Double.MAX_VALUE;
+    }
+
+    /** For each graphic, the box around all the figures that hold it. */
+    private static Map<GraphicObject, BoundingBox> sharingBoxes(List<Figure> figures) {
+        Map<GraphicObject, BoundingBox> boxes = new IdentityHashMap<>();
+        for (Figure figure : figures) {
+            BoundingBox area = figure.getTypedAreaBox();
+            if (area == null || figure.getGraphicObjects() == null) {
+                continue;
+            }
+            for (GraphicObject graphic : figure.getGraphicObjects()) {
+                BoundingBox box = boxes.get(graphic);
+                boxes.put(graphic, box == null || box.getPage() != area.getPage() ? area : box.boundBox(area));
+            }
+        }
+        return boxes;
+    }
+
+    /** Whether two figures share a graphic no larger than all the figures sharing it. */
+    private static boolean shareGraphic(Figure first, Figure second, Map<GraphicObject, BoundingBox> sharingBoxes) {
+        if (CollectionUtils.isEmpty(first.getGraphicObjects()) || CollectionUtils.isEmpty(second.getGraphicObjects())) {
+            return false;
+        }
+        Set<GraphicObject> firstGraphics = Collections.newSetFromMap(new IdentityHashMap<>());
+        firstGraphics.addAll(first.getGraphicObjects());
+        for (GraphicObject graphic : second.getGraphicObjects()) {
+            BoundingBox sharing = sharingBoxes.get(graphic);
+            if (firstGraphics.contains(graphic) && graphic.getBoundingBox() != null && sharing != null
+                    && graphic.getBoundingBox().area() <= MAX_SHARED_GRAPHIC_RATIO * sharing.area()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The bitmap regions a caption was bound to, each now a figure. */
     List<Figure> boundBitmapFigures() {
         return new ArrayList<>(boundBitmapRegions);
@@ -783,10 +955,19 @@ final class TypedAreaMerger {
         if (captions.isEmpty()) {
             return;
         }
-        List<Figure> captionless = typedObjects.stream()
-                .filter(object -> !hasCaption(object) && (object instanceof Table) == tables)
-                .sorted(POSITION_ORDER)
-                .collect(Collectors.toList());
+        List<Figure> captionless;
+        if (tables) {
+            captionless = typedObjects.stream()
+                    .filter(object -> !hasCaption(object) && object instanceof Table)
+                    .sorted(POSITION_ORDER)
+                    .collect(Collectors.toList());
+        } else {
+            // the panels of one figure count once: the caption goes to the first of them
+            captionless = panelGroups(typedFigures()).stream()
+                    .filter(group -> group.stream().noneMatch(TypedAreaMerger::hasCaption))
+                    .map(group -> group.get(0))
+                    .collect(Collectors.toList());
+        }
         if (captionless.size() != captions.size()) {
             return;
         }

@@ -477,11 +477,19 @@ public class FullTextParser extends AbstractParser {
             // of the figures of a masked run into the back matter on a corpus where plain
             // GROBID puts 0.7% there, which is wrong for every downstream consumer of the TEI.
             if (typedAreaMerger != null) {
+                typedAreaMerger.removeContinuedMarkers();
+                // the panels of one figure, split by the detector, become one figure
+                List<Figure> panels = typedAreaMerger.mergePanels();
+                Set<Figure> mergedPanels = Collections.newSetFromMap(new IdentityHashMap<>());
+                mergedPanels.addAll(panels);
+                typedAreaFigures.removeIf(mergedPanels::contains);
                 // the large PDF bitmaps a caption was bound to are figures too
                 List<Figure> bitmapFigures = typedAreaMerger.boundBitmapFigures();
                 typedAreaFigures.addAll(bitmapFigures);
-                typedAreaMerger.removeContinuedMarkers();
+                Engine.getCntManager().i("TypedAreaCounters", "PANELS_MERGED", panels.size());
                 Engine.getCntManager().i("TypedAreaCounters", "BITMAP_FIGURES", bitmapFigures.size());
+                LOGGER.info("Typed areas: {} panel(s) merged into another figure, {} figure(s) from PDF bitmaps",
+                    panels.size(), bitmapFigures.size());
             }
             double[] annexStart = TypedAreaMerger.annexStartPosition(doc);
             if (!typedAreaFigures.isEmpty()) {

@@ -658,6 +658,86 @@ public class TypedAreaMergerTest {
         assertEquals(Collections.singletonList(text), result.toRevert);
     }
 
+    private static Figure panel(int page, double x, double y, double width, double height, GraphicObject... graphics) {
+        Figure figure = typedObject(new Figure(), page, x, y, width, height);
+        figure.setGraphicObjects(new ArrayList<>(Arrays.asList(graphics)));
+        return figure;
+    }
+
+    @Test
+    public void panelsSharingABitmapBecomeOneFigure() {
+        GraphicObject bitmap = new GraphicObject(
+                BoundingBox.fromPointAndDimensions(6, 72, 320, 385, 255), GraphicObjectType.BITMAP);
+        // a 2 x 2 grid, 40 points between the rows: too far apart, but one bitmap
+        Figure topLeft = panel(6, 66, 317, 189, 119, bitmap);
+        Figure topRight = panel(6, 271, 317, 189, 118, bitmap);
+        Figure bottomLeft = panel(6, 67, 476, 189, 99, bitmap);
+        Figure bottomRight = panel(6, 271, 476, 188, 100, bitmap);
+
+        TypedAreaMerger merger = merger(Arrays.asList(bottomRight, topLeft, bottomLeft, topRight));
+        List<Figure> merged = merger.mergePanels();
+
+        assertEquals(3, merged.size());
+        assertFalse(merged.contains(topLeft));
+        assertEquals(1, topLeft.getGraphicObjects().size());
+        assertEquals(66, topLeft.getTypedAreaBox().getX(), 0.01);
+        assertEquals(576, topLeft.getTypedAreaBox().getY2(), 0.01);
+    }
+
+    @Test
+    public void aCaptionlessPanelNextToACaptionedFigureJoinsIt() {
+        Figure left = panel(3, 54, 100, 200, 200);
+        Figure right = panel(3, 264, 100, 200, 200);
+        right.appendHeader("Figure 2.");
+
+        List<Figure> merged = merger(Arrays.asList(left, right)).mergePanels();
+
+        assertEquals(Collections.singletonList(left), merged);
+        assertEquals(54, right.getTypedAreaBox().getX(), 0.01);
+    }
+
+    @Test
+    public void twoCaptionedFiguresSideBySideStayTwoFigures() {
+        Figure left = panel(3, 54, 100, 200, 200);
+        left.appendHeader("Figure 1.");
+        Figure right = panel(3, 264, 100, 200, 200);
+        right.appendHeader("Figure 2.");
+        // a captionless panel between them joins only one
+        Figure middle = panel(3, 54, 305, 410, 50);
+
+        List<Figure> merged = merger(Arrays.asList(left, right, middle)).mergePanels();
+
+        assertEquals(Collections.singletonList(middle), merged);
+    }
+
+    @Test
+    public void aPageFrameSharedByTwoFiguresDoesNotJoinThem() {
+        GraphicObject frame = new GraphicObject(
+                BoundingBox.fromPointAndDimensions(4, 37, 30, 538, 704), GraphicObjectType.VECTOR_BOX);
+        Figure top = panel(4, 54, 60, 400, 100, frame);
+        Figure bottom = panel(4, 54, 500, 400, 100, frame);
+
+        assertTrue(merger(Arrays.asList(top, bottom)).mergePanels().isEmpty());
+    }
+
+    @Test
+    public void theLegendOfAFigureSplitInPanelsJoinsThePanels() {
+        GraphicObject bitmap = new GraphicObject(
+                BoundingBox.fromPointAndDimensions(6, 72, 320, 385, 255), GraphicObjectType.BITMAP);
+        Figure first = panel(6, 66, 317, 189, 119, bitmap);
+        Figure second = panel(6, 271, 317, 189, 118, bitmap);
+        Figure third = panel(6, 67, 476, 189, 99, bitmap);
+        Figure legend = modelItem(new Figure(), line(7, 72, 75, "Figure", "1.", "Volcano", "plots."), null, null);
+
+        TypedAreaMerger merger = merger(Arrays.asList(first, second, third));
+        TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(legend), true);
+        List<Figure> merged = merger.mergePanels();
+
+        assertEquals(1, result.byOrder);
+        assertEquals("Volcano plots.", first.getCaption());
+        assertEquals(Arrays.asList(second, third), merged);
+    }
+
     @Test
     public void readsTheLabelsOfCaptions() {
         TypedAreaMerger.ItemLabel legend = TypedAreaMerger.readLabel("Figure 1 Distinct expression");
