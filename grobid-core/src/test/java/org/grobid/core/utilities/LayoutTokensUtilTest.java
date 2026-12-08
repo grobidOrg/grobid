@@ -246,4 +246,13 @@ public class LayoutTokensUtilTest {
         assertThat(LayoutTokensUtil.doesRequireDehypenisation(layoutTokens, 1), is(true));
         assertThat(LayoutTokensUtil.normalizeDehyphenizeText(layoutTokens), is("superconductors"));
     }
+
+    @Test
+    public void testIsWhitespaceToken() {
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken(" ")), is(true));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken("\n")), is(true));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken("word")), is(false));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken((String) null)), is(false));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(null), is(false));
+    }
 }

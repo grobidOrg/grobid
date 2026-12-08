@@ -4023,7 +4023,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                 }
                 figure.setLayoutTokens(areaTokens);
                 for (LayoutToken lt : areaTokens) {
-                    if (!LayoutTokensUtil.spaceyToken(lt.t()) && !LayoutTokensUtil.newLineToken(lt.t())) {
+                    if (!LayoutTokensUtil.isWhitespaceToken(lt)) {
                         figure.setPage(lt.getPage());
                         break;
                     }
@@ -4083,7 +4083,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                         // label a head/caption (otherwise Table.toTEI() would drop it and its coords).
                         table.setFromTypedArea(true);
                         for (LayoutToken lt : areaTokens) {
-                            if (!LayoutTokensUtil.spaceyToken(lt.t()) && !LayoutTokensUtil.newLineToken(lt.t())) {
+                            if (!LayoutTokensUtil.isWhitespaceToken(lt)) {
                                 table.setPage(lt.getPage());
                                 break;
                             }
@@ -4101,7 +4101,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                     table.getContentTokens().addAll(areaTokens);
                     table.setContent(new StringBuilder(LayoutTokensUtil.toText(areaTokens)));
                     for (LayoutToken lt : areaTokens) {
-                        if (!LayoutTokensUtil.spaceyToken(lt.t()) && !LayoutTokensUtil.newLineToken(lt.t())) {
+                        if (!LayoutTokensUtil.isWhitespaceToken(lt)) {
                             table.setPage(lt.getPage());
                             break;
                         }
