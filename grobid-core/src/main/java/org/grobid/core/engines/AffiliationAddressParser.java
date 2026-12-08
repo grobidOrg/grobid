@@ -1105,11 +1105,9 @@ public class AffiliationAddressParser extends AbstractParser {
                 lastTag = s1;
                 continue;
             } else {
-                output = writeField(s1, lastTag0, s2, "<institution>", "<orgName type=\"institution\">", addSpace, 7);
+                output = writeFirstField(s1, lastTag0, s2, AFFILIATION_FIELDS, addSpace, 7);
             }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<department>", "<orgName type=\"department\">", addSpace, 7);
-            } else {
+            if (output != null) {
                 if (hasAddressTag) {
                     bufferAffiliation.append("\t\t\t\t\t\t\t</address>\n");
                     hasAddressTag = false;
@@ -1131,57 +1129,8 @@ public class AffiliationAddressParser extends AbstractParser {
                 lastTag = s1;
                 continue;
             }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<laboratory>", "<orgName type=\"laboratory\">", addSpace, 7);
-            } else {
-                if (hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t</address>\n");
-                    hasAddressTag = false;
-                }
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                }
-                bufferAffiliation.append(output);
-                lastTag = s1;
-                hasAffiliation = true;
-                continue;
-            }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<addrLine>", "<addrLine>", addSpace, 8);
-            } else {
-                if (hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t</address>\n");
-                    hasAddressTag = false;
-                }
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                }
-                bufferAffiliation.append(output);
-                hasAffiliation = true;
-                lastTag = s1;
-                continue;
-            }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<postCode>", "<postCode>", addSpace, 8);
-            } else {
+            output = writeFirstField(s1, lastTag0, s2, ADDRESS_FIELDS, addSpace, 8);
+            if (output != null) {
                 if (hasAddress && hasAffiliation) {
                     bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
                     hasAffiliationTag = false;
@@ -1203,127 +1152,7 @@ public class AffiliationAddressParser extends AbstractParser {
                 lastTag = s1;
                 continue;
             }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<postBox>", "<postBox>", addSpace, 8);
-            } else {
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t<address>\n");
-                    hasAddressTag = true;
-                }
-                bufferAffiliation.append(output);
-                lastTag = s1;
-                continue;
-            }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<region>", "<region>", addSpace, 8);
-            } else {
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t<address>\n");
-                    hasAddressTag = true;
-                }
-                bufferAffiliation.append(output);
-                lastTag = s1;
-                continue;
-            }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<settlement>", "<settlement>", addSpace, 8);
-            } else {
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t<address>\n");
-                    hasAddressTag = true;
-                }
-                bufferAffiliation.append(output);
-                lastTag = s1;
-                continue;
-            }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<country>", "<country>", addSpace, 8);
-            } else {
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t<address>\n");
-                    hasAddressTag = true;
-                }
-                bufferAffiliation.append(output);
-                lastTag = s1;
-                continue;
-            }
-            if (output == null) {
-                output = writeField(s1, lastTag0, s2, "<other>", "<other>", addSpace, 8);
-            } else {
-                if (hasAddress && hasAffiliation) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                    hasAddress = false;
-                    hasAffiliation = false;
-                    hasAddressTag = false;
-                }
-                if (!hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n");
-                    hasAffiliationTag = true;
-                    hasAddressTag = false;
-                }
-
-                if (!hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t<address>\n");
-                    hasAddressTag = true;
-                }
-
-                bufferAffiliation.append(output);
-                lastTag = s1;
-                continue;
-            }
+            output = writeField(s1, lastTag0, s2, "<other>", "<other>", addSpace, 8);
             if (output != null) {
                 if (bufferAffiliation.length() > 0) {
                     if (bufferAffiliation.charAt(bufferAffiliation.length() - 1) == '\n') {
@@ -1350,6 +1179,39 @@ public class AffiliationAddressParser extends AbstractParser {
         }
 
         return bufferAffiliation;
+    }
+
+    // label and opening element of the fields describing the organisation, then of those of the address
+    private static final String[][] AFFILIATION_FIELDS = {
+            {"<institution>", "<orgName type=\"institution\">"},
+            {"<department>", "<orgName type=\"department\">"},
+            {"<laboratory>", "<orgName type=\"laboratory\">"}
+    };
+
+    private static final String[][] ADDRESS_FIELDS = {
+            {"<addrLine>", "<addrLine>"},
+            {"<postCode>", "<postCode>"},
+            {"<postBox>", "<postBox>"},
+            {"<region>", "<region>"},
+            {"<settlement>", "<settlement>"},
+            {"<country>", "<country>"}
+    };
+
+    /** The output of the first field of the list that the label corresponds to, null when there is none. */
+    private String writeFirstField(
+            String s1,
+            String lastTag0,
+            String s2,
+            String[][] fields,
+            boolean addSpace,
+            int nbIndent) {
+        for (String[] field : fields) {
+            String result = writeField(s1, lastTag0, s2, field[0], field[1], addSpace, nbIndent);
+            if (result != null) {
+                return result;
+            }
+        }
+        return null;
     }
 
     private String writeField(
