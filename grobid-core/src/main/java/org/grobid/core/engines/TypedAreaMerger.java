@@ -114,8 +114,6 @@ final class TypedAreaMerger {
     private final List<Figure> bitmapRegions = new ArrayList<>();
     /** The bitmap regions a caption was bound to: only these become figures. */
     private final List<Figure> boundBitmapRegions = new ArrayList<>();
-    /** The model items and fragments kept as figures or tables because they carry a label. */
-    private final List<Figure> keptCaptions = new ArrayList<>();
     /** Page number to {width, height}. */
     private final Map<Integer, double[]> pageSizes;
     /** Page number to the boxes of its printed tokens, whitespace left out. */
@@ -316,8 +314,6 @@ final class TypedAreaMerger {
         final List<Figure> toRevert = new ArrayList<>();
         /** parts of model items on another page than their caption, to turn back into text */
         final List<List<LayoutToken>> fragmentsToRevert = new ArrayList<>();
-        /** labelled parts of model figures on another page than their caption, kept as figures */
-        final List<Figure> newFigures = new ArrayList<>();
         /** joined a typed object without caption, as its caption */
         int asCaption = 0;
         /** joined the notes of a typed table that already had a caption */
@@ -332,8 +328,6 @@ final class TypedAreaMerger {
         int toBitmap = 0;
         /** captions continued at the top of the next page */
         int nextPage = 0;
-        /** labelled captions kept as caption-only figures or tables */
-        int keptLabelled = 0;
         /** parts of model items split at a page break */
         int fragments = 0;
     }
@@ -380,8 +374,9 @@ final class TypedAreaMerger {
      * <li>an unlabelled item joins the typed object directly below it, or above it when that one
      * has no caption yet; otherwise, at the top of a page, the caption cut at the bottom of the
      * previous page with the same width;</li>
-     * <li>labelled captions left are kept as caption-only figures; the rest goes back to text when
-     * {@code revertUnattached}, else is kept.</li>
+     * <li>what joined nothing goes back to text when {@code revertUnattached}, labelled captions
+     * included: a model figure or table is only kept when it joins a typed area or a PDF bitmap;
+     * otherwise (no typed area of its type was given) it is kept as it is.</li>
      * </ol>
      * The label of a caption is read once: it becomes the head and label, never part of the caption.
      */
@@ -498,21 +493,10 @@ final class TypedAreaMerger {
                 continue;
             }
             if (piece.main) {
-                if (piece.labelled()) {
-                    keptCaptions.add(piece.item);
-                    result.keptLabelled++;
-                } else if (revertUnattached) {
+                if (revertUnattached) {
                     result.toRevert.add(piece.item);
                     logUnattached(piece);
                 }
-            } else if (piece.labelled() && !(piece.item instanceof Table)) {
-                Figure figure = new Figure();
-                figure.setLayoutTokens(new ArrayList<>(piece.tokens));
-                figure.setPage(piece.box != null ? piece.box.getPage() : piece.item.getPage());
-                setCaption(figure, piece);
-                keptCaptions.add(figure);
-                result.newFigures.add(figure);
-                result.keptLabelled++;
             } else {
                 result.fragmentsToRevert.add(piece.tokens);
                 logUnattached(piece);
@@ -768,12 +752,11 @@ final class TypedAreaMerger {
 
     /**
      * Remove the "Figure N continued on next page" lines from the captions and table notes of the
-     * typed objects, the bound bitmap regions and the kept captions.
+     * typed objects and the bound bitmap regions.
      */
     void removeContinuedMarkers() {
         List<Figure> objects = new ArrayList<>(typedObjects);
         objects.addAll(boundBitmapRegions);
-        objects.addAll(keptCaptions);
         for (Figure object : objects) {
             removeContinuedMarkers(object);
         }
@@ -1049,11 +1032,10 @@ final class TypedAreaMerger {
         return kept;
     }
 
-    /** The typed object, bound bitmap region or kept caption with this label, null if none. */
+    /** The typed object or bound bitmap region with this label, null if none. */
     private Figure findByLabel(ItemLabel label) {
         List<Figure> objects = new ArrayList<>(typedObjects);
         objects.addAll(boundBitmapRegions);
-        objects.addAll(keptCaptions);
         for (Figure object : objects) {
             if (label.sameAs(objectLabel(object))) {
                 return object;
@@ -1120,7 +1102,6 @@ final class TypedAreaMerger {
         }
         List<Figure> objects = new ArrayList<>(typedObjects);
         objects.addAll(boundBitmapRegions);
-        objects.addAll(keptCaptions);
         Figure best = null;
         double bestBottom = -1;
         for (Figure object : objects) {

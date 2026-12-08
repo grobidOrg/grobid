@@ -313,9 +313,6 @@ public class FullTextParser extends AbstractParser {
                 int nbBodyFigures = bodyFigures.size();
                 TypedAreaMerger.MergeResult bodyFigureMerge = mergeWithTypedObjects(
                     typedAreaMerger, bodyFigures, !doc.getFigureAreas().isEmpty(), "body figures");
-                for (Figure figure : bodyFigureMerge.newFigures) {
-                    bodyFigures.add(figure);
-                }
 
                 long numberFiguresFulltextModel = Arrays.stream(bodyResults.split("\n"))
                     .filter(r -> r.endsWith("I-" + FIGURE_LABEL))
@@ -401,9 +398,6 @@ public class FullTextParser extends AbstractParser {
                 int nbAnnexFigures = annexFigures.size();
                 TypedAreaMerger.MergeResult annexFigureMerge = mergeWithTypedObjects(
                     typedAreaMerger, annexFigures, !doc.getFigureAreas().isEmpty(), "annex figures");
-                for (Figure figure : annexFigureMerge.newFigures) {
-                    annexFigures.add(figure);
-                }
 
                 long numberFiguresInAnnex = Arrays.stream(annexResults.split("\n"))
                     .filter(r -> r.endsWith("I-" + FIGURE_LABEL))
@@ -3894,15 +3888,14 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
         Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_BOUND_BY_ORDER", result.byOrder);
         Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_BOUND_TO_BITMAP", result.toBitmap);
         Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_CONTINUED_ON_NEXT_PAGE", result.nextPage);
-        Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_KEPT_LABELLED", result.keptLabelled);
         Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_REVERTED_TO_TEXT", result.toRevert.size());
         Engine.getCntManager().i("TypedAreaCounters", "MODEL_FRAGMENTS_REVERTED_TO_TEXT", result.fragmentsToRevert.size());
         LOGGER.info("Typed areas, {}: {} found by the fulltext model, {} page fragments, {} attached (caption {}, "
                 + "note {}, caption text {}, by number {}, by order {}, to a bitmap {}, next page {}), "
-                + "{} kept labelled, {} new from fragments, {} reverted to text, {} fragments reverted",
+                + "{} reverted to text, {} fragments reverted",
             what, total, result.fragments, attached.size(), result.asCaption, result.asNote, result.asCaptionText,
-            result.byNumber, result.byOrder, result.toBitmap, result.nextPage, result.keptLabelled,
-            result.newFigures.size(), result.toRevert.size(), result.fragmentsToRevert.size());
+            result.byNumber, result.byOrder, result.toBitmap, result.nextPage,
+            result.toRevert.size(), result.fragmentsToRevert.size());
         return result;
     }
 

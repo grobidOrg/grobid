@@ -400,7 +400,7 @@ public class TypedAreaMergerTest {
     }
 
     @Test
-    public void aLabelledCaptionWithNothingNextToItIsKept() {
+    public void aLabelledCaptionWithNothingNextToItGoesBackToText() {
         Figure typedFigure = typedObject(new Figure(), 3, 54, 58, 499, 300);
         typedFigure.appendHeader("Figure 1.");
         Figure caption = modelItem(new Figure(), line(5, 54, 600, "Figure", "2.", "Alone."), "Figure 2.", "Alone.");
@@ -408,8 +408,7 @@ public class TypedAreaMergerTest {
         TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedFigure))
                 .merge(Collections.singletonList(caption), true);
 
-        assertEquals(1, result.keptLabelled);
-        assertTrue(result.toRevert.isEmpty());
+        assertEquals(Collections.singletonList(caption), result.toRevert);
         assertTrue(result.attached.isEmpty());
     }
 
@@ -435,7 +434,7 @@ public class TypedAreaMergerTest {
                 .merge(Collections.singletonList(caption), true);
 
         assertEquals("First.", typedFigure.getCaption());
-        assertEquals(1, result.keptLabelled);
+        assertEquals(Collections.singletonList(caption), result.toRevert);
     }
 
     @Test
@@ -495,7 +494,7 @@ public class TypedAreaMergerTest {
                 .merge(Arrays.asList(first, second), true);
 
         assertEquals(0, result.byOrder);
-        assertEquals(2, result.keptLabelled);
+        assertEquals(Arrays.asList(first, second), result.toRevert);
         assertTrue(StringUtils.isBlank(onlyFigure.getCaption()));
     }
 
