@@ -2,14 +2,21 @@
 
 ## See https://grobid.readthedocs.io/en/latest/Grobid-docker/
 
-## usage example with version 0.8.0:
-## docker build -t grobid/grobid:0.8.0 --build-arg GROBID_VERSION=0.8.0 --file Dockerfile.delft .
+## The PyTorch build installed with DeLFT is chosen with TORCH_BUILD, one image per value:
+##   cu128 (default)  CUDA 12.8, Turing and newer GPUs (T4, RTX 20xx+, A100, L40S, H100...)  -> {version}-full-gpu
+##   cu126            CUDA 12.6, pre-Turing GPUs too (V100, P100)                            -> {version}-full-gpu-cu126
+##   cpu              no CUDA libraries, the smallest image; the only value accepted on arm64 -> {version}-full-cpu
+
+## usage example with version 0.9.1:
+## docker build -t grobid/grobid:0.9.1-full-gpu --build-arg GROBID_VERSION=0.9.1 --file Dockerfile.delft .
+## docker build -t grobid/grobid:0.9.1-full-gpu-cu126 --build-arg GROBID_VERSION=0.9.1 --build-arg TORCH_BUILD=cu126 --file Dockerfile.delft .
+## docker build -t grobid/grobid:0.9.1-full-cpu --build-arg GROBID_VERSION=0.9.1 --build-arg TORCH_BUILD=cpu --file Dockerfile.delft .
 
 ## no GPU:
-## docker run -t --rm --init -p 8070:8070 -p 8071:8071 -v /home/lopez/grobid/grobid-home/config/grobid.properties:/opt/grobid/grobid-home/config/grobid.properties:ro  grobid/grobid:0.8.0
+## docker run -t --rm --init -p 8070:8070 -p 8071:8071 grobid/grobid:0.9.1-full-cpu
 
 ## allocate all available GPUs (only Linux with proper nvidia driver installed on host machine):
-## docker run --rm --gpus all --init -p 8070:8070 -p 8071:8071 -v /home/lopez/grobid/grobid-home/config/grobid.properties:/opt/grobid/grobid-home/config/grobid.properties:ro  grobid/grobid:0.8.0
+## docker run --rm --gpus all --init -p 8070:8070 -p 8071:8071 grobid/grobid:0.9.1-full-gpu
 
 # -------------------
 # build builder image
@@ -137,22 +144,34 @@ RUN mkdir -p /data \
 # The version is also what busts this layer. The install sits above the grobid COPY, so it
 # is cached across ordinary source changes; bumping DELFT_VERSION forces the reinstall.
 #
-# On amd64 we pull the CUDA 12.8 build via the [gpu] extra and the PyTorch index.
-# On arm64 we take the CPU build from the PyTorch index. The default torch wheel on PyPI is
-# a CUDA build on all of Linux, aarch64 included, and would pull several GB of
-# cuda-toolkit / cudnn / nccl / triton wheels that no CPU host can use. 2.11.0+cpu still
-# satisfies delft's torch==2.11.0 and sorts above 2.11.0, so pip picks it; the check at the
-# end fails the build if a CUDA torch was resolved anyway.
+# TORCH_BUILD picks the PyTorch build, and with it the image variant:
+#   cu128: CUDA 12.8 build, via the [gpu] extra and the PyTorch cu128 index. Its kernels
+#          start at sm_75 (Turing): on a V100 the first CUDA op crashes.
+#   cu126: CUDA 12.6 build, via the [gpu-pre-turing] extra and the cu126 index, which still
+#          ships sm_60/sm_70 kernels (P100, V100). DeLFT turns cuDNN off by itself on those
+#          cards (cuDNN 9 stops at sm_75), the newer ones run it as well.
+#   cpu:   CPU build from the PyTorch index. The default torch wheel on PyPI is a CUDA build
+#          on all of Linux, aarch64 included, and would pull several GB of cuda-toolkit /
+#          cudnn / nccl / triton wheels that no CPU host can use. 2.11.0+cpu still satisfies
+#          delft's torch==2.11.0 and sorts above 2.11.0, so pip picks it.
+# The CUDA builds are amd64 only: on arm64 any other value than cpu stops the build rather
+# than quietly producing a CPU image under a GPU name. The check at the end fails the build
+# if pip resolved another torch build than the one asked for.
 # torch / transformers / pytorch-crf come in transitively; no tensorflow / tf_keras.
 ARG DELFT_VERSION=1.3.0
-RUN if [ "$TARGETARCH" = "amd64" ]; then \
-    pip3 install --no-cache-dir "delft[gpu,tensorflow-models]==${DELFT_VERSION}" \
-      --extra-index-url https://download.pytorch.org/whl/cu128; \
-    else \
-    pip3 install --no-cache-dir "delft[tensorflow-models]==${DELFT_VERSION}" \
-      --extra-index-url https://download.pytorch.org/whl/cpu && \
-    python3 -c "import torch; assert torch.version.cuda is None, torch.__version__"; \
-    fi
+ARG TORCH_BUILD=cu128
+RUN case "$TORCH_BUILD" in \
+      cpu)   extras="tensorflow-models";                expected_cuda="None" ;; \
+      cu128) extras="gpu,tensorflow-models";            expected_cuda="12.8" ;; \
+      cu126) extras="gpu-pre-turing,tensorflow-models"; expected_cuda="12.6" ;; \
+      *) echo "Unknown TORCH_BUILD '$TORCH_BUILD': use cpu, cu128 or cu126" >&2; exit 1 ;; \
+    esac && \
+    if [ "$TARGETARCH" != "amd64" ] && [ "$TORCH_BUILD" != "cpu" ]; then \
+      echo "TORCH_BUILD=$TORCH_BUILD (CUDA) is only built for amd64: use --build-arg TORCH_BUILD=cpu on $TARGETARCH" >&2; exit 1; \
+    fi && \
+    pip3 install --no-cache-dir "delft[${extras}]==${DELFT_VERSION}" \
+      --extra-index-url "https://download.pytorch.org/whl/${TORCH_BUILD}" && \
+    python3 -c "import sys, torch; cuda = str(torch.version.cuda); print('torch', torch.__version__, 'cuda', cuda); sys.exit(0 if cuda == '$expected_cuda' or cuda.startswith('$expected_cuda.') else 'torch ' + torch.__version__ + ' is not the $TORCH_BUILD build')"
 
 # Build JEP with temporary access to full JDK (needs javac + JNI headers).
 # The bind mount is only visible during this RUN step — zero overhead in the final image.
@@ -235,6 +254,7 @@ ARG GROBID_VERSION
 
 LABEL \
     authors="The contributors" \
+    org.grobid.torch-build=${TORCH_BUILD} \
     org.label-schema.name="GROBID" \
     org.label-schema.description="Image with GROBID service" \
     org.label-schema.url="https://github.com/kermitt2/grobid" \
