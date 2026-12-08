@@ -1,13 +1,25 @@
-name: Build and push a full docker image
+name: Build and push the full docker images
+
+# Three full images (DeLFT + PyTorch), from Dockerfile.delft with a different TORCH_BUILD:
+#   <version>-full-cpu        TORCH_BUILD=cpu    linux/amd64 + linux/arm64
+#   <version>-full-gpu        TORCH_BUILD=cu128  linux/amd64 (Turing and newer GPUs)
+#                                                + linux/arm64 (Ampere and newer: GH200, GB200, DGX Spark...)
+#   <version>-full-gpu-cu126  TORCH_BUILD=cu126  linux/amd64 (also pre-Turing GPUs: V100, P100)
+# <version>-full stays as an alias of <version>-full-gpu.
 
 on:
   workflow_dispatch:
     inputs:
-      custom_tag:
+      version_tag:
         type: string
-        description: Docker image tag
+        description: "Tag prefix: the images are pushed as <prefix>-full-cpu, -full-gpu, -full-gpu-cu126 and -full (e.g. 0.9.1, or latest)"
         required: true
-        default: "latest-full"
+        default: "latest"
+      push_latest:
+        type: boolean
+        description: "Also push the latest-full* tags (turn off for a test build)"
+        required: true
+        default: true
 
 jobs:
   build:
@@ -27,22 +39,37 @@ jobs:
     - name: Build with Gradle
       run: ./gradlew build -x test
 
-  # One job per platform, each on a native runner (building the arm64 image under QEMU
-  # would take hours), pushed by digest and merged into the tags by docker-merge below.
-  # Each platform has its own registry cache ref: the amd64 one keeps the original
-  # `buildcache` name so its existing cache stays valid.
+  # One job per variant and platform, each on a native runner (building the arm64 image
+  # under QEMU would take hours), pushed by digest and merged into the tags by docker-merge
+  # below. Each leg has its own registry cache ref: the cu128/amd64 and cpu/arm64 legs keep
+  # the refs the single full image used (`buildcache`, `buildcache-arm64`), which hold the
+  # same builds.
   docker-build:
     needs: [ build ]
     strategy:
       fail-fast: false
       matrix:
         include:
-          - arch: amd64
+          - torch: cpu
+            arch: amd64
             runner: ubuntu-latest
-            cache_ref: lfoppiano/grobid:buildcache
-          - arch: arm64
+            cache_ref: lfoppiano/grobid:buildcache-cpu
+          - torch: cpu
+            arch: arm64
             runner: ubuntu-24.04-arm
             cache_ref: lfoppiano/grobid:buildcache-arm64
+          - torch: cu128
+            arch: amd64
+            runner: ubuntu-latest
+            cache_ref: lfoppiano/grobid:buildcache
+          - torch: cu128
+            arch: arm64
+            runner: ubuntu-24.04-arm
+            cache_ref: lfoppiano/grobid:buildcache-arm64-cu128
+          - torch: cu126
+            arch: amd64
+            runner: ubuntu-latest
+            cache_ref: lfoppiano/grobid:buildcache-cu126
     runs-on: ${{ matrix.runner }}
 
     steps:
@@ -84,6 +111,7 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           build-args: |
             GROBID_VERSION=${{ steps.version.outputs.value }}
+            TORCH_BUILD=${{ matrix.torch }}
           outputs: type=image,name=lfoppiano/grobid,push-by-digest=true,name-canonical=true,push=true
           # Registry cache rather than type=gha. The GitHub Actions cache is capped at
           # 10GB per repository with LRU eviction, and mode=max on this image exports far
@@ -104,7 +132,7 @@ jobs:
       - name: Upload digest
         uses: actions/upload-artifact@v7
         with:
-          name: digest-${{ matrix.arch }}
+          name: digest-${{ matrix.torch }}-${{ matrix.arch }}
           path: ${{ runner.temp }}/digests/*
           if-no-files-found: error
           retention-days: 1
@@ -124,17 +152,19 @@ jobs:
           platforms: linux/${{ matrix.arch }}
           build-args: |
             GROBID_VERSION=${{ steps.version.outputs.value }}
+            TORCH_BUILD=${{ matrix.torch }}
           outputs: type=cacheonly
           cache-from: type=registry,ref=${{ matrix.cache_ref }}
           cache-to: type=registry,ref=${{ matrix.cache_ref }},mode=max,ignore-error=true
       - name: Build cache summary
         env:
+          TORCH: ${{ matrix.torch }}
           ARCH: ${{ matrix.arch }}
           CACHE_REF: ${{ matrix.cache_ref }}
           CACHE_OUTCOME: ${{ steps.cache_export.outcome }}
         run: |
           {
-            echo "## 📦 Build Cache (${ARCH})"
+            echo "## 📦 Build Cache (${TORCH}, ${ARCH})"
             if [ "$CACHE_OUTCOME" = "success" ]; then
               echo "Registry build cache \`${CACHE_REF}\` updated."
             else
@@ -152,7 +182,6 @@ jobs:
         with:
           path: ${{ runner.temp }}/digests
           pattern: digest-*
-          merge-multiple: true
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Login to Docker Hub
@@ -160,37 +189,75 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME_LFOPPIANO }}
           password: ${{ secrets.DOCKERHUB_TOKEN_LFOPPIANO }}
-      - name: Create and push multi-arch manifest
+      # One manifest per variant, from the digests of its legs (one artifact directory per
+      # leg: digest-<torch>-<arch>). <prefix>-full is an alias of <prefix>-full-gpu.
+      - name: Create and push the manifests
         working-directory: ${{ runner.temp }}/digests
         env:
-          CUSTOM_TAG: ${{ github.event.inputs.custom_tag }}
+          VERSION_TAG: ${{ github.event.inputs.version_tag }}
+          PUSH_LATEST: ${{ github.event.inputs.push_latest }}
         run: |
-          docker buildx imagetools create \
-            -t lfoppiano/grobid:latest-full \
-            -t "lfoppiano/grobid:${CUSTOM_TAG}" \
-            $(printf 'lfoppiano/grobid@sha256:%s ' *)
-      - name: Inspect image
+          set -euo pipefail
+          prefixes=("${VERSION_TAG}")
+          if [ "${PUSH_LATEST}" = "true" ] && [ "${VERSION_TAG}" != "latest" ]; then
+            prefixes+=("latest")
+          fi
+
+          # create_manifest <torch build> <tag suffix>...
+          create_manifest() {
+            local torch="$1"; shift
+            local sources=() tags=() d f prefix suffix
+            for d in digest-"${torch}"-*; do
+              for f in "$d"/*; do sources+=("lfoppiano/grobid@sha256:$(basename "$f")"); done
+            done
+            if [ "${#sources[@]}" -eq 0 ]; then
+              echo "::error::No digest for TORCH_BUILD=${torch}"
+              exit 1
+            fi
+            for prefix in "${prefixes[@]}"; do
+              for suffix in "$@"; do tags+=(-t "lfoppiano/grobid:${prefix}-${suffix}"); done
+            done
+            echo "TORCH_BUILD=${torch}: ${tags[*]} <- ${sources[*]}"
+            docker buildx imagetools create "${tags[@]}" "${sources[@]}"
+          }
+
+          create_manifest cpu full-cpu
+          create_manifest cu128 full-gpu full
+          create_manifest cu126 full-gpu-cu126
+      - name: Inspect images
         env:
-          CUSTOM_TAG: ${{ github.event.inputs.custom_tag }}
-        run: docker buildx imagetools inspect "lfoppiano/grobid:${CUSTOM_TAG}"
+          VERSION_TAG: ${{ github.event.inputs.version_tag }}
+        run: |
+          for suffix in full-cpu full-gpu full-gpu-cu126 full; do
+            echo "::group::lfoppiano/grobid:${VERSION_TAG}-${suffix}"
+            docker buildx imagetools inspect "lfoppiano/grobid:${VERSION_TAG}-${suffix}"
+            echo "::endgroup::"
+          done
       - name: Docker Image Summary
         env:
-          CUSTOM_TAG: ${{ github.event.inputs.custom_tag }}
+          VERSION_TAG: ${{ github.event.inputs.version_tag }}
+          PUSH_LATEST: ${{ github.event.inputs.push_latest }}
         run: |
+          prefixes="${VERSION_TAG}"
+          if [ "${PUSH_LATEST}" = "true" ] && [ "${VERSION_TAG}" != "latest" ]; then
+            prefixes="${prefixes} latest"
+          fi
           {
-            echo "## 🐳 Docker Image Uploaded Successfully"
+            echo "## 🐳 Docker Images Uploaded Successfully"
             echo ""
-            echo "**Image Details:**"
-            echo "- **Registry:** docker.io"
-            echo "- **Image:** lfoppiano/grobid"
-            echo "- **Type:** Full build with DeLFT models"
-            echo "- **Tags:**"
-            echo "  - \`latest-full\`"
-            echo "  - \`${CUSTOM_TAG}\`"
-            echo "- **Platforms:** linux/amd64, linux/arm64"
+            echo "**Registry:** docker.io, **image:** lfoppiano/grobid, full builds with DeLFT models"
+            echo ""
+            echo "| Tag | PyTorch build | Platforms |"
+            echo "|-----|---------------|-----------|"
+            for prefix in ${prefixes}; do
+              echo "| \`${prefix}-full-cpu\` | CPU only | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full-gpu\` | CUDA 12.8 (amd64: Turing and newer, arm64: Ampere and newer) | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full\` | alias of \`${prefix}-full-gpu\` | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full-gpu-cu126\` | CUDA 12.6 (also V100, P100) | linux/amd64 |"
+            done
             echo ""
             echo "**Usage:**"
             echo '```bash'
-            echo "docker pull lfoppiano/grobid:${CUSTOM_TAG}"
+            echo "docker pull lfoppiano/grobid:${VERSION_TAG}-full-gpu"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

@@ -144,17 +144,21 @@ For each release, dispatch the following workflows from the `<X.Y.Z>` tag:
    - `custom_tag` input: `<X.Y.Z>-crf`
    - Pushes `lfoppiano/grobid:<X.Y.Z>-crf` (linux/amd64 + linux/arm64).
 
-2. **Full image (DeLFT, amd64 only)** — `.github/workflows/ci-build-manual-full.yml`
+2. **Full images (DeLFT, three variants)** — `.github/workflows/ci-build-manual-full.yml`
    - Run on tag `<X.Y.Z>`.
-   - `custom_tag` input: `<X.Y.Z>-full`
-   - Pushes `lfoppiano/grobid:latest-full` and `lfoppiano/grobid:<X.Y.Z>-full`.
+   - `version_tag` input: `<X.Y.Z>`; keep `push_latest` on.
+   - Pushes, under both `<X.Y.Z>-` and `latest-`:
+     - `full-cpu` (CPU PyTorch, linux/amd64 + linux/arm64)
+     - `full-gpu` and its alias `full` (CUDA 12.8, linux/amd64 + linux/arm64)
+     - `full-gpu-cu126` (CUDA 12.6 for pre-Turing GPUs such as V100, linux/amd64)
+   - For a test build from a branch, use another `version_tag` (e.g. `test-<branch>`) with `push_latest` off: the `latest-full*` tags are left alone.
 
 3. *(Optional)* **ONNX image** — `.github/workflows/ci-build-manual-onnx.yml` with `custom_tag=<X.Y.Z>-onnx`.
 
 Once the images are verified under `lfoppiano/grobid`, **promote them to the `grobid/grobid` org namespace** using `.github/workflows/ci-build-tag-custom.yml`:
 
 - Dispatch with `source_image=lfoppiano/grobid`, `source_tag=<X.Y.Z>-crf`, `target_image=grobid/grobid`, `target_tag=<X.Y.Z>-crf`.
-- Repeat for `-full` and any other flavors.
+- Repeat for `-full`, `-full-cpu`, `-full-gpu`, `-full-gpu-cu126` and any other flavors (one tag per dispatch).
 
 #### Java artefact upload to the DIY repository
 

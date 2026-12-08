@@ -11,11 +11,19 @@ GROBID can be instantiated and run using Docker. Using two equivalent docker hub
 
 For convenience, we provide two docker images:
 
-- a **full image** (using the convention `{version}-full` e.g. `grobid/grobid:{version}-full` or `lfoppiano/grobid:{version}-full`) (~8GB) able to run both Deep Learning and CRF models (**recommended to run it with a GPU**): this image includes all the required python and PyTorch libraries, GPU support and all DL model resources. It can provide more accurate results, notably for reference extraction/parsing and citation context identification. Depending on the availability of a GPU (recommended) or not, some Deep Learning models might introduce much slower runtime and significantly higher memory usage. This image is considerably larger than a CRF-only image. The full image contains Python and PyTorch libraries with CUDA (more than 3GB) and pre-loaded embeddings (around 5GB), but we recommend to use it.
+- a **full image** able to run both Deep Learning and CRF models (**recommended to run it with a GPU**): this image includes all the required python and PyTorch libraries and all DL model resources. It can provide more accurate results, notably for reference extraction/parsing and citation context identification. Depending on the availability of a GPU (recommended) or not, some Deep Learning models might introduce much slower runtime and significantly higher memory usage. This image is considerably larger than a CRF-only image: it contains Python, PyTorch and pre-loaded embeddings (around 5GB), but we recommend to use it. It comes in three variants, which differ only by their PyTorch build:
+
+    | Tag | PyTorch build | For | Platforms |
+    |-----|---------------|-----|-----------|
+    | `{version}-full-gpu` (also `{version}-full`) | CUDA 12.8 | NVIDIA GPUs from Turing on (T4, RTX 20xx and newer, A100, L40S, H100...) on amd64; from Ampere on (A100, L4, L40S, GH200, GB200, DGX Spark...) on arm64 | linux/amd64, linux/arm64 |
+    | `{version}-full-gpu-cu126` | CUDA 12.6 | also the older, pre-Turing NVIDIA GPUs (V100, P100), on which the CUDA 12.8 build crashes | linux/amd64 |
+    | `{version}-full-cpu` | CPU only | machines without NVIDIA GPU; smaller, as it carries no CUDA libraries (more than 3GB) | linux/amd64, linux/arm64 |
+
+    For example `grobid/grobid:{version}-full-gpu` or `lfoppiano/grobid:{version}-full-cpu`. The GPU variants also run on CPU when no GPU is available, but the `-full-cpu` image is the smaller download for that.
 
 - a **lightweight image** (using the convention `{version}-crf` e.g. `grobid/grobid:{version}-crf` or `lfoppiano/grobid:{version}-crf`) with only CRF models (~500MB): this image offers best performance in terms of runtime and memory usage, as well as limiting the size of the image, but it does not use some of the best performing models by accuracy. If possible, use the above full image. 
 
-Note that these provided docker images are currently only for amd64 CPU host machines. These images can run on MacOS/arm64, but only emulated (so quite slower). They will not run on linux/arm64 host machines. We will try to build multi-arch build images in the next versions. 
+The lightweight image, the `-full-cpu` image and the `-full-gpu` image are built for both linux/amd64 and linux/arm64 (e.g. Apple Silicon, AWS Graviton, NVIDIA Grace), the `-full-gpu-cu126` image for linux/amd64 only.
 
 We assume in the following that docker is installed and working on your system. Note that the default memory available for your container might need to be increased for using all the available GROBID services, in particular on `macos`, see the Troubleshooting section below.
 
@@ -27,14 +35,14 @@ The process for retrieving and running a docker image is as follows:
 - Pull the image from docker HUB (check the [latest version number](https://hub.docker.com/r/grobid/grobid/tags)):
 
 ```bash
-docker pull grobid/grobid:${latest_grobid_version}-full
+docker pull grobid/grobid:${latest_grobid_version}-full-gpu
 ```
 or 
 ```bash
-docker pull lfoppiano/grobid:${latest_grobid_version}-full
+docker pull lfoppiano/grobid:${latest_grobid_version}-full-gpu
 ```
 
-Current latest version:
+Use `-full-gpu-cu126` instead of `-full-gpu` for a V100 or P100 GPU, and `-full-cpu` without NVIDIA GPU (see the table above). Current latest version:
 
 ```bash
 > docker pull grobid/grobid:0.9.1-full
@@ -46,6 +54,12 @@ Current latest version:
 > docker run --rm --gpus all --init --ulimit core=0 -p 8070:8070 grobid/grobid:0.9.1-full
 ```
 
+or, without GPU:
+
+```bash
+> docker run --rm --init --ulimit core=0 -p 8070:8070 grobid/grobid:${latest_grobid_version}-full-cpu
+```
+
 The image will automatically use the GPU and CUDA version available on your host machine, but only on Linux. GPU usage via a container on Windows and MacOS machine is currently not supported by Docker. If no GPU are available, CPU will be used. 
 
 Note that starting the container with option `--ulimit core=0` avoids having possible core dumped inside the container, which can happen otherwise due to the crash of the PDF parsing C++ component. Starting the container with parameter `-it` allows to interact with the docker run process, which is of limited use here, except conveniently stopping the docker container with control-c.
@@ -53,12 +67,16 @@ Note that starting the container with option `--ulimit core=0` avoids having pos
 To specify to use only certain GPUs (see the [nvidia container toolkit user guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/user-guide.html#gpu-enumeration) for more details):
 
 ```bash
-> docker run --rm --gpus '"device=1,2"' --init --ulimit core=0 -p 8070:8070 -p 8081:8071 grobid/grobid:${latest_grobid_version}-full
+> docker run --rm --gpus '"device=1,2"' --init --ulimit core=0 -p 8070:8070 -p 8081:8071 grobid/grobid:${latest_grobid_version}-full-gpu
 ```
 
 You can run the image on CPU by omitting the `-gpus` parameters. 
 
-The image carries PyTorch with CUDA 12.8 (amd64): the CUDA libraries are in the image, the host only needs the NVIDIA driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). `nvidia-smi` on the host shows the highest CUDA version supported by its driver, which should be 12.8 or more. If the GPU is not usable, the models run on the CPU.
+The GPU images carry PyTorch with CUDA: 12.8 for `-full-gpu`, 12.6 for `-full-gpu-cu126`. The CUDA libraries are in the image, the host only needs the NVIDIA driver and the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). `nvidia-smi` on the host shows the highest CUDA version supported by its driver, which should be at least the one of the image (12.8, or 12.6). If the GPU is not usable, the models run on the CPU.
+
+The CUDA 12.8 build of PyTorch has no kernels for GPUs older than Turing (compute capability below 7.5): on a V100 (7.0) or P100 (6.0), `-full-gpu` fails at the first model call with `no kernel image is available for execution on the device`. Use `-full-gpu-cu126` on those cards. On them, DeLFT also turns cuDNN off by itself (cuDNN 9 requires compute capability 7.5), which it logs at start.
+
+On arm64, the CUDA 12.8 build of PyTorch starts one generation later, at Ampere (compute capability 8.0): `-full-gpu` runs on GH200, GB200, DGX Spark and arm64 servers with Ampere or newer cards, but not on Turing ones, such as the T4G of the AWS g5g instances. Jetson boards need NVIDIA's own JetPack builds of PyTorch, which none of these images carries.
 
 On CPU, each Deep Learning model call uses 4 threads (`OMP_NUM_THREADS=4` and `MKL_NUM_THREADS=4` in the image), which measured best when many documents are processed in parallel. To change it, pass the variables to `docker run`, e.g. `-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8`. See [CPU threads](Deep-Learning-models.md#cpu-threads).
 
@@ -238,14 +256,24 @@ However if you are interested in using the master version of GROBID in container
 
 ### Building the Deep Learning and image
 
-The image does not need a GPU to be built: on amd64, it installs DeLFT with the CUDA 12.8 build of PyTorch, which is used at runtime when a GPU is available; on arm64, it installs the CPU build of PyTorch.
+The image does not need a GPU to be built. The PyTorch build installed with DeLFT is chosen with `--build-arg TORCH_BUILD=<build>`, one value per image variant:
+
+| `TORCH_BUILD` | PyTorch build | DeLFT extra | Published as | Platforms |
+|---------------|---------------|-------------|--------------|-----------|
+| `cu128` (default) | CUDA 12.8 | `gpu` | `{version}-full-gpu`, `{version}-full` | amd64, arm64 |
+| `cu126` | CUDA 12.6 | `gpu-pre-turing` | `{version}-full-gpu-cu126` | amd64 |
+| `cpu` | CPU | none | `{version}-full-cpu` | amd64, arm64 |
+
+`cu126` is only possible on amd64: on arm64 it stops the build. The build also stops if pip installed another PyTorch build than the one asked for. The value is recorded in the image label `org.grobid.torch-build`.
 
 DeLFT is installed from PyPI, at the version set by `ARG DELFT_VERSION` in `Dockerfile.delft`, with the `tensorflow-models` extra that loads the shipped models (trained with DeLFT 0.4.x). It can be changed at build time with `--build-arg DELFT_VERSION=<version>`; the models under `grobid-home/models/` must then be loadable by this DeLFT version (1.3.0 or later for the models of DeLFT 0.4.x).
 
 For being able to use both CRF and Deep Learning models, use the dockerfile `./Dockerfile.delft`. The only important information then is the version which will be checked out from the tags.
 
 ```bash
-docker build -t grobid/grobid:0.9.1-full --build-arg GROBID_VERSION=0.9.1 --file Dockerfile.delft .
+docker build -t grobid/grobid:0.9.1-full-gpu --build-arg GROBID_VERSION=0.9.1 --file Dockerfile.delft .
+docker build -t grobid/grobid:0.9.1-full-gpu-cu126 --build-arg GROBID_VERSION=0.9.1 --build-arg TORCH_BUILD=cu126 --file Dockerfile.delft .
+docker build -t grobid/grobid:0.9.1-full-cpu --build-arg GROBID_VERSION=0.9.1 --build-arg TORCH_BUILD=cpu --file Dockerfile.delft .
 ```
 
 Similarly, if you want to create a docker image from the current master, development version:
