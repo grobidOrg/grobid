@@ -1,0 +1,181 @@
+<listBibl>
+<!-- normalised date with year only, with raw date -->
+<biblStruct status="extracted" xml:id="b0">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021">2021</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with year only, no raw date -->
+<biblStruct status="extracted" xml:id="b1">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with year and month, with raw date -->
+<biblStruct status="extracted" xml:id="b2">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021-03">March 2021</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with year and month, no raw date -->
+<biblStruct status="extracted" xml:id="b3">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021-11" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with year, month and day, with raw date -->
+<biblStruct status="extracted" xml:id="b4">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021-11-23">23 November 2021 &amp; after</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with year, month and day, no raw date -->
+<biblStruct status="extracted" xml:id="b5">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021-03-07" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with a year of three digits -->
+<biblStruct status="extracted" xml:id="b6">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="0987-03-07" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with year and day but no month -->
+<biblStruct status="extracted" xml:id="b7">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with empty raw date -->
+<biblStruct status="extracted" xml:id="b8">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="2021-03" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- year field of four digits, with raw date -->
+<biblStruct status="extracted" xml:id="b9">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="1998">1998</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- year field of four digits, no raw date -->
+<biblStruct status="extracted" xml:id="b10">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="1998" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- year, month and day fields of one digit, no raw date -->
+<biblStruct status="extracted" xml:id="b11">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="0005-03-07" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- year, month and day fields of two digits, with raw date -->
+<biblStruct status="extracted" xml:id="b12">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="0098-11-23">23.11.98</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- year field of three digits and month field, with raw date -->
+<biblStruct status="extracted" xml:id="b13">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="0987-03">March 987</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- year and day fields but no month field, no raw date -->
+<biblStruct status="extracted" xml:id="b14">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date type="published" when="1998" />
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- normalised date with month only, with raw date -->
+<biblStruct status="extracted" xml:id="b15">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date>March</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- raw date only -->
+<biblStruct status="extracted" xml:id="b16">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<date>Spring 2021 &lt;in press&gt;</date>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+<!-- no date -->
+<biblStruct status="extracted" xml:id="b17">
+	<monogr>
+		<title level="m" type="main">A book</title>
+		<imprint>
+			<publisher>A publisher</publisher>
+		</imprint>
+	</monogr>
+</biblStruct>
+</listBibl>

@@ -1114,11 +1114,14 @@ public class GrobidRestProcessFiles {
             if (originFile != null)
                 IOUtilities.removeTempFile(originFile);
 
-            try {
-                out.close();
-            } catch (IOException e) {
-                LOGGER.error("An unexpected exception occurs. ", e);
-                response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+            // out is still null when the processing failed or when there is nothing to annotate
+            if (out != null) {
+                try {
+                    out.close();
+                } catch (IOException e) {
+                    LOGGER.error("An unexpected exception occurs. ", e);
+                    response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+                }
             }
 
             if (engine != null) {

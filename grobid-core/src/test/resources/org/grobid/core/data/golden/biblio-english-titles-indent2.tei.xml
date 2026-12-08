@@ -1,0 +1,29 @@
+<listBibl>
+<!-- article in a journal with an English title -->
+		<biblStruct status="extracted" xml:lang="fr" xml:id="b0">
+			<analytic>
+				<title level="a" type="main" xml:lang="fr">Méthodes d&apos;apprentissage automatique pour l&apos;extraction des métadonnées bibliographiques des documents scientifiques</title>
+				<title level="a" xml:lang="en">Machine learning methods for the extraction of bibliographical metadata from scholarly documents</title>
+			</analytic>
+			<monogr>
+				<title level="j">Document numérique</title>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- standalone item with an English title -->
+		<biblStruct status="extracted" xml:lang="fr" xml:id="b1">
+			<monogr>
+				<title level="m" type="main" xml:lang="fr">Méthodes d&apos;apprentissage automatique pour l&apos;extraction des métadonnées bibliographiques des documents scientifiques</title>
+				<title level="m" xml:lang="en">Machine learning methods for the extraction of bibliographical metadata from scholarly documents</title>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- standalone item with an English title that is not in English -->
+		<biblStruct status="extracted" xml:lang="fr" xml:id="b2">
+			<monogr>
+				<title level="m" type="main" xml:lang="fr">Méthodes d&apos;apprentissage automatique pour l&apos;extraction des métadonnées bibliographiques des documents scientifiques</title>
+				<imprint/>
+			</monogr>
+			<note>Maschinelle Lernverfahren zur Extraktion bibliographischer Metadaten aus wissenschaftlichen Dokumenten</note>
+		</biblStruct>
+</listBibl>

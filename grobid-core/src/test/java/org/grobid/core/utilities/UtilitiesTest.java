@@ -154,4 +154,59 @@ public class UtilitiesTest {
         OffsetPosition position = tokenOffsets.get(0);
         assertThat(LayoutTokensUtil.toText(layoutTokens.subList(position.start, position.end + 1)), is("is a"));
     }
+
+    @Test
+    public void testDoubleEquals_sameValue_shouldReturnTrue() {
+        assertThat(Utilities.doubleEquals(1.0, 1.0), is(true));
+        assertThat(Utilities.doubleEquals(595.276, 595.276), is(true));
+        assertThat(Utilities.doubleEquals(0.0, -0.0), is(true));
+    }
+
+    @Test
+    public void testDoubleEquals_differentValues_shouldReturnFalse() {
+        assertThat(Utilities.doubleEquals(1.0, 2.0), is(false));
+        assertThat(Utilities.doubleEquals(595.276, 595.277), is(false));
+        assertThat(Utilities.doubleEquals(1.0, -1.0), is(false));
+    }
+
+    @Test
+    public void testDoubleEquals_notANumber_shouldReturnFalse() {
+        assertThat(Utilities.doubleEquals(Double.NaN, 1.0), is(false));
+        assertThat(Utilities.doubleEquals(Double.NaN, Double.NaN), is(false));
+        assertThat(Utilities.doubleEquals(Double.NaN, Double.NaN, 0.0001), is(false));
+    }
+
+    /**
+     * Values as compared in the document layout analysis, with the 0.0001 tolerance used there
+     */
+    @Test
+    public void testDoubleEquals_epsilon_differenceUnderEpsilon_shouldReturnTrue() {
+        assertThat(Utilities.doubleEquals(468.33, 468.33, 0.0001), is(true));
+        assertThat(Utilities.doubleEquals(468.33, 468.33004, 0.0001), is(true));
+        assertThat(Utilities.doubleEquals(468.33004, 468.33, 0.0001), is(true));
+        assertThat(Utilities.doubleEquals(0.1 + 0.2, 0.3, 0.0001), is(true));
+    }
+
+    @Test
+    public void testDoubleEquals_epsilon_differenceOverEpsilon_shouldReturnFalse() {
+        assertThat(Utilities.doubleEquals(468.33, 468.3302, 0.0001), is(false));
+        assertThat(Utilities.doubleEquals(468.3302, 468.33, 0.0001), is(false));
+        assertThat(Utilities.doubleEquals(1.0, -1.0, 0.0001), is(false));
+    }
+
+    /**
+     * The tolerance is inclusive (values exactly representable as double)
+     */
+    @Test
+    public void testDoubleEquals_epsilon_differenceEqualToEpsilon_shouldReturnTrue() {
+        assertThat(Utilities.doubleEquals(1.0, 1.5, 0.5), is(true));
+        assertThat(Utilities.doubleEquals(1.5, 1.0, 0.5), is(true));
+        assertThat(Utilities.doubleEquals(1.0, 1.75, 0.5), is(false));
+    }
+
+    @Test
+    public void testDoubleEquals_zeroEpsilon_shouldRequireSameValue() {
+        assertThat(Utilities.doubleEquals(1.0, 1.0, 0), is(true));
+        assertThat(Utilities.doubleEquals(1.0, 1.0000001, 0), is(false));
+    }
 }

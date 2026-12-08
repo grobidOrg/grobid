@@ -23,6 +23,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.SortedSet;
 
 import com.google.common.base.Joiner;
@@ -272,7 +273,7 @@ public class Figure {
      * Simple block coordinates
      */
     public String getCoordinatesString() {
-        return String.format("%d,%.2f,%.2f,%.2f,%.2f", page, x, y, width, height);
+        return String.format(Locale.ROOT, "%d,%.2f,%.2f,%.2f,%.2f", page, x, y, width, height);
     }
 
     /**

@@ -1,0 +1,179 @@
+<listBibl>
+<!-- empty item -->
+		<biblStruct  status="extracted" xml:id="b0">
+			<monogr>
+				<title/>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- series without title, editors as a string, no imprint -->
+		<biblStruct  status="extracted" xml:id="b1">
+			<analytic>
+				<title/>
+			</analytic>
+			<monogr>
+				<title level="s" coords="1,30.00,40.00,90.00,10.00">Lecture Notes in Computer Science</title>
+				<editor>A. Editor</editor>
+				<editor>B. Editor</editor>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- journal with editors as persons, same ISSN twice, a single page -->
+		<biblStruct  status="extracted" xml:id="b2">
+			<analytic>
+				<title level="a" type="main">An article</title>
+			</analytic>
+			<monogr>
+				<title level="j">A journal</title>
+				<editor>
+					<persName><forename type="first">Ann</forename><forename type="middle">E.</forename><surname>Editor</surname></persName>
+				</editor>
+				<editor>
+					<persName><surname>Reviewer</surname></persName>
+				</editor>
+				<idno type="ISSN">1234-5678</idno>
+				<imprint>
+					<biblScope unit="page">e0123456</biblScope>
+				</imprint>
+			</monogr>
+		</biblStruct>
+<!-- journal with issue only, electronic ISSN only, editors string without name -->
+		<biblStruct  status="extracted" xml:id="b3">
+			<analytic>
+				<title level="a" type="main">An article</title>
+			</analytic>
+			<monogr>
+				<title level="j">A journal</title>
+				<editor>;</editor>
+				<idno type="ISSNe">8765-4321</idno>
+				<imprint>
+					<biblScope unit="issue">Suppl. 2</biblScope>
+				</imprint>
+			</monogr>
+		</biblStruct>
+<!-- journal without imprint -->
+		<biblStruct  status="extracted" xml:id="b4">
+			<analytic>
+				<title level="a" type="main">An article</title>
+			</analytic>
+			<monogr>
+				<title level="j">A journal</title>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- book title only, no imprint -->
+		<biblStruct  status="extracted" xml:id="b5">
+			<monogr>
+		<author>
+			<persName><forename type="first">Ann</forename><surname>Author</surname></persName>
+		</author>
+				<title level="m">A book without chapter title</title>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- book with event and location, editors string without name, a single page -->
+		<biblStruct  status="extracted" xml:id="b6">
+			<analytic>
+				<title level="a" type="main">A workshop paper</title>
+			</analytic>
+			<monogr>
+				<title level="m">Workshop on Document Engineering</title>
+				<editor>;</editor>
+				<meeting><address><addrLine>Berlin &lt;Germany&gt;</addrLine></address></meeting>
+				<imprint>
+					<biblScope unit="page">S12</biblScope>
+				</imprint>
+			</monogr>
+		</biblStruct>
+<!-- book with town only -->
+		<biblStruct  status="extracted" xml:id="b7">
+			<analytic>
+				<title level="a" type="main">A workshop paper</title>
+			</analytic>
+			<monogr>
+				<title level="m">Workshop on Document Engineering</title>
+				<meeting><address><settlement>Berlin</settlement></address></meeting>
+				<imprint>
+					<biblScope unit="volume">3</biblScope>
+				</imprint>
+			</monogr>
+		</biblStruct>
+<!-- proceedings with location only, one editor as a string -->
+		<biblStruct  status="extracted" xml:id="b8">
+			<analytic>
+				<title level="a" type="main">A conference paper</title>
+			</analytic>
+			<monogr>
+				<title level="m">Proceedings of the Symposium on Document Engineering</title>
+				<editor>A. Editor</editor>
+				<meeting>the Symposium on Document Engineering<address><addrLine>Berlin, Germany</addrLine></address></meeting>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- proceedings with town and country -->
+		<biblStruct  status="extracted" xml:id="b9">
+			<analytic>
+				<title level="a" type="main">A conference paper</title>
+			</analytic>
+			<monogr>
+				<title level="m">Proc. Symposium on Document Engineering</title>
+				<meeting>Symposium on Document Engineering<address><settlement>Berlin</settlement><country>Germany</country></address></meeting>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+<!-- proceedings without place -->
+		<biblStruct  status="extracted" xml:id="b10">
+			<analytic>
+				<title level="a" type="main">A conference paper</title>
+			</analytic>
+			<monogr>
+				<title level="m">Proceedings of the Symposium on Document Engineering</title>
+				<meeting>the Symposium on Document Engineering</meeting>
+				<imprint>
+					<date>2019</date>
+				</imprint>
+			</monogr>
+		</biblStruct>
+<!-- standalone item with editors string without name, a single page, subject descriptors only -->
+		<biblStruct  status="extracted" xml:id="b11">
+			<monogr>
+				<title level="m" type="main" coords="2,30.00,40.00,140.00,10.00">A standalone item</title>
+				<editor>;</editor>
+				<imprint>
+					<biblScope unit="page">xii+250</biblScope>
+				</imprint>
+			</monogr>
+			<keywords>Categories and Subject Descriptors H.3.7 [Digital Libraries]</keywords>
+<keywords>Categories and Subject Descriptors H.3.7 [Digital Libraries]</keywords>
+		</biblStruct>
+<!-- standalone item with location only, one editor as a string -->
+		<biblStruct  status="extracted" xml:id="b12">
+			<monogr>
+				<title level="m" type="main">A standalone item</title>
+				<editor>A. Editor</editor>
+				<imprint>
+					<pubPlace>Paris</pubPlace>
+				</imprint>
+			</monogr>
+			<idno type="HALFile">http://hal.science/hal-01234567/document</idno>
+		</biblStruct>
+<!-- authors next to a collaboration, skipped authors, empty affiliation -->
+		<biblStruct  status="extracted" xml:id="b13">
+			<monogr>
+				<title level="m" type="main">A standalone item</title>
+		<author role="corresp">
+			<persName><forename type="first">Ann</forename><surname>Author</surname></persName>
+			<email>ann.author@example.org</email>
+			<affiliation>
+				<orgName type="collaboration">The &lt;Big&gt; Collaboration</orgName>
+			</affiliation>
+		</author>
+		<author>
+			<persName><forename type="first">Bob</forename><surname>Writer</surname></persName>
+			<affiliation key="org7">
+			</affiliation>
+		</author>
+				<imprint/>
+			</monogr>
+		</biblStruct>
+</listBibl>
