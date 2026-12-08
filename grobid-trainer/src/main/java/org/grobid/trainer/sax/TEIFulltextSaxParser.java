@@ -38,7 +38,7 @@ import org.grobid.core.utilities.TextUtilities;
  * @author Patrice Lopez
  */
 public class TEIFulltextSaxParser extends DefaultHandler {
-    private static final Logger logger = LoggerFactory.getLogger(TEIFulltextSaxParser.class);
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
     private StringBuffer accumulator = null; // current accumulated text
 
@@ -204,8 +204,8 @@ public class TEIFulltextSaxParser extends DefaultHandler {
                     currentTag = "<section>";
                 }
             } else if (qName.equals("table")) {
-                currentTags.push("<table>");
-                currentTag = "<table>";
+                currentTags.push(tableLabel());
+                currentTag = tableLabel();
                 tableBlock = true;
                 figureBlock = false;
             } else if (qName.equals("item")) {
@@ -216,33 +216,14 @@ public class TEIFulltextSaxParser extends DefaultHandler {
             } else if (qName.equals("figure")) {
                 figureBlock = true;
                 tableBlock = false;
-                int length = atts.getLength();
-
-                // Process each attribute
-                for (int i = 0; i < length; i++) {
-                    // Get names and values for each attribute
-                    String name = atts.getQName(i);
-                    String value = atts.getValue(i);
-
-                    if (name != null) {
-                        if (name.equals("type")) {
-                            if (value.equals("table")) {
-                                tableBlock = true;
-                            } else {
-                                logger.error("Invalid attribute value for element figure: " + name + "=" + value);
-                            }
-                        } else {
-                            logger.error("Invalid attribute name for element figure: " + name);
-                        }
-                    }
-                }
-                if (tableBlock) {
+                if (isTableFigure(atts)) {
+                    tableBlock = true;
                     figureBlock = false;
-                    currentTags.push("<table>");
-                    currentTag = "<table>";
+                    currentTags.push(tableLabel());
+                    currentTag = tableLabel();
                 } else {
-                    currentTags.push("<figure>");
-                    currentTag = "<figure>";
+                    currentTags.push(figureLabel());
+                    currentTag = figureLabel();
                 }
             } else if (qName.equals("other")) {
                 currentTags.push("<other>");
@@ -251,7 +232,7 @@ public class TEIFulltextSaxParser extends DefaultHandler {
                 currentTags.push("<other>");
                 currentTag = "<other>";
             } else {
-                if (!StringUtils.equalsIgnoreCase(qName, "tei") && !qName.equals("teiHeader")
+                if (!isRootElement(qName) && !qName.equals("teiHeader")
                         && !qName.equals("fileDesc") && !qName.equals("list")) {
                     logger.error("Invalid element name: " + qName + " - it will be mapped to the label <other>");
                     currentTags.push("<other>");
@@ -260,6 +241,47 @@ public class TEIFulltextSaxParser extends DefaultHandler {
             }
         }
 
+    }
+
+    /** Label of the content of a table. */
+    protected String tableLabel() {
+        return "<table>";
+    }
+
+    /** Label of the content of a figure. */
+    protected String figureLabel() {
+        return "<figure>";
+    }
+
+    /** Whether the name is the one of the root element, which carries no label. */
+    protected boolean isRootElement(String qName) {
+        return StringUtils.equalsIgnoreCase(qName, "tei");
+    }
+
+    /** Whether the attributes of a figure element declare it as a table. */
+    protected boolean isTableFigure(Attributes atts) {
+        boolean table = false;
+        int length = atts.getLength();
+
+        // Process each attribute
+        for (int i = 0; i < length; i++) {
+            // Get names and values for each attribute
+            String name = atts.getQName(i);
+            String value = atts.getValue(i);
+
+            if (name != null) {
+                if (name.equals("type")) {
+                    if (value.equals("table")) {
+                        table = true;
+                    } else {
+                        logger.error("Invalid attribute value for element figure: " + name + "=" + value);
+                    }
+                } else {
+                    logger.error("Invalid attribute name for element figure: " + name);
+                }
+            }
+        }
+        return table;
     }
 
     private void writeData(String qName, boolean pop) {
@@ -281,9 +303,9 @@ public class TEIFulltextSaxParser extends DefaultHandler {
 
             // adjust tag (conservative)
             if (tableBlock) {
-                currentTag = "<table>";
+                currentTag = tableLabel();
             } else if (figureBlock) {
-                currentTag = "<figure>";
+                currentTag = figureLabel();
             }
 
             String text = getText();

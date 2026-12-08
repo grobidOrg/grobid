@@ -26,7 +26,7 @@ import org.xml.sax.SAXException;
 
 public class TEISegmentationArticleLightSaxParser extends TEISegmentationSaxParser {
 
-    private static final Logger logger = LoggerFactory.getLogger(TEISegmentationArticleLightSaxParser.class);
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
     private StringBuffer accumulator = null; // current accumulated text
 
@@ -40,6 +40,16 @@ public class TEISegmentationArticleLightSaxParser extends TEISegmentationSaxPars
         labeled = new ArrayList<String>();
         //currentTags = new Stack<String>();
         accumulator = new StringBuffer();
+    }
+
+    /** Label given to the bibliography, which this flavor keeps in the body. */
+    protected String bibliographyTag() {
+        return "<body>";
+    }
+
+    /** Name of the element that the bibliography is closed with. */
+    protected String bibliographyUpperQname() {
+        return "body";
     }
 
     public void characters(char[] buffer, int start, int length) {
@@ -150,9 +160,9 @@ public class TEISegmentationArticleLightSaxParser extends TEISegmentationSaxPars
             } else if (qName.equals("page") || qName.equals("pages")) {
                 currentTag = "<body>";
             } else if (qName.equals("listBibl")) {
-                currentTag = "<body>";
+                currentTag = bibliographyTag();
                 upperTag = currentTag;
-                upperQname = "body";
+                upperQname = bibliographyUpperQname();
             } else if (qName.equals("text")) {
                 currentTag = "<body>";
                 upperTag = null;
