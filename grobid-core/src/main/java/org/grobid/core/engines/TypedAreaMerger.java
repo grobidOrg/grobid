@@ -76,8 +76,6 @@ final class TypedAreaMerger {
     private static final double MIN_BITMAP_SIDE = 50.0;
     /** Smallest share of the page covered by a PDF bitmap taken as a figure region. */
     private static final double MIN_BITMAP_PAGE_SHARE = 0.02;
-    /** Largest gap, in points, between two aligned typed figure areas that are panels of one figure. */
-    private static final double MAX_PANEL_GAP = 30.0;
     /**
      * Largest size of a graphic shared by typed figure areas, as a multiple of the box around all
      * the areas sharing it: a larger one is a page frame or background, not a graphic of the figure.
@@ -120,12 +118,24 @@ final class TypedAreaMerger {
     private final List<Figure> keptCaptions = new ArrayList<>();
     /** Page number to {width, height}. */
     private final Map<Integer, double[]> pageSizes;
+    /** Page number to the boxes of its printed tokens, whitespace left out. */
+    private final Map<Integer, List<BoundingBox>> printedBoxes;
 
     TypedAreaMerger(
             List<? extends Figure> typedFigures,
             List<? extends Figure> typedTables,
             List<Figure> bitmapRegions,
             Map<Integer, double[]> pageSizes) {
+        this(typedFigures, typedTables, bitmapRegions, pageSizes, null);
+    }
+
+    TypedAreaMerger(
+            List<? extends Figure> typedFigures,
+            List<? extends Figure> typedTables,
+            List<Figure> bitmapRegions,
+            Map<Integer, double[]> pageSizes,
+            Map<Integer, List<BoundingBox>> printedBoxes) {
+        this.printedBoxes = printedBoxes != null ? printedBoxes : Collections.emptyMap();
         if (typedFigures != null) {
             this.typedObjects.addAll(typedFigures);
         }
@@ -142,7 +152,10 @@ final class TypedAreaMerger {
      * The merger of a document: its typed figures and tables, and, when figure areas were given,
      * its large bitmaps outside every typed area.
      */
-    static TypedAreaMerger forDocument(Document doc, List<? extends Figure> typedFigures, List<? extends Figure> typedTables) {
+    static TypedAreaMerger forDocument(
+            Document doc,
+            List<? extends Figure> typedFigures,
+            List<? extends Figure> typedTables) {
         Map<Integer, double[]> pageSizes = new HashMap<>();
         if (doc.getPages() != null) {
             for (Page page : doc.getPages()) {
@@ -156,7 +169,29 @@ final class TypedAreaMerger {
             areas.addAll(doc.getIgnoredAreas());
             regions = freeBitmapRegions(doc.getImages(), areas, pageSizes);
         }
-        return new TypedAreaMerger(typedFigures, typedTables, regions, pageSizes);
+        return new TypedAreaMerger(typedFigures, typedTables, regions, pageSizes, printedBoxes(doc.getTokenizations()));
+    }
+
+    /** The boxes of the printed tokens of each page, whitespace and tokens without coordinates left out. */
+    static Map<Integer, List<BoundingBox>> printedBoxes(List<LayoutToken> tokens) {
+        Map<Integer, List<BoundingBox>> boxes = new HashMap<>();
+        if (tokens == null) {
+            return boxes;
+        }
+        for (LayoutToken token : tokens) {
+            if (LayoutTokensUtil.isWhitespaceToken(token) || LayoutTokensUtil.noCoords(token)) {
+                continue;
+            }
+            boxes.computeIfAbsent(token.getPage(), page -> new ArrayList<>())
+                    .add(
+                            BoundingBox.fromPointAndDimensions(
+                                    token.getPage(),
+                                    token.getX(),
+                                    token.getY(),
+                                    token.getWidth(),
+                                    token.getHeight()));
+        }
+        return boxes;
     }
 
     /**
@@ -413,8 +448,11 @@ final class TypedAreaMerger {
             if (target != null) {
                 // "Figure N continued on next page" holds its label: what is left of it is text
                 List<LayoutToken> withoutMarkers = withoutContinuedMarkers(piece.tokens);
-                appendText(target, withoutMarkers.size() != piece.tokens.size()
-                        ? withoutMarkers : withoutLabel(piece));
+                appendText(
+                        target,
+                        withoutMarkers.size() != piece.tokens.size()
+                                ? withoutMarkers
+                                : withoutLabel(piece));
                 cover(target, piece);
                 piece.boundTo = target;
                 result.byNumber++;
@@ -433,7 +471,9 @@ final class TypedAreaMerger {
             List<Figure> candidates = new ArrayList<>(typedObjects);
             candidates.addAll(boundBitmapRegions);
             // above an object that already has its caption is the text before it, not part of it
-            Figure target = closestObject(piece, candidates,
+            Figure target = closestObject(
+                    piece,
+                    candidates,
                     object -> !hasCaption(object) || !isAbove(piece.box, object.getTypedAreaBox()));
             if (target != null) {
                 bind(piece, target, result);
@@ -496,7 +536,7 @@ final class TypedAreaMerger {
         List<Figure> figures = typedFigures();
         figures.addAll(boundBitmapRegions);
         List<Figure> absorbed = new ArrayList<>();
-        for (List<Figure> group : panelGroups(figures)) {
+        for (List<Figure> group : panelGroups(figures, printedBoxes)) {
             if (group.size() < 2) {
                 continue;
             }
@@ -518,7 +558,8 @@ final class TypedAreaMerger {
     /** Add the graphics, tokens and box of a panel to the figure it belongs to. */
     private static void absorb(Figure lead, Figure panel) {
         List<GraphicObject> graphics = lead.getGraphicObjects() != null
-                ? new ArrayList<>(lead.getGraphicObjects()) : new ArrayList<>();
+                ? new ArrayList<>(lead.getGraphicObjects())
+                : new ArrayList<>();
         Set<GraphicObject> present = Collections.newSetFromMap(new IdentityHashMap<>());
         present.addAll(graphics);
         if (panel.getGraphicObjects() != null) {
@@ -540,11 +581,12 @@ final class TypedAreaMerger {
     /**
      * Groups of figures that are panels of one figure, each in reading order, groups in the order of
      * their first figure. Two figures on the same page are linked when they share a graphic (no larger
-     * than all the figures sharing it) or are aligned with at most {@link #MAX_PANEL_GAP} between them; links
-     * are taken from the closest, and a group never gets two figures with a caption: two captions
-     * are two figures.
+     * than all the figures sharing it), or when they are aligned and nothing is printed between them:
+     * no token and no other figure. Panels are separated by whitespace, figures by their caption or
+     * by text. No distance is involved: links are only taken from the closest, and a group never gets
+     * two figures with a caption, as two captions are two figures.
      */
-    static List<List<Figure>> panelGroups(List<Figure> figures) {
+    static List<List<Figure>> panelGroups(List<Figure> figures, Map<Integer, List<BoundingBox>> printedBoxes) {
         List<Figure> sorted = new ArrayList<>(figures);
         sorted.sort(POSITION_ORDER);
         int size = sorted.size();
@@ -563,11 +605,11 @@ final class TypedAreaMerger {
                 if (first == null || second == null || first.getPage() != second.getPage()) {
                     continue;
                 }
+                // the gap only orders the links, closest first
                 double gap = alignedGap(first, second);
-                if (gap <= MAX_PANEL_GAP) {
+                if (shareGraphic(sorted.get(i), sorted.get(j), sharingBoxes)
+                        || nothingPrintedBetween(first, second, sorted, printedBoxes)) {
                     links.add(new double[]{gap, i, j});
-                } else if (shareGraphic(sorted.get(i), sorted.get(j), sharingBoxes)) {
-                    links.add(new double[]{Double.MAX_VALUE, i, j});
                 }
             }
         }
@@ -587,6 +629,79 @@ final class TypedAreaMerger {
         List<List<Figure>> result = new ArrayList<>(groups.values());
         result.sort(Comparator.comparing(group -> group.get(0), POSITION_ORDER));
         return result;
+    }
+
+    /**
+     * Whether two aligned boxes have nothing printed between them: no token outside the figures and
+     * no other figure in the strip that separates them. False when they are not aligned.
+     */
+    private static boolean nothingPrintedBetween(
+            BoundingBox first,
+            BoundingBox second,
+            List<Figure> figures,
+            Map<Integer, List<BoundingBox>> printedBoxes) {
+        double[] strip = stripBetween(first, second);
+        if (strip == null) {
+            return false;
+        }
+        if (strip[2] <= strip[0] || strip[3] <= strip[1]) {
+            // touching or overlapping
+            return true;
+        }
+        for (Figure figure : figures) {
+            BoundingBox box = figure.getTypedAreaBox();
+            if (box != null && box != first && box != second && box.getPage() == first.getPage()
+                    && centerIn(box, strip)) {
+                return false;
+            }
+        }
+        for (BoundingBox token : printedBoxes.getOrDefault(first.getPage(), Collections.emptyList())) {
+            if (centerIn(token, strip) && !insideAFigure(token, figures)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The strip between two boxes aligned on one axis, over their common extent, as {x1, y1, x2, y2};
+     * x2 <= x1 or y2 <= y1 when they touch or overlap; null when they are not aligned.
+     */
+    private static double[] stripBetween(BoundingBox first, BoundingBox second) {
+        double left = Math.max(first.getX(), second.getX());
+        double right = Math.min(first.getX2(), second.getX2());
+        double top = Math.max(first.getY(), second.getY());
+        double bottom = Math.min(first.getY2(), second.getY2());
+        if (right > left) {
+            BoundingBox upper = first.getY() <= second.getY() ? first : second;
+            BoundingBox lower = upper == first ? second : first;
+            return new double[]{left, upper.getY2(), right, lower.getY()};
+        }
+        if (bottom > top) {
+            BoundingBox leftBox = first.getX() <= second.getX() ? first : second;
+            BoundingBox rightBox = leftBox == first ? second : first;
+            return new double[]{leftBox.getX2(), top, rightBox.getX(), bottom};
+        }
+        return null;
+    }
+
+    private static boolean centerIn(BoundingBox box, double[] strip) {
+        double x = box.getX() + box.getWidth() / 2;
+        double y = box.getY() + box.getHeight() / 2;
+        return x >= strip[0] && x <= strip[2] && y >= strip[1] && y <= strip[3];
+    }
+
+    private static boolean insideAFigure(BoundingBox token, List<Figure> figures) {
+        double x = token.getX() + token.getWidth() / 2;
+        double y = token.getY() + token.getHeight() / 2;
+        for (Figure figure : figures) {
+            BoundingBox box = figure.getTypedAreaBox();
+            if (box != null && box.getPage() == token.getPage()
+                    && x >= box.getX() && x <= box.getX2() && y >= box.getY() && y <= box.getY2()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static int root(int[] parent, int i) {
@@ -674,8 +789,10 @@ final class TypedAreaMerger {
                 object.setLabeledCaption(null);
             }
         } else if (object.getCaption() != null && CONTINUED_ON_NEXT_PAGE.matcher(object.getCaption()).find()) {
-            object.setCaption(new StringBuilder(
-                    StringUtils.normalizeSpace(CONTINUED_ON_NEXT_PAGE.matcher(object.getCaption()).replaceAll(" "))));
+            object.setCaption(
+                    new StringBuilder(
+                            StringUtils.normalizeSpace(
+                                    CONTINUED_ON_NEXT_PAGE.matcher(object.getCaption()).replaceAll(" "))));
         }
         if (object instanceof Table) {
             Table table = (Table) object;
@@ -830,8 +947,10 @@ final class TypedAreaMerger {
             target.setHeader(new StringBuilder(item.getHeader()));
             target.setLabel(new StringBuilder(StringUtils.defaultString(item.getLabel())));
             target.setCaption(new StringBuilder(StringUtils.defaultString(item.getCaption())));
-            target.setCaptionLayoutTokens(item.getCaptionLayoutTokens() != null
-                    ? new ArrayList<>(item.getCaptionLayoutTokens()) : new ArrayList<>());
+            target.setCaptionLayoutTokens(
+                    item.getCaptionLayoutTokens() != null
+                            ? new ArrayList<>(item.getCaptionLayoutTokens())
+                            : new ArrayList<>());
             target.setLabeledCaption(item.getLabeledCaption());
             return;
         }
@@ -963,7 +1082,7 @@ final class TypedAreaMerger {
                     .collect(Collectors.toList());
         } else {
             // the panels of one figure count once: the caption goes to the first of them
-            captionless = panelGroups(typedFigures()).stream()
+            captionless = panelGroups(typedFigures(), printedBoxes).stream()
                     .filter(group -> group.stream().noneMatch(TypedAreaMerger::hasCaption))
                     .map(group -> group.get(0))
                     .collect(Collectors.toList());
@@ -971,8 +1090,9 @@ final class TypedAreaMerger {
         if (captionless.size() != captions.size()) {
             return;
         }
-        captions.sort(Comparator.comparing((Piece piece) -> piece.label.number.startsWith("S"))
-                .thenComparingInt(piece -> Integer.parseInt(piece.label.number.replaceAll("\\D", ""))));
+        captions.sort(
+                Comparator.comparing((Piece piece) -> piece.label.number.startsWith("S"))
+                        .thenComparingInt(piece -> Integer.parseInt(piece.label.number.replaceAll("\\D", ""))));
         for (int i = 1; i < captions.size(); i++) {
             if (captions.get(i).label.number.equals(captions.get(i - 1).label.number)) {
                 return;
@@ -1017,8 +1137,8 @@ final class TypedAreaMerger {
                     || SENTENCE_END.matcher(text(withoutContinuedMarkers(object.getCaptionLayoutTokens()))).find()) {
                 continue;
             }
-            if (Math.abs(captionBox.getWidth() - piece.box.getWidth())
-                    > MAX_CONTINUATION_WIDTH_DIFFERENCE * captionBox.getWidth()
+            if (Math.abs(captionBox.getWidth() - piece.box.getWidth()) > MAX_CONTINUATION_WIDTH_DIFFERENCE
+                    * captionBox.getWidth()
                     || horizontalOverlap(captionBox, piece.box) < MIN_CONTINUATION_HORIZONTAL_OVERLAP) {
                 continue;
             }
@@ -1187,7 +1307,11 @@ final class TypedAreaMerger {
             for (LayoutToken token : figure.getLayoutTokens()) {
                 if (!LayoutTokensUtil.isWhitespaceToken(token) && !LayoutTokensUtil.noCoords(token)) {
                     return BoundingBox.fromPointAndDimensions(
-                            token.getPage(), token.getX(), token.getY(), token.getWidth(), token.getHeight());
+                            token.getPage(),
+                            token.getX(),
+                            token.getY(),
+                            token.getWidth(),
+                            token.getHeight());
                 }
             }
         }
@@ -1197,9 +1321,10 @@ final class TypedAreaMerger {
     /** Reading order of figures and tables: page, then top, then left; unknown positions last. */
     static final Comparator<Figure> POSITION_ORDER = Comparator.comparing(
             TypedAreaMerger::position,
-            Comparator.nullsLast(Comparator.comparingInt(BoundingBox::getPage)
-                    .thenComparingDouble(BoundingBox::getY)
-                    .thenComparingDouble(BoundingBox::getX)));
+            Comparator.nullsLast(
+                    Comparator.comparingInt(BoundingBox::getPage)
+                            .thenComparingDouble(BoundingBox::getY)
+                            .thenComparingDouble(BoundingBox::getX)));
 
     /** Sort figures or tables by position, see {@link #POSITION_ORDER}. */
     static void sortByPosition(List<? extends Figure> figures) {

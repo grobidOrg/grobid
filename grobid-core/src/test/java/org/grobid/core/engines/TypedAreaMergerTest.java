@@ -31,7 +31,6 @@ import java.util.Set;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -449,7 +448,10 @@ public class TypedAreaMergerTest {
         second.appendCaption("Second.");
         // at the top of page 4, just above figure 2
         Figure continued = modelItem(
-                new Figure(), line(4, 54, 88, "Figure", "1", "continued", "second", "part."), null, null);
+                new Figure(),
+                line(4, 54, 88, "Figure", "1", "continued", "second", "part."),
+                null,
+                null);
 
         TypedAreaMerger.MergeResult result = merger(Arrays.asList(first, second))
                 .merge(Collections.singletonList(continued), true);
@@ -463,7 +465,11 @@ public class TypedAreaMergerTest {
     public void legendCaptionsJoinTheCaptionlessFiguresInOrder() {
         Figure firstFigure = typedObject(new Figure(), 10, 54, 58, 499, 300);
         Figure secondFigure = typedObject(new Figure(), 11, 54, 58, 499, 300);
-        Figure secondCaption = modelItem(new Figure(), line(5, 54, 400, "Figure", "2", "Second", "legend."), null, null);
+        Figure secondCaption = modelItem(
+                new Figure(),
+                line(5, 54, 400, "Figure", "2", "Second", "legend."),
+                null,
+                null);
         Figure firstCaption = modelItem(new Figure(), line(5, 54, 300, "Figure", "1", "First", "legend."), null, null);
 
         TypedAreaMerger.MergeResult result = merger(Arrays.asList(secondFigure, firstFigure))
@@ -525,7 +531,8 @@ public class TypedAreaMergerTest {
         List<GraphicObject> graphics = Arrays.asList(
                 new GraphicObject(BoundingBox.fromPointAndDimensions(1, 56, 747, 20, 19), GraphicObjectType.BITMAP),
                 new GraphicObject(BoundingBox.fromPointAndDimensions(1, 0, 0, 612, 792), GraphicObjectType.BITMAP),
-                new GraphicObject(BoundingBox.fromPointAndDimensions(1, 58, 61, 300, 200), GraphicObjectType.VECTOR_BOX),
+                new GraphicObject(BoundingBox.fromPointAndDimensions(1, 58, 61, 300, 200),
+                        GraphicObjectType.VECTOR_BOX),
                 new GraphicObject(BoundingBox.fromPointAndDimensions(2, 58, 61, 300, 200), GraphicObjectType.BITMAP),
                 new GraphicObject(BoundingBox.fromPointAndDimensions(3, 58, 61, 300, 200), GraphicObjectType.BITMAP));
         List<TypedArea> areas = Collections.singletonList(new TypedArea(2, 50, 50, 400, 300, AreaType.FIGURE));
@@ -573,17 +580,45 @@ public class TypedAreaMergerTest {
         Figure typedFigure = typedObject(new Figure(), 7, 58, 61, 496, 552);
         typedFigure.appendHeader("Figure 3.");
         typedFigure.appendCaption("from the bootstrap Figure 3. Continued on next page");
-        typedFigure.setCaptionLayoutTokens(line(7, 58, 720,
-                "from", "the", "bootstrap", "Figure", "3.", "Continued", "on", "next", "page"));
-        Table continuation = modelItem(new Table(), line(8, 58, 64,
-                "distribution).", "(E)", "The", "firing", "rate", "during", "both", "trials"), null, null);
+        typedFigure.setCaptionLayoutTokens(
+                line(
+                        7,
+                        58,
+                        720,
+                        "from",
+                        "the",
+                        "bootstrap",
+                        "Figure",
+                        "3.",
+                        "Continued",
+                        "on",
+                        "next",
+                        "page"));
+        Table continuation = modelItem(
+                new Table(),
+                line(
+                        8,
+                        58,
+                        64,
+                        "distribution).",
+                        "(E)",
+                        "The",
+                        "firing",
+                        "rate",
+                        "during",
+                        "both",
+                        "trials"),
+                null,
+                null);
 
         TypedAreaMerger merger = merger(Collections.singletonList(typedFigure));
         TypedAreaMerger.MergeResult result = merger.merge(Collections.singletonList(continuation), true);
         merger.removeContinuedMarkers();
 
         assertEquals(1, result.nextPage);
-        assertEquals("from the bootstrap distribution). (E) The firing rate during both trials", typedFigure.getCaption());
+        assertEquals(
+                "from the bootstrap distribution). (E) The firing rate during both trials",
+                typedFigure.getCaption());
     }
 
     @Test
@@ -607,7 +642,10 @@ public class TypedAreaMergerTest {
         typedTable.appendHeader("Table 2.");
         typedTable.appendCaption("Strains.");
         Figure marker = modelItem(
-                new Figure(), line(9, 58, 720, "Table", "2", "continued", "on", "next", "page"), null, null);
+                new Figure(),
+                line(9, 58, 720, "Table", "2", "continued", "on", "next", "page"),
+                null,
+                null);
 
         TypedAreaMerger.MergeResult result = merger(Collections.singletonList(typedTable))
                 .merge(Collections.singletonList(marker), true);
@@ -621,8 +659,19 @@ public class TypedAreaMergerTest {
         Figure typedFigure = typedObject(new Figure(), 7, 58, 61, 496, 552);
         typedFigure.appendHeader("Figure 9.");
         typedFigure.appendCaption("Some caption. Figure 9 continued on next page");
-        typedFigure.setCaptionLayoutTokens(line(7, 58, 720,
-                "Some", "caption.", "Figure", "9", "continued", "on", "next", "page"));
+        typedFigure.setCaptionLayoutTokens(
+                line(
+                        7,
+                        58,
+                        720,
+                        "Some",
+                        "caption.",
+                        "Figure",
+                        "9",
+                        "continued",
+                        "on",
+                        "next",
+                        "page"));
 
         merger(Collections.singletonList(typedFigure)).removeContinuedMarkers();
 
@@ -710,14 +759,66 @@ public class TypedAreaMergerTest {
         assertEquals(Collections.singletonList(middle), merged);
     }
 
+    /** A merger whose pages print the given tokens. */
+    private static TypedAreaMerger mergerWithText(List<? extends Figure> typedObjects, List<LayoutToken> printed) {
+        List<Figure> figures = new ArrayList<>();
+        List<Table> tables = new ArrayList<>();
+        for (Figure object : typedObjects) {
+            if (object instanceof Table) {
+                tables.add((Table) object);
+            } else {
+                figures.add(object);
+            }
+        }
+        return new TypedAreaMerger(figures, tables, Collections.emptyList(), LETTER_PAGES,
+                TypedAreaMerger.printedBoxes(printed));
+    }
+
     @Test
     public void aPageFrameSharedByTwoFiguresDoesNotJoinThem() {
         GraphicObject frame = new GraphicObject(
                 BoundingBox.fromPointAndDimensions(4, 37, 30, 538, 704), GraphicObjectType.VECTOR_BOX);
         Figure top = panel(4, 54, 60, 400, 100, frame);
         Figure bottom = panel(4, 54, 500, 400, 100, frame);
+        List<LayoutToken> bodyText = line(4, 54, 300, "running", "text", "between", "the", "figures");
 
-        assertTrue(merger(Arrays.asList(top, bottom)).mergePanels().isEmpty());
+        assertTrue(mergerWithText(Arrays.asList(top, bottom), bodyText).mergePanels().isEmpty());
+    }
+
+    @Test
+    public void panelsWithNothingPrintedBetweenJoinWhateverTheirDistance() {
+        Figure top = panel(4, 54, 60, 400, 100);
+        Figure bottom = panel(4, 54, 260, 400, 100);
+        List<LayoutToken> elsewhere = line(4, 54, 400, "text", "below");
+
+        assertEquals(
+                Collections.singletonList(bottom),
+                mergerWithText(Arrays.asList(top, bottom), elsewhere).mergePanels());
+    }
+
+    @Test
+    public void textBetweenTwoAreasKeepsThemApartWhateverTheirDistance() {
+        Figure top = panel(4, 54, 60, 400, 100);
+        Figure bottom = panel(4, 54, 172, 400, 100);
+        // one line in a 12-point gap
+        List<LayoutToken> between = line(4, 54, 162, "text");
+
+        assertTrue(mergerWithText(Arrays.asList(top, bottom), between).mergePanels().isEmpty());
+    }
+
+    @Test
+    public void aFigureBetweenTwoAreasKeepsThemApart() {
+        Figure top = panel(4, 54, 60, 400, 100);
+        Figure middle = panel(4, 54, 200, 400, 100);
+        middle.appendHeader("Figure 2.");
+        Figure bottom = panel(4, 54, 340, 400, 100);
+        top.appendHeader("Figure 1.");
+
+        // the bottom area joins the middle figure next to it, never the top one across it
+        assertEquals(
+                Collections.singletonList(bottom),
+                mergerWithText(Arrays.asList(top, middle, bottom), Collections.emptyList()).mergePanels());
+        assertEquals(440, middle.getTypedAreaBox().getY2(), 0.01);
     }
 
     @Test
