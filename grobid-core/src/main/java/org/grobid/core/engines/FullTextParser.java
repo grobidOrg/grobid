@@ -288,12 +288,10 @@ public class FullTextParser extends AbstractParser {
                 bodyFigures = processFigures(bodyResults, bodyTokenization.getTokenization(), 0, config);
                 doc.setFigures(bodyFigures);
 
-                // With user provided figure areas, those areas already account for their graphic
-                // objects: the figures found by the model only get the nearest remaining graphic
+                // Skip graphic object reassignment when user provided figure areas,
+                // since those areas already account for their graphic objects
                 if (doc.getFigureAreas().isEmpty()) {
                     bodyResults = fixFiguresLabellingResults(doc, bodyResults);
-                } else {
-                    doc.assignGraphicObjectsToFiguresWithTypedAreas();
                 }
 
                 // Figures
