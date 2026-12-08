@@ -61,19 +61,6 @@ public class PatentParserTrainer extends AbstractTrainer {
      *
      * @param corpusDir
      *            a path where corpus files are located
-     * @return the total number of used corpus items
-     */
-    @Override
-    public int createCRFPPData(final File corpusDir, final File modelOutputPath) {
-        return createCRFPPData(corpusDir, modelOutputPath, null, 1.0);
-    }
-
-    /**
-     * Add the selected features to the affiliation/address model training for
-     * names
-     *
-     * @param corpusDir
-     *            a path where corpus files are located
      * @param trainingOutputPath
      *            path where to store the temporary training data
      * @param evalOutputPath
@@ -119,20 +106,10 @@ public class PatentParserTrainer extends AbstractTrainer {
             System.out.println(refFiles.length + " xml files");
 
             // the file for writing the training data
-            OutputStream os2 = null;
-            Writer writer2 = null;
-            if (trainingOutputPath != null) {
-                os2 = new FileOutputStream(trainingOutputPath);
-                writer2 = new OutputStreamWriter(os2, "UTF8");
-            }
+            Writer writer2 = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream os3 = null;
-            Writer writer3 = null;
-            if (evalOutputPath != null) {
-                os3 = new FileOutputStream(evalOutputPath);
-                writer3 = new OutputStreamWriter(os3, "UTF8");
-            }
+            Writer writer3 = openDataWriter(evalOutputPath);
 
             // get a factory for SAX parser
             SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -172,17 +149,7 @@ public class PatentParserTrainer extends AbstractTrainer {
                     }
                 }
 
-                Writer writer = null;
-                if ((writer2 == null) && (writer3 != null))
-                    writer = writer3;
-                if ((writer2 != null) && (writer3 == null))
-                    writer = writer2;
-                else {
-                    if (Math.random() <= splitRatio)
-                        writer = writer2;
-                    else
-                        writer = writer3;
-                }
+                Writer writer = dispatchExample(writer2, writer3, splitRatio);
 
                 if (sax.allAccumulatedTokens != null && sax.allAccumulatedTokens.size() > 0) {
                     int rank = 0;
@@ -268,12 +235,10 @@ public class PatentParserTrainer extends AbstractTrainer {
 
             if (writer2 != null) {
                 writer2.close();
-                os2.close();
             }
 
             if (writer3 != null) {
                 writer3.close();
-                os3.close();
             }
 
             System.out.println("\nNumber of references: " + (nbNPLRef + nbPatentRef));

@@ -48,16 +48,6 @@ public class SegmentationTrainer extends AbstractTrainer {
         flavor = modelFlavor;
     }
 
-    @Override
-    public int createCRFPPData(File corpusPath, File outputFile) {
-        return addFeaturesSegmentation(
-                corpusPath.getAbsolutePath() + "/tei",
-                corpusPath.getAbsolutePath() + "/raw",
-                outputFile,
-                null,
-                1.0);
-    }
-
     /**
      * Add the selected features for the segmentation model
      *
@@ -120,20 +110,10 @@ public class SegmentationTrainer extends AbstractTrainer {
             System.out.println(refFiles.length + " tei files");
 
             // the file for writing the training data
-            OutputStream os2 = null;
-            Writer writer2 = null;
-            if (trainingOutputPath != null) {
-                os2 = new FileOutputStream(trainingOutputPath);
-                writer2 = new OutputStreamWriter(os2, StandardCharsets.UTF_8);
-            }
+            Writer writer2 = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream os3 = null;
-            Writer writer3 = null;
-            if (evalOutputPath != null) {
-                os3 = new FileOutputStream(evalOutputPath);
-                writer3 = new OutputStreamWriter(os3, StandardCharsets.UTF_8);
-            }
+            Writer writer3 = openDataWriter(evalOutputPath);
 
             // get a factory for SAX parser
             SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -257,16 +237,7 @@ public class SegmentationTrainer extends AbstractTrainer {
 
                     if (nbInvalid < 10) {
                         totalExamples++;
-                        if ((writer2 == null) && (writer3 != null))
-                            writer3.write(segmentation.toString() + "\n");
-                        if ((writer2 != null) && (writer3 == null))
-                            writer2.write(segmentation.toString() + "\n");
-                        else {
-                            if (Math.random() <= splitRatio)
-                                writer2.write(segmentation.toString() + "\n");
-                            else
-                                writer3.write(segmentation.toString() + "\n");
-                        }
+                        dispatchExample(writer2, writer3, splitRatio).write(segmentation.toString() + "\n");
                     } else {
                         LOGGER.error(
                                 "{} / too many synchronization issues, file not used in training data and to be fixed!",
@@ -282,16 +253,10 @@ public class SegmentationTrainer extends AbstractTrainer {
 
             if (writer2 != null) {
                 writer2.close();
-                if (os2 != null) {
-                    os2.close();
-                }
             }
 
             if (writer3 != null) {
                 writer3.close();
-                if (os3 != null) {
-                    os3.close();
-                }
             }
         } catch (Exception e) {
             throw new GrobidException("An exception occurred while running Grobid.", e);

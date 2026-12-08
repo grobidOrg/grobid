@@ -18,8 +18,11 @@ package org.grobid.trainer;
 import java.awt.*;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -788,6 +791,16 @@ public abstract class AbstractTrainer implements Trainer {
         report += "\n\nN-Fold evaluation for " + trainer.getModel() + " model is realized in " + (end - start) + " ms";
 
         return report;
+    }
+
+    /**
+     * Open the file receiving the training or evaluation examples, null when there is no such file
+     */
+    protected static Writer openDataWriter(File outputPath) throws IOException {
+        if (outputPath == null) {
+            return null;
+        }
+        return new OutputStreamWriter(new FileOutputStream(outputPath), StandardCharsets.UTF_8);
     }
 
     /**

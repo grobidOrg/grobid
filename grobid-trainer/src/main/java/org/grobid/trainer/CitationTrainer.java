@@ -16,10 +16,7 @@
 package org.grobid.trainer;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.FilenameFilter;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.util.List;
 
@@ -41,18 +38,6 @@ public class CitationTrainer extends AbstractTrainer {
 
     public CitationTrainer() {
         super(GrobidModels.CITATION);
-    }
-
-    /**
-     * Add the selected features to the citations model example set, default
-     *
-     * @param corpusDir
-     *            a path where corpus files are located
-     * @return the total number of used corpus items
-     */
-    @Override
-    public int createCRFPPData(final File corpusDir, final File evalDataPath) {
-        return createCRFPPData(corpusDir, evalDataPath, null, 1.0);
     }
 
     /**
@@ -100,20 +85,10 @@ public class CitationTrainer extends AbstractTrainer {
             System.out.println(refFiles.length + " tei files");
 
             // the file for writing the training data
-            OutputStream os2 = null;
-            Writer writer2 = null;
-            if (trainingOutputPath != null) {
-                os2 = new FileOutputStream(trainingOutputPath);
-                writer2 = new OutputStreamWriter(os2, "UTF8");
-            }
+            Writer writer2 = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream os3 = null;
-            Writer writer3 = null;
-            if (evalOutputPath != null) {
-                os3 = new FileOutputStream(evalOutputPath);
-                writer3 = new OutputStreamWriter(os3, "UTF8");
-            }
+            Writer writer3 = openDataWriter(evalOutputPath);
 
             // get a factory for SAX parser
             SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -173,27 +148,16 @@ public class CitationTrainer extends AbstractTrainer {
                             identifiersPositions,
                             urlPositions);
 
-                    if ((writer2 == null) && (writer3 != null))
-                        writer3.write(citation + "\n \n");
-                    if ((writer2 != null) && (writer3 == null))
-                        writer2.write(citation + "\n \n");
-                    else {
-                        if (Math.random() <= splitRatio)
-                            writer2.write(citation + "\n \n");
-                        else
-                            writer3.write(citation + "\n \n");
-                    }
+                    dispatchExample(writer2, writer3, splitRatio).write(citation + "\n \n");
                 }
             }
 
             if (writer2 != null) {
                 writer2.close();
-                os2.close();
             }
 
             if (writer3 != null) {
                 writer3.close();
-                os3.close();
             }
 
         } catch (Exception e) {

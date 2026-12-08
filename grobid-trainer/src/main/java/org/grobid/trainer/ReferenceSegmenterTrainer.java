@@ -38,11 +38,6 @@ public class ReferenceSegmenterTrainer extends AbstractTrainer {
     }
 
     @Override
-    public int createCRFPPData(File corpusPath, File trainingOutputPath) {
-        return createCRFPPData(corpusPath, trainingOutputPath, null, 1.0);
-    }
-
-    @Override
     public int createCRFPPData(File corpusDir, File trainingOutputPath, File evaluationOutputPath, double splitRatio) {
         int totalExamples = 0;
         try {
@@ -80,20 +75,10 @@ public class ReferenceSegmenterTrainer extends AbstractTrainer {
             LOGGER.info("Processing " + refFiles.length + " tei files");
 
             // the file for writing the training data
-            OutputStream trainingOS = null;
-            Writer trainingWriter = null;
-            if (trainingOutputPath != null) {
-                trainingOS = new FileOutputStream(trainingOutputPath);
-                trainingWriter = new OutputStreamWriter(trainingOS, "UTF8");
-            }
+            Writer trainingWriter = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream evaluationOS = null;
-            Writer evaluationWriter = null;
-            if (evaluationOutputPath != null) {
-                evaluationOS = new FileOutputStream(evaluationOutputPath);
-                evaluationWriter = new OutputStreamWriter(evaluationOS, "UTF8");
-            }
+            Writer evaluationWriter = openDataWriter(evaluationOutputPath);
 
             System.out.println("training data under: " + trainingOutputPath);
             System.out.println("evaluation data under: " + evaluationOutputPath);
@@ -212,12 +197,10 @@ public class ReferenceSegmenterTrainer extends AbstractTrainer {
 
             if (trainingWriter != null) {
                 trainingWriter.close();
-                trainingOS.close();
             }
 
             if (evaluationWriter != null) {
                 evaluationWriter.close();
-                evaluationOS.close();
             }
 
         } catch (Exception e) {

@@ -43,16 +43,6 @@ public class HeaderTrainer extends AbstractTrainer {
         this.flavor = flavor;
     }
 
-    @Override
-    public int createCRFPPData(File corpusPath, File trainingOutputPath) {
-        return addFeaturesHeaders(
-                corpusPath.getAbsolutePath() + "/tei",
-                corpusPath.getAbsolutePath() + "/raw",
-                trainingOutputPath,
-                null,
-                1.0);
-    }
-
     /**
      * Add the selected features to a header example set
      *
@@ -122,20 +112,10 @@ public class HeaderTrainer extends AbstractTrainer {
             System.out.println(nbExamples + " tei files");
 
             // the file for writing the training data
-            OutputStream os2 = null;
-            Writer writer2 = null;
-            if (trainingOutputPath != null) {
-                os2 = new FileOutputStream(trainingOutputPath);
-                writer2 = new OutputStreamWriter(os2, "UTF8");
-            }
+            Writer writer2 = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream os3 = null;
-            Writer writer3 = null;
-            if (evalOutputPath != null) {
-                os3 = new FileOutputStream(evalOutputPath);
-                writer3 = new OutputStreamWriter(os3, "UTF8");
-            }
+            Writer writer3 = openDataWriter(evalOutputPath);
 
             for (File teifile : refFiles) {
                 String name = teifile.getName();
@@ -308,30 +288,15 @@ public class HeaderTrainer extends AbstractTrainer {
                     header2.append("\n");
                 }
 
-                if ((writer2 == null) && (writer3 != null))
-                    writer3.write(header2.toString() + "\n");
-                else if ((writer2 != null) && (writer3 == null))
-                    writer2.write(header2.toString() + "\n");
-                else {
-                    if (Math.random() <= splitRatio)
-                        writer2.write(header2.toString() + "\n");
-                    else
-                        writer3.write(header2.toString() + "\n");
-                }
+                dispatchExample(writer2, writer3, splitRatio).write(header2.toString() + "\n");
             }
 
             if (writer2 != null) {
                 writer2.close();
-                if (os2 != null) {
-                    os2.close();
-                }
             }
 
             if (writer3 != null) {
                 writer3.close();
-                if (os3 != null) {
-                    os3.close();
-                }
             }
 
         } catch (Exception e) {

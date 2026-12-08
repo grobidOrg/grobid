@@ -16,10 +16,7 @@
 package org.grobid.trainer;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.FilenameFilter;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.util.List;
 
@@ -37,20 +34,6 @@ public class AffiliationAddressTrainer extends AbstractTrainer {
 
     public AffiliationAddressTrainer() {
         super(GrobidModels.AFFILIATION_ADDRESS);
-    }
-
-    /**
-     * Add the selected features to an affiliation/address example set
-     *
-     * @param corpusDir
-     *            a path where corpus files are located
-     * @param trainingOutputPath
-     *            path where to store the temporary training data
-     * @return the total number of used corpus items
-     */
-    @Override
-    public int createCRFPPData(final File corpusDir, final File trainingOutputPath) {
-        return createCRFPPData(corpusDir, trainingOutputPath, null, 1.0);
     }
 
     /**
@@ -97,20 +80,10 @@ public class AffiliationAddressTrainer extends AbstractTrainer {
             System.out.println(refFiles.length + " tei files");
 
             // the file for writing the training data
-            OutputStream os2 = null;
-            Writer writer2 = null;
-            if (trainingOutputPath != null) {
-                os2 = new FileOutputStream(trainingOutputPath);
-                writer2 = new OutputStreamWriter(os2, "UTF8");
-            }
+            Writer writer2 = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream os3 = null;
-            Writer writer3 = null;
-            if (evalOutputPath != null) {
-                os3 = new FileOutputStream(evalOutputPath);
-                writer3 = new OutputStreamWriter(os3, "UTF8");
-            }
+            Writer writer3 = openDataWriter(evalOutputPath);
 
             // get a factory for SAX parser
             SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -149,27 +122,16 @@ public class AffiliationAddressTrainer extends AbstractTrainer {
                 for (int i = 0; i < chunks.length; i++) {
                     String chunk = chunks[i];
 
-                    if ((writer2 == null) && (writer3 != null))
-                        writer3.write(chunk + "\n \n");
-                    if ((writer2 != null) && (writer3 == null))
-                        writer2.write(chunk + "\n \n");
-                    else {
-                        if (Math.random() <= splitRatio)
-                            writer2.write(chunk + "\n \n");
-                        else
-                            writer3.write(chunk + "\n \n");
-                    }
+                    dispatchExample(writer2, writer3, splitRatio).write(chunk + "\n \n");
                 }
             }
 
             if (writer2 != null) {
                 writer2.close();
-                os2.close();
             }
 
             if (writer3 != null) {
                 writer3.close();
-                os3.close();
             }
 
         } catch (Exception e) {

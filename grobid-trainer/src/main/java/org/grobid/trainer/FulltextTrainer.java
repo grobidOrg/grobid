@@ -41,16 +41,6 @@ public class FulltextTrainer extends AbstractTrainer {
         flavor = modelFlavor;
     }
 
-    @Override
-    public int createCRFPPData(File corpusPath, File outputFile) {
-        return addFeaturesFulltext(
-                corpusPath.getAbsolutePath() + "/tei",
-                corpusPath.getAbsolutePath() + "/raw",
-                outputFile,
-                null,
-                1.0);
-    }
-
     /**
      * Add the selected features to a full text example set
      *
@@ -107,20 +97,10 @@ public class FulltextTrainer extends AbstractTrainer {
             System.out.println(refFiles.length + " tei files");
 
             // the file for writing the training data
-            OutputStream os2 = null;
-            Writer writer2 = null;
-            if (trainingOutputPath != null) {
-                os2 = new FileOutputStream(trainingOutputPath);
-                writer2 = new OutputStreamWriter(os2, StandardCharsets.UTF_8);
-            }
+            Writer writer2 = openDataWriter(trainingOutputPath);
 
             // the file for writing the evaluation data
-            OutputStream os3 = null;
-            Writer writer3 = null;
-            if (evalOutputPath != null) {
-                os3 = new FileOutputStream(evalOutputPath);
-                writer3 = new OutputStreamWriter(os3, StandardCharsets.UTF_8);
-            }
+            Writer writer3 = openDataWriter(evalOutputPath);
 
             // get a factory for SAX parser
             SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -234,16 +214,7 @@ public class FulltextTrainer extends AbstractTrainer {
 
                     // format with features for sequence tagging...
                     if (nbInvalid < 10) {
-                        if ((writer2 == null) && (writer3 != null))
-                            writer3.write(fulltext.toString() + "\n");
-                        if ((writer2 != null) && (writer3 == null))
-                            writer2.write(fulltext.toString() + "\n");
-                        else {
-                            if (Math.random() <= splitRatio)
-                                writer2.write(fulltext.toString() + "\n");
-                            else
-                                writer3.write(fulltext.toString() + "\n");
-                        }
+                        dispatchExample(writer2, writer3, splitRatio).write(fulltext.toString() + "\n");
                         totalExamples++;
                     } else {
                         LOGGER.error(
@@ -257,16 +228,10 @@ public class FulltextTrainer extends AbstractTrainer {
 
             if (writer2 != null) {
                 writer2.close();
-                if (os2 != null) {
-                    os2.close();
-                }
             }
 
             if (writer3 != null) {
                 writer3.close();
-                if (os3 != null) {
-                    os3.close();
-                }
             }
         } catch (Exception e) {
             LOGGER.error("An exception occurred while running Grobid.", e);
