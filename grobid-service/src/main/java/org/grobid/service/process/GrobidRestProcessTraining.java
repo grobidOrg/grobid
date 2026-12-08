@@ -30,7 +30,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
-import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -56,6 +55,7 @@ import org.grobid.core.utilities.IOUtilities;
 import org.grobid.core.utilities.KeyGen;
 import org.grobid.service.exceptions.GrobidServiceException;
 import org.grobid.service.util.GrobidRestUtils;
+import org.grobid.service.util.ZipUtils;
 import org.grobid.trainer.*;
 
 @Singleton
@@ -168,16 +168,8 @@ public class GrobidRestProcessTraining {
                 if (architecture.toLowerCase().equals("crf")) {
                     response = Response.status(Status.OK).type("application/zip").build();
 
-                    out.putNextEntry(new ZipEntry("model.wapiti"));
-                    byte[] buffer = new byte[1024];
                     try {
-                        FileInputStream in = new FileInputStream(theModelFile);
-                        int len;
-                        while ((len = in.read(buffer)) > 0) {
-                            out.write(buffer, 0, len);
-                        }
-                        in.close();
-                        out.closeEntry();
+                        ZipUtils.addFile(out, "model.wapiti", theModelFile);
                     } catch (IOException e) {
                         throw new GrobidServiceException("IO Exception when zipping model file", e,
                                 Status.INTERNAL_SERVER_ERROR);
@@ -187,31 +179,7 @@ public class GrobidRestProcessTraining {
 
                     // put now the different assets in the case of a Deep Learning model,
                     // i.e. config.json, model_weights.hdf5, preprocessor.pkl
-                    File[] files = theModelFile.listFiles();
-                    if (files != null) {
-                        byte[] buffer = new byte[1024];
-                        for (final File currFile : files) {
-                            if (currFile.getName().toLowerCase().endsWith(".hdf5")
-                                    || currFile.getName().toLowerCase().endsWith(".json")
-                                    || currFile.getName().toLowerCase().endsWith(".pkl")
-                                    || currFile.getName().toLowerCase().endsWith(".txt")) {
-                                try {
-                                    ZipEntry ze = new ZipEntry(currFile.getName());
-                                    out.putNextEntry(ze);
-                                    FileInputStream in = new FileInputStream(currFile);
-                                    int len;
-                                    while ((len = in.read(buffer)) > 0) {
-                                        out.write(buffer, 0, len);
-                                    }
-                                    in.close();
-                                    out.closeEntry();
-                                } catch (IOException e) {
-                                    throw new GrobidServiceException("IO Exception when zipping", e,
-                                            Status.INTERNAL_SERVER_ERROR);
-                                }
-                            }
-                        }
-                    }
+                    ZipUtils.addDirectoryFiles(out, theModelFile, ".hdf5", ".json", ".pkl", ".txt");
                 }
 
                 out.finish();
@@ -276,12 +244,9 @@ public class GrobidRestProcessTraining {
                 LOGGER.warn(
                         "Rejected training request for model '{}': a training for this model is already in progress.",
                         model);
-                return Response.status(Status.CONFLICT)
-                        .entity("{\"error\": \"A training for model '" + model + "' is already in progress.\"}")
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                        .header("Access-Control-Allow-Origin", "*")
-                        .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
-                        .build();
+                return jsonResponse(
+                        Status.CONFLICT,
+                        "{\"error\": \"A training for model '" + model + "' is already in progress.\"}");
             }
 
             try {
@@ -321,12 +286,7 @@ public class GrobidRestProcessTraining {
                 // it should never be the case, but let's be conservative!
                 response = Response.status(Response.Status.NO_CONTENT).build();
             } else {
-                response = Response.status(Response.Status.OK)
-                        .entity("{\"token\": \"" + token + "\"}")
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                        .header("Access-Control-Allow-Origin", "*")
-                        .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
-                        .build();
+                response = jsonResponse(Status.OK, "{\"token\": \"" + token + "\"}");
             }
         } catch (NoSuchElementException nseExp) {
             LOGGER.error("Could not get an engine from the pool within configured time. Sending service unavailable.");
@@ -341,6 +301,18 @@ public class GrobidRestProcessTraining {
         }
 
         return response;
+    }
+
+    /**
+     * A JSON response that can be read from another origin.
+     */
+    private static Response jsonResponse(Status status, String json) {
+        return Response.status(status)
+                .entity(json)
+                .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
+                .header("Access-Control-Allow-Origin", "*")
+                .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
+                .build();
     }
 
     private static AbstractTrainer getTrainer(String model) {
@@ -447,12 +419,7 @@ public class GrobidRestProcessTraining {
             // running. The status files remain the history record consulted by resultTraining.
             List<String> tokens = new ArrayList<>(trainingsInProgress.keySet());
 
-            response = Response.status(Response.Status.OK)
-                    .entity(new ObjectMapper().writeValueAsString(Map.of("tokens", tokens)))
-                    .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                    .header("Access-Control-Allow-Origin", "*")
-                    .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
-                    .build();
+            response = jsonResponse(Status.OK, new ObjectMapper().writeValueAsString(Map.of("tokens", tokens)));
         } catch (Exception exp) {
             LOGGER.error("An unexpected exception occurs. ", exp);
             response = Response.status(Status.INTERNAL_SERVER_ERROR).entity(exp.getMessage()).build();
@@ -505,12 +472,7 @@ public class GrobidRestProcessTraining {
             }
             String responseStatus = killed ? "killed" : (statusString != null ? statusString : "unknown");
 
-            response = Response.status(Response.Status.OK)
-                    .entity("{\"status\": \"" + responseStatus + "\"}")
-                    .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                    .header("Access-Control-Allow-Origin", "*")
-                    .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
-                    .build();
+            response = jsonResponse(Status.OK, "{\"status\": \"" + responseStatus + "\"}");
         } catch (GrobidServiceException exp) {
             LOGGER.error("Service cannot be realized: " + exp.getMessage());
             response = Response.status(exp.getResponseCode()).entity(exp.getMessage()).build();
@@ -574,12 +536,7 @@ public class GrobidRestProcessTraining {
             }
 
             if (statusString != null && statusString.equals("ongoing")) {
-                response = Response.status(Response.Status.OK)
-                        .entity("{\"status\": \"" + statusString + "\"}")
-                        .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                        .header("Access-Control-Allow-Origin", "*")
-                        .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
-                        .build();
+                response = jsonResponse(Status.OK, "{\"status\": \"" + statusString + "\"}");
             } else {
                 // try to get the evaluation report
                 File report = new File(tokenDirectory.getAbsolutePath() + "/report.txt");
@@ -592,17 +549,13 @@ public class GrobidRestProcessTraining {
                 } else {
                     String reportStr = FileUtils.readFileToString(report, StandardCharsets.UTF_8);
 
-                    response = Response.status(Response.Status.OK)
-                            .entity(
-                                    "{\"status\": \""
-                                            + statusString
-                                            + "\", \"report\": "
-                                            + new ObjectMapper().writeValueAsString(reportStr)
-                                            + "}")
-                            .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON + "; charset=UTF-8")
-                            .header("Access-Control-Allow-Origin", "*")
-                            .header("Access-Control-Allow-Methods", "GET, POST, DELETE, PUT")
-                            .build();
+                    response = jsonResponse(
+                            Status.OK,
+                            "{\"status\": \""
+                                    + statusString
+                                    + "\", \"report\": "
+                                    + new ObjectMapper().writeValueAsString(reportStr)
+                                    + "}");
                 }
             }
 
@@ -632,12 +585,8 @@ public class GrobidRestProcessTraining {
         String inputPath = null;
         String outputPath = null;
         try {
+            // if no engine is free in the pool a NoSuchElementException is thrown
             engine = Engine.getEngine(true);
-            // conservative check, if no engine is free in the pool a NoSuchElementException is normally thrown
-            if (engine == null) {
-                throw new GrobidServiceException(
-                        "No GROBID engine available", Status.SERVICE_UNAVAILABLE);
-            }
 
             MessageDigest md = MessageDigest.getInstance("MD5");
             DigestInputStream dis = new DigestInputStream(inputStream, md);
@@ -675,30 +624,7 @@ public class GrobidRestProcessTraining {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             ZipOutputStream out = new ZipOutputStream(outputStream);
 
-            File outputPathDir = new File(outputPath);
-            if (outputPathDir.exists()) {
-                File[] files = outputPathDir.listFiles();
-                if (files != null) {
-                    byte[] buffer = new byte[1024];
-                    for (final File currFile : files) {
-                        try {
-                            ZipEntry ze = new ZipEntry(currFile.getName());
-                            out.putNextEntry(ze);
-                            FileInputStream in = new FileInputStream(currFile);
-                            int len;
-                            while ((len = in.read(buffer)) > 0) {
-                                out.write(buffer, 0, len);
-                            }
-                            in.close();
-                            out.closeEntry();
-                        } catch (IOException e) {
-                            throw new GrobidServiceException("IO Exception when zipping", e,
-                                    Status.INTERNAL_SERVER_ERROR);
-                        }
-
-                    }
-                }
-            }
+            ZipUtils.addDirectoryFiles(out, new File(outputPath));
             out.finish();
 
             String outputFilename = FilenameUtils.getBaseName(inputFileName) + ".zip";

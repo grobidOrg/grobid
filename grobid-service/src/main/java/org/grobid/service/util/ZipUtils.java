@@ -17,17 +17,23 @@ package org.grobid.service.util;
 
 import java.io.BufferedOutputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PushbackInputStream;
+import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
+import java.util.zip.ZipOutputStream;
+
+import jakarta.ws.rs.core.Response.Status;
 
 import org.grobid.core.utilities.IOUtilities;
+import org.grobid.service.exceptions.GrobidServiceException;
 
 public class ZipUtils {
 
@@ -44,6 +50,41 @@ public class ZipUtils {
             return new GZIPInputStream(pb);
         else
             return pb;
+    }
+
+    /**
+     * Add a file to a zip archive under the given entry name.
+     */
+    public static void addFile(ZipOutputStream out, String entryName, File file) throws IOException {
+        out.putNextEntry(new ZipEntry(entryName));
+        try (FileInputStream in = new FileInputStream(file)) {
+            copyInputStream(in, out);
+        }
+        out.closeEntry();
+    }
+
+    /**
+     * Add the files of a directory to a zip archive, each under its own name. When extensions are
+     * given, only the files whose lower-cased name ends with one of them are added.
+     *
+     * @throws GrobidServiceException if a file cannot be added to the archive
+     */
+    public static void addDirectoryFiles(ZipOutputStream out, File directory, String... extensions) {
+        File[] files = directory.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (final File currFile : files) {
+            String name = currFile.getName().toLowerCase();
+            if (extensions.length == 0 || Arrays.stream(extensions).anyMatch(name::endsWith)) {
+                try {
+                    addFile(out, currFile.getName(), currFile);
+                } catch (IOException e) {
+                    throw new GrobidServiceException("IO Exception when zipping", e,
+                            Status.INTERNAL_SERVER_ERROR);
+                }
+            }
+        }
     }
 
     private static void copyInputStream(InputStream in, OutputStream out)

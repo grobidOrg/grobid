@@ -61,6 +61,7 @@ import org.grobid.service.util.BibTexMediaType;
 import org.grobid.service.util.ExpectedResponseType;
 import org.grobid.service.util.GrobidDebugUtils;
 import org.grobid.service.util.GrobidRestUtils;
+import org.grobid.service.util.ZipUtils;
 
 /**
  * Web services consuming a file
@@ -553,32 +554,7 @@ public class GrobidRestProcessFiles {
                 out.putNextEntry(new ZipEntry("tei.xml"));
                 out.write(retVal.getBytes(StandardCharsets.UTF_8));
                 // put now the assets, i.e. all the files under the asset path
-                File assetPathDir = new File(assetPath);
-                if (assetPathDir.exists()) {
-                    File[] files = assetPathDir.listFiles();
-                    if (files != null) {
-                        byte[] buffer = new byte[1024];
-                        for (final File currFile : files) {
-                            if (currFile.getName().toLowerCase().endsWith(".jpg")
-                                    || currFile.getName().toLowerCase().endsWith(".png")) {
-                                try {
-                                    ZipEntry ze = new ZipEntry(currFile.getName());
-                                    out.putNextEntry(ze);
-                                    FileInputStream in = new FileInputStream(currFile);
-                                    int len;
-                                    while ((len = in.read(buffer)) > 0) {
-                                        out.write(buffer, 0, len);
-                                    }
-                                    in.close();
-                                    out.closeEntry();
-                                } catch (IOException e) {
-                                    throw new GrobidServiceException("IO Exception when zipping", e,
-                                            Status.INTERNAL_SERVER_ERROR);
-                                }
-                            }
-                        }
-                    }
-                }
+                ZipUtils.addDirectoryFiles(out, new File(assetPath), ".jpg", ".png");
                 out.finish();
 
                 Response response = Response

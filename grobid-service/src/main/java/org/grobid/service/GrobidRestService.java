@@ -402,8 +402,8 @@ public class GrobidRestService implements GrobidPaths {
         int consolCitations = validateConsolidationParam(consolidateCitations);
         int consolFunders = validateConsolidationParam(consolidateFunders);
         boolean includeRaw = validateIncludeRawParam(includeRawCitations);
-        boolean generate = validateGenerateIdParam(generateIDs);
-        boolean segment = validateGenerateIdParam(segmentSentences);
+        boolean generate = validateIncludeRawParam(generateIDs);
+        boolean segment = validateIncludeRawParam(segmentSentences);
         boolean debug = validateIncludeRawParam(debugMode);
         GrobidModels.Flavor flavorValidated = validateModelFlavor(flavor);
 
@@ -451,14 +451,6 @@ public class GrobidRestService implements GrobidPaths {
             }
         }
         return teiCoordinates;
-    }
-
-    private boolean validateGenerateIdParam(String generateIDs) {
-        boolean generate = false;
-        if ((generateIDs != null) && (generateIDs.equals("1") || generateIDs.equals("true"))) {
-            generate = true;
-        }
-        return generate;
     }
 
     private boolean validateIncludeRawParam(String includeRaw) {
@@ -573,8 +565,8 @@ public class GrobidRestService implements GrobidPaths {
         int consolCitations = validateConsolidationParam(consolidateCitations);
         int consolFunders = validateConsolidationParam(consolidateFunders);
         boolean includeRaw = validateIncludeRawParam(includeRawCitations);
-        boolean generate = validateGenerateIdParam(generateIDs);
-        boolean segment = validateGenerateIdParam(segmentSentences);
+        boolean generate = validateIncludeRawParam(generateIDs);
+        boolean segment = validateIncludeRawParam(segmentSentences);
         boolean debug = validateIncludeRawParam(debugMode);
         List<String> teiCoordinates = collectCoordinates(coordinates);
         GrobidModels.Flavor validatedModelFlavor = validateModelFlavor(flavor);
@@ -975,8 +967,8 @@ public class GrobidRestService implements GrobidPaths {
             @FormParam(TEXT) String text,
             @DefaultValue("0") @FormParam("generateIDs") String generateIDs,
             @DefaultValue("0") @FormParam("segmentSentences") String segmentSentences) {
-        boolean generate = validateGenerateIdParam(generateIDs);
-        boolean segment = validateGenerateIdParam(segmentSentences);
+        boolean generate = validateIncludeRawParam(generateIDs);
+        boolean segment = validateIncludeRawParam(segmentSentences);
         return restProcessString.processFundingAcknowledgement(text, generate, segment);
     }
 
