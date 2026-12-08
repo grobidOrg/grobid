@@ -265,6 +265,15 @@ public class FullTextParser extends AbstractParser {
             }
             doc.setBibDataSets(resCitations);
 
+            // The figures and tables built from typed areas, parked in the annex lists by
+            // processTypedAreas(); saved here because annex processing overwrites those lists
+            List<Figure> typedAreaFigures = doc.getAnnexFigures() != null
+                ? new ArrayList<>(doc.getAnnexFigures()) : new ArrayList<>();
+            List<Table> typedAreaTables = doc.getAnnexTables() != null
+                ? new ArrayList<>(doc.getAnnexTables()) : new ArrayList<>();
+            List<Figure> typedAreaObjects = new ArrayList<>(typedAreaFigures);
+            typedAreaObjects.addAll(typedAreaTables);
+
             // full text processing
             featSeg = getBodyTextFeatured(doc, documentBodyParts);
             String bodyResults = null;
@@ -298,15 +307,22 @@ public class FullTextParser extends AbstractParser {
 
                 postProcessFigureCaptions(bodyFigures, doc);
 
+                // With typed areas, the figures found by the model join the typed figure or table
+                // next to them, or go back to text when figure areas were given
+                int nbBodyFigures = bodyFigures.size();
+                List<Figure> unattachedBodyFigures = mergeWithTypedObjects(
+                    bodyFigures, typedAreaObjects, !doc.getFigureAreas().isEmpty(), "body figures");
+
                 long numberFiguresFulltextModel = Arrays.stream(bodyResults.split("\n"))
                     .filter(r -> r.endsWith("I-" + FIGURE_LABEL))
                     .count();
 
                 List<Figure> badBodyFigures = getBadFigures(bodyFigures);
+                addMissing(badBodyFigures, unattachedBodyFigures);
                 bodyResults = revertResultsForBadItems(
                     badBodyFigures,
                     bodyResults,
-                    !(bodyFigures.size() > numberFiguresFulltextModel)
+                    !(nbBodyFigures > numberFiguresFulltextModel)
                 );
 
                 // Filter bad figures and recompute IDs in a single stream operation
@@ -321,6 +337,11 @@ public class FullTextParser extends AbstractParser {
                 // Tables
                 bodyTables = processTables(bodyResults, bodyTokenization.getTokenization(), doc, 0, config);
 
+                // Same as the figures, for the tables found by the model
+                int nbBodyTables = bodyTables.size();
+                List<Table> unattachedBodyTables = mergeWithTypedObjects(
+                    bodyTables, typedAreaObjects, !doc.getTableAreas().isEmpty(), "body tables");
+
                 //We deal with tables considered bad by reverting them as <paragraph>, to reduce the risk them to be
                 // dropped later on.
 
@@ -330,7 +351,8 @@ public class FullTextParser extends AbstractParser {
                 .count();
 
                 List<Table> badBodyTables = getBadTables(bodyTables);
-                bodyResults = revertResultsForBadItems(badBodyTables, bodyResults, !(bodyTables.size() > numberTablesFulltextModel));
+                addMissing(badBodyTables, unattachedBodyTables);
+                bodyResults = revertResultsForBadItems(badBodyTables, bodyResults, !(nbBodyTables > numberTablesFulltextModel));
 
                 final AtomicInteger tableIndex = new AtomicInteger(0);
                 bodyTables = bodyTables.stream()
@@ -347,13 +369,6 @@ public class FullTextParser extends AbstractParser {
             } else {
                 LOGGER.debug("Fulltext model: The featured body is empty");
             }
-
-            // Save typed area figures and tables before annex processing (which overwrites
-            // doc.annexFigures / doc.annexTables via setAnnexFigures()/setAnnexTables())
-            List<Figure> typedAreaFigures = doc.getAnnexFigures() != null
-                ? new ArrayList<>(doc.getAnnexFigures()) : new ArrayList<>();
-            List<Table> typedAreaTables = doc.getAnnexTables() != null
-                ? new ArrayList<>(doc.getAnnexTables()) : new ArrayList<>();
 
             // possible annexes (view as a piece of full text similar to the body)
             documentBodyParts = doc.getDocumentPart(SegmentationLabels.ANNEX);
@@ -375,12 +390,16 @@ public class FullTextParser extends AbstractParser {
                 //System.out.println(rese);
 
                 annexFigures = processFigures(annexResults, annexTokenization, CollectionUtils.size(bodyFigures), config);
+                int nbAnnexFigures = annexFigures.size();
+                List<Figure> unattachedAnnexFigures = mergeWithTypedObjects(
+                    annexFigures, typedAreaObjects, !doc.getFigureAreas().isEmpty(), "annex figures");
 
                 long numberFiguresInAnnex = Arrays.stream(annexResults.split("\n"))
                     .filter(r -> r.endsWith("I-" + FIGURE_LABEL))
                     .count();
 
                 List<Figure> badAnnexFigures = getBadFigures(annexFigures);
+                addMissing(badAnnexFigures, unattachedAnnexFigures);
 
                 if (CollectionUtils.isNotEmpty(badAnnexFigures)) {
                     LOGGER.info("Number of figures badly formatted or incomplete we identified in Annex: " + badAnnexFigures.size());
@@ -388,7 +407,7 @@ public class FullTextParser extends AbstractParser {
                 annexResults = revertResultsForBadItems(
                     badAnnexFigures,
                     annexResults,
-                    !(annexFigures.size() > numberFiguresInAnnex)
+                    !(nbAnnexFigures > numberFiguresInAnnex)
                 );
 
                 annexFigures = annexFigures.stream()
@@ -399,6 +418,9 @@ public class FullTextParser extends AbstractParser {
                 doc.setAnnexFigures(annexFigures);
 
                 annexTables = processTables(annexResults, annexTokenization, doc, CollectionUtils.size(bodyTables), config);
+                int nbAnnexTables = annexTables.size();
+                List<Table> unattachedAnnexTables = mergeWithTypedObjects(
+                    annexTables, typedAreaObjects, !doc.getTableAreas().isEmpty(), "annex tables");
 
                 long numberTablesInAnnex = Arrays.stream(annexResults.split("\n"))
                     .filter(r -> r.endsWith("I-" + TaggingLabels.TABLE_LABEL))
@@ -407,6 +429,7 @@ public class FullTextParser extends AbstractParser {
                 List<Table> badAnnexTables = annexTables.stream()
                     .filter(t -> !(t.isCompleteForTEI() && t.validateTable()))
                     .collect(Collectors.toList());
+                addMissing(badAnnexTables, unattachedAnnexTables);
 
                 if (CollectionUtils.isNotEmpty(badAnnexTables)) {
                     LOGGER.info("Number of tables badly formatted or incomplete we identified in Annex: " + badAnnexTables.size());
@@ -414,7 +437,7 @@ public class FullTextParser extends AbstractParser {
                 annexResults = revertResultsForBadItems(
                     badAnnexTables,
                     annexResults,
-                    !(annexTables.size() > numberTablesInAnnex)
+                    !(nbAnnexTables > numberTablesInAnnex)
                 );
 
                 annexTables = annexTables.stream()
@@ -3805,6 +3828,52 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
     }
 
     /**
+     * With typed areas, attaches the figures or tables found by the fulltext model to the typed
+     * figures and tables next to them (see {@link TypedAreaMerger#attachToTypedObjects}) and removes
+     * the attached ones from the list. Returns the unattached ones when they must go back to text,
+     * that is when typed areas of their type were given; otherwise they are kept as they are.
+     */
+    private static <T extends Figure> List<T> mergeWithTypedObjects(
+        List<T> items,
+        List<Figure> typedObjects,
+        boolean revertUnattached,
+        String what
+    ) {
+        List<T> toRevert = new ArrayList<>();
+        if (CollectionUtils.isEmpty(items) || (typedObjects.isEmpty() && !revertUnattached)) {
+            return toRevert;
+        }
+        int total = items.size();
+        TypedAreaMerger.AttachResult result = TypedAreaMerger.attachToTypedObjects(items, typedObjects);
+        Set<Figure> attached = Collections.newSetFromMap(new IdentityHashMap<>());
+        attached.addAll(result.attached);
+        items.removeIf(attached::contains);
+        if (revertUnattached) {
+            toRevert.addAll(items);
+        }
+        Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_ATTACHED_AS_CAPTION", result.asCaption);
+        Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_ATTACHED_AS_NOTE", result.asNote);
+        Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_APPENDED_TO_CAPTION", result.asCaptionText);
+        Engine.getCntManager().i("TypedAreaCounters", "MODEL_ITEMS_REVERTED_TO_TEXT", toRevert.size());
+        LOGGER.info("Typed areas, {}: {} found by the fulltext model, {} attached (caption {}, note {}, "
+                + "caption text {}), {} reverted to text, {} kept",
+            what, total, attached.size(), result.asCaption, result.asNote, result.asCaptionText,
+            toRevert.size(), items.size() - toRevert.size());
+        return toRevert;
+    }
+
+    /** Adds to the list the items it does not already hold (by identity). */
+    private static <T> void addMissing(List<T> list, List<? extends T> more) {
+        Set<T> present = Collections.newSetFromMap(new IdentityHashMap<>());
+        present.addAll(list);
+        for (T item : more) {
+            if (present.add(item)) {
+                list.add(item);
+            }
+        }
+    }
+
+    /**
      * Process typed areas (figures, tables) using specialized models.
      * This method applies the appropriate figure and table parsers to pre-identified areas.
      */
@@ -3873,6 +3942,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                     figure.setContent(new StringBuilder(LayoutTokensUtil.toText(areaTokens)));
                 }
                 figure.setLayoutTokens(areaTokens);
+                figure.setTypedAreaBox(area.toBoundingBox());
                 for (LayoutToken lt : areaTokens) {
                     if (!LayoutTokensUtil.isWhitespaceToken(lt)) {
                         figure.setPage(lt.getPage());
@@ -3933,6 +4003,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                         // The region is user-provided, so keep the table even if the model did not
                         // label a head/caption (otherwise Table.toTEI() would drop it and its coords).
                         table.setFromTypedArea(true);
+                        table.setTypedAreaBox(area.toBoundingBox());
                         for (LayoutToken lt : areaTokens) {
                             if (!LayoutTokensUtil.isWhitespaceToken(lt)) {
                                 table.setPage(lt.getPage());
@@ -3948,6 +4019,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                     // Fallback: create Table directly from tokens
                     Table table = new Table();
                     table.setFromTypedArea(true);
+                    table.setTypedAreaBox(area.toBoundingBox());
                     table.setLayoutTokens(areaTokens);
                     table.getContentTokens().addAll(areaTokens);
                     table.setContent(new StringBuilder(LayoutTokensUtil.toText(areaTokens)));

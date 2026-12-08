@@ -151,6 +151,11 @@ public class TypedArea {
     }
 
     // Getters and setters
+    /** This area as a bounding box. */
+    public BoundingBox toBoundingBox() {
+        return BoundingBox.fromPointAndDimensions(page, x, y, width, height);
+    }
+
     public int getPage() {
         return page;
     }
