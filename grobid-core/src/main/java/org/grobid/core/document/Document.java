@@ -1955,9 +1955,31 @@ public class Document implements Serializable {
         return pieces;
     }
 
+    /**
+     * Index of the block a token position falls in: the last block starting at or before it. The
+     * token blockPtr cannot be used here: a newline token between two blocks is given the next
+     * block by the pdfalto parsing, which would put it before the start of its block. With this
+     * lookup it goes with the block before it, so the position inside the block is never negative.
+     */
+    private int blockIndexAt(int tokenDocPos) {
+        int low = 0;
+        int high = blocks.size() - 1;
+        int found = 0;
+        while (low <= high) {
+            int mid = (low + high) >>> 1;
+            if (blocks.get(mid).getStartToken() <= tokenDocPos) {
+                found = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return found;
+    }
+
     private DocumentPiece createPiece(int startTokenDocPos, int endTokenDocPos) {
-        int startBlock = tokenizations.get(startTokenDocPos).getBlockPtr();
-        int endBlock = tokenizations.get(endTokenDocPos).getBlockPtr();
+        int startBlock = blockIndexAt(startTokenDocPos);
+        int endBlock = blockIndexAt(endTokenDocPos);
         return new DocumentPiece(
                 new DocumentPointer(this, startBlock, startTokenDocPos),
                 new DocumentPointer(this, endBlock, endTokenDocPos));
@@ -2086,8 +2108,6 @@ public class Document implements Serializable {
             excludedTokens.add(token);
         }
 
-        recalculateBlockPointers();
-
         LOGGER.debug(
                 "Processed typed areas: {} figure tokens, {} table tokens, {} ignored tokens, {} excluded total",
                 figureTokenCount,
@@ -2096,22 +2116,4 @@ public class Document implements Serializable {
                 excludedTokens.size());
     }
 
-    /**
-     * Recalculate blockPtr for all tokens based on the current blocks list.
-     * Ensures that each token's blockPtr correctly points to the block
-     * whose startToken <= tokenDocPos < nextBlock.startToken.
-     */
-    private void recalculateBlockPointers() {
-        if (blocks == null || blocks.isEmpty() || tokenizations == null || tokenizations.isEmpty()) {
-            return;
-        }
-        int blockIdx = 0;
-        for (int i = 0; i < tokenizations.size(); i++) {
-            while (blockIdx < blocks.size() - 1
-                    && blocks.get(blockIdx + 1).getStartToken() <= i) {
-                blockIdx++;
-            }
-            tokenizations.get(i).setBlockPtr(blockIdx);
-        }
-    }
 }

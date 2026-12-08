@@ -102,4 +102,42 @@ public class DocumentToDocumentPiecesTest {
         assertTrue(doc.toDocumentPieces(Collections.emptyList()).isEmpty());
         assertTrue(doc.toDocumentPieces(null).isEmpty());
     }
+
+    /**
+     * Block 0 holds tokens 0-1, block 1 starts at token 3; token 2 is a newline between them that
+     * the pdfalto parsing gives to block 1, before its start.
+     */
+    @Test
+    public void aNewlineBetweenBlocksGoesWithTheBlockBefore() {
+        Document gapDoc = new Document();
+        gapDoc.tokenizations = new ArrayList<>();
+        gapDoc.blocks = new ArrayList<>();
+        Block first = new Block();
+        first.setStartToken(0);
+        first.setEndToken(1);
+        Block second = new Block();
+        second.setStartToken(3);
+        second.setEndToken(4);
+        String[] texts = {"a", "b", "\n", "c", "d"};
+        int[] blockPtrs = {0, 0, 1, 1, 1};
+        for (int i = 0; i < texts.length; i++) {
+            LayoutToken token = new LayoutToken(texts[i]);
+            token.setBlockPtr(blockPtrs[i]);
+            gapDoc.tokenizations.add(token);
+            if (i < 2) {
+                first.addToken(token);
+            } else if (i > 2) {
+                second.addToken(token);
+            }
+        }
+        gapDoc.blocks.add(first);
+        gapDoc.blocks.add(second);
+
+        SortedSet<DocumentPiece> pieces = gapDoc.toDocumentPieces(
+                Arrays.asList(gapDoc.tokenizations.get(2), gapDoc.tokenizations.get(3)));
+
+        assertEquals(1, pieces.size());
+        assertEquals(Arrays.toString(new int[]{0, 2, 2, 1, 3, 0}), Arrays.toString(bounds(pieces.first())));
+        assertEquals(1, gapDoc.tokenizations.get(2).getBlockPtr());
+    }
 }
