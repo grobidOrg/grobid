@@ -273,6 +273,8 @@ public class FullTextParser extends AbstractParser {
                 bodyResults = labelAndCapture(bodyText, config);
                 //Correct subsequent I-<figure> or I-<table>
                 bodyResults = LabelUtils.postProcessFulltextFixInvalidTableOrFigure(bodyResults);
+                //A figure or table interrupted by a callout continues, as a paragraph does
+                bodyResults = LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(bodyResults);
 
                 // we apply now the figure and table models based on the fulltext labeled output
                 bodyFigures = processFigures(bodyResults, bodyTokenization.getTokenization(), 0, config);
@@ -348,6 +350,7 @@ public class FullTextParser extends AbstractParser {
                 String annexFeatures = featSeg.getLeft();
                 annexTokenization = featSeg.getRight().getTokenization();
                 annexResults = labelAndCapture(annexFeatures, config);
+                annexResults = LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(annexResults);
                 //System.out.println(rese);
 
                 annexFigures = processFigures(annexResults, annexTokenization, CollectionUtils.size(bodyFigures), config);
