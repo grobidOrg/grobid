@@ -296,6 +296,201 @@ class LabelUtilsTest {
         assertThat(countStartingTables, `is`(1))
     }
 
+    @Test
+    fun testJoinInterruptedTableOrFigure_restartInTheLineRightAfterFigureText_shouldContinueTheFigure() {
+        // "... permission from [ 84 ] . Copyright": the model restarts the figure at "[" and at "."
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>"),
+            row("permission", "LINEIN", "<figure>"),
+            row("from", "LINEIN", "<figure>"),
+            row("[", "LINEIN", "I-<figure>"),
+            row("84", "LINEIN", "<figure>"),
+            row("]", "LINEIN", "<figure>"),
+            row(".", "LINEIN", "I-<figure>"),
+            row("Copyright", "LINEEND", "<figure>"),
+        )
+
+        val output = LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input)
+
+        assertThat(
+            labels(output),
+            `is`(listOf("I-<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>")),
+        )
+        assertThat(withoutLabels(output), `is`(withoutLabels(input)))
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_restartSequenceGoingOnInTheSameBlock_shouldContinueTheFigureOverTheLines() {
+        // "... from [ 36 ] ,\n Copyright ( 2007 )": the caption goes on, in its block, on the next line
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>", "BLOCKSTART"),
+            row("from", "LINEIN", "<figure>"),
+            row("[", "LINEIN", "I-<figure>"),
+            row("36", "LINEIN", "<figure>"),
+            row("]", "LINEEND", "<figure>"),
+            row("Copyright", "LINESTART", "<figure>"),
+            row("2007", "LINEEND", "<figure>", "BLOCKEND"),
+        )
+
+        assertThat(
+            labels(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input)),
+            `is`(listOf("I-<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>")),
+        )
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_restartSequenceGoingOnInANewBlock_shouldStartTheNewFigureAtTheBlock() {
+        // "... from [ 99 ] .\n\n Figure 8 . ...": the model starts the new figure at the full stop of the caption
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>", "BLOCKSTART"),
+            row("7", "LINEIN", "<figure>"),
+            row("from", "LINEIN", "<figure>"),
+            row("[99]", "LINEIN", "<figure>"),
+            row(".", "LINEEND", "I-<figure>", "BLOCKEND"),
+            row("Figure", "LINESTART", "<figure>", "BLOCKSTART"),
+            row("8", "LINEIN", "<figure>"),
+            row(".", "LINEEND", "<figure>", "BLOCKEND"),
+        )
+
+        assertThat(
+            labels(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input)),
+            `is`(
+                listOf("I-<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "I-<figure>", "<figure>", "<figure>"),
+            ),
+        )
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_restartSequenceGoingOnAfterABlockOfASingleToken_shouldStartTheNewFigureThere() {
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>", "BLOCKSTART"),
+            row("from", "LINEIN", "<figure>"),
+            row(".", "LINEEND", "I-<figure>", "BLOCKEND"),
+            row("a", "LINEEND", "<figure>", "BLOCKEND"),
+            row("b", "LINEEND", "<figure>", "BLOCKEND"),
+        )
+
+        assertThat(
+            labels(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input)),
+            `is`(listOf("I-<figure>", "<figure>", "<figure>", "I-<figure>", "<figure>")),
+        )
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_restartAtTheBeginningOfALine_shouldRemainANewFigure() {
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>"),
+            row("1", "LINEEND", "<figure>"),
+            row("Figure", "LINESTART", "I-<figure>"),
+            row("2", "LINEEND", "<figure>"),
+        )
+
+        assertThat(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input), `is`(input))
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_restartAfterALineOfASingleTokenMarkedAsLineEnd_shouldRemainANewFigure() {
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>"),
+            row("1", "LINEEND", "<figure>"),
+            row("a1", "LINEEND", "<figure>"),
+            row("Figure", "LINEEND", "I-<figure>"),
+        )
+
+        assertThat(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input), `is`(input))
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_figureInterruptedByCalloutsInTheLine_shouldContinueTheFigureOverTheCallouts() {
+        val input = sequence(
+            row("Adapted", "LINESTART", "I-<figure>"),
+            row("from", "LINEIN", "<figure>"),
+            row("[", "LINEIN", "I-<citation_marker>"),
+            row("84", "LINEIN", "<citation_marker>"),
+            row("]", "LINEIN", "<citation_marker>"),
+            row("3", "LINEIN", "I-<figure_marker>"),
+            row("again", "LINEEND", "I-<figure>"),
+        )
+
+        val output = LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input)
+
+        assertThat(
+            labels(output),
+            `is`(listOf("I-<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>", "<figure>")),
+        )
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_figureResumingOnTheLineAfterACallout_shouldRemainANewFigure() {
+        val input = sequence(
+            row("Adapted", "LINESTART", "I-<figure>"),
+            row("from", "LINEIN", "<figure>"),
+            row("[84]", "LINEEND", "I-<citation_marker>"),
+            row("Figure", "LINESTART", "I-<figure>"),
+            row("2", "LINEEND", "<figure>"),
+        )
+
+        assertThat(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input), `is`(input))
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_calloutNotFollowedByAFigure_shouldRemainACallout() {
+        val input = sequence(
+            row("Adapted", "LINESTART", "I-<figure>"),
+            row("from", "LINEIN", "<figure>"),
+            row("[84]", "LINEIN", "I-<citation_marker>"),
+            row("shows", "LINEEND", "I-<paragraph>"),
+        )
+
+        assertThat(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input), `is`(input))
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_tableRestartInTheLine_shouldContinueTheTable() {
+        val input = sequence(
+            row("Table", "LINESTART", "I-<table>"),
+            row("1", "LINEIN", "<table>"),
+            row("(", "LINEIN", "I-<table>"),
+            row("a", "LINEEND", "<table>"),
+        )
+
+        assertThat(
+            labels(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input)),
+            `is`(listOf("I-<table>", "<table>", "<table>", "<table>")),
+        )
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_tableStartingInTheLineAfterAFigure_shouldRemainATable() {
+        val input = sequence(
+            row("Figure", "LINESTART", "I-<figure>"),
+            row("1", "LINEIN", "<figure>"),
+            row("Table", "LINEIN", "I-<table>"),
+            row("1", "LINEEND", "<table>"),
+        )
+
+        assertThat(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input), `is`(input))
+    }
+
+    @Test
+    fun testJoinInterruptedTableOrFigure_noLineStatus_shouldNotChangeAnything() {
+        val input = "Figure\tI-<figure>\n1\t<figure>\n[\tI-<figure>\n84\t<figure>\n"
+
+        assertThat(LabelUtils.postProcessFulltextJoinInterruptedTableOrFigure(input), `is`(input))
+    }
+
+    private fun row(token: String, lineStatus: String, label: String, blockStatus: String = "BLOCKIN"): String = listOf(
+        token, token.lowercase(), "p", "p", "p", "p", "s", "s", "s", "s", blockStatus, lineStatus,
+        "ALIGNEDLEFT", "SAMEFONT", "SAMEFONTSIZE", "0", "0", "NOCAPS", "NODIGIT", "0", "NOPUNCT", "8", "3", "0",
+        "NUMBER", "0", "0", label,
+    ).joinToString("\t")
+
+    private fun sequence(vararg rows: String): String = rows.joinToString("\n") + "\n"
+
+    private fun labels(labeledText: String): List<String> = labeledText.split("\n").filter { it.isNotBlank() }.map { it.substringAfterLast("\t") }
+
+    private fun withoutLabels(labeledText: String): List<String> = labeledText.split("\n").filter { it.isNotBlank() }.map { it.substringBeforeLast("\t") }
+
     companion object {
         @JvmStatic
         @BeforeAll
