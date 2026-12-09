@@ -1,0 +1,30 @@
+<biblStruct status="extracted" xml:lang="en" xml:id="b0">
+	<analytic>
+		<title level="a" type="main">Layout-aware extraction of header metadata</title>
+		<author>
+			<persName><forename type="first">Patrice</forename><surname>Lopez</surname></persName>
+			<email>patrice.lopez@example.org</email>
+		</author>
+		<author>
+			<persName><forename type="first">Laurent</forename><forename type="middle">M.</forename><surname>Romary</surname></persName>
+			<email>laurent.romary@example.org</email>
+			<idno type="ORCID">0000-0002-0756-0508</idno>
+		</author>
+		<idno type="DOI">10.1109/ICDAR.2013.258</idno>
+		<ptr target="https://example.org/icdar2013/258" />
+	</analytic>
+	<monogr>
+		<title level="m">Proceedings of the 12th International Conference on Document Analysis and Recognition</title>
+		<editor>A. Editor</editor>
+		<editor>B. O&apos;Editor</editor>
+		<meeting><address><settlement>Washington</settlement><country>USA</country></address></meeting>
+		<imprint>
+			<publisher>IEEE</publisher>
+			<date type="published" when="2013-08">August 2013</date>
+			<biblScope unit="volume">1</biblScope>
+			<biblScope unit="page" from="1280" to="1284" />
+		</imprint>
+	</monogr>
+	<keywords>header extraction, layout analysis, PDF</keywords>
+	<div type="abstract">We present a layout-aware approach for extracting the header metadata of articles.</div>
+</biblStruct>

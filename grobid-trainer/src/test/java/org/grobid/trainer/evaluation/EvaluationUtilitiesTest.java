@@ -235,4 +235,143 @@ public class EvaluationUtilitiesTest {
         assertThat(fieldStats.getInstanceRecall(), is(1.0 / 4));
         assertThat(fieldStats.getSupportSum(), is(6L));
     }
+
+    @Test
+    public void testComputeMetrics_allGood() throws Exception {
+        String result = "a I-<1> I-<1>\nb <1> <1>\nc I-<2> I-<2>\nd I-<1> I-<1>\ne <1> <1>\n";
+        Stats wordStats = EvaluationUtilities.tokenLevelStats(result);
+
+        assertThat(
+                EvaluationUtilities.computeMetrics(wordStats),
+                is(
+                        "\n"
+                                + "label                accuracy     precision    recall       f1           support\n"
+                                + "\n"
+                                + "<1>                  100          100          100          100          4      \n"
+                                + "<2>                  100          100          100          100          1      \n"
+                                + "\n"
+                                + "all (micro avg.)     100          100          100          100          5      \n"
+                                + "all (macro avg.)     100          100          100          100          5      \n"));
+    }
+
+    @Test
+    public void testComputeMetrics_mixed() throws Exception {
+        // label of c is false: 80 precision for label <1>, nothing found for label <2>
+        String result = "a I-<1> I-<1>\nb <1> <1>\nc I-<2> <1>\nd I-<1> <1>\ne <1> <1>\n";
+        Stats wordStats = EvaluationUtilities.tokenLevelStats(result);
+
+        assertThat(
+                EvaluationUtilities.computeMetrics(wordStats),
+                is(
+                        "\n"
+                                + "label                accuracy     precision    recall       f1           support\n"
+                                + "\n"
+                                + "<1>                  83.33        80           100          88.89        4      \n"
+                                + "<2>                  83.33        0            0            0            1      \n"
+                                + "\n"
+                                + "all (micro avg.)     83.33        80           80           80           5      \n"
+                                + "all (macro avg.)     83.33        40           50           44.44        5      \n"));
+    }
+
+    @Test
+    public void testComputeMetrics_otherLabelIsNotReported() throws Exception {
+        // label of c is false: <other> instead of <1>
+        String result = "a I-<1> I-<1>\nb <1> <1>\nc <1> I-<other>\nd I-<other> I-<other>\ne <other> <other>\n";
+        Stats wordStats = EvaluationUtilities.tokenLevelStats(result);
+
+        assertThat(
+                EvaluationUtilities.computeMetrics(wordStats),
+                is(
+                        "\n"
+                                + "label                accuracy     precision    recall       f1           support\n"
+                                + "\n"
+                                + "<1>                  83.33        100          66.67        80           3      \n"
+                                + "\n"
+                                + "all (micro avg.)     83.33        100          66.67        80           3      \n"
+                                + "all (macro avg.)     83.33        100          66.67        80           3      \n"));
+    }
+
+    @Test
+    public void testComputeMetrics_sameAsTheTextReportOfTheStats() throws Exception {
+        Stats stats = new Stats();
+        stats.getLabelStat("<title>").setExpected(4);
+        stats.getLabelStat("<title>").setObserved(3);
+        stats.getLabelStat("<title>").setFalseNegative(1);
+        stats.getLabelStat("<author>").setExpected(2);
+        stats.getLabelStat("<author>").setObserved(2);
+        stats.getLabelStat("<author>").setFalsePositive(1);
+
+        assertThat(EvaluationUtilities.computeMetrics(stats), is(stats.getTextReport()));
+    }
+
+    @Test
+    public void testComputeMetricsMD_allGood() throws Exception {
+        String result = "a I-<1> I-<1>\nb <1> <1>\nc I-<2> I-<2>\nd I-<1> I-<1>\ne <1> <1>\n";
+        Stats wordStats = EvaluationUtilities.tokenLevelStats(result);
+
+        assertThat(
+                EvaluationUtilities.computeMetricsMD(wordStats),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| <1> | 100 | 100 | 100 | 4 |\n"
+                                + "| <2> | 100 | 100 | 100 | 1 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **100** | **100** | **100** | 5 |\n"
+                                + "| all fields (macro avg.) | 100 | 100 | 100 | 5 |\n"
+                                + "\n"));
+    }
+
+    @Test
+    public void testComputeMetricsMD_mixed() throws Exception {
+        // label of c is false: 80 precision for label <1>, nothing found for label <2>
+        String result = "a I-<1> I-<1>\nb <1> <1>\nc I-<2> <1>\nd I-<1> <1>\ne <1> <1>\n";
+        Stats wordStats = EvaluationUtilities.tokenLevelStats(result);
+
+        assertThat(
+                EvaluationUtilities.computeMetricsMD(wordStats),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| <1> | 80 | 100 | 88.89 | 4 |\n"
+                                + "| <2> | 0 | 0 | 0 | 1 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **80** | **80** | **80** | 5 |\n"
+                                + "| all fields (macro avg.) | 40 | 50 | 44.44 | 5 |\n"
+                                + "\n"));
+    }
+
+    @Test
+    public void testComputeMetricsMD_otherLabelIsNotReported() throws Exception {
+        // label of c is false: <other> instead of <1>
+        String result = "a I-<1> I-<1>\nb <1> <1>\nc <1> I-<other>\nd I-<other> I-<other>\ne <other> <other>\n";
+        Stats wordStats = EvaluationUtilities.tokenLevelStats(result);
+
+        assertThat(
+                EvaluationUtilities.computeMetricsMD(wordStats),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| <1> | 100 | 66.67 | 80 | 3 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **100** | **66.67** | **80** | 3 |\n"
+                                + "| all fields (macro avg.) | 100 | 66.67 | 80 | 3 |\n"
+                                + "\n"));
+    }
+
+    @Test
+    public void testComputeMetricsMD_sameAsTheMarkDownReportOfTheStats() throws Exception {
+        Stats stats = new Stats();
+        stats.getLabelStat("<title>").setExpected(4);
+        stats.getLabelStat("<title>").setObserved(3);
+        stats.getLabelStat("<title>").setFalseNegative(1);
+        stats.getLabelStat("<author>").setExpected(2);
+        stats.getLabelStat("<author>").setObserved(2);
+        stats.getLabelStat("<author>").setFalsePositive(1);
+
+        assertThat(EvaluationUtilities.computeMetricsMD(stats), is(stats.getMarkDownReport()));
+    }
 }

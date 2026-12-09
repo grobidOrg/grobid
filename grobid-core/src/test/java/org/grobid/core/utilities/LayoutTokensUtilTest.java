@@ -16,16 +16,21 @@
 package org.grobid.core.utilities;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
 import com.google.common.collect.Iterables;
 import org.junit.Test;
 
 import org.grobid.core.analyzers.GrobidAnalyzer;
+import org.grobid.core.layout.BoundingBox;
 import org.grobid.core.layout.LayoutToken;
 
 public class LayoutTokensUtilTest {
@@ -254,5 +259,291 @@ public class LayoutTokensUtilTest {
         assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken("word")), is(false));
         assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken((String) null)), is(false));
         assertThat(LayoutTokensUtil.isWhitespaceToken(null), is(false));
+    }
+
+    private static List<LayoutToken> tokensFromTexts(String... texts) {
+        List<LayoutToken> tokens = new ArrayList<>();
+        for (String text : texts) {
+            tokens.add(new LayoutToken(text));
+        }
+        return tokens;
+    }
+
+    @Test
+    public void testEnrichWithNewLineInfo_newLineToken_shouldFlagPreviousTokenAndBecomeSpace() throws Exception {
+        List<LayoutToken> layoutTokens = tokensFromTexts("Hello", "\n", "world");
+
+        List<LayoutToken> result = LayoutTokensUtil.enrichWithNewLineInfo(layoutTokens);
+
+        assertThat(result, is(sameInstance(layoutTokens)));
+        assertThat(result, hasSize(3));
+        assertThat(result.get(0).getText(), is("Hello"));
+        assertThat(result.get(0).isNewLineAfter(), is(true));
+        assertThat(result.get(1).getText(), is(" "));
+        assertThat(result.get(1).isNewLineAfter(), is(false));
+        assertThat(result.get(2).getText(), is("world"));
+        assertThat(result.get(2).isNewLineAfter(), is(false));
+    }
+
+    /**
+     * With two consecutive new lines, the first one is itself followed by a new line.
+     */
+    @Test
+    public void testEnrichWithNewLineInfo_consecutiveNewLineTokens_shouldFlagFirstNewLineToo() throws Exception {
+        List<LayoutToken> layoutTokens = tokensFromTexts("Hello", " ", "\n", "\n", "world");
+
+        LayoutTokensUtil.enrichWithNewLineInfo(layoutTokens);
+
+        assertThat(LayoutTokensUtil.toText(layoutTokens), is("Hello   world"));
+        assertThat(layoutTokens.get(0).isNewLineAfter(), is(false));
+        assertThat(layoutTokens.get(1).isNewLineAfter(), is(true));
+        assertThat(layoutTokens.get(2).isNewLineAfter(), is(true));
+        assertThat(layoutTokens.get(3).isNewLineAfter(), is(false));
+        assertThat(layoutTokens.get(4).isNewLineAfter(), is(false));
+    }
+
+    @Test
+    public void testEnrichWithNewLineInfo_newLineAsLastToken_shouldFlagPreviousToken() throws Exception {
+        List<LayoutToken> layoutTokens = tokensFromTexts("Hello", "\n");
+
+        LayoutTokensUtil.enrichWithNewLineInfo(layoutTokens);
+
+        assertThat(layoutTokens.get(0).isNewLineAfter(), is(true));
+        assertThat(layoutTokens.get(1).getText(), is(" "));
+        assertThat(layoutTokens.get(1).isNewLineAfter(), is(false));
+    }
+
+    @Test
+    public void testEnrichWithNewLineInfo_noNewLineToken_shouldNotChangeTokens() throws Exception {
+        List<LayoutToken> layoutTokens = tokensFromTexts("Hello", " ", "world");
+
+        LayoutTokensUtil.enrichWithNewLineInfo(layoutTokens);
+
+        assertThat(LayoutTokensUtil.toText(layoutTokens), is("Hello world"));
+        assertThat(layoutTokens.get(0).isNewLineAfter(), is(false));
+        assertThat(layoutTokens.get(1).isNewLineAfter(), is(false));
+        assertThat(layoutTokens.get(2).isNewLineAfter(), is(false));
+    }
+
+    @Test
+    public void testEnrichWithNewLineInfo_emptyList_shouldReturnSameEmptyList() throws Exception {
+        List<LayoutToken> layoutTokens = new ArrayList<>();
+
+        assertThat(LayoutTokensUtil.enrichWithNewLineInfo(layoutTokens), is(sameInstance(layoutTokens)));
+        assertThat(layoutTokens, hasSize(0));
+    }
+
+    @Test
+    public void testNoCoords_tokenWithoutCoordinates_shouldReturnTrue() throws Exception {
+        assertThat(LayoutTokensUtil.noCoords(new LayoutToken("Hello")), is(true));
+    }
+
+    @Test
+    public void testNoCoords_tokenWithPageAndWidth_shouldReturnFalse() throws Exception {
+        LayoutToken token = new LayoutToken("Hello");
+        token.setPage(1);
+        token.setX(10);
+        token.setY(100);
+        token.setWidth(20);
+        token.setHeight(10);
+
+        assertThat(LayoutTokensUtil.noCoords(token), is(false));
+    }
+
+    @Test
+    public void testNoCoords_tokenWithWidthButNoPage_shouldReturnTrue() throws Exception {
+        LayoutToken token = new LayoutToken("Hello");
+        token.setX(10);
+        token.setY(100);
+        token.setWidth(20);
+        token.setHeight(10);
+
+        assertThat(LayoutTokensUtil.noCoords(token), is(true));
+    }
+
+    @Test
+    public void testNoCoords_tokenWithPageButZeroOrNegativeWidth_shouldReturnTrue() throws Exception {
+        LayoutToken token = new LayoutToken("\n");
+        token.setPage(1);
+        token.setX(10);
+        token.setY(100);
+        token.setHeight(10);
+
+        token.setWidth(0);
+        assertThat(LayoutTokensUtil.noCoords(token), is(true));
+
+        token.setWidth(-1);
+        assertThat(LayoutTokensUtil.noCoords(token), is(true));
+    }
+
+    @Test
+    public void testSpaceyToken_simpleSpace_shouldReturnTrue() throws Exception {
+        assertThat(LayoutTokensUtil.spaceyToken(" "), is(true));
+    }
+
+    /**
+     * The space characters are expected to be normalised into a simple space before, so nothing else matches
+     */
+    @Test
+    public void testSpaceyToken_otherTokens_shouldReturnFalse() throws Exception {
+        assertThat(LayoutTokensUtil.spaceyToken(" "), is(false));
+        assertThat(LayoutTokensUtil.spaceyToken("\t"), is(false));
+        assertThat(LayoutTokensUtil.spaceyToken("\n"), is(false));
+        assertThat(LayoutTokensUtil.spaceyToken("  "), is(false));
+        assertThat(LayoutTokensUtil.spaceyToken(""), is(false));
+        assertThat(LayoutTokensUtil.spaceyToken("a"), is(false));
+    }
+
+    @Test
+    public void testNewLineToken_lineFeed_shouldReturnTrue() throws Exception {
+        assertThat(LayoutTokensUtil.newLineToken("\n"), is(true));
+    }
+
+    /**
+     * The new line characters are expected to be normalised into a line feed before, so nothing else matches
+     */
+    @Test
+    public void testNewLineToken_otherTokens_shouldReturnFalse() throws Exception {
+        assertThat(LayoutTokensUtil.newLineToken("\r"), is(false));
+        assertThat(LayoutTokensUtil.newLineToken("\r\n"), is(false));
+        assertThat(LayoutTokensUtil.newLineToken("\n\n"), is(false));
+        assertThat(LayoutTokensUtil.newLineToken(" "), is(false));
+        assertThat(LayoutTokensUtil.newLineToken(""), is(false));
+        assertThat(LayoutTokensUtil.newLineToken("a"), is(false));
+    }
+
+    @Test
+    public void testContainsToken_existingToken_shouldReturnTrue() throws Exception {
+        List<LayoutToken> layoutTokens = GrobidAnalyzer.getInstance()
+                .tokenizeWithLayoutToken("Smith et al. (2019) and Doe (2020)");
+
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "Smith"), is(true));
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "2020"), is(true));
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "("), is(true));
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, " "), is(true));
+    }
+
+    /**
+     * The text must be exactly the text of one token: no partial match, no match over several tokens, same case
+     */
+    @Test
+    public void testContainsToken_notAToken_shouldReturnFalse() throws Exception {
+        List<LayoutToken> layoutTokens = GrobidAnalyzer.getInstance()
+                .tokenizeWithLayoutToken("Smith et al. (2019) and Doe (2020)");
+
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "Miller"), is(false));
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "Smi"), is(false));
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "et al"), is(false));
+        assertThat(LayoutTokensUtil.containsToken(layoutTokens, "smith"), is(false));
+    }
+
+    @Test
+    public void testContainsToken_emptyList_shouldReturnFalse() throws Exception {
+        assertThat(LayoutTokensUtil.containsToken(new ArrayList<>(), "Smith"), is(false));
+    }
+
+    @Test
+    public void testTokenPos_existingToken_shouldReturnIndexOfFirstOccurrence() throws Exception {
+        List<LayoutToken> layoutTokens = GrobidAnalyzer.getInstance()
+                .tokenizeWithLayoutToken("Smith et al. (2019) and Doe (2020)");
+
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, "Smith"), is(0));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, "al"), is(4));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, "2019"), is(8));
+        // several occurrences: the first one is returned
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, " "), is(1));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, "("), is(7));
+    }
+
+    @Test
+    public void testTokenPos_notAToken_shouldReturnMinusOne() throws Exception {
+        List<LayoutToken> layoutTokens = GrobidAnalyzer.getInstance()
+                .tokenizeWithLayoutToken("Smith et al. (2019) and Doe (2020)");
+
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, "Miller"), is(-1));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, "201"), is(-1));
+        assertThat(LayoutTokensUtil.tokenPos(new ArrayList<>(), "Smith"), is(-1));
+    }
+
+    @Test
+    public void testTokenPos_pattern_shouldReturnIndexOfFirstMatchingToken() throws Exception {
+        List<LayoutToken> layoutTokens = GrobidAnalyzer.getInstance()
+                .tokenizeWithLayoutToken("Smith et al. (2019) and Doe (2020)");
+
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("\\d{4}")), is(8));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("[()]")), is(7));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("[A-Z][a-z]+")), is(0));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("D.*")), is(13));
+    }
+
+    /**
+     * The pattern must match the whole text of a token
+     */
+    @Test
+    public void testTokenPos_patternMatchingOnlyPartOfAToken_shouldReturnMinusOne() throws Exception {
+        List<LayoutToken> layoutTokens = GrobidAnalyzer.getInstance()
+                .tokenizeWithLayoutToken("Smith et al. (2019) and Doe (2020)");
+
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("\\d{2}")), is(-1));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("mit")), is(-1));
+        assertThat(LayoutTokensUtil.tokenPos(layoutTokens, Pattern.compile("et al")), is(-1));
+        assertThat(LayoutTokensUtil.tokenPos(new ArrayList<>(), Pattern.compile(".*")), is(-1));
+    }
+
+    /**
+     * A box of 10 high on page 1, starting at the given y
+     */
+    private static BoundingBox lineBox(double y) {
+        return BoundingBox.fromPointAndDimensions(1, 50, y, 200, 10);
+    }
+
+    @Test
+    public void testTooFarAwayVertically_nullEmptyOrSingleBox_shouldReturnFalse() throws Exception {
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(null, 100), is(false));
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(new ArrayList<>(), 100), is(false));
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(Arrays.asList(lineBox(100)), 100), is(false));
+    }
+
+    @Test
+    public void testTooFarAwayVertically_consecutiveLines_shouldReturnFalse() throws Exception {
+        List<BoundingBox> boxes = Arrays.asList(lineBox(100), lineBox(112), lineBox(124));
+
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(false));
+    }
+
+    @Test
+    public void testTooFarAwayVertically_gapOverDistance_shouldReturnTrue() throws Exception {
+        // the second box ends at y = 122, the third one starts 101 lower
+        List<BoundingBox> boxes = Arrays.asList(lineBox(100), lineBox(112), lineBox(223));
+
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(true));
+    }
+
+    /**
+     * The gap may be in any direction: here the second box is above the first one
+     */
+    @Test
+    public void testTooFarAwayVertically_gapOverDistanceUpwards_shouldReturnTrue() throws Exception {
+        List<BoundingBox> boxes = Arrays.asList(lineBox(400), lineBox(100));
+
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(true));
+    }
+
+    @Test
+    public void testTooFarAwayVertically_gapEqualToDistance_shouldReturnFalse() throws Exception {
+        // the first box ends at y = 110, the second one starts exactly 100 lower
+        List<BoundingBox> boxes = Arrays.asList(lineBox(100), lineBox(210));
+
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(false));
+    }
+
+    /**
+     * Only the consecutive boxes are compared: the first and the last one can be far from each other
+     */
+    @Test
+    public void testTooFarAwayVertically_farBoxesWithBoxInBetween_shouldReturnFalse() throws Exception {
+        List<BoundingBox> boxes = Arrays.asList(lineBox(100), lineBox(170), lineBox(240));
+
+        assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(false));
     }
 }

@@ -15,13 +15,20 @@
  */
 package org.grobid.trainer;
 
+import static org.hamcrest.Matchers.closeTo;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
+
+import java.util.TreeMap;
 
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 
+import org.grobid.trainer.evaluation.LabelResult;
 import org.grobid.trainer.evaluation.LabelStat;
 import org.grobid.trainer.evaluation.Stats;
 
@@ -463,6 +470,372 @@ public class StatsTest {
         assertThat(target.getMicroAveragePrecision(), is(microPrecisionBefore));
         assertThat(target.getLabelStat("AFF").getPrecision(), is(0.8));
         assertThat(target.getLabelStat("AFF").getRecall(), is(0.8));
+    }
+
+    // Reports
+
+    @Test
+    public void testGetTextReport_threeLabels_shouldBeTheFullReport() throws Exception {
+        fillAuthorTitleAndDate();
+
+        assertThat(
+                target.getTextReport(),
+                is(
+                        "\n"
+                                + "label                accuracy     precision    recall       f1           support\n"
+                                + "\n"
+                                + "author               82.35        88.89        80           84.21        10     \n"
+                                + "date                 88.24        0            0            0            0      \n"
+                                + "title                100          100          100          100          4      \n"
+                                + "\n"
+                                + "all (micro avg.)     91.18        92.31        85.71        88.89        14     \n"
+                                + "all (macro avg.)     91.18        94.44        90           92.11        14     \n"));
+    }
+
+    @Test
+    public void testGetMarkDownReport_threeLabels_shouldBeTheFullReport() throws Exception {
+        fillAuthorTitleAndDate();
+
+        assertThat(
+                target.getMarkDownReport(),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| author | 88.89 | 80 | 84.21 | 10 |\n"
+                                + "| date | 0 | 0 | 0 | 0 |\n"
+                                + "| title | 100 | 100 | 100 | 4 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **92.31** | **85.71** | **88.89** | 14 |\n"
+                                + "| all fields (macro avg.) | 94.44 | 90 | 92.11 | 14 |\n"
+                                + "\n"));
+    }
+
+    /**
+     * The markdown tables are parsed by .github/scripts/evaluation/compare_reports.py, which relies on: rows of
+     * exactly five cells, the "|---" separator row, the micro average row in bold and the macro average row.
+     */
+    @Test
+    public void testGetMarkDownReport_threeLabels_shouldHaveTheLayoutParsedByTheReportComparison()
+            throws Exception {
+        fillAuthorTitleAndDate();
+
+        String[] lines = target.getMarkDownReport().trim().split("\n");
+
+        assertThat(lines.length, is(8));
+        for (String line : lines) {
+            assertThat(line, markdownCells(line).length, is(5));
+        }
+        assertThat(markdownCells(lines[0]), is(new String[]{"label", "precision", "recall", "f1", "support"}));
+        assertThat(lines[1].startsWith("|---"), is(true));
+        assertThat(markdownCells(lines[2]), is(new String[]{"author", "88.89", "80", "84.21", "10"}));
+        assertThat(markdownCells(lines[3]), is(new String[]{"date", "0", "0", "0", "0"}));
+        assertThat(markdownCells(lines[4]), is(new String[]{"title", "100", "100", "100", "4"}));
+        assertThat(markdownCells(lines[5]), is(new String[]{"", "", "", "", ""}));
+        assertThat(
+                markdownCells(lines[6]),
+                is(new String[]{"**all fields (micro avg.)**", "**92.31**", "**85.71**", "**88.89**", "14"}));
+        assertThat(
+                markdownCells(lines[7]),
+                is(new String[]{"all fields (macro avg.)", "94.44", "90", "92.11", "14"}));
+    }
+
+    @Test
+    public void testGetTextReport_otherLabel_shouldNotBeReported() throws Exception {
+        fillTitleAndOther();
+
+        assertThat(
+                target.getTextReport(),
+                is(
+                        "\n"
+                                + "label                accuracy     precision    recall       f1           support\n"
+                                + "\n"
+                                + "title                90           100          75           85.71        4      \n"
+                                + "\n"
+                                + "all (micro avg.)     90           100          75           85.71        4      \n"
+                                + "all (macro avg.)     90           100          75           85.71        4      \n"));
+    }
+
+    @Test
+    public void testGetMarkDownReport_otherLabel_shouldNotBeReported() throws Exception {
+        fillTitleAndOther();
+
+        assertThat(
+                target.getMarkDownReport(),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| title | 100 | 75 | 85.71 | 4 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **100** | **75** | **85.71** | 4 |\n"
+                                + "| all fields (macro avg.) | 100 | 75 | 85.71 | 4 |\n"
+                                + "\n"));
+    }
+
+    @Test
+    public void testGetMarkDownReport_baseAndOLabels_shouldNotBeReported() throws Exception {
+        target.getLabelStat("title").setExpected(4);
+        target.getLabelStat("title").setObserved(4);
+        target.getLabelStat("base").setExpected(3);
+        target.getLabelStat("base").setObserved(3);
+        target.getLabelStat("O").setExpected(2);
+        target.getLabelStat("O").setObserved(2);
+
+        assertThat(
+                target.getMarkDownReport(),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| title | 100 | 100 | 100 | 4 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **100** | **100** | **100** | 4 |\n"
+                                + "| all fields (macro avg.) | 100 | 100 | 100 | 4 |\n"
+                                + "\n"));
+    }
+
+    @Test
+    public void testGetTextReport_supportOverride_shouldChangeTheSupportColumnOnly() throws Exception {
+        fillAuthorTitleAndDate();
+        target.setSupportOverride(java.util.Collections.singletonMap("author", 3L));
+
+        String report = target.getTextReport();
+
+        assertThat(
+                report,
+                containsString("author               82.35        88.89        80           84.21        3      \n"));
+        assertThat(
+                report,
+                containsString("all (micro avg.)     91.18        92.31        85.71        88.89        7      \n"));
+        assertThat(
+                report,
+                containsString("all (macro avg.)     91.18        94.44        90           92.11        7      \n"));
+    }
+
+    // Metrics computation
+
+    @Test
+    public void testComputeMetrics_shouldSetTheTrueNegativesUsedByTheLabelAccuracy() throws Exception {
+        fillAuthorTitleAndDate();
+
+        target.computeMetrics();
+
+        // 17 fields in total: 8 + 2 + 1 for author, 4 for title, 2 for date
+        assertThat(target.getLabelStat("author").getAccuracy(), is((8.0 + 6) / 17));
+        assertThat(target.getLabelStat("title").getAccuracy(), is((4.0 + 13) / 17));
+        assertThat(target.getLabelStat("date").getAccuracy(), is((0.0 + 15) / 17));
+    }
+
+    @Test
+    public void testMacroAvgAccuracy_shouldWork() throws Exception {
+        fillAuthorTitleAndDate();
+
+        // over the labels having a support (author and title): (TP + TN) / (TP + FP + TN + FN)
+        assertThat(target.getMacroAverageAccuracy(), is(closeTo((12.0 + 19) / (12 + 1 + 19 + 2), 1e-12)));
+    }
+
+    @Test
+    public void testMicroAvgAccuracy_shouldWork() throws Exception {
+        fillAuthorTitleAndDate();
+
+        // average of the accuracy of the labels having a support (author and title)
+        assertThat(target.getMicroAverageAccuracy(), is(closeTo((14.0 / 17 + 17.0 / 17) / 2, 1e-12)));
+    }
+
+    @Test
+    public void testMacroAvgAccuracy_allCorrect_shouldBeOne() throws Exception {
+        target.getLabelStat("BAO").setExpected(4);
+        target.getLabelStat("BAO").setObserved(4);
+        target.getLabelStat("MIAO").setExpected(2);
+        target.getLabelStat("MIAO").setObserved(2);
+
+        assertThat(target.getMacroAverageAccuracy(), is(1.0));
+    }
+
+    @Test
+    public void testMacroAvgAccuracy_noLabel_shouldBeZero() throws Exception {
+        assertThat(target.getMacroAverageAccuracy(), is(0.0));
+    }
+
+    @Test
+    public void testAverages_noLabel_shouldBeZero() throws Exception {
+        assertThat(target.getMicroAverageAccuracy(), is(0.0));
+        assertThat(target.getMicroAveragePrecision(), is(0.0));
+        assertThat(target.getMicroAverageRecall(), is(0.0));
+        assertThat(target.getMicroAverageF1(), is(0.0));
+        assertThat(target.getMacroAveragePrecision(), is(0.0));
+        assertThat(target.getMacroAverageRecall(), is(0.0));
+        assertThat(target.getMacroAverageF1(), is(0.0));
+    }
+
+    @Test
+    public void testTotalValidFields_labelWithoutSupport_shouldNotBeCounted() throws Exception {
+        fillAuthorTitleAndDate();
+
+        // author and title; date is never expected
+        assertThat(target.getTotalValidFields(), is(2));
+    }
+
+    @Test
+    public void testTotalValidFields_otherBaseAndOLabels_shouldNotBeCounted() throws Exception {
+        target.getLabelStat("title").setExpected(4);
+        target.getLabelStat("title").setObserved(4);
+        target.getLabelStat("<other>").setExpected(5);
+        target.getLabelStat("<other>").setObserved(5);
+        target.getLabelStat("base").setExpected(3);
+        target.getLabelStat("base").setObserved(3);
+        target.getLabelStat("O").setExpected(2);
+        target.getLabelStat("O").setObserved(2);
+
+        assertThat(target.getTotalValidFields(), is(1));
+    }
+
+    @Test
+    public void testTotalValidFields_noLabel_shouldBeZero() throws Exception {
+        assertThat(target.getTotalValidFields(), is(0));
+    }
+
+    @Test
+    public void testLabelsResults_shouldGiveTheMetricsOfEachReportedLabel() throws Exception {
+        fillAuthorTitleAndDate();
+        target.getLabelStat("<other>").setExpected(5);
+        target.getLabelStat("<other>").setObserved(5);
+
+        TreeMap<String, LabelResult> results = target.getLabelsResults();
+
+        assertThat(results.keySet(), contains("author", "date", "title"));
+        LabelResult author = results.get("author");
+        assertThat(author.getLabel(), is("author"));
+        assertThat(author.getPrecision(), is(8.0 / 9));
+        assertThat(author.getRecall(), is(8.0 / 10));
+        assertThat(author.getF1Score(), is((2.0 * (8.0 / 9) * (8.0 / 10)) / ((8.0 / 9) + (8.0 / 10))));
+        // 22 fields in total with the 5 of <other>
+        assertThat(author.getAccuracy(), is((8.0 + 11) / 22));
+        assertThat(author.getSupport(), is(10L));
+        assertThat(results.get("date").getSupport(), is(0L));
+        assertThat(results.get("date").getPrecision(), is(0.0));
+        assertThat(results.get("title").getPrecision(), is(1.0));
+    }
+
+    // Labels
+
+    @Test
+    public void testIncrement_shouldUpdateTheCountsOfTheLabel() throws Exception {
+        target.incrementExpected("FOO");
+        target.incrementExpected("FOO", 3);
+        target.incrementObserved("FOO");
+        target.incrementObserved("FOO", 1);
+        target.incrementFalsePositive("FOO");
+        target.incrementFalsePositive("FOO", 5);
+        target.incrementFalseNegative("FOO");
+        target.incrementFalseNegative("FOO", 1);
+
+        assertThat(target.getLabelStat("FOO").getExpected(), is(4));
+        assertThat(target.getLabelStat("FOO").getObserved(), is(2));
+        assertThat(target.getLabelStat("FOO").getFalsePositive(), is(6));
+        assertThat(target.getLabelStat("FOO").getFalseNegative(), is(2));
+        assertThat(target.getPrecision("FOO"), is(2.0 / 8));
+        assertThat(target.getRecall("FOO"), is(2.0 / 4));
+        assertThat(target.getF1Score("FOO"), is((2.0 * 0.25 * 0.5) / (0.25 + 0.5)));
+    }
+
+    @Test
+    public void testGetLabelStat_unknownLabel_shouldCreateIt() throws Exception {
+        assertThat(target.size(), is(0));
+
+        LabelStat labelStat = target.getLabelStat("FOO");
+
+        assertThat(labelStat.getExpected(), is(0));
+        assertThat(target.size(), is(1));
+        assertThat(target.getLabels(), contains("FOO"));
+        assertThat(target.getLabelStat("FOO") == labelStat, is(true));
+    }
+
+    @Test
+    public void testRemoveLabel_shouldRemoveItFromTheLabels() throws Exception {
+        fillAuthorTitleAndDate();
+
+        target.removeLabel("date");
+
+        assertThat(target.getLabels(), contains("author", "title"));
+        assertThat(target.size(), is(2));
+    }
+
+    @Test
+    public void testRemoveLabel_unknownLabel_shouldNotChange() throws Exception {
+        fillAuthorTitleAndDate();
+
+        target.removeLabel("MIAO");
+
+        assertThat(target.getLabels(), contains("author", "date", "title"));
+    }
+
+    @Test
+    public void testRemoveLabel_lastLabel_shouldLeaveNoLabel() throws Exception {
+        target.getLabelStat("FOO").setExpected(4);
+
+        target.removeLabel("FOO");
+
+        assertThat(target.getLabels(), is(empty()));
+        assertThat(target.size(), is(0));
+    }
+
+    @Test
+    public void testRemoveLabel_beforeTheReport_shouldNotBeReported() throws Exception {
+        fillAuthorTitleAndDate();
+
+        target.removeLabel("author");
+
+        assertThat(
+                target.getMarkDownReport(),
+                is(
+                        "\n"
+                                + "| label            |  precision |   recall  |     f1     | support |\n"
+                                + "|---               |---         |---        |---         |---      |\n"
+                                + "| date | 0 | 0 | 0 | 0 |\n"
+                                + "| title | 100 | 100 | 100 | 4 |\n"
+                                + "|                  |            |           |            |         |\n"
+                                + "| **all fields (micro avg.)** | **100** | **100** | **100** | 4 |\n"
+                                + "| all fields (macro avg.) | 100 | 100 | 100 | 4 |\n"
+                                + "\n"));
+    }
+
+    /**
+     * Three labels with different counts: author (10 expected, 8 found, 1 wrongly predicted), title (4 expected, all
+     * found) and date, which has no support: never expected, predicted twice.
+     */
+    private void fillAuthorTitleAndDate() {
+        target.getLabelStat("author").setExpected(10);
+        target.getLabelStat("author").setObserved(8);
+        target.getLabelStat("author").setFalseNegative(2);
+        target.getLabelStat("author").setFalsePositive(1);
+
+        target.getLabelStat("title").setExpected(4);
+        target.getLabelStat("title").setObserved(4);
+
+        target.getLabelStat("date").setFalsePositive(2);
+    }
+
+    /** One title out of four is labelled as other. */
+    private void fillTitleAndOther() {
+        target.getLabelStat("title").setExpected(4);
+        target.getLabelStat("title").setObserved(3);
+        target.getLabelStat("title").setFalseNegative(1);
+
+        target.getLabelStat("<other>").setExpected(5);
+        target.getLabelStat("<other>").setObserved(5);
+        target.getLabelStat("<other>").setFalsePositive(1);
+    }
+
+    /** The trimmed cells of a row of a markdown table, as compare_reports.py splits them. */
+    private static String[] markdownCells(String row) {
+        String trimmed = row.trim();
+        String[] cells = trimmed.substring(1, trimmed.length() - 1).split("\\|", -1);
+        for (int i = 0; i < cells.length; i++) {
+            cells[i] = cells[i].trim();
+        }
+        return cells;
     }
 
     /** Returns the trimmed support (last markdown cell) of the row whose text contains {@code needle}. */
