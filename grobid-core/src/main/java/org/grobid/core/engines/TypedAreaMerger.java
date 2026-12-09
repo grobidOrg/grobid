@@ -280,7 +280,7 @@ final class TypedAreaMerger {
             return null;
         }
         boolean table = matcher.group(1).toLowerCase().startsWith("tab");
-        String number = matcher.group(2).toUpperCase();
+        String number = asciiDigits(matcher.group(2).toUpperCase());
         boolean continued = matcher.group(4) != null;
         String rest = text.substring(matcher.end()).trim();
         boolean captionLike = matcher.group(3) != null
@@ -288,6 +288,23 @@ final class TypedAreaMerger {
                 || rest.isEmpty()
                 || Character.isUpperCase(rest.codePointAt(0));
         return new ItemLabel(table, number, continued, captionLike, matcher.end());
+    }
+
+    /**
+     * The number with its digits written as ASCII digits: the label pattern accepts any Unicode
+     * digit (e.g. the full-width "\uFF13" of CJK documents), the comparisons and the ordering by
+     * number expect "3".
+     */
+    private static String asciiDigits(String number) {
+        StringBuilder ascii = new StringBuilder(number.length());
+        number.codePoints().forEach(codePoint -> {
+            if (Character.isDigit(codePoint)) {
+                ascii.append(Character.digit(codePoint, 10));
+            } else {
+                ascii.appendCodePoint(codePoint);
+            }
+        });
+        return ascii.toString();
     }
 
     /** The label of a figure or table: from its head, else its label and type, else its caption. */

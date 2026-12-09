@@ -101,7 +101,6 @@ public class TypedAreaMergerTest {
     @Test
     public void matchesAcrossThePerPageUnionOfPanelBoxes() {
         Figure captioned = multiBoxFigure(
-                1,
                 "Figure 1. A multi-panel caption",
                 BoundingBox.fromPointAndDimensions(1, 0, 0, 10, 10),
                 BoundingBox.fromPointAndDimensions(1, 90, 0, 10, 10));
@@ -115,7 +114,6 @@ public class TypedAreaMergerTest {
     @Test
     public void doesNotMergeBoxesAcrossPages() {
         Figure captioned = multiBoxFigure(
-                1,
                 "Figure 1. Spans two pages",
                 BoundingBox.fromPointAndDimensions(1, 0, 0, 10, 10),
                 BoundingBox.fromPointAndDimensions(2, 90, 0, 10, 10));
@@ -125,7 +123,7 @@ public class TypedAreaMergerTest {
                         Arrays.asList(captioned, captionless)).isEmpty());
     }
 
-    private static Figure multiBoxFigure(int page, String caption, BoundingBox... boxes) {
+    private static Figure multiBoxFigure(String caption, BoundingBox... boxes) {
         Figure figure = new Figure();
         List<GraphicObject> objects = new ArrayList<>();
         for (BoundingBox box : boxes) {
@@ -858,6 +856,13 @@ public class TypedAreaMergerTest {
         // a section title followed by a line number
         assertNull(TypedAreaMerger.readLabel("Figures 384 Figure 1 The systems"));
         assertNull(TypedAreaMerger.readLabel("The figure 3"));
+    }
+
+    @Test
+    public void readsNonAsciiDigitsAsAsciiNumbers() {
+        // full-width and Arabic-Indic digits: the ordering by number parses them
+        assertEquals("3", TypedAreaMerger.readLabel("Figure \uFF13. Results").number);
+        assertEquals("S12", TypedAreaMerger.readLabel("Table S\u0661\u0662: Primers").number);
     }
 
     @Test
