@@ -93,6 +93,17 @@ public class LayoutTokensUtil {
         return tok.equals("\n");
     }
 
+    /**
+     * A layout whitespace token is a space (" ") or newline ("\n") separator. These tokens carry no
+     * usable coordinates, so they should be positioned by their neighbours rather than by geometry.
+     */
+    public static boolean isWhitespaceToken(LayoutToken token) {
+        if (token == null || token.getText() == null) {
+            return false;
+        }
+        return spaceyToken(token.getText()) || newLineToken(token.getText());
+    }
+
     /*public static String removeSpecialVariables(String tok) {
         if (tok.equals("@BULLET")) {
             tok = "•";

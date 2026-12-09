@@ -252,6 +252,15 @@ public class LayoutTokensUtilTest {
         assertThat(LayoutTokensUtil.normalizeDehyphenizeText(layoutTokens), is("superconductors"));
     }
 
+    @Test
+    public void testIsWhitespaceToken() {
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken(" ")), is(true));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken("\n")), is(true));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken("word")), is(false));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(new LayoutToken((String) null)), is(false));
+        assertThat(LayoutTokensUtil.isWhitespaceToken(null), is(false));
+    }
+
     private static List<LayoutToken> tokensFromTexts(String... texts) {
         List<LayoutToken> tokens = new ArrayList<>();
         for (String text : texts) {

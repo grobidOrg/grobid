@@ -112,6 +112,9 @@ public class Figure {
     protected List<GraphicObject> graphicObjects = null;
     private SortedSet<Integer> blockPtrs;
 
+    // the typed area this figure (or table) was built from, null when found by the fulltext model
+    private BoundingBox typedAreaBox = null;
+
     public Figure() {
         caption = new StringBuilder();
         header = new StringBuilder();
@@ -559,6 +562,14 @@ public class Figure {
 
     public void setHeight(double height) {
         this.height = height;
+    }
+
+    public BoundingBox getTypedAreaBox() {
+        return typedAreaBox;
+    }
+
+    public void setTypedAreaBox(BoundingBox typedAreaBox) {
+        this.typedAreaBox = typedAreaBox;
     }
 
     public List<BoundingBox> getTextArea() {

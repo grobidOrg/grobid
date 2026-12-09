@@ -190,6 +190,7 @@ Extract the header of the input PDF document, normalize it and convert it into a
 |           |                       |                   | `end`                    | optional         | End page number of the PDF to be considered, next pages will be skipped/ignored, integer with first page starting at `1` (default `2`, end with the last page of the PDF)                                                                        |
 |           |                       |                   | `debugMode`              | optional         | If `1` or `true`, replaces the structured response with a `text/plain` dump of the raw CRF/sequence-labelling output of each model invoked during processing. See [Debug raw labelling output](#debug-raw-labelling-output).                       |
 |           |                       |                   | `models`                 | optional         | Comma-separated list of model names to include in the debug response (e.g. `segmentation,header`). Only meaningful when `debugMode` is enabled. The pipeline still runs in full; this only filters the response. Unknown model names yield `400`. |
+|           |                       |                   | `typedAreas`             | optional         | Accepted, but the header result does not use the areas at the moment (see [Typed Areas](#typed-areas) below)                                                                                      |
 
 
 Use `Accept: application/x-bibtex` to retrieve BibTeX format instead of XML TEI.
@@ -241,6 +242,7 @@ Convert the complete input document into TEI XML format (header, body and biblio
 |           |                       |                      | `flavor`                 | optional        | Indicate which flavor to apply for structuring the document. Useful when the default structuring cannot be applied to a specific document (e.g. the body is empty. More technical details and available flavor names in the [dedicated page](Grobid-specialized-processes.md). |
 |           |                       |                      | `debugMode`              | optional        | If `1` or `true`, replaces the TEI XML response with a `text/plain` dump of the raw CRF/sequence-labelling output of each model invoked during processing. See [Debug raw labelling output](#debug-raw-labelling-output).                                          |
 |           |                       |                      | `models`                 | optional        | Comma-separated list of model names to include in the debug response (e.g. `segmentation,header,fulltext,citation`). Only meaningful when `debugMode` is enabled. The pipeline still runs in full; this only filters the response. Unknown model names yield `400`. |
+|           |                       |                      | `typedAreas`             | optional        | JSON array specifying areas with coordinates and types for specialized processing (see [Typed Areas](#typed-areas) below)                                                                                                 |
 
 Response status codes:
 
@@ -382,6 +384,124 @@ curl -v --form input=@./thefile.pdf --form debugMode=true localhost:8070/api/pro
 ```console
 curl -v --form input=@./thefile.pdf --form debugMode=true --form models=segmentation,header localhost:8070/api/processFulltextDocument
 ```
+
+## Typed Areas
+
+The `typedAreas` parameter of `/api/processFulltextDocument` and `/api/processFulltextAssetDocument` gives GROBID the regions of the pages that hold figures, tables, or text to leave out, typically found by a layout detector. GROBID builds one figure or one table from each region, attaches the captions it finds around them, and keeps their text out of the paragraphs. The header endpoints accept the parameter, but their result does not use the areas at the moment. The full description of the processing is in [Typed Areas API](Typed-Areas-API.md).
+
+### Supported Area Types
+
+- **`figure`**: One figure per area, processed with the figure model
+- **`table`**: One table per area, processed with the table model
+- **`ignore`**: Areas whose text is left out of the body and the annex
+- **`paratext`**: The same as `ignore`, for running headers, footers and page numbers
+
+### JSON Format
+
+The `typedAreas` parameter expects a JSON array with the following structure:
+
+```json
+[
+  {
+    "page": 1,
+    "x": 100.0,
+    "y": 200.0,
+    "width": 300.0,
+    "height": 150.0,
+    "type": "figure"
+  },
+  {
+    "page": 1,
+    "x": 450.0,
+    "y": 200.0,
+    "width": 250.0,
+    "height": 200.0,
+    "type": "table"
+  },
+  {
+    "page": 1,
+    "x": 50.0,
+    "y": 500.0,
+    "width": 500.0,
+    "height": 100.0,
+    "type": "ignore"
+  }
+]
+```
+
+### Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `page` | integer | Yes | Page number (1-based, following PDF convention) |
+| `x` | number | Yes | X-coordinate of the upper-left corner of the area |
+| `y` | number | Yes | Y-coordinate of the upper-left corner of the area |
+| `width` | number | Yes | Width of the area |
+| `height` | number | Yes | Height of the area |
+| `type` | string | Yes | Area type: `"figure"`, `"table"`, `"ignore"`, or `"paratext"` |
+
+### Coordinate System
+
+The coordinate system follows the PDF convention:
+- **Origin**: Upper-left corner of the page
+- **Units**: Points (1/72 inch)
+- **Page numbering**: 1-based (first page is page 1)
+
+### Processing Behavior
+
+The segmentation of the document is unchanged. The tokens of the areas are then taken out of the body and the annex, so the fulltext model never reads them; the header and the references are not affected.
+
+**Figure areas**:
+- One figure per area: its text is labelled by the figure model (head, label, caption)
+- The graphics of the PDF inside the area become the graphics of the figure; without any, the area itself is used as the graphic
+
+**Table areas**:
+- One table per area: its text is labelled by the table model (head, label, caption, rows and cells, notes), and the area is never split into several tables
+
+**Ignore and paratext areas**:
+- Their text is left out of the body and the annex, and is not output anywhere
+
+**Captions found around the areas**: the fulltext model still runs on the rest of the text. A figure or table caption it finds there joins the area of the same kind directly above or below it, and a list of figure legends is matched to the areas in order. A caption that joins no area goes back to the text as paragraphs. Panels of one figure given as separate areas become one figure. See [Typed Areas API](Typed-Areas-API.md) for the details.
+
+### Usage Examples
+
+**cURL example with typed areas:**
+```bash
+curl -v -H "Accept: application/xml" \
+  --form input=@./document.pdf \
+  --form typedAreas='[
+    {"page": 1, "x": 100, "y": 200, "width": 300, "height": 150, "type": "figure"},
+    {"page": 1, "x": 450, "y": 200, "width": 250, "height": 200, "type": "table"}
+  ]' \
+  localhost:8070/api/processFulltextDocument
+```
+
+**Python example:**
+```python
+import requests
+import json
+
+typed_areas = [
+    {"page": 1, "x": 100, "y": 200, "width": 300, "height": 150, "type": "figure"},
+    {"page": 1, "x": 450, "y": 200, "width": 250, "height": 200, "type": "table"}
+]
+
+with open('document.pdf', 'rb') as f:
+    files = {'input': f}
+    data = {'typedAreas': json.dumps(typed_areas)}
+    response = requests.post(
+        'http://localhost:8070/api/processFulltextDocument',
+        files=files,
+        data=data,
+        headers={'Accept': 'application/xml'}
+    )
+```
+
+### Error Handling
+
+- A `typedAreas` value that is not a JSON array (invalid JSON, or a JSON object) is treated as if the parameter were omitted: the request is processed without typed areas and the error is logged
+- If any entry of the array has an unknown `type` or misses a required field, the whole request fails with HTTP 400, listing the rejected entries; no subset of the areas is ever applied
+- Coordinates are not checked against the page size: an area affects the tokens it intersects, and the part outside the page matches nothing
 
 ### Raw text to TEI conversion services
 

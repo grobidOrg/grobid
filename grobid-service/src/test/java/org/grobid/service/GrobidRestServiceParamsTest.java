@@ -145,7 +145,7 @@ public class GrobidRestServiceParamsTest {
 
     @Test
     public void processHeaderFundingDocumentReturnXml_post_allParamsSet_routesParsedValues() {
-        Response response = target.processHeaderFundingDocumentReturnXml_post(input, "1", "2", "1", "0", "true");
+        Response response = target.processHeaderFundingDocumentReturnXml_post(input, "1", "2", "1", "0", "true", null);
 
         verify(restProcessFiles).processStatelessHeaderFundingDocument(
                 same(input),
@@ -153,14 +153,15 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(true),
                 eq(false),
-                eq(true));
+                eq(true),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
         assertThat(response, sameInstance(processLayerResponse));
     }
 
     @Test
     public void processHeaderFundingDocumentReturnXml_post_complementaryFlags_routesParsedValues() {
-        target.processHeaderFundingDocumentReturnXml_post(input, "2", "1", "0", "1", "0");
+        target.processHeaderFundingDocumentReturnXml_post(input, "2", "1", "0", "1", "0", null);
 
         verify(restProcessFiles).processStatelessHeaderFundingDocument(
                 same(input),
@@ -168,12 +169,13 @@ public class GrobidRestServiceParamsTest {
                 eq(1),
                 eq(false),
                 eq(true),
-                eq(false));
+                eq(false),
+                eq(Collections.emptyList()));
     }
 
     @Test
     public void processHeaderFundingDocumentReturnXml_post_defaultValues_routesZeroAndFalse() {
-        target.processHeaderFundingDocumentReturnXml_post(input, "0", "0", "0", "0", "0");
+        target.processHeaderFundingDocumentReturnXml_post(input, "0", "0", "0", "0", "0", null);
 
         verify(restProcessFiles).processStatelessHeaderFundingDocument(
                 same(input),
@@ -181,12 +183,13 @@ public class GrobidRestServiceParamsTest {
                 eq(0),
                 eq(false),
                 eq(false),
-                eq(false));
+                eq(false),
+                eq(Collections.emptyList()));
     }
 
     @Test
     public void processHeaderFundingDocumentReturnXml_post_nonIntegerConsolidation_routesZero() {
-        target.processHeaderFundingDocumentReturnXml_post(input, "yes", "1.5", "0", "0", "0");
+        target.processHeaderFundingDocumentReturnXml_post(input, "yes", "1.5", "0", "0", "0", null);
 
         verify(restProcessFiles).processStatelessHeaderFundingDocument(
                 same(input),
@@ -194,12 +197,13 @@ public class GrobidRestServiceParamsTest {
                 eq(0),
                 eq(false),
                 eq(false),
-                eq(false));
+                eq(false),
+                eq(Collections.emptyList()));
     }
 
     @Test
     public void processHeaderFundingDocumentReturnXml_post_nullParams_routesZeroAndFalse() {
-        target.processHeaderFundingDocumentReturnXml_post(input, null, null, null, null, null);
+        target.processHeaderFundingDocumentReturnXml_post(input, null, null, null, null, null, null);
 
         verify(restProcessFiles).processStatelessHeaderFundingDocument(
                 same(input),
@@ -207,7 +211,8 @@ public class GrobidRestServiceParamsTest {
                 eq(0),
                 eq(false),
                 eq(false),
-                eq(false));
+                eq(false),
+                eq(Collections.emptyList()));
     }
 
     @Test
@@ -226,7 +231,7 @@ public class GrobidRestServiceParamsTest {
     @Test
     public void processStatelessHeaderDocumentReturnXml_allParamsSet_routesParsedValuesAsXml() {
         Response response = target
-                .processStatelessHeaderDocumentReturnXml(input, "3", "1", "0", "true", 1, 4, "1", "header");
+                .processStatelessHeaderDocumentReturnXml(input, "3", "1", "0", "true", 1, 4, "1", "header", null);
 
         verify(restProcessFiles).processStatelessHeaderDocument(
                 same(input),
@@ -236,6 +241,7 @@ public class GrobidRestServiceParamsTest {
                 eq(true),
                 eq(1),
                 eq(4),
+                eq(Collections.emptyList()),
                 eq(ExpectedResponseType.XML),
                 eq(true),
                 eq("header"));
@@ -245,7 +251,7 @@ public class GrobidRestServiceParamsTest {
 
     @Test
     public void processStatelessHeaderDocumentReturnXml_complementaryFlags_routesParsedValuesAsXml() {
-        target.processStatelessHeaderDocumentReturnXml(input, "1", "0", "1", "0", 0, 2, "0", null);
+        target.processStatelessHeaderDocumentReturnXml(input, "1", "0", "1", "0", 0, 2, "0", null, null);
 
         verify(restProcessFiles).processStatelessHeaderDocument(
                 same(input),
@@ -255,6 +261,7 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(0),
                 eq(2),
+                eq(Collections.emptyList()),
                 eq(ExpectedResponseType.XML),
                 eq(false),
                 isNull());
@@ -277,7 +284,16 @@ public class GrobidRestServiceParamsTest {
     @Test
     public void processStatelessHeaderDocumentReturnBibTeX_allParamsSet_routesParsedValuesAsBibTeX() {
         Response response = target
-                .processStatelessHeaderDocumentReturnBibTeX(input, "2", "0", "1", 1, 3, "true", "header,name-header");
+                .processStatelessHeaderDocumentReturnBibTeX(
+                        input,
+                        "2",
+                        "0",
+                        "1",
+                        1,
+                        3,
+                        "true",
+                        "header,name-header",
+                        null);
 
         // the BibTeX variant has no includeDiscardedText parameter
         verify(restProcessFiles).processStatelessHeaderDocument(
@@ -288,6 +304,7 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(1),
                 eq(3),
+                eq(Collections.emptyList()),
                 eq(ExpectedResponseType.BIBTEX),
                 eq(true),
                 eq("header,name-header"));
@@ -327,7 +344,8 @@ public class GrobidRestServiceParamsTest {
                 "0",
                 coordinates,
                 "1",
-                "fulltext");
+                "fulltext",
+                null);
 
         verify(restProcessFiles).processFulltextDocument(
                 same(input),
@@ -345,7 +363,8 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(Arrays.asList("ref", "biblStruct")),
                 eq(true),
-                eq("fulltext"));
+                eq("fulltext"),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
         assertThat(response, sameInstance(processLayerResponse));
     }
@@ -370,7 +389,8 @@ public class GrobidRestServiceParamsTest {
                 "0",
                 coordinates,
                 "1",
-                "fulltext");
+                "fulltext",
+                null);
 
         verify(restProcessFiles).processFulltextDocument(
                 same(input),
@@ -388,7 +408,8 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(Arrays.asList("ref", "biblStruct")),
                 eq(true),
-                eq("fulltext"));
+                eq("fulltext"),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
         assertThat(response, sameInstance(processLayerResponse));
     }
@@ -411,6 +432,7 @@ public class GrobidRestServiceParamsTest {
                 "true",
                 null,
                 "0",
+                null,
                 null);
 
         verify(restProcessFiles).processFulltextDocument(
@@ -429,7 +451,8 @@ public class GrobidRestServiceParamsTest {
                 eq(true),
                 eq(Collections.emptyList()),
                 eq(false),
-                isNull());
+                isNull(),
+                eq(Collections.emptyList()));
     }
 
     @Test
@@ -450,6 +473,7 @@ public class GrobidRestServiceParamsTest {
                 "0",
                 null,
                 "0",
+                null,
                 null);
 
         verify(restProcessFiles)
@@ -532,7 +556,8 @@ public class GrobidRestServiceParamsTest {
                 "0",
                 coordinates,
                 "1",
-                "segmentation,fulltext");
+                "segmentation,fulltext",
+                null);
 
         verify(restProcessFiles).processStatelessFulltextAssetDocument(
                 same(input),
@@ -549,7 +574,8 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(Arrays.asList("figure", "ref")),
                 eq(true),
-                eq("segmentation,fulltext"));
+                eq("segmentation,fulltext"),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
         assertThat(response, sameInstance(processLayerResponse));
     }
@@ -573,7 +599,8 @@ public class GrobidRestServiceParamsTest {
                 "0",
                 coordinates,
                 "1",
-                "segmentation,fulltext");
+                "segmentation,fulltext",
+                null);
 
         verify(restProcessFiles).processStatelessFulltextAssetDocument(
                 same(input),
@@ -590,7 +617,8 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(Arrays.asList("figure", "ref")),
                 eq(true),
-                eq("segmentation,fulltext"));
+                eq("segmentation,fulltext"),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
         assertThat(response, sameInstance(processLayerResponse));
     }
@@ -612,6 +640,7 @@ public class GrobidRestServiceParamsTest {
                 "true",
                 null,
                 "0",
+                null,
                 null);
 
         verify(restProcessFiles).processStatelessFulltextAssetDocument(
@@ -629,7 +658,8 @@ public class GrobidRestServiceParamsTest {
                 eq(true),
                 eq(Collections.emptyList()),
                 eq(false),
-                isNull());
+                isNull(),
+                eq(Collections.emptyList()));
     }
 
     @Test
@@ -649,6 +679,7 @@ public class GrobidRestServiceParamsTest {
                 "true",
                 null,
                 "0",
+                null,
                 null);
 
         verify(restProcessFiles).processStatelessFulltextAssetDocument(
@@ -666,7 +697,8 @@ public class GrobidRestServiceParamsTest {
                 eq(true),
                 eq(Collections.emptyList()),
                 eq(false),
-                isNull());
+                isNull(),
+                eq(Collections.emptyList()));
     }
 
     @Test
@@ -686,6 +718,7 @@ public class GrobidRestServiceParamsTest {
                 null,
                 null,
                 "0",
+                null,
                 null);
 
         verifyFulltextAssetConsolidation(0, 0, 0);
@@ -708,6 +741,7 @@ public class GrobidRestServiceParamsTest {
                 null,
                 null,
                 "0",
+                null,
                 null);
 
         verifyFulltextAssetConsolidation(0, 0, 0);
@@ -730,6 +764,7 @@ public class GrobidRestServiceParamsTest {
                 null,
                 null,
                 "0",
+                null,
                 null);
 
         verifyFulltextAssetConsolidation(0, 2, 0);
@@ -1378,6 +1413,7 @@ public class GrobidRestServiceParamsTest {
                     segmentSentences,
                     coordinates,
                     "0",
+                    null,
                     null);
         }
         return target.processStatelessFulltextAssetDocument(
@@ -1395,6 +1431,7 @@ public class GrobidRestServiceParamsTest {
                 segmentSentences,
                 coordinates,
                 "0",
+                null,
                 null);
     }
 
@@ -1420,7 +1457,8 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(Collections.emptyList()),
                 eq(false),
-                isNull());
+                isNull(),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
     }
 
@@ -1440,7 +1478,8 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(Collections.emptyList()),
                 eq(false),
-                isNull());
+                isNull(),
+                eq(Collections.emptyList()));
         verifyNoMoreInteractions(restProcessFiles);
     }
 
@@ -1467,7 +1506,8 @@ public class GrobidRestServiceParamsTest {
                 anyBoolean(),
                 anyList(),
                 anyBoolean(),
-                any());
+                any(),
+                eq(Collections.emptyList()));
         return routed.getValue();
     }
 
@@ -1496,7 +1536,8 @@ public class GrobidRestServiceParamsTest {
                 segment.capture(),
                 anyList(),
                 anyBoolean(),
-                any());
+                any(),
+                eq(Collections.emptyList()));
         return new boolean[]{generate.getValue(), segment.getValue()};
     }
 
@@ -1525,7 +1566,8 @@ public class GrobidRestServiceParamsTest {
                 anyBoolean(),
                 routed.capture(),
                 anyBoolean(),
-                any());
+                any(),
+                eq(Collections.emptyList()));
         return routed.getValue();
     }
 }

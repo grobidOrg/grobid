@@ -71,10 +71,28 @@ public class TableParser extends AbstractParser {
             return null;
         }
         //        List<Pair<String, String>> labeled = GenericTaggerUtils.getTokensAndLabels(res);
-        return getExtractionResult(tokenizationTable, res);
+        return getExtractionResult(tokenizationTable, res, false);
     }
 
-    private List<Table> getExtractionResult(List<LayoutToken> tokenizations, String result) {
+    /**
+     * Labels a sequence the caller already knows to be exactly one table, such as a table area
+     * supplied by a layout detector. The model is not allowed to split it: a head or label met
+     * after the table content is a row of the table read as a caption, so it is kept as content.
+     */
+    public Table processingSingleTable(List<LayoutToken> tokenizationTable, String featureVector) {
+        String res;
+        try {
+            res = labelAndCapture(featureVector, null);
+        } catch (Exception e) {
+            throw new GrobidException("Sequence labeling with table model fails.", e);
+        }
+        if (res == null) {
+            return null;
+        }
+        return getExtractionResult(tokenizationTable, res, true).get(0);
+    }
+
+    static List<Table> getExtractionResult(List<LayoutToken> tokenizations, String result, boolean singleTable) {
         List<Table> tables = new ArrayList<>();
 
         // first table
@@ -94,6 +112,17 @@ public class TableParser extends AbstractParser {
 
             List<LayoutToken> tokens = cluster.concatTokens();
             String clusterContent = LayoutTokensUtil.normalizeText(LayoutTokensUtil.toText(tokens));
+            // with a table already headed, a head after the body starts a new table, unless the
+            // caller guarantees a single table: then it is a row of this one
+            boolean headAfterBody = !StringUtils.isEmpty(table.getHeader()) &&
+                    previousLabel != null &&
+                    (previousLabel.equals(TBL_CONTENT) || previousLabel.equals(TBL_NOTE)
+                            || previousLabel.equals(TBL_DESC));
+            if (singleTable && headAfterBody
+                    && (clusterLabel.equals(TBL_HEAD) || clusterLabel.equals(TBL_LABEL))) {
+                clusterLabel = TBL_CONTENT;
+            }
+
             if (clusterLabel.equals(TBL_DESC)) {
                 table.appendCaption(clusterContent);
                 table.appendCaptionLayoutTokens(tokens);
@@ -103,10 +132,7 @@ public class TableParser extends AbstractParser {
                 // if we already have a header (it could be via label) and we are not continuing some header/label
                 // we consider the non-connected header field as the introduction of a new table
                 // TBD: this work fine for header located before the table content, but not sure otherwise
-                if (!StringUtils.isEmpty(table.getHeader()) &&
-                        previousLabel != null &&
-                        (previousLabel.equals(TBL_CONTENT) || previousLabel.equals(TBL_NOTE)
-                                || previousLabel.equals(TBL_DESC))) {
+                if (headAfterBody) {
                     // we already have a table header, this means that we have a distinct table starting now
                     tables.add(table);
                     table.setTextArea(

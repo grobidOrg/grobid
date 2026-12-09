@@ -27,6 +27,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
@@ -1122,13 +1123,14 @@ public class GrobidRestProcessFilesTest {
                         true,
                         1,
                         3,
+                        Collections.emptyList(),
                         expectedResponseType,
                         debugMode,
                         models);
     }
 
     private Response headerFunding() {
-        return target.processStatelessHeaderFundingDocument(input, 1, 2, true, false, true);
+        return target.processStatelessHeaderFundingDocument(input, 1, 2, true, false, true, Collections.emptyList());
     }
 
     private Response fulltext(boolean debugMode, String models) throws Exception {
@@ -1148,7 +1150,8 @@ public class GrobidRestProcessFilesTest {
                 false,
                 COORDINATES,
                 debugMode,
-                models);
+                models,
+                Collections.emptyList());
     }
 
     private Response fulltextBlank() throws Exception {
@@ -1171,7 +1174,8 @@ public class GrobidRestProcessFilesTest {
                 false,
                 COORDINATES,
                 debugMode,
-                models);
+                models,
+                Collections.emptyList());
     }
 
     private Response references(
@@ -1205,11 +1209,13 @@ public class GrobidRestProcessFilesTest {
                 engine.processHeaderFunding(
                         any(File.class),
                         eq(INPUT_MD5),
-                        eq(1),
-                        eq(2),
-                        eq(true),
-                        eq(false),
-                        eq(true)));
+                        argThat(
+                                (GrobidAnalysisConfig config) -> config.getConsolidateHeader() == 1
+                                        && config.getConsolidateFunders() == 2
+                                        && config.getIncludeRawAffiliations()
+                                        && !config.getIncludeRawCopyrights()
+                                        && config.isIncludeDiscardedText()
+                                        && config.getTypedAreas().isEmpty())));
     }
 
     private OngoingStubbing<String> whenFulltextIsProcessed() throws Exception {
