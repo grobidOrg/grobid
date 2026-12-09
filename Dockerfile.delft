@@ -86,6 +86,23 @@ RUN unzip -o /opt/grobid-source/grobid-home/build/distributions/grobid-home-*.zi
     chmod -R 755 /opt/grobid/grobid-home/pdfalto
 RUN rm -rf grobid-source
 
+# -------------------
+# layout detection model
+# -------------------
+# PP-DocLayout-L exported to ONNX for the layout detection engine "onnx" (layoutDetection in
+# grobid.yaml): downloaded from Hugging Face and converted with Paddle2ONNX in a stage of its own,
+# so that neither Paddle nor Python ends up in the image. Only the script and its pinned
+# requirements key this stage, so it stays cached across ordinary source changes.
+FROM python:3.12-slim-bookworm AS layout-model
+
+# Paddle needs OpenMP (libgomp), which the slim image does not have
+RUN apt-get update && \
+    apt-get -y --no-install-recommends install libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+COPY grobid-home/scripts/export_layout_model.py grobid-home/scripts/export_layout_model-requirements.txt /export/
+RUN pip install --no-cache-dir -r /export/export_layout_model-requirements.txt && \
+    python /export/export_layout_model.py --output /layout-model/PP-DocLayout-L
+
 # -----------------------------------------------
 # JDK, as a bind-mount source for the JEP build
 # -----------------------------------------------
@@ -103,10 +120,15 @@ FROM eclipse-temurin:21.0.13.1_2-jre-noble
 # setting locale is likely useless but to be sure
 ENV LANG=C.UTF-8
 
-# install system dependencies and Python 3.11 via deadsnakes PPA
+# install system dependencies and Python 3.11 via deadsnakes PPA.
+# poppler-utils (pdftoppm) renders the pages for the layout detection engine "onnx"; with
+# fonts-urw-base35 and poppler-data, the PDF fonts that are not embedded (Times, Helvetica, ...)
+# are drawn as on the machines the detector was checked on: without them, the pages of such
+# PDFs change and so do some of the boxes. pdfalto's output does not depend on them.
 RUN apt-get update && \
     apt-get -y --no-install-recommends install \
-    bash build-essential gcc libxml2 libfontconfig unzip curl git \
+    bash build-essential gcc libxml2 libfontconfig poppler-utils fonts-urw-base35 poppler-data \
+    unzip curl git \
     musl gfortran software-properties-common && \
     add-apt-repository ppa:deadsnakes/ppa && \
     apt-get update && \
@@ -250,6 +272,10 @@ COPY --from=builder /opt/grobid .
 # (/data is handled above, in the layer that fills it)
 RUN chgrp -R 0 /opt/grobid /tmp && \
     chmod -R g=u /opt/grobid /tmp
+
+# the layout detection model (see the layout-model stage), where the engine "onnx" looks for it
+# by default; read-only, so the group-0 permissions of the rest are not needed
+COPY --from=layout-model /layout-model/ /opt/grobid/grobid-home/models/
 
 CMD ["./grobid-service/bin/grobid-service"]
 

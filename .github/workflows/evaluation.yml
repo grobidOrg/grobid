@@ -4,7 +4,8 @@ name: End-to-end evaluation
 # against the full gold corpora, and reports the scores next to those of the default branch.
 #
 # - manually (workflow_dispatch), on any branch;
-# - on a pull request, by adding the label `evaluation:crf` or `evaluation:delft`.
+# - on a pull request, by adding the label `evaluation:crf`, `evaluation:delft` or
+#   `evaluation:delft-paddle`.
 #   The runs are without consolidation, so without biblio-glutton, unless the pull request
 #   also has the label `evaluation:glutton`.
 #   The corpora are selected with the labels `corpus:all`, `corpus:pubmed`, `corpus:biorxiv`,
@@ -33,6 +34,11 @@ name: End-to-end evaluation
 # layers of the builds fill the quota of the repository, and its entries are evicted within
 # the hour.
 #
+# The `delft-paddle` profile is the `delft` one plus the layout detection of PP-DocLayout-L
+# (layoutDetection engine "onnx"): its figure, table and paratext regions become the typed
+# areas of each PDF. It is compared with the baseline of the `delft` profile, so the deltas are
+# those of the layout detection.
+#
 # The arXiv corpus (authors and affiliations of arXiv preprints) has JSON gold data, scored by
 # .github/scripts/evaluation/score_arxiv.py instead of jatsEval. It is in a private Hugging Face
 # dataset, read with the HF_TOKEN_COMET secret: the runs without it (pull requests from forks)
@@ -42,9 +48,9 @@ on:
   workflow_dispatch:
     inputs:
       profile:
-        description: 'crf: models as configured in grobid.yaml - delft: Deep Learning models of grobid-evaluation.yaml, on CPU'
+        description: 'crf: models as configured in grobid.yaml - delft: Deep Learning models of grobid-evaluation.yaml, on CPU - delft-paddle: delft + PP-DocLayout-L layout detection'
         type: choice
-        options: [ crf, delft ]
+        options: [ crf, delft, delft-paddle ]
         default: crf
       datasets:
         description: Corpus to evaluate
@@ -83,7 +89,8 @@ concurrency:
              || startsWith(github.event.label.name, 'corpus:')
              || startsWith(github.event.label.name, 'flavor:'))
             && (contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:crf"')
-                || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"'))
+                || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')
+                || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft-paddle"'))
             && format('evaluation-pr-{0}', github.event.pull_request.number))
         || format('evaluation-ignored-{0}', github.run_id) }}
   cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
@@ -117,14 +124,16 @@ jobs:
       || (((github.event.action == 'synchronize' && !github.event.pull_request.draft)
            || github.event.action == 'ready_for_review')
           && (contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:crf"')
-              || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')))
+              || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')
+                || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft-paddle"')))
       || (startsWith(github.event.label.name, 'evaluation:')
           && github.event.label.name != 'evaluation:glutton')
       || ((startsWith(github.event.label.name, 'corpus:')
            || startsWith(github.event.label.name, 'flavor:')
            || github.event.label.name == 'evaluation:glutton')
           && (contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:crf"')
-              || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')))
+              || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')
+                || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft-paddle"')))
     runs-on: ubuntu-latest
     outputs:
       profile: ${{ steps.resolve.outputs.profile }}
@@ -217,7 +226,7 @@ jobs:
               # the one of the profile label of the pull request
               mapfile -t EVALUATION_LABELS < <(jq -r '.[] | select(startswith("evaluation:") and . != "evaluation:glutton")' <<< "${PR_LABELS}")
               if [ "${#EVALUATION_LABELS[@]}" -ne 1 ]; then
-                echo "::error::The evaluation runs with the profile label of the pull request (evaluation:crf or evaluation:delft), but it has ${#EVALUATION_LABELS[@]}: ${EVALUATION_LABELS[*]}. Keep only one."
+                echo "::error::The evaluation runs with the profile label of the pull request (evaluation:crf, evaluation:delft or evaluation:delft-paddle), but it has ${#EVALUATION_LABELS[@]}: ${EVALUATION_LABELS[*]}. Keep only one."
                 exit 1
               fi
               EVALUATION_LABEL="${EVALUATION_LABELS[0]}"
@@ -263,8 +272,8 @@ jobs:
           SELECTED_JSON=$(printf '%s\n' "${SELECTED[@]}" | jq -Rsc 'split("\n") | map(select(. != ""))')
 
           case "${PROFILE}" in
-            crf|delft) ;;
-            *) echo "::error::Unknown profile '${PROFILE}': use evaluation:crf or evaluation:delft, with evaluation:glutton to consolidate with biblio-glutton"; exit 1 ;;
+            crf|delft|delft-paddle) ;;
+            *) echo "::error::Unknown profile '${PROFILE}': use evaluation:crf, evaluation:delft or evaluation:delft-paddle, with evaluation:glutton to consolidate with biblio-glutton"; exit 1 ;;
           esac
           if [ -n "${SHARDS}" ] && ! [[ "${SHARDS}" =~ ^[1-9][0-9]?$ ]]; then
             echo "::error::shards must be a number between 1 and 99, got '${SHARDS}'"
@@ -275,6 +284,9 @@ jobs:
           # a CPU runner are an order of magnitude slower than the CRF ones.
           if [ "${PROFILE}" = "delft" ]; then
             DEFAULT_SHARDS='{"PMC_sample_1943": 4, "biorxiv-10k-test-2000": 4, "PLOS_1000": 2, "eLife_984": 2, "COMET_arxiv_1091": 2, "ORE_94": 1, "SciELO-preprints_209": 2, "SciELO-BR_133": 2}'
+          elif [ "${PROFILE}" = "delft-paddle" ]; then
+            # the layout detection renders and analyses every page: about twice the time of delft
+            DEFAULT_SHARDS='{"PMC_sample_1943": 8, "biorxiv-10k-test-2000": 8, "PLOS_1000": 4, "eLife_984": 4, "COMET_arxiv_1091": 2, "ORE_94": 2, "SciELO-preprints_209": 4, "SciELO-BR_133": 4}'
           else
             DEFAULT_SHARDS='{"PMC_sample_1943": 2, "biorxiv-10k-test-2000": 2, "PLOS_1000": 1, "eLife_984": 1, "COMET_arxiv_1091": 1, "ORE_94": 1, "SciELO-preprints_209": 1, "SciELO-BR_133": 1}'
           fi
@@ -387,7 +399,7 @@ jobs:
       MKL_NUM_THREADS: 4
     steps:
       - name: Create more disk space
-        if: env.PROFILE == 'delft'
+        if: startsWith(env.PROFILE, 'delft')
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
       - uses: actions/checkout@v7
       - name: Set up JDK
@@ -426,7 +438,7 @@ jobs:
           "${TOOLS_VENV}/bin/pip" install --no-cache-dir huggingface_hub==2.2.0 pyyaml pyarrow
 
       - name: Install DeLFT
-        if: env.PROFILE == 'delft'
+        if: startsWith(env.PROFILE, 'delft')
         run: |
           .github/scripts/evaluation/install_delft.sh "${EVAL_VENV}" --with-jep
           mkdir -p "${DELFT_HOME}"
@@ -439,7 +451,7 @@ jobs:
       # The Deep Learning models read their word embeddings from an lmdb database: a 2GB
       # download and about two minutes to build, less than a cache would save.
       - name: Build the embeddings database
-        if: env.PROFILE == 'delft'
+        if: startsWith(env.PROFILE, 'delft')
         working-directory: ${{ env.DELFT_HOME }}
         run: |
           # the download directory of the registry: preload_embeddings.py only creates it
@@ -466,6 +478,33 @@ jobs:
             --repo "${REPO}" --revision "${REVISION}" \
             --dataset "${DATASET}" --shard "${SHARD}" --shards "${SHARDS}" --output data
 
+      # The engine "onnx" renders the pages with poppler's pdftoppm; without the URW base 35
+      # fonts the non-embedded standard fonts render differently and so do some regions.
+      - name: Install poppler and the standard fonts
+        if: env.PROFILE == 'delft-paddle'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends poppler-utils poppler-data fonts-urw-base35
+          pdftoppm -v
+      # the layout model, exported to ONNX as in the Docker images (grobid-home/scripts/export_layout_model.py)
+      - name: Set up Python for the layout model export
+        if: env.PROFILE == 'delft-paddle'
+        id: export-python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          update-environment: false
+      - name: Export the layout model
+        if: env.PROFILE == 'delft-paddle'
+        env:
+          EXPORT_PYTHON: ${{ steps.export-python.outputs.python-path }}
+        run: |
+          "${EXPORT_PYTHON}" -m venv "${RUNNER_TEMP}/export-venv"
+          "${RUNNER_TEMP}/export-venv/bin/pip" install --no-cache-dir -q -r grobid-home/scripts/export_layout_model-requirements.txt
+          "${RUNNER_TEMP}/export-venv/bin/python" grobid-home/scripts/export_layout_model.py --output grobid-home/models/PP-DocLayout-L
+          rm -rf "${RUNNER_TEMP}/export-venv"
+          ls -la grobid-home/models/PP-DocLayout-L
+
       - name: Configure GROBID
         env:
           # optional repository variable: biblio-glutton instance to use instead of the one
@@ -474,7 +513,7 @@ jobs:
         run: |
           ARGS=(--profile "${PROFILE}" --consolidation "${CONSOLIDATION}")
           [ "${CONSOLIDATION}" = "glutton" ] && [ -n "${GLUTTON_URL}" ] && ARGS+=(--glutton-url "${GLUTTON_URL}")
-          [ "${PROFILE}" = "delft" ] && ARGS+=(--delft-install "${DELFT_HOME}")
+          [[ "${PROFILE}" == delft* ]] && ARGS+=(--delft-install "${DELFT_HOME}")
           "${TOOLS_VENV}/bin/python" .github/scripts/evaluation/configure_grobid.py "${ARGS[@]}"
 
       # A run that should consolidate but cannot completes and scores lower, which reads as
@@ -673,6 +712,7 @@ jobs:
       FLAVOR: ${{ matrix.flavor }}
       CONSOLIDATION: ${{ needs.setup.outputs.consolidation }}
       ARTIFACT: evaluation-reports-${{ matrix.suffix }}
+      SUFFIX: ${{ matrix.suffix }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -691,7 +731,8 @@ jobs:
 
       # The baseline is the latest successful run of this workflow on the default branch
       # with the same profile, flavor and consolidation, as long as its artifact has not
-      # expired. The artifact name carries the three, and the overview inside it records
+      # expired. The delft-paddle profile takes the one of the delft profile: what it measures
+      # is the layout detection on top of the same models. The artifact name carries the three, and the overview inside it records
       # them: it is checked too, so that a baseline of another evaluation is never used.
       # The conclusion is filtered here rather than with --status: GitHub's status filter can
       # leave out runs completed hours earlier, and the baseline then falls back to an older run.
@@ -700,14 +741,19 @@ jobs:
         env:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          EXPECTED_PROFILE="- **Profile:** \`${PROFILE}\`${FLAVOR:+, flavor \`${FLAVOR}\`}"
+          BASELINE_PROFILE="${PROFILE}"
+          [ "${PROFILE}" = "delft-paddle" ] && BASELINE_PROFILE=delft
+          BASELINE_ARTIFACT="evaluation-reports-${BASELINE_PROFILE}${SUFFIX#"${PROFILE}"}"
+          # named in the summary when it differs from the profile evaluated
+          [ "${BASELINE_PROFILE}" != "${PROFILE}" ] && echo "profile=${BASELINE_PROFILE}" >> "$GITHUB_OUTPUT"
+          EXPECTED_PROFILE="- **Profile:** \`${BASELINE_PROFILE}\`${FLAVOR:+, flavor \`${FLAVOR}\`}"
           EXPECTED_CONSOLIDATION="- **Consolidation:** \`${CONSOLIDATION}\`"
           gh run list --repo "${GITHUB_REPOSITORY}" --workflow evaluation.yml --branch "${DEFAULT_BRANCH}" \
             --limit 30 --json databaseId,headSha,conclusion \
             --jq '.[] | select(.conclusion == "success") | "\(.databaseId) \(.headSha)"' > runs.txt || true
           while read -r run sha; do
             [ "${run}" = "${GITHUB_RUN_ID}" ] && continue
-            gh run download "${run}" --repo "${GITHUB_REPOSITORY}" --name "${ARTIFACT}" --dir baseline 2>/dev/null || continue
+            gh run download "${run}" --repo "${GITHUB_REPOSITORY}" --name "${BASELINE_ARTIFACT}" --dir baseline 2>/dev/null || continue
             if grep -qFx -e "${EXPECTED_PROFILE}" baseline/overview.md 2>/dev/null \
                 && grep -qFx -e "${EXPECTED_CONSOLIDATION}" baseline/overview.md; then
               echo "run=${run}" >> "$GITHUB_OUTPUT"
@@ -715,15 +761,16 @@ jobs:
               echo "Baseline: run ${run} (${sha})"
               break
             fi
-            echo "::warning::Run ${run} (${sha}) has the artifact ${ARTIFACT}, but its overview is not of the profile '${PROFILE}', the flavor '${FLAVOR}' and the consolidation '${CONSOLIDATION}': not used as the baseline"
+            echo "::warning::Run ${run} (${sha}) has the artifact ${BASELINE_ARTIFACT}, but its overview is not of the profile '${BASELINE_PROFILE}', the flavor '${FLAVOR}' and the consolidation '${CONSOLIDATION}': not used as the baseline"
             rm -rf baseline
           done < runs.txt
-          [ -d baseline ] || echo "No baseline found: no successful run of this workflow on ${DEFAULT_BRANCH} with the profile '${PROFILE}', the flavor '${FLAVOR}' and the consolidation '${CONSOLIDATION}'"
+          [ -d baseline ] || echo "No baseline found: no successful run of this workflow on ${DEFAULT_BRANCH} with the profile '${BASELINE_PROFILE}', the flavor '${FLAVOR}' and the consolidation '${CONSOLIDATION}'"
 
       - name: Write the summary
         env:
           BASELINE_RUN: ${{ steps.baseline.outputs.run }}
           BASELINE_SHA: ${{ steps.baseline.outputs.sha }}
+          BASELINE_PROFILE: ${{ steps.baseline.outputs.profile }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs"
@@ -734,7 +781,7 @@ jobs:
             echo "- **Consolidation:** \`${CONSOLIDATION}\`"
             echo "- **Commit:** ${HEAD_SHA} ([run](${RUN_URL}/${GITHUB_RUN_ID}))"
             if [ -n "${BASELINE_RUN}" ]; then
-              echo "- **Baseline:** ${BASELINE_SHA} ([run](${RUN_URL}/${BASELINE_RUN})); the scores that moved are followed by their delta against it, in brackets"
+              echo "- **Baseline:** ${BASELINE_SHA} ([run](${RUN_URL}/${BASELINE_RUN}))${BASELINE_PROFILE:+, profile \`${BASELINE_PROFILE}\`}; the scores that moved are followed by their delta against it, in brackets"
             else
               echo "- **Baseline:** none available"
             fi

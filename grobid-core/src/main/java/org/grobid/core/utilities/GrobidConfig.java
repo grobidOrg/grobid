@@ -42,6 +42,7 @@ public class GrobidConfig {
 
         public DelftParameters delft;
         public WapitiParameters wapiti;
+        public LayoutDetectionParameters layoutDetection;
         public List<ModelParameters> models;
     }
 
@@ -90,6 +91,50 @@ public class GrobidConfig {
          */
         public String install;
         public String pythonVirtualEnv;
+    }
+
+    public static class LayoutDetectionParameters {
+        /**
+         * Layout detector run on the PDF when a request carries no typed areas: its figure,
+         * table and paratext regions become the typed areas of the request. "none" (default),
+         * "onnx" (the model exported to ONNX, run in Java with ONNX Runtime, pages rendered
+         * by poppler's pdftoppm) or "paddle" (PaddleX, called through JEP in the DeLFT Python
+         * environment).
+         */
+        public String engine = "none";
+        /** PaddleOCR layout model name, e.g. PP-DocLayout-L */
+        public String modelName = "PP-DocLayout-L";
+        /**
+         * directory of the model files, relative to GROBID home when not absolute. Empty: engine
+         * onnx reads models/modelName in GROBID home, engine paddle lets PaddleX resolve
+         * modelName in its model cache.
+         */
+        public String modelDir;
+        /** resolution the pages are rendered at for the detector */
+        public int dpi = 72;
+        /** pages per inference batch */
+        public int batchSize = 8;
+        /** detection score threshold; 0 or less keeps the model default */
+        public double threshold = 0;
+        /**
+         * engine paddle: number of detector instances, each with its own model on its own
+         * thread, so that this many documents are detected at the same time. Engine onnx:
+         * number of inferences run at the same time on the one shared model.
+         */
+        public int workers = 1;
+        /**
+         * engine paddle: what runs the model: "onnxruntime" (default; needs the PaddleX high-performance
+         * inference plugin and Paddle2ONNX) or "paddle" (Paddle Inference). Both give the same
+         * boxes; ONNX Runtime is about 2.5 times faster on CPU.
+         */
+        public String runtime = "onnxruntime";
+        /**
+         * ONNX Runtime threads of each inference; 0 or less keeps the default (engine onnx:
+         * ONNX Runtime's, one per physical core; engine paddle: PaddleX's, 10)
+         */
+        public int threads = 0;
+        /** engine onnx: the pdftoppm executable (poppler-utils) rendering the pages */
+        public String pdftoppm = "pdftoppm";
     }
 
     public static class WapitiParameters {

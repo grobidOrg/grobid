@@ -28,6 +28,7 @@ import org.grobid.core.exceptions.GrobidResourceException;
 import org.grobid.core.features.FeatureFactory;
 import org.grobid.core.features.FeaturesVectorFulltext;
 import org.grobid.core.lang.Language;
+import org.grobid.core.jni.PaddleLayoutDetector;
 import org.grobid.core.layout.*;
 import org.grobid.core.lexicon.Lexicon;
 import org.grobid.core.tokenization.TaggingTokenCluster;
@@ -158,8 +159,9 @@ public class FullTextParser extends AbstractParser {
             Document doc = parsers.getSegmentationParser(flavor).processing(documentSource, config);
 
             // Apply typed areas filtering if configured
-            if (config.getTypedAreas() != null && !config.getTypedAreas().isEmpty()) {
-                doc.filterLayoutTokensByTypedAreas(config.getTypedAreas());
+            List<TypedArea> typedAreas = resolveTypedAreas(documentSource, config);
+            if (typedAreas != null && !typedAreas.isEmpty()) {
+                doc.filterLayoutTokensByTypedAreas(typedAreas);
                 // Apply specialized processing for figures and tables
                 processTypedAreas(doc);
             }
@@ -956,8 +958,9 @@ public class FullTextParser extends AbstractParser {
             Document doc = parsers.getSegmentationParser().processing(documentSource, config);
 
             // Apply typed areas filtering if configured
-            if (config.getTypedAreas() != null && !config.getTypedAreas().isEmpty()) {
-                doc.filterLayoutTokensByTypedAreas(config.getTypedAreas());
+            List<TypedArea> typedAreas = resolveTypedAreas(documentSource, config);
+            if (typedAreas != null && !typedAreas.isEmpty()) {
+                doc.filterLayoutTokensByTypedAreas(typedAreas);
                 // Apply specialized processing for figures and tables
                 processTypedAreas(doc);
             }
@@ -3966,6 +3969,26 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                 list.add(type.cast(item));
             }
         }
+    }
+
+    /**
+     * The typed areas of the request or, when it carries none and a layout detector is
+     * configured, the figure, table and paratext areas detected on the PDF.
+     */
+    protected List<TypedArea> resolveTypedAreas(DocumentSource documentSource, GrobidAnalysisConfig config) {
+        List<TypedArea> typedAreas = config.getTypedAreas();
+        if ((typedAreas != null && !typedAreas.isEmpty()) || !GrobidProperties.isLayoutDetectionEnabled()) {
+            return typedAreas;
+        }
+        long start = System.currentTimeMillis();
+        LayoutDetector detector = GrobidProperties.LAYOUT_DETECTION_ONNX.equals(GrobidProperties.getLayoutDetectionEngine())
+                ? OnnxLayoutDetector.getInstance()
+                : PaddleLayoutDetector.getInstance();
+        List<LayoutRegion> regions = detector.detect(documentSource.getPdfFile());
+        List<TypedArea> detected = LayoutRegionGrouper.toTypedAreas(regions);
+        LOGGER.info("Layout detection: {} regions, {} typed areas in {} ms",
+                regions.size(), detected.size(), System.currentTimeMillis() - start);
+        return detected;
     }
 
     /**

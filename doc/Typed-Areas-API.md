@@ -270,6 +270,112 @@ Figures and tables from typed areas are output like any other figure and table: 
 3. **Overlapping areas**: a token belongs to the first area of the list that contains it.
 4. **Cost**: the figure and table models run once per area, on top of the usual processing.
 
+## Built-in Layout Detection
+
+Instead of sending `typedAreas` with each request, GROBID can detect them itself with a
+PaddleX layout model (PP-DocLayout). When it is enabled, every fulltext request that carries no
+`typedAreas` gets the areas found by the detector; a request that carries `typedAreas` keeps its
+own. Two engines run the same model and give the same boxes:
+
+- `onnx` (recommended): the model exported to ONNX, run in Java with ONNX Runtime. No Python;
+  the pages are rendered by poppler's `pdftoppm`.
+- `paddle`: PaddleX called in the GROBID process through JEP, in the Python environment of DeLFT.
+
+```yaml
+grobid:
+  layoutDetection:
+    engine: "onnx"             # "none" (default) disables it, "paddle" runs PaddleX through JEP
+    modelName: "PP-DocLayout-L"
+    modelDir:                  # empty: onnx grobid-home/models/<modelName>, paddle the PaddleX cache
+    pdftoppm: "pdftoppm"       # engine onnx: poppler's page renderer
+    runtime: "onnxruntime"     # engine paddle: "onnxruntime" or "paddle"
+    threads: 0                 # ONNX Runtime threads per inference, 0: default
+    dpi: 72
+    batchSize: 8
+    threshold: 0               # 0 keeps the model default
+    workers: 1                 # onnx: concurrent inferences; paddle: detector instances
+```
+
+The detector boxes become typed areas as follows:
+
+- `image`, `chart` and `figure` boxes are grouped around their nearest `figure_title` or
+  `chart_title` box on the same page: all the boxes of a caption and the caption itself make
+  one `figure` area. A box with no caption within 400 points stays an area of its own.
+- A caption lying mostly inside a figure box is the title of a panel (e.g. "(a) …" under a
+  chart): it is not used for grouping, unless the page has no other caption, so the panels
+  group with the figure caption below them.
+- `table` boxes are grouped the same way around `table_title` boxes into `table` areas.
+- Boxes smaller than 3,000 square points, and boxes contained in a larger box of the same
+  kind, are dropped before grouping.
+- `header`, `header_image`, `footer` and `number` boxes become `paratext` areas. Those on the
+  same line are joined when no other box was detected between them, so what separates a
+  running header from its page number (e.g. the bullet of "8:2 • H.-T. Lee et al.") is
+  excluded too.
+
+Requirements of the `onnx` engine:
+
+- the model directory (`modelDir`, by default `grobid-home/models/PP-DocLayout-L`) with
+  PaddleX's `inference.yml` and the model exported to ONNX as `inference.onnx`. The Docker images
+  include them. Elsewhere, export them once with Python 3.12 (Python is needed only for this
+  step):
+
+  ```shell
+  pip install -r grobid-home/scripts/export_layout_model-requirements.txt
+  python grobid-home/scripts/export_layout_model.py    # writes grobid-home/models/PP-DocLayout-L
+  ```
+
+  The script downloads the model from Hugging Face (PaddlePaddle/PP-DocLayout-L, at the revision
+  checked here) and converts it with Paddle2ONNX, as PaddleX does for its ONNX Runtime backend.
+- poppler's `pdftoppm` (poppler-utils, included in the Docker images): pages are rendered at `dpi`
+  as JPEG, which gives exactly the pixels of the pipeline the detector was evaluated with
+  (poppler, then a JPEG round trip). Other renderers move many boxes by a few points.
+- the fonts poppler draws the fonts a PDF does not embed with: on Debian and Ubuntu
+  `fonts-urw-base35` (Times, Helvetica, Courier, Symbol) and `poppler-data`, both in the Docker
+  images. Without them such pages are drawn differently and some boxes change (3 of the 30
+  documents below).
+
+The Java code reproduces PaddleX's resizing (OpenCV's bicubic arithmetic) and post-processing
+(score threshold, layout NMS, removal of page-sized images). On the 605 pages below it finds the
+same 5,955 boxes as PaddleX, with the same labels; 99.4% are identical, the others move by at
+most 0.05 point (from the resize, which differs from OpenCV's on about 3 in a million values).
+
+Requirements of the `paddle` engine, in the Python environment used for DeLFT
+(`delft.pythonVirtualEnv`):
+
+- `paddlepaddle` and `paddleocr` (tested with paddlepaddle 3.2.0, paddleocr 3.4.0 and paddlex
+  3.4.3, next to DeLFT 1.3.0 and PyTorch 2.11 on CPU)
+- for the default `onnxruntime` runtime, PaddleX's high-performance inference plugin and
+  Paddle2ONNX: `paddlex --install hpi-cpu` and `paddlex --install paddle2onnx` (tested with
+  ultra-infer-python 1.2.0 and paddle2onnx 2.0.2rc3). The first time the model is loaded it is
+  converted to ONNX, about a minute, and saved next to the model files as `inference.onnx`, so
+  that directory must be writable then. Without these packages, set `runtime: "paddle"`.
+- `pdf2image`, and the poppler utilities (`pdftoppm`) on the system.
+
+Measured on 30 PLOS, bioRxiv and eLife papers (605 pages) on 12 cores (24 hardware threads),
+detection alone, rendering included:
+
+| engine | runtime     | workers | pages per second | peak memory |
+|--------|-------------|---------|------------------|-------------|
+| onnx   |             | 1       | 3.0              | 3.3 GB      |
+| onnx   |             | 2       | 4.1              | 5.4 GB      |
+| onnx   |             | 3       | 4.8              | 8.4 GB      |
+| onnx   |             | 4       | 5.0              | 10.1 GB     |
+| paddle | onnxruntime | 1       | 2.9              | 2.4 GB      |
+| paddle | onnxruntime | 4       | 3.4              | 7.0 GB      |
+| paddle | paddle      | 1       | 1.2              | 4.6 GB      |
+| paddle | paddle      | 6       | 2.8              | 12.5 GB     |
+
+The detector takes 0.3 s per page with ONNX Runtime and 0.75 to 1 s with Paddle; the model is
+loaded at the first request. With the `onnx` engine one model serves all requests and `workers`
+inferences run at the same time, each on all the cores by default (fewer threads per inference
+are slower). With the `paddle` engine each worker has its own copy of the model and detects one
+document at a time; with the `paddle` runtime several workers help up to about half the cores,
+while with `onnxruntime` the inference holds the Python lock, so a second worker only overlaps
+the page rendering and further ones add nothing.
+
+If the detector is enabled but cannot be loaded, or fails on a document, the request fails: it
+is never processed silently without detection.
+
 ## Migration from Legacy ignoreAreas
 
 The legacy `ignoreAreas` parameter has been **removed**. The `typedAreas` parameter is now the only supported way to define areas for processing.

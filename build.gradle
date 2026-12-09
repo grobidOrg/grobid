@@ -253,6 +253,9 @@ subprojects {
         implementation "com.google.guava:guava:33.8.0-jre"
         implementation "org.apache.httpcomponents:httpclient:4.5.14"
         implementation "black.ninia:jep:4.3.2"
+        // layout detection engine "onnx": the PP-DocLayout model run in Java (CPU build; 1.20 is
+        // the ONNX Runtime the PaddleX high-performance inference plugin ships)
+        implementation "com.microsoft.onnxruntime:onnxruntime:1.20.0"
         implementation 'com.github.pemistahl:lingua:1.2.2'
         // lingua 1.2.2 (its latest release) depends on moshi 1.13.0, which brings okio 2.10.0
         // (CVE-2023-3635, fixed in okio 3.4.0). moshi 1.15.2, same major line, moves to okio 3.7.0;

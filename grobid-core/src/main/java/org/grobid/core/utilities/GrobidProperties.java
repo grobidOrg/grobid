@@ -651,6 +651,75 @@ public class GrobidProperties {
         return grobidConfig.grobid.pdf.pdfalto.discardClippedText;
     }
 
+    public static final String LAYOUT_DETECTION_NONE = "none";
+    public static final String LAYOUT_DETECTION_PADDLE = "paddle";
+    public static final String LAYOUT_DETECTION_ONNX = "onnx";
+
+    /**
+     * The layout detection parameters, defaults when the configuration has none.
+     */
+    public static GrobidConfig.LayoutDetectionParameters getLayoutDetectionParameters() {
+        if (grobidConfig == null || grobidConfig.grobid == null || grobidConfig.grobid.layoutDetection == null) {
+            return new GrobidConfig.LayoutDetectionParameters();
+        }
+        return grobidConfig.grobid.layoutDetection;
+    }
+
+    /**
+     * The layout detection engine, "none", "onnx" or "paddle". An unknown value is a
+     * configuration error, not a reason to run without detection.
+     */
+    public static String getLayoutDetectionEngine() {
+        String engine = getLayoutDetectionParameters().engine;
+        if (engine == null || engine.isBlank()) {
+            return LAYOUT_DETECTION_NONE;
+        }
+        engine = engine.trim().toLowerCase();
+        if (!LAYOUT_DETECTION_NONE.equals(engine)
+                && !LAYOUT_DETECTION_PADDLE.equals(engine)
+                && !LAYOUT_DETECTION_ONNX.equals(engine)) {
+            throw new GrobidPropertyException("Unknown layoutDetection engine '"
+                    + engine
+                    + "', expected '"
+                    + LAYOUT_DETECTION_NONE
+                    + "', '"
+                    + LAYOUT_DETECTION_ONNX
+                    + "' or '"
+                    + LAYOUT_DETECTION_PADDLE
+                    + "'");
+        }
+        return engine;
+    }
+
+    public static final String LAYOUT_DETECTION_RUNTIME_ONNX = "onnxruntime";
+    public static final String LAYOUT_DETECTION_RUNTIME_PADDLE = "paddle";
+
+    /**
+     * What runs the layout detection model, "onnxruntime" (default) or "paddle". An unknown
+     * value is a configuration error.
+     */
+    public static String getLayoutDetectionRuntime() {
+        String runtime = getLayoutDetectionParameters().runtime;
+        if (runtime == null || runtime.isBlank()) {
+            return LAYOUT_DETECTION_RUNTIME_ONNX;
+        }
+        runtime = runtime.trim().toLowerCase();
+        if (!LAYOUT_DETECTION_RUNTIME_ONNX.equals(runtime) && !LAYOUT_DETECTION_RUNTIME_PADDLE.equals(runtime)) {
+            throw new GrobidPropertyException("Unknown layoutDetection runtime '"
+                    + runtime
+                    + "', expected '"
+                    + LAYOUT_DETECTION_RUNTIME_ONNX
+                    + "' or '"
+                    + LAYOUT_DETECTION_RUNTIME_PADDLE
+                    + "'");
+        }
+        return runtime;
+    }
+
+    public static boolean isLayoutDetectionEnabled() {
+        return !LAYOUT_DETECTION_NONE.equals(getLayoutDetectionEngine());
+    }
+
     public static ModelParameters getGrobidModelParameters(final String modelName) {
         ModelParameters param = modelMap.get(modelName);
         // if we have a flavor of the model, we can fall back to the configuration
