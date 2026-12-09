@@ -16,7 +16,6 @@ The `typedAreas` parameter is supported by the following endpoints:
 
 - `POST /api/processHeaderDocument` - Header extraction with typed areas
 - `POST /api/processFulltextDocument` - Full document processing with typed areas
-- `POST /api/processReferences` - Reference extraction with typed areas
 
 ## Request Format
 
@@ -183,33 +182,33 @@ curl -v -H "Accept: application/xml" \
 
 ### Common Error Scenarios
 
-**Invalid JSON format:**
+**Not a JSON array:**
 ```json
 // Invalid - missing quotes around type
 {"page": 1, "x": 100, "y": 200, "width": 300, "height": 150, type: figure}
 ```
-**Error**: HTTP 400 - "Invalid JSON format"
+**Behavior**: Treated as if `typedAreas` were omitted: the document is processed without typed areas and the error is logged
 
 **Invalid area type:**
 ```json
 // Invalid - unsupported area type
-{"page": 1, "x": 100, "y": 200, "width": 300, "height": 150, "type": "diagram"}
+[{"page": 1, "x": 100, "y": 200, "width": 300, "height": 150, "type": "diagram"}]
 ```
-**Behavior**: Area logged as warning and skipped
+**Behavior**: HTTP 400 listing the rejected entries (e.g. `[0] Unknown area type: diagram`); the other areas are not applied either
 
 **Missing required fields:**
 ```json
 // Invalid - missing type field
-{"page": 1, "x": 100, "y": 200, "width": 300, "height": 150}
+[{"page": 1, "x": 100, "y": 200, "width": 300, "height": 150}]
 ```
-**Behavior**: Area logged as warning and skipped
+**Behavior**: HTTP 400 listing the rejected entries (e.g. `[0] missing required 'type' field`)
 
-**Invalid coordinates:**
+**Coordinates outside the page:**
 ```json
-// Valid but outside bounds - will be clamped
-{"page": 1, "x": -100, "y": 200, "width": 300, "height": 150, "type": "figure"}
+// Accepted - not checked against the page size
+[{"page": 1, "x": -100, "y": 200, "width": 300, "height": 150, "type": "figure"}]
 ```
-**Behavior**: Coordinates clamped to valid page boundaries
+**Behavior**: The area affects the tokens it intersects; the part outside the page matches nothing
 
 ### Response Status Codes
 
@@ -217,7 +216,7 @@ curl -v -H "Accept: application/xml" \
 |-------------|-------------|
 | 200 | Successful processing with typed areas |
 | 204 | Processing completed but no content extracted |
-| 400 | Invalid request (malformed JSON, missing parameters) |
+| 400 | Invalid request: a typed area with an unknown type or a missing field, missing parameters |
 | 500 | Internal server error during processing |
 | 503 | Service unavailable (all threads in use) |
 

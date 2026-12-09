@@ -307,7 +307,6 @@ Extract and convert all the bibliographical references present in the input docu
 |           |                       |                    | `includeRawCitations`  | optional      | `includeRawCitations` is a boolean value, `0` (default. do not include raw reference string in the result) or `1` (include raw reference string in the result). |
 |           |                       |                    | `debugMode`            | optional      | If `1` or `true`, replaces the response with a `text/plain` dump of the raw CRF/sequence-labelling output of each model invoked during processing. See [Debug raw labelling output](#debug-raw-labelling-output). |
 |           |                       |                    | `models`               | optional      | Comma-separated list of model names to include in the debug response (e.g. `segmentation,reference-segmenter,citation`). Only meaningful when `debugMode` is enabled. The pipeline still runs in full; this only filters the response. Unknown model names yield `400`. |
-|           |                       |                    | `typedAreas`            | optional      | JSON array specifying areas with coordinates and types for specialized processing (see [Typed Areas](#typed-areas) below) |
 
 Use `Accept: application/x-bibtex` to retrieve BibTeX instead of TEI.
 
@@ -395,6 +394,7 @@ The typed areas feature allows you to specify regions in PDF documents for speci
 - **`figure`**: Areas containing figures/diagrams that will be processed with the specialized figure model
 - **`table`**: Areas containing tables that will be processed with the specialized table model
 - **`ignore`**: Areas that should be completely excluded from all processing
+- **`paratext`**: Auxiliary content (running headers, footers, page numbers) excluded from body processing
 
 ### JSON Format
 
@@ -438,7 +438,7 @@ The `typedAreas` parameter expects a JSON array with the following structure:
 | `y` | number | Yes | Y-coordinate of the upper-left corner of the area |
 | `width` | number | Yes | Width of the area |
 | `height` | number | Yes | Height of the area |
-| `type` | string | Yes | Area type: `"figure"`, `"table"`, or `"ignore"` |
+| `type` | string | Yes | Area type: `"figure"`, `"table"`, `"ignore"`, or `"paratext"` |
 
 ### Coordinate System
 
@@ -465,6 +465,10 @@ The coordinate system follows the PDF convention:
 - Tokens within ignore areas are completely discarded
 - No further processing is performed on these regions
 - Useful for excluding headers, footers, watermarks, or other unwanted content
+
+**Paratext areas**:
+- Tokens within paratext areas are excluded from body text processing
+- Behaves like ignore areas, but marks the content as auxiliary (running headers, footers, page numbers)
 
 ### Usage Examples
 
@@ -510,10 +514,9 @@ with open('document.pdf', 'rb') as f:
 
 ### Error Handling
 
-- Invalid JSON format will result in HTTP 400 error
-- Invalid area types will be logged as warnings and skipped
-- Coordinates outside page boundaries will be clamped to valid ranges
-- Missing required fields will cause the area to be skipped with a warning
+- A `typedAreas` value that is not a JSON array (invalid JSON, or a JSON object) is treated as if the parameter were omitted: the request is processed without typed areas and the error is logged
+- If any entry of the array has an unknown `type` or misses a required field, the whole request fails with HTTP 400, listing the rejected entries; no subset of the areas is ever applied
+- Coordinates are not checked against the page size: an area affects the tokens it intersects, and the part outside the page matches nothing
 
 ### Raw text to TEI conversion services
 
