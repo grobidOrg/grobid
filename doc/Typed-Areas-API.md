@@ -1,21 +1,22 @@
 # Typed Areas API Documentation
 
-The Typed Areas API provides enhanced control over PDF document processing by allowing you to specify regions for specialized handling. This feature improves accuracy for figure and table extraction while providing control over content exclusion.
+The `typedAreas` parameter lets you give GROBID the regions of the pages that hold figures, tables, or text to leave out, typically found by a layout detector. GROBID builds one figure or one table from each region, attaches the captions it finds around them, and keeps their text out of the paragraphs.
 
 ## Overview
 
-Instead of relying solely on automatic detection, you can pre-identify areas containing:
-- **Figures** - processed with specialized figure model
-- **Tables** - processed with specialized table model
-- **Ignored content** - completely excluded from processing
-- **Paratext** - auxiliary content (headers, footers, page numbers) excluded from body processing
+Each area has a type:
+- **`figure`** - one figure: its text goes to the figure model, the graphics inside it become the figure graphics
+- **`table`** - one table: its text goes to the table model
+- **`ignore`** - text left out of the body and the annex
+- **`paratext`** - the same as `ignore`, for running headers, footers and page numbers
 
 ## Supported Endpoints
 
-The `typedAreas` parameter is supported by the following endpoints:
+The `typedAreas` parameter is accepted by:
 
-- `POST /api/processHeaderDocument` - Header extraction with typed areas
-- `POST /api/processFulltextDocument` - Full document processing with typed areas
+- `POST /api/processFulltextDocument`
+- `POST /api/processFulltextAssetDocument`
+- `POST /api/processHeaderDocument` and `POST /api/processHeaderFundingDocument`: the parameter is accepted, but the header result does not use the areas at the moment
 
 ## Request Format
 
@@ -65,55 +66,56 @@ The `typedAreas` parameter is supported by the following endpoints:
 - **`height`** (number, required): Height of the area in points
 - **`type`** (string, required): Area type - `"figure"`, `"table"`, `"ignore"`, or `"paratext"`
 
-## Area Types and Processing
+## How Figures and Tables Are Processed
 
-### Figure Areas (`"type": "figure"`)
+### 1. Text of the areas
 
-**Processing**:
-- Tokens within figure areas are extracted from main text processing
-- Applied to specialized FigureParser model
-- Results integrated into TEI output as structured `<figure>` elements
-- Bypasses segmentation model for improved accuracy
+The segmentation of the document is unchanged: it still sees every page as a whole. Afterwards, each token is given to the area whose box it intersects; when areas overlap, the first one in the list wins, and the spaces between two tokens of the same area belong to that area. These tokens are taken out of the body and the annex, so the fulltext model never reads them: the text of a figure or a table no longer leaks into the paragraphs. The header and the bibliographical references are not affected.
 
-**Use Cases**:
-- Pre-identified figures from external OCR or layout analysis
-- Complex diagrams where automatic detection fails
-- Figures with known boundaries for consistent processing
+### 2. One figure per figure area
 
-### Table Areas (`"type": "table"`)
+- The text of the area, if any, is labelled by the figure model: head, label, caption (`figDesc`).
+- The graphics of the PDF that intersect the area (bitmaps and vector graphics) become the graphics of the figure. When GROBID extracts no graphic there, the area itself is used as the graphic, so a figure is never lost because its artwork could not be extracted.
+- An area without any text gives a figure made of its graphic only, which a caption found outside the area can then complete (see step 4).
 
-**Processing**:
-- Tokens within table areas are extracted from main text processing
-- Applied to specialized TableParser model
-- Results integrated into TEI output as structured `<table>` elements
-- Bypasses segmentation model for improved accuracy
+### 3. One table per table area
 
-**Use Cases**:
-- Tables with complex layouts or formatting
-- Pre-identified table regions from document analysis
-- Tables requiring consistent extraction across documents
+- The text of the area is labelled by the table model: head, label, caption, rows and cells, notes.
+- An area is always exactly one table: a row that the model takes for the caption of a new table is kept as a row of this one.
+- The table is kept even when the model finds no caption in it.
 
-### Ignore Areas (`"type": "ignore"`)
+### 4. Captions found around the areas
 
-**Processing**:
-- Tokens within ignore areas are completely discarded
-- No further processing performed on these regions
-- Content excluded from all model processing
+The fulltext model still runs on the rest of the body and the annex, and it can find figure and table captions there, typically when the area drawn around a figure or a table does not include its caption. Each such caption is attached to an area of the same kind (figure or table):
 
-**Use Cases**:
-- Watermarks or background elements
-- Advertisements or irrelevant content
+1. A caption starting with a label ("Figure 3.", "Table S2:") joins the area directly above or below it that has no caption yet, or has the same label.
+2. "Figure 3 continued" joins figure 3, wherever it is.
+3. When the labelled captions left are exactly as many as the areas still without a caption, as in a list of figure legends gathered at the end of the article, they are given to those areas in order.
+4. A caption without a label joins the area directly below it, or the one above it when that one has no caption. At the top of a page, text as wide as a caption cut at the bottom of the previous page is taken as the end of that caption.
+5. A caption that joins no area goes back to the text, as paragraphs: one paragraph per block of text in the PDF.
 
-### Paratext Areas (`"type": "paratext"`)
+A figure or table found by the fulltext model across a page break is split there, and each part goes through these steps on its own.
 
-**Processing**:
-- Tokens within paratext areas are excluded from body text processing
-- Behaves similarly to ignore areas but semantically identifies auxiliary document content
+These steps only run for the kinds that have areas: without any `figure` area, the figures found by the fulltext model are kept as usual, and likewise for tables.
 
-**Use Cases**:
-- Headers, footers, and page numbers
-- Running titles and section markers
-- Marginalia or annotations
+Figures that the layout detector missed can still be recovered: a labelled caption can also join a large bitmap of the PDF lying outside every area (step 1), which then becomes a figure. Small images such as logos and icons, and images covering the whole page, are never taken.
+
+When a caption is attached this way, its label is read once: it fills `<head>` and `<label>` and is not repeated in `<figDesc>`. The "Figure N continued on next page" lines printed at the bottom of a page are removed from the captions and the table notes.
+
+### 5. Panels of one figure
+
+A layout detector often gives each panel of a multi-panel figure its own area. Two figure areas on the same page are taken as panels of one figure when they share a graphic, or when they are side by side or one above the other with nothing printed between them: no text and no other figure. Panels are separated by white space only, while two figures are separated by a caption or by text. The panels become one figure, the one holding the caption, with all their graphics. A figure never gets two captions: two captions mean two figures.
+
+### 6. Order and placement
+
+- Each figure and table goes to `<body>` or `<back>` according to where it is printed: before or after the start of the annex.
+- Figures and tables are put in reading order and numbered in that order (`fig_0`, `fig_1`, ..., `tab_0`, ...): every one has an `xml:id` that the callouts in the text can point to.
+- A captionless figure lying where a captioned figure already is gets dropped as a duplicate.
+
+### Ignore and paratext areas
+
+- Their text is left out of the body and the annex, and is not output anywhere.
+- `paratext` behaves exactly like `ignore`; the type only says what the text is (running headers, footers, page numbers, marginalia).
 
 ## Coordinate System
 
@@ -134,7 +136,7 @@ The coordinate system follows PDF conventions:
 
 ### cURL Examples
 
-**Basic header processing with typed areas:**
+**Figures and tables:**
 ```bash
 curl -v -H "Accept: application/xml" \
   --form input=@./document.pdf \
@@ -142,10 +144,10 @@ curl -v -H "Accept: application/xml" \
     {"page": 1, "x": 100, "y": 200, "width": 300, "height": 150, "type": "figure"},
     {"page": 1, "x": 450, "y": 200, "width": 250, "height": 200, "type": "table"}
   ]' \
-  localhost:8070/api/processHeaderDocument
+  localhost:8070/api/processFulltextDocument
 ```
 
-**Full document processing with areas:**
+**A figure, and a footer left out:**
 ```bash
 curl -v -H "Accept: application/xml" \
   --form input=@./document.pdf \
@@ -224,7 +226,7 @@ curl -v -H "Accept: application/xml" \
 
 ### Combining with Other Parameters
 
-Typed areas work seamlessly with all existing GROBID parameters:
+Typed areas combine with the other parameters of the endpoint:
 
 ```bash
 curl -v -H "Accept: application/xml" \
@@ -240,40 +242,33 @@ curl -v -H "Accept: application/xml" \
 
 ### TEI Output Structure
 
-Processed typed areas are integrated into the standard TEI output:
+Figures and tables from typed areas are output like any other figure and table: nothing in the TEI marks that they come from an area.
 
 ```xml
-<figure>
-    <head>Figure 1: Sample Figure</head>
-    <figDesc>Description extracted from specialized processing</figDesc>
-    <graphic url="#img1"/>
+<figure xml:id="fig_0" coords="...">
+    <head>Figure 1 .</head>
+    <label>1</label>
+    <figDesc>Relative levels in gill homogenates. The data represent the mean with standard error.</figDesc>
+    <graphic coords="6,0.00,23.05,660.60,910.80" type="vector"/>
 </figure>
 
-<table>
-    <head>Table 1: Sample Data</head>
-    <row>
-        <cell>Header 1</cell>
-        <cell>Header 2</cell>
-    </row>
-    <!-- Table content from specialized processing -->
-</table>
+<figure type="table" xml:id="tab_0" coords="...">
+    <head>Table 1 .</head>
+    <label>1</label>
+    <figDesc>Stability of Ag in the exposure media.</figDesc>
+    <table coords="...">
+        <row><cell>Ag Form</cell><cell>Dissolved Ag 1 h (µg/L)</cell></row>
+        <!-- ... -->
+    </table>
+</figure>
 ```
 
-## Performance Considerations
+## Practical Notes
 
-### Optimization Tips
-
-1. **Area Size**: Define areas as tightly as possible around content
-2. **Overlapping Areas**: Avoid overlapping typed areas - results may be unpredictable
-3. **Large Documents**: Consider processing pages individually for very large documents
-4. **Batch Processing**: Reuse area definitions across similar documents when possible
-
-### Performance Impact
-
-- **Improved**: Bypassing segmentation for pre-identified areas
-- **Overhead**: JSON parsing and area coordinate calculations
-- **Memory**: Additional token lists for different area types
-- **Overall**: Typically faster processing for documents with many pre-identified figures/tables
+1. **One area per figure or table**: panels split into several areas are merged back (see above), but two figures in one area stay one figure.
+2. **Caption inside or outside**: an area may include the caption or not; when it does not, the caption is attached from the surrounding text.
+3. **Overlapping areas**: a token belongs to the first area of the list that contains it.
+4. **Cost**: the figure and table models run once per area, on top of the usual processing.
 
 ## Migration from Legacy ignoreAreas
 
@@ -293,9 +288,9 @@ If you were previously using `ignoreAreas`, replace it with `typedAreas` and set
 
 ### Common Issues
 
-1. **Areas not being processed**: Check JSON format and field names
+1. **Areas not being processed**: a value that is not a JSON array is ignored (the reason is in the server logs); the header endpoints do not use the areas
 2. **Incorrect coordinates**: Verify coordinate system and page numbering
-3. **Partial extraction**: Ensure areas fully encompass target content
+3. **Partial extraction**: a token belongs to an area only when its box intersects it: make the area cover the whole figure or table
 4. **Performance issues**: Reduce number of areas or make them more precise
 
 ### Debugging Tips

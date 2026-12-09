@@ -190,7 +190,7 @@ Extract the header of the input PDF document, normalize it and convert it into a
 |           |                       |                   | `end`                    | optional         | End page number of the PDF to be considered, next pages will be skipped/ignored, integer with first page starting at `1` (default `2`, end with the last page of the PDF)                                                                        |
 |           |                       |                   | `debugMode`              | optional         | If `1` or `true`, replaces the structured response with a `text/plain` dump of the raw CRF/sequence-labelling output of each model invoked during processing. See [Debug raw labelling output](#debug-raw-labelling-output).                       |
 |           |                       |                   | `models`                 | optional         | Comma-separated list of model names to include in the debug response (e.g. `segmentation,header`). Only meaningful when `debugMode` is enabled. The pipeline still runs in full; this only filters the response. Unknown model names yield `400`. |
-|           |                       |                   | `typedAreas`             | optional         | JSON array specifying areas with coordinates and types for specialized processing (see [Typed Areas](#typed-areas) below)                                                                                      |
+|           |                       |                   | `typedAreas`             | optional         | Accepted, but the header result does not use the areas at the moment (see [Typed Areas](#typed-areas) below)                                                                                      |
 
 
 Use `Accept: application/x-bibtex` to retrieve BibTeX format instead of XML TEI.
@@ -387,14 +387,14 @@ curl -v --form input=@./thefile.pdf --form debugMode=true --form models=segmenta
 
 ## Typed Areas
 
-The typed areas feature allows you to specify regions in PDF documents for specialized processing. Instead of relying solely on automatic detection, you can pre-identify areas containing figures, tables, or content to be ignored. This provides better accuracy and control over the document processing pipeline.
+The `typedAreas` parameter of `/api/processFulltextDocument` and `/api/processFulltextAssetDocument` gives GROBID the regions of the pages that hold figures, tables, or text to leave out, typically found by a layout detector. GROBID builds one figure or one table from each region, attaches the captions it finds around them, and keeps their text out of the paragraphs. The header endpoints accept the parameter, but their result does not use the areas at the moment. The full description of the processing is in [Typed Areas API](Typed-Areas-API.md).
 
 ### Supported Area Types
 
-- **`figure`**: Areas containing figures/diagrams that will be processed with the specialized figure model
-- **`table`**: Areas containing tables that will be processed with the specialized table model
-- **`ignore`**: Areas that should be completely excluded from all processing
-- **`paratext`**: Auxiliary content (running headers, footers, page numbers) excluded from body processing
+- **`figure`**: One figure per area, processed with the figure model
+- **`table`**: One table per area, processed with the table model
+- **`ignore`**: Areas whose text is left out of the body and the annex
+- **`paratext`**: The same as `ignore`, for running headers, footers and page numbers
 
 ### JSON Format
 
@@ -449,26 +449,19 @@ The coordinate system follows the PDF convention:
 
 ### Processing Behavior
 
+The segmentation of the document is unchanged. The tokens of the areas are then taken out of the body and the annex, so the fulltext model never reads them; the header and the references are not affected.
+
 **Figure areas**:
-- Tokens within figure areas are extracted from the main text processing
-- Applied to the specialized FigureParser model
-- Results are integrated into the TEI output as structured figure elements
-- Bypasses the segmentation model for improved accuracy
+- One figure per area: its text is labelled by the figure model (head, label, caption)
+- The graphics of the PDF inside the area become the graphics of the figure; without any, the area itself is used as the graphic
 
 **Table areas**:
-- Tokens within table areas are extracted from the main text processing
-- Applied to the specialized TableParser model
-- Results are integrated into the TEI output as structured table elements
-- Bypasses the segmentation model for improved accuracy
+- One table per area: its text is labelled by the table model (head, label, caption, rows and cells, notes), and the area is never split into several tables
 
-**Ignore areas**:
-- Tokens within ignore areas are completely discarded
-- No further processing is performed on these regions
-- Useful for excluding headers, footers, watermarks, or other unwanted content
+**Ignore and paratext areas**:
+- Their text is left out of the body and the annex, and is not output anywhere
 
-**Paratext areas**:
-- Tokens within paratext areas are excluded from body text processing
-- Behaves like ignore areas, but marks the content as auxiliary (running headers, footers, page numbers)
+**Captions found around the areas**: the fulltext model still runs on the rest of the text. A figure or table caption it finds there joins the area of the same kind directly above or below it, and a list of figure legends is matched to the areas in order. A caption that joins no area goes back to the text as paragraphs. Panels of one figure given as separate areas become one figure. See [Typed Areas API](Typed-Areas-API.md) for the details.
 
 ### Usage Examples
 
@@ -503,14 +496,6 @@ with open('document.pdf', 'rb') as f:
         headers={'Accept': 'application/xml'}
     )
 ```
-
-### Benefits
-
-1. **Improved Accuracy**: Pre-identified figures and tables bypass the segmentation model, reducing detection errors
-2. **Better Quality**: Specialized models applied to known area types produce higher quality results
-3. **Performance**: More efficient processing by avoiding unnecessary model applications
-4. **Control**: Precise control over which regions are processed and how
-5. **Integration**: Seamlessly integrated into existing TEI output structure
 
 ### Error Handling
 
