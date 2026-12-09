@@ -61,7 +61,7 @@ public class TableParserSingleTableTest {
     public void splitsOnAHeadAfterTheContentByDefault() {
         List<Table> tables = TableParser.getExtractionResult(tokens(), LABELLED, false);
         assertEquals(2, tables.size());
-        assertEquals("Smoking status", tables.get(1).getHeader().toString().trim());
+        assertEquals("Smoking status", tables.get(1).getHeader().trim());
     }
 
     @Test
@@ -69,8 +69,8 @@ public class TableParserSingleTableTest {
         List<Table> tables = TableParser.getExtractionResult(tokens(), LABELLED, true);
         assertEquals(1, tables.size());
         Table table = tables.get(0);
-        assertEquals("Table 1 Results", table.getHeader().toString().trim());
-        assertTrue(table.getContent().toString().contains("Smoking status"));
-        assertTrue(table.getContent().toString().contains("Yes 12"));
+        assertEquals("Table 1 Results", table.getHeader().trim());
+        assertTrue(table.getContent().contains("Smoking status"));
+        assertTrue(table.getContent().contains("Yes 12"));
     }
 }
