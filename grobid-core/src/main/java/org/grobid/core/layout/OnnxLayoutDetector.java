@@ -102,12 +102,9 @@ public class OnnxLayoutDetector implements LayoutDetector {
     @Override
     public List<LayoutRegion> detect(File pdfFile) {
         Model loaded = load();
-        List<PdfPageRasterizer.Page> pages = rasterizer.render(pdfFile);
         double scale = 72.0 / parameters.dpi;
         List<LayoutRegion> regions = new ArrayList<>();
-        for (int start = 0; start < pages.size(); start += parameters.batchSize) {
-            List<PdfPageRasterizer.Page> batch = pages
-                    .subList(start, Math.min(pages.size(), start + parameters.batchSize));
+        rasterizer.render(pdfFile, parameters.batchSize, (start, batch) -> {
             List<List<LayoutBoxFilter.Box>> boxes = loaded.predict(batch, inferenceSlots, pdfFile);
             for (int i = 0; i < batch.size(); i++) {
                 PdfPageRasterizer.Page page = batch.get(i);
@@ -128,7 +125,7 @@ public class OnnxLayoutDetector implements LayoutDetector {
                                     y2 - y1));
                 }
             }
-        }
+        });
         return regions;
     }
 

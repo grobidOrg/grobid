@@ -68,8 +68,26 @@ public class PdfPageRasterizer {
         }
     }
 
-    /** Every page of the PDF, in page order. */
-    public List<Page> render(File pdfFile) {
+    /** Receives the rendered pages, a batch at a time. */
+    @FunctionalInterface
+    public interface BatchHandler {
+        /**
+         * @param firstPage index of the first page of the batch in the document, from 0
+         * @param pages the pages of the batch, in page order
+         */
+        void accept(int firstPage, List<Page> pages);
+    }
+
+    /**
+     * Renders every page of the PDF and hands them over in page order, at most {@code batchSize}
+     * at a time. Only the current batch is decoded: the others stay on disk as JPEG files, so the
+     * memory does not grow with the number of pages (a 400-page thesis would otherwise hold about
+     * 2.4 GB of pixels at 72 dpi).
+     */
+    public void render(File pdfFile, int batchSize, BatchHandler handler) {
+        if (batchSize < 1) {
+            throw new IllegalArgumentException("batchSize must be at least 1, got " + batchSize);
+        }
         Path dir;
         try {
             dir = Files.createTempDirectory("grobid-layout-");
@@ -82,11 +100,14 @@ public class PdfPageRasterizer {
             if (files.isEmpty()) {
                 throw new GrobidException("pdftoppm rendered no page of " + pdfFile);
             }
-            List<Page> pages = new ArrayList<>(files.size());
-            for (Path file : files) {
-                pages.add(read(file));
+            for (int start = 0; start < files.size(); start += batchSize) {
+                List<Path> batchFiles = files.subList(start, Math.min(files.size(), start + batchSize));
+                List<Page> pages = new ArrayList<>(batchFiles.size());
+                for (Path file : batchFiles) {
+                    pages.add(read(file));
+                }
+                handler.accept(start, pages);
             }
-            return pages;
         } finally {
             FileUtils.deleteQuietly(dir.toFile());
         }
