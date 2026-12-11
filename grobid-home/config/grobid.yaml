@@ -107,6 +107,12 @@ grobid:
     modelDir:
     # engine "onnx": the pdftoppm executable (poppler-utils) rendering the pages
     pdftoppm: "pdftoppm"
+    # engine "onnx": where the model runs, "auto" (default), "cpu" or "cuda". "auto" takes an NVIDIA GPU
+    # when one is visible and ONNX Runtime has CUDA support, the CPU otherwise; "cuda" fails without
+    # them. GROBID ships the CPU build of ONNX Runtime: the -full-gpu Docker images (amd64) add the
+    # native libraries of its GPU build in grobid-home/lib/lin-64/onnxruntime-gpu, which needs the CUDA
+    # 12 libraries and cuDNN 9 on LD_LIBRARY_PATH (in the images: those PyTorch installs)
+    device: "auto"
     # engine "paddle": what runs the model, "onnxruntime" (default) or "paddle". Both give the same
     # boxes; ONNX Runtime is about 2.5 times faster on CPU but needs `paddlex --install hpi-cpu` and
     # `paddlex --install paddle2onnx`, and converts the model to ONNX (inference.onnx, next to the

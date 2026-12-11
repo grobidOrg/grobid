@@ -32,7 +32,9 @@ import ai.onnxruntime.OnnxTensor;
 import ai.onnxruntime.OnnxValue;
 import ai.onnxruntime.OrtEnvironment;
 import ai.onnxruntime.OrtException;
+import ai.onnxruntime.OrtProvider;
 import ai.onnxruntime.OrtSession;
+import ai.onnxruntime.providers.OrtCUDAProviderOptions;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
@@ -42,6 +44,7 @@ import org.slf4j.LoggerFactory;
 import org.grobid.core.exceptions.GrobidException;
 import org.grobid.core.utilities.GrobidConfig;
 import org.grobid.core.utilities.GrobidProperties;
+import org.grobid.core.utilities.Utilities;
 
 /**
  * Layout detection with a PP-DocLayout model exported to ONNX, run in Java with ONNX Runtime:
@@ -138,17 +141,26 @@ public class OnnxLayoutDetector implements LayoutDetector {
             if (model == null) {
                 long begin = System.currentTimeMillis();
                 Path dir = modelDirectory(parameters);
-                model = Model.load(dir, parameters.threads);
+                model = Model.load(dir, parameters.threads, parameters.device, nativeLibraryFolder());
                 LOGGER.info(
-                        "Layout detection model {} loaded from {} on ONNX Runtime in {} ms ({} concurrent inference(s), {} thread(s) each)",
+                        "Layout detection model {} loaded from {} on ONNX Runtime ({}) in {} ms ({} concurrent inference(s), {} thread(s) each)",
                         parameters.modelName,
                         dir,
+                        model.device,
                         System.currentTimeMillis() - begin,
                         parameters.workers,
                         parameters.threads > 0 ? String.valueOf(parameters.threads) : "default");
             }
             return model;
         }
+    }
+
+    /** The native library folder of GROBID home for this platform, e.g. grobid-home/lib/lin-64. */
+    private static File nativeLibraryFolder() {
+        if (GrobidProperties.getGrobidHome() == null) {
+            return null;
+        }
+        return new File(GrobidProperties.getNativeLibraryPath(), Utilities.getOsNameAndArch());
     }
 
     /**
@@ -170,16 +182,19 @@ public class OnnxLayoutDetector implements LayoutDetector {
     static final class Model {
         final OrtEnvironment environment;
         final OrtSession session;
+        /** {@link OnnxRuntimeDevice#CPU} or {@link OnnxRuntimeDevice#CUDA} */
+        final String device;
         final List<String> labels;
         final int imageClass;
         final double defaultThreshold;
         final int inputHeight;
         final int inputWidth;
 
-        private Model(OrtEnvironment environment, OrtSession session, List<String> labels, double defaultThreshold,
-                int inputHeight, int inputWidth) {
+        private Model(OrtEnvironment environment, OrtSession session, String device, List<String> labels,
+                double defaultThreshold, int inputHeight, int inputWidth) {
             this.environment = environment;
             this.session = session;
+            this.device = device;
             this.labels = labels;
             this.imageClass = labels.indexOf("image");
             this.defaultThreshold = defaultThreshold;
@@ -191,7 +206,12 @@ public class OnnxLayoutDetector implements LayoutDetector {
             return configured > 0 ? configured : defaultThreshold;
         }
 
-        static Model load(Path dir, int threads) {
+        /**
+         * @param device layoutDetection.device: "auto", "cpu" or "cuda", see {@link OnnxRuntimeDevice#resolve}
+         * @param nativeLibraryFolder where to look for the native libraries of the GPU build of
+         *        ONNX Runtime, see {@link OnnxRuntimeDevice}; null to keep those of the jar
+         */
+        static Model load(Path dir, int threads, String device, File nativeLibraryFolder) {
             Path onnx = dir.resolve(MODEL_FILE);
             Path config = dir.resolve(CONFIG_FILE);
             if (!Files.isRegularFile(onnx) || !Files.isRegularFile(config)) {
@@ -219,13 +239,36 @@ public class OnnxLayoutDetector implements LayoutDetector {
             }
             int[] size = checkPreprocessing(yml.path("Preprocess"), config);
             double threshold = yml.path("draw_threshold").asDouble(0.5);
+            Path gpuLibraries = OnnxRuntimeDevice.useGpuLibrariesIfPresent(nativeLibraryFolder);
+            boolean cudaProvider = OrtEnvironment.getAvailableProviders().contains(OrtProvider.CUDA);
+            boolean gpuVisible = OnnxRuntimeDevice
+                    .nvidiaGpuVisible(Path.of("/dev"), System.getenv("CUDA_VISIBLE_DEVICES"));
+            String resolved = OnnxRuntimeDevice.resolve(device, cudaProvider, gpuVisible);
+            if (gpuVisible && !cudaProvider) {
+                LOGGER.warn(
+                        "An NVIDIA GPU is visible but this ONNX Runtime has no CUDA support: the layout detection"
+                                + " runs on the CPU. The native libraries of the onnxruntime_gpu jar of the same version, in {},"
+                                + " would let it use the GPU (the -full-gpu Docker images have them, on amd64)",
+                        nativeLibraryFolder == null ? "grobid-home/lib/lin-64/" + OnnxRuntimeDevice.GPU_LIBRARY_DIR
+                                : new File(nativeLibraryFolder, OnnxRuntimeDevice.GPU_LIBRARY_DIR));
+            } else if (gpuLibraries != null) {
+                LOGGER.info(
+                        "ONNX Runtime native libraries from {}, CUDA {}, NVIDIA GPU {}: layout detection on {}",
+                        gpuLibraries,
+                        cudaProvider ? "available" : "not available",
+                        gpuVisible ? "visible" : "not visible",
+                        resolved);
+            }
             try {
                 OrtEnvironment environment = OrtEnvironment.getEnvironment();
                 OrtSession.SessionOptions options = new OrtSession.SessionOptions();
                 if (threads > 0) {
                     options.setIntraOpNumThreads(threads);
                 }
-                OrtSession session = environment.createSession(onnx.toString(), options);
+                if (OnnxRuntimeDevice.CUDA.equals(resolved)) {
+                    addCuda(options);
+                }
+                OrtSession session = createSession(environment, onnx, options, resolved);
                 Set<String> inputs = session.getInputNames();
                 if (!inputs.containsAll(List.of(INPUT_IMAGE, INPUT_SHAPE, INPUT_SCALE))
                         || session.getNumOutputs() != 2) {
@@ -244,10 +287,46 @@ public class OnnxLayoutDetector implements LayoutDetector {
                             + INPUT_SCALE
                             + " and 2 outputs (boxes, boxes per image)");
                 }
-                return new Model(environment, session, labels, threshold, size[0], size[1]);
+                return new Model(environment, session, resolved, labels, threshold, size[0], size[1]);
             } catch (OrtException e) {
                 throw new GrobidException("Could not load the layout model " + onnx + " in ONNX Runtime", e);
             }
+        }
+
+        /**
+         * Runs the session on GPU 0 (of those CUDA_VISIBLE_DEVICES leaves). The memory arena grows
+         * by what is requested rather than by doubling, since the GPU is shared with the DeLFT models.
+         */
+        private static void addCuda(OrtSession.SessionOptions options) {
+            try {
+                OrtCUDAProviderOptions cuda = new OrtCUDAProviderOptions(0);
+                cuda.add("arena_extend_strategy", "kSameAsRequested");
+                options.addCUDA(cuda);
+            } catch (OrtException e) {
+                throw cudaFailure(e);
+            }
+        }
+
+        private static OrtSession createSession(
+                OrtEnvironment environment,
+                Path onnx,
+                OrtSession.SessionOptions options,
+                String device) throws OrtException {
+            try {
+                return environment.createSession(onnx.toString(), options);
+            } catch (OrtException e) {
+                if (OnnxRuntimeDevice.CUDA.equals(device)) {
+                    throw cudaFailure(e);
+                }
+                throw e;
+            }
+        }
+
+        private static GrobidException cudaFailure(OrtException e) {
+            return new GrobidException("ONNX Runtime could not run the layout model on the GPU (CUDA): its CUDA"
+                    + " provider needs the CUDA 12 runtime, cuBLAS, cuFFT, cuRAND, NVRTC and cuDNN 9 on"
+                    + " LD_LIBRARY_PATH, and a GPU its build supports. Set layoutDetection.device to \"cpu\" to"
+                    + " run it on the CPU", e);
         }
 
         /**

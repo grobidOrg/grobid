@@ -135,6 +135,11 @@ public class GrobidConfig {
         public int threads = 0;
         /** engine onnx: the pdftoppm executable (poppler-utils) rendering the pages */
         public String pdftoppm = "pdftoppm";
+        /**
+         * engine onnx: where the model runs, "auto" (an NVIDIA GPU when one is visible and ONNX
+         * Runtime has CUDA, the CPU otherwise), "cpu" or "cuda" (an error without GPU or CUDA)
+         */
+        public String device = "auto";
     }
 
     public static class WapitiParameters {

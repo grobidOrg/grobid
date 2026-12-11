@@ -76,6 +76,8 @@ The GPU images carry PyTorch with CUDA: 12.8 for `-full-gpu`, 12.6 for `-full-gp
 
 The CUDA 12.8 build of PyTorch has no kernels for GPUs older than Turing (compute capability below 7.5): on a V100 (7.0) or P100 (6.0), `-full-gpu` fails at the first model call with `no kernel image is available for execution on the device`. Use `-full-gpu-cu126` on those cards. On them, DeLFT also turns cuDNN off by itself (cuDNN 9 requires compute capability 7.5), which it logs at start.
 
+The layout detection (engine `onnx`, see [Typed Areas API](Typed-Areas-API.md#built-in-layout-detection)) runs on the GPU in the `-full-gpu` image on amd64, which carries the CUDA build of ONNX Runtime, and on the CPU in the other images: `-full-gpu-cu126` (its cuDNN does not run on the pre-Turing GPUs it is for), `-full-gpu` on arm64 (ONNX Runtime has no CUDA build for it) and `-full-cpu`. Its log line at start says where it runs, `layoutDetection.device` in `grobid.yaml` forces it.
+
 On arm64, the CUDA 12.8 build of PyTorch starts one generation later, at Ampere (compute capability 8.0): `-full-gpu` runs on GH200, GB200, DGX Spark and arm64 servers with Ampere or newer cards, but not on Turing ones, such as the T4G of the AWS g5g instances. Jetson boards need NVIDIA's own JetPack builds of PyTorch, which none of these images carries.
 
 On CPU, each Deep Learning model call uses 4 threads (`OMP_NUM_THREADS=4` and `MKL_NUM_THREADS=4` in the image), which measured best when many documents are processed in parallel. To change it, pass the variables to `docker run`, e.g. `-e OMP_NUM_THREADS=8 -e MKL_NUM_THREADS=8`. See [CPU threads](Deep-Learning-models.md#cpu-threads).

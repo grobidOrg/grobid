@@ -288,6 +288,7 @@ grobid:
     modelName: "PP-DocLayout-L"
     modelDir:                  # empty: onnx grobid-home/models/<modelName>, paddle the PaddleX cache
     pdftoppm: "pdftoppm"       # engine onnx: poppler's page renderer
+    device: "auto"             # engine onnx: "auto", "cpu" or "cuda", see below
     runtime: "onnxruntime"     # engine paddle: "onnxruntime" or "paddle"
     threads: 0                 # ONNX Runtime threads per inference, 0: default
     dpi: 72
@@ -333,6 +334,21 @@ Requirements of the `onnx` engine:
   `fonts-urw-base35` (Times, Helvetica, Courier, Symbol) and `poppler-data`, both in the Docker
   images. Without them such pages are drawn differently and some boxes change (3 of the 30
   documents below).
+
+- on a GPU (`device`): GROBID depends on the CPU build of ONNX Runtime. Its GPU build has the
+  same Java classes and other native libraries, which GROBID uses when it finds them in
+  `grobid-home/lib/lin-64/onnxruntime-gpu`: `libonnxruntime.so`, `libonnxruntime4j_jni.so`,
+  `libonnxruntime_providers_shared.so` and `libonnxruntime_providers_cuda.so`, from
+  `ai/onnxruntime/native/linux-x64/` in the `onnxruntime_gpu` jar of the same version as the
+  `onnxruntime` dependency (Linux x86-64 only). The CUDA provider needs the CUDA 12 runtime,
+  cuBLAS, cuFFT, cuRAND, NVRTC and cuDNN 9 on `LD_LIBRARY_PATH`. The `-full-gpu` Docker image on
+  amd64 has all of it, taking the CUDA libraries from its PyTorch.
+  With `device: "auto"` (default), the model runs on the GPU when ONNX Runtime has CUDA and an
+  NVIDIA GPU is visible (`/dev/nvidia0`..., in Docker only with `--gpus`; not when
+  `CUDA_VISIBLE_DEVICES` is empty or -1), on the CPU otherwise; `"cpu"` keeps it on the CPU,
+  `"cuda"` fails at start without CUDA or GPU. When the GPU is chosen but ONNX Runtime cannot use
+  it (missing CUDA library, unsupported GPU), loading the model fails: it does not go back to the
+  CPU. The log line of the model loading says where it runs.
 
 The Java code reproduces PaddleX's resizing (OpenCV's bicubic arithmetic) and post-processing
 (score threshold, layout NMS, removal of page-sized images). On the 605 pages below it finds the

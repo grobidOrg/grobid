@@ -93,7 +93,9 @@ public class OnnxLayoutDetectorTest {
         Path dir = Files.createTempDirectory("layout-model");
         try {
             Files.writeString(dir.resolve(OnnxLayoutDetector.CONFIG_FILE), "label_list: [text]\n");
-            GrobidException e = assertThrows(GrobidException.class, () -> OnnxLayoutDetector.Model.load(dir, 0));
+            GrobidException e = assertThrows(
+                    GrobidException.class,
+                    () -> OnnxLayoutDetector.Model.load(dir, 0, "cpu", null));
             assertThat(e.getMessage(), containsString("export_layout_model.py"));
         } finally {
             Files.deleteIfExists(dir.resolve(OnnxLayoutDetector.CONFIG_FILE));
