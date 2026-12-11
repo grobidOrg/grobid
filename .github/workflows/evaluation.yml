@@ -3,7 +3,8 @@ name: End-to-end evaluation
 # Runs the end-to-end evaluation (doc/End-to-end-evaluation.md) of the checked-out code
 # against the full gold corpora, and reports the scores next to those of the default branch.
 #
-# - manually (workflow_dispatch), on any branch;
+# - manually (workflow_dispatch), on any branch; with the consolidation set to `glutton`, the
+#   input `glutton_url` gives the biblio-glutton instance to use;
 # - on a pull request, by adding the label `evaluation:crf` or `evaluation:delft`.
 #   The runs are without consolidation, so without biblio-glutton, unless the pull request
 #   also has the label `evaluation:glutton`.
@@ -61,6 +62,10 @@ on:
         type: choice
         options: [ none, glutton ]
         default: none
+      glutton_url:
+        description: 'biblio-glutton instance, with consolidation: glutton (empty: the repository variable GROBID_EVAL_GLUTTON_URL, else the instance of grobid-evaluation.yaml)'
+        type: string
+        required: false
       shards:
         description: Parallel jobs per corpus (empty = default for the profile)
         type: string
@@ -72,11 +77,11 @@ on:
 # waits for the run going to finish, and replaces the run already waiting (GitHub keeps one).
 # Any other label, or a push to a draft, gets a group of its own, so that it replaces nothing
 # (its run does nothing, the setup job being skipped). A manual run cancels the one going
-# with the same inputs.
+# with the same inputs, biblio-glutton instance included.
 concurrency:
   group: >-
     ${{ (github.event_name == 'workflow_dispatch'
-         && format('evaluation-{0}-{1}-{2}-{3}', github.ref, inputs.profile, inputs.flavor, inputs.consolidation))
+         && format('evaluation-{0}-{1}-{2}-{3}-{4}', github.ref, inputs.profile, inputs.flavor, inputs.consolidation, inputs.glutton_url))
         || (((github.event.action == 'synchronize' && !github.event.pull_request.draft)
              || github.event.action == 'ready_for_review'
              || startsWith(github.event.label.name, 'evaluation:')
@@ -129,6 +134,9 @@ jobs:
     outputs:
       profile: ${{ steps.resolve.outputs.profile }}
       consolidation: ${{ steps.resolve.outputs.consolidation }}
+      # the biblio-glutton instance to use instead of the one of the configuration preset:
+      # empty for the latter, and without consolidation
+      glutton_url: ${{ steps.resolve.outputs.glutton_url }}
       # one evaluation per flavor, {flavor, suffix}: the suffix names the artifacts of the
       # evaluation, and so the baseline it is compared with
       evaluations: ${{ steps.resolve.outputs.evaluations }}
@@ -188,7 +196,11 @@ jobs:
           INPUT_DATASETS: ${{ inputs.datasets }}
           INPUT_FLAVOR: ${{ inputs.flavor }}
           INPUT_CONSOLIDATION: ${{ inputs.consolidation }}
+          INPUT_GLUTTON_URL: ${{ inputs.glutton_url }}
           INPUT_SHARDS: ${{ inputs.shards }}
+          # optional repository variable: the biblio-glutton instance of the runs that are
+          # not given one, the pull request ones among them
+          VAR_GLUTTON_URL: ${{ vars.GROBID_EVAL_GLUTTON_URL }}
           # whether the private dataset of the arXiv corpus can be read
           HAS_ARXIV_TOKEN: ${{ secrets.HF_TOKEN_COMET != '' }}
         run: |
@@ -246,9 +258,11 @@ jobs:
               CONSOLIDATION=glutton
             fi
             SHARDS=""
+            GLUTTON_URL=""
           else
             PROFILE="${INPUT_PROFILE}"
             CONSOLIDATION="${INPUT_CONSOLIDATION}"
+            GLUTTON_URL="${INPUT_GLUTTON_URL}"
             SELECTED=("${INPUT_DATASETS}")
             FLAVORS=("${INPUT_FLAVOR}")
             SHARDS="${INPUT_SHARDS}"
@@ -268,6 +282,27 @@ jobs:
           esac
           if [ -n "${SHARDS}" ] && ! [[ "${SHARDS}" =~ ^[1-9][0-9]?$ ]]; then
             echo "::error::shards must be a number between 1 and 99, got '${SHARDS}'"
+            exit 1
+          fi
+
+          # The biblio-glutton instance: the one given to a manual run, else the one of the
+          # repository variable, else (empty) the one of the configuration preset.
+          GLUTTON_URL="${GLUTTON_URL#"${GLUTTON_URL%%[![:space:]]*}"}"
+          GLUTTON_URL="${GLUTTON_URL%"${GLUTTON_URL##*[![:space:]]}"}"
+          if [ "${CONSOLIDATION}" = "glutton" ]; then
+            SOURCE="the glutton_url input"
+            if [ -z "${GLUTTON_URL}" ]; then
+              GLUTTON_URL="${VAR_GLUTTON_URL}"
+              SOURCE="the repository variable GROBID_EVAL_GLUTTON_URL"
+            fi
+            # GROBID appends /service/... to it
+            while [[ "${GLUTTON_URL}" == */ ]]; do GLUTTON_URL="${GLUTTON_URL%/}"; done
+            if [ -n "${GLUTTON_URL}" ] && ! [[ "${GLUTTON_URL}" =~ ^https?://[^[:space:]/]+[^[:space:]]*$ ]]; then
+              echo "::error::${SOURCE} must be the base URL of a biblio-glutton instance (http://host:port or https://host), got '${GLUTTON_URL}'"
+              exit 1
+            fi
+          elif [ -n "${GLUTTON_URL}" ]; then
+            echo "::error::glutton_url is only used with the consolidation set to glutton, and it is '${CONSOLIDATION}': select glutton, or leave glutton_url empty"
             exit 1
           fi
 
@@ -322,11 +357,12 @@ jobs:
           {
             echo "profile=${PROFILE}"
             echo "consolidation=${CONSOLIDATION}"
+            echo "glutton_url=${GLUTTON_URL}"
             echo "evaluations=${EVALUATIONS_JSON}"
             echo "datasets=${DATASETS_JSON}"
             echo "shards=${SHARDS_JSON}"
           } >> "$GITHUB_OUTPUT"
-          echo "Evaluation profile: ${PROFILE}, consolidation: ${CONSOLIDATION}, evaluations: ${EVALUATIONS_JSON}, datasets: ${DATASETS_JSON}"
+          echo "Evaluation profile: ${PROFILE}, consolidation: ${CONSOLIDATION}${GLUTTON_URL:+ (${GLUTTON_URL})}, evaluations: ${EVALUATIONS_JSON}, datasets: ${DATASETS_JSON}"
 
   dependencies:
     needs: [ setup ]
@@ -468,9 +504,9 @@ jobs:
 
       - name: Configure GROBID
         env:
-          # optional repository variable: biblio-glutton instance to use instead of the one
-          # set in the configuration preset
-          GLUTTON_URL: ${{ vars.GROBID_EVAL_GLUTTON_URL }}
+          # biblio-glutton instance to use instead of the one set in the configuration
+          # preset: the glutton_url input, else the repository variable GROBID_EVAL_GLUTTON_URL
+          GLUTTON_URL: ${{ needs.setup.outputs.glutton_url }}
         run: |
           ARGS=(--profile "${PROFILE}" --consolidation "${CONSOLIDATION}")
           [ "${CONSOLIDATION}" = "glutton" ] && [ -n "${GLUTTON_URL}" ] && ARGS+=(--glutton-url "${GLUTTON_URL}")
@@ -489,7 +525,7 @@ jobs:
           .github/scripts/evaluation/gradle_retry.sh --console=plain checkEvalConfig "${ARGS[@]}" | tee check.log
           STATUS=${PIPESTATUS[0]}
           if [ "${CONSOLIDATION}" = "glutton" ] && ! grep -q "Glutton reachable: yes" check.log; then
-            echo "::error::biblio-glutton is not reachable from this runner. Set the repository variable GROBID_EVAL_GLUTTON_URL to a reachable instance, or run without consolidation (without the evaluation:glutton label)."
+            echo "::error::biblio-glutton is not reachable from this runner. Give a reachable instance with the glutton_url input of a manual run or with the repository variable GROBID_EVAL_GLUTTON_URL, or run without consolidation (without the evaluation:glutton label)."
             exit 1
           fi
           exit "${STATUS}"
@@ -672,6 +708,7 @@ jobs:
       PROFILE: ${{ needs.setup.outputs.profile }}
       FLAVOR: ${{ matrix.flavor }}
       CONSOLIDATION: ${{ needs.setup.outputs.consolidation }}
+      GLUTTON_URL: ${{ needs.setup.outputs.glutton_url }}
       ARTIFACT: evaluation-reports-${{ matrix.suffix }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -732,6 +769,10 @@ jobs:
             echo ""
             echo "- **Profile:** \`${PROFILE}\`${FLAVOR:+, flavor \`${FLAVOR}\`}"
             echo "- **Consolidation:** \`${CONSOLIDATION}\`"
+            # on a line of its own: the baseline is matched on the line above, whatever the instance
+            if [ "${CONSOLIDATION}" = "glutton" ]; then
+              echo "- **biblio-glutton:** ${GLUTTON_URL:-the instance of \`grobid-evaluation.yaml\`}"
+            fi
             echo "- **Commit:** ${HEAD_SHA} ([run](${RUN_URL}/${GITHUB_RUN_ID}))"
             if [ -n "${BASELINE_RUN}" ]; then
               echo "- **Baseline:** ${BASELINE_SHA} ([run](${RUN_URL}/${BASELINE_RUN})); the scores that moved are followed by their delta against it, in brackets"

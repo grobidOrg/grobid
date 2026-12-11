@@ -5,6 +5,7 @@ Write the grobid.yaml used by an end-to-end evaluation run.
     configure_grobid.py --profile crf
     configure_grobid.py --profile delft --delft-install ~/delft
     configure_grobid.py --profile crf   --consolidation glutton --glutton-url http://glutton:8080
+    configure_grobid.py --profile delft --consolidation glutton --glutton-url https://sciencialab-biblio-glutton.hf.space
 
 The `delft` profile starts from grobid-evaluation.yaml, the preset behind the published
 benchmarks. The `crf` profile starts from the default grobid.yaml, so every model keeps
@@ -13,13 +14,15 @@ the engine it ships with.
 By default (`--consolidation none`), the consolidation settings of the preset are left as
 they are: the evaluation is then run with `-PconsolidateHeader=0`, which calls no
 consolidation service. With `--consolidation glutton`, consolidation is switched to
-biblio-glutton.
+biblio-glutton, at the instance of `--glutton-url` or, without it, at the one of
+grobid-evaluation.yaml.
 
 The file is rewritten without its comments: it is meant for a throw-away checkout.
 """
 
 import argparse
 import os
+import re
 
 import yaml
 
@@ -48,6 +51,11 @@ def main():
     args = parser.parse_args()
     if args.consolidation == "none" and args.glutton_url:
         parser.error("--glutton-url is meaningless with --consolidation none")
+    if args.glutton_url:
+        # GROBID appends /service/... to it
+        args.glutton_url = args.glutton_url.strip().rstrip("/")
+        if not re.fullmatch(r"https?://[^\s/]+\S*", args.glutton_url):
+            parser.error(f"--glutton-url must be a base URL (http://host:port or https://host), got '{args.glutton_url}'")
 
     with open(os.path.join(args.config_dir, PRESETS[args.profile])) as f:
         config = yaml.safe_load(f)

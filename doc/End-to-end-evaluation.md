@@ -343,7 +343,7 @@ Two profiles are available:
 | `crf` | the default `grobid.yaml`, every model with the engine it ships with | no |
 | `delft` | the `grobid-evaluation.yaml` preset (see [Configuration for evaluation](#configuration-for-evaluation)), the Deep Learning models running on CPU | only with biblio-glutton |
 
-A manual run can also be restricted to one corpus, select a [flavor](#flavors), consolidate with biblio-glutton and set the number of parallel jobs per corpus.
+A manual run can also be restricted to one corpus, select a [flavor](#flavors), consolidate with biblio-glutton, at the [instance it is given](#consolidation-and-biblio-glutton), and set the number of parallel jobs per corpus.
 
 The runners have 4 CPU, no GPU, and stop a job after 6 hours, so each corpus is cut into shards:
 
@@ -357,7 +357,17 @@ The runners have 4 CPU, no GPU, and stop a job after 6 hours, so each corpus is 
 
 By default, the PDFs are processed without consolidation (`-PconsolidateHeader=0`) and biblio-glutton is neither needed nor checked: a run does not depend on any external service, but its header scores are lower and not comparable with the published benchmarks (see [Without consolidation](#without-consolidation)).
 
-With the label `evaluation:glutton` (or the `consolidation` input set to `glutton`), the header is consolidated with biblio-glutton, which must then be reachable from the runners: the run stops at the pre-flight check otherwise. The instance is the one set in `grobid-evaluation.yaml`, unless the repository variable `GROBID_EVAL_GLUTTON_URL` gives another one. The reports of such a run are kept as the artifact `evaluation-reports-<profile>-glutton`, so it is only ever compared with a baseline run with biblio-glutton as well.
+With the label `evaluation:glutton` (or the `consolidation` input set to `glutton`), the header is consolidated with biblio-glutton, which must then be reachable from the runners: the run stops at the pre-flight check otherwise. The instance is, in this order:
+
+1. the one of the `glutton_url` input of a manual run, which is only accepted with the `consolidation` input set to `glutton`,
+2. the one of the repository variable `GROBID_EVAL_GLUTTON_URL`, which is also how the runs of a pull request get another instance,
+3. the one set in `grobid-evaluation.yaml`.
+
+```bash
+> gh workflow run evaluation.yml --ref my-branch -f profile=delft -f consolidation=glutton -f glutton_url=https://sciencialab-biblio-glutton.hf.space
+```
+
+The address is the base URL of the instance (`http://host:port` or `https://host`, with or without a trailing slash), and is written in the overview of the report. The reports of such a run are kept as the artifact `evaluation-reports-<profile>-glutton`, so it is only ever compared with a baseline run with biblio-glutton as well, whatever the instance of each: compare runs made with the same one.
 
 The scripts used by the workflow are under `.github/scripts/evaluation/`. `fetch_dataset.py` can also be used to get a corpus locally, and `compare_reports.py` to compare the reports of two local runs (the `report-*.md` files being matched by name between the two directories):
 
