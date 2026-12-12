@@ -959,8 +959,11 @@ public class TEIFormatter {
                 .append(GrobidProperties.getRevision())
                 .append("</label>\n");
         tei.append("\t\t\t\t\t<label type=\"parameters\">")
-                .append(config.toStringTEI())
-                .append("</label>\n");
+                .append(config.toStringTEI());
+        if (doc.getTypedAreasSource() != null) {
+            tei.append(", typedAreas=").append(TextUtilities.HTMLEncode(doc.getTypedAreasSource()));
+        }
+        tei.append("</label>\n");
         tei.append("\t\t\t\t\t<ref target=\"https://github.com/kermitt2/grobid\"/>\n");
         tei.append("\t\t\t\t</application>\n");
         tei.append("\t\t\t</appInfo>\n");

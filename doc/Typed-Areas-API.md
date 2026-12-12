@@ -242,7 +242,21 @@ curl -v -H "Accept: application/xml" \
 
 ### TEI Output Structure
 
-Figures and tables from typed areas are output like any other figure and table: nothing in the TEI marks that they come from an area.
+Figures and tables from typed areas are output like any other figure and table: nothing in the TEI marks that a given figure or table comes from an area.
+
+Where the typed areas of the document come from is written once, at the end of the processing parameters in the TEI header (`teiHeader/encodingDesc/appInfo/application/label[@type="parameters"]`), as `typedAreas=`:
+
+| Value | Meaning |
+|---|---|
+| `none` | no typed areas in the request, and no layout detection configured |
+| `request (5 areas)` | the typed areas given with the request; the layout detection does not run then |
+| `detected (onnx; PP-DocLayout-L; cuda; 6 areas)` | the areas found by the [built-in layout detection](#built-in-layout-detection): engine, model, device (`cpu` or `cuda`) and the number of areas |
+
+```xml
+<label type="parameters">startPage=-1, endPage=-1, ..., flavor=null, debugLabelingCollector=disabled, typedAreas=detected (onnx; PP-DocLayout-L; cpu; 6 areas)</label>
+```
+
+Only the full text processing writes it; the header-only endpoints do not use typed areas.
 
 ```xml
 <figure xml:id="fig_0" coords="...">

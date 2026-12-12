@@ -170,6 +170,8 @@ def grobid_layout_init(worker, model_name, model_dir, threshold, runtime, thread
 
     model_dir empty: PaddleX resolves model_name in its model cache. runtime: onnxruntime or
     paddle. threads: ONNX Runtime threads of this worker, 0 for the PaddleX default (10).
+    Returns the device the model runs on: "cpu" for onnxruntime, the default device of Paddle
+    (which PaddleOCR takes, e.g. "cpu" or "gpu:0") for paddle.
     """
     if runtime not in _RUNTIMES:
         raise ValueError("Unknown layout detection runtime %r, expected one of %s" % (runtime, ", ".join(_RUNTIMES)))
@@ -178,6 +180,11 @@ def grobid_layout_init(worker, model_name, model_dir, threshold, runtime, thread
     finally:
         _restore_signal_handlers(_state.host_signal_handlers)
     _state.thresholds[worker] = threshold if threshold and threshold > 0 else None
+    if runtime == "paddle":
+        import paddle
+
+        return str(paddle.device.get_device())
+    return "cpu"
 
 
 def grobid_layout_release(worker):

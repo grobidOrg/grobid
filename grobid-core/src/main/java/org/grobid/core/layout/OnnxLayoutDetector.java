@@ -103,6 +103,11 @@ public class OnnxLayoutDetector implements LayoutDetector {
     }
 
     @Override
+    public String describe() {
+        return "onnx; " + parameters.modelName + "; " + load().device;
+    }
+
+    @Override
     public List<LayoutRegion> detect(File pdfFile) {
         Model loaded = load();
         double scale = 72.0 / parameters.dpi;

@@ -105,6 +105,12 @@ public class PaddleLayoutDetector implements LayoutDetector {
      * @return the detector boxes, page 1-based, in PDF points from the top-left page corner
      */
     @Override
+    public String describe() {
+        start();
+        return "paddle (" + runtime + "); " + parameters.modelName + "; " + workers.get(0).device;
+    }
+
+    @Override
     public List<LayoutRegion> detect(File pdfFile) {
         String pdfPath = pdfFile.getAbsolutePath();
         start();
@@ -209,6 +215,8 @@ public class PaddleLayoutDetector implements LayoutDetector {
         private final ExecutorService executor;
         // created, used and closed on the executor thread only
         private Jep jep;
+        // the device the model runs on, set once loaded
+        private volatile String device;
 
         Worker(int id) {
             this.id = id;
@@ -239,7 +247,7 @@ public class PaddleLayoutDetector implements LayoutDetector {
             Jep created = new SharedInterpreter();
             try {
                 created.exec(script());
-                created.invoke(
+                device = (String) created.invoke(
                         "grobid_layout_init",
                         id,
                         parameters.modelName,
@@ -253,10 +261,11 @@ public class PaddleLayoutDetector implements LayoutDetector {
             }
             jep = created;
             LOGGER.info(
-                    "Layout detection worker {}: model {} loaded on {} in {} ms",
+                    "Layout detection worker {}: model {} loaded on {} ({}) in {} ms",
                     id,
                     parameters.modelName,
                     runtime,
+                    device,
                     System.currentTimeMillis() - begin);
         }
 

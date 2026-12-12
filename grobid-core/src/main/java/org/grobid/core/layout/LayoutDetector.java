@@ -30,4 +30,10 @@ public interface LayoutDetector {
      * @return the detector boxes, page 1-based, in PDF points from the top-left page corner
      */
     List<LayoutRegion> detect(File pdfFile);
+
+    /**
+     * The engine, model and device of the detector, separated by semicolons, e.g.
+     * {@code onnx; PP-DocLayout-L; cuda}: written in the TEI, see {@link TypedAreasSource}.
+     */
+    String describe();
 }

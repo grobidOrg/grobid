@@ -159,7 +159,7 @@ public class FullTextParser extends AbstractParser {
             Document doc = parsers.getSegmentationParser(flavor).processing(documentSource, config);
 
             // Apply typed areas filtering if configured
-            List<TypedArea> typedAreas = resolveTypedAreas(documentSource, config);
+            List<TypedArea> typedAreas = resolveTypedAreas(doc, documentSource, config);
             if (typedAreas != null && !typedAreas.isEmpty()) {
                 doc.filterLayoutTokensByTypedAreas(typedAreas);
                 // Apply specialized processing for figures and tables
@@ -958,7 +958,7 @@ public class FullTextParser extends AbstractParser {
             Document doc = parsers.getSegmentationParser().processing(documentSource, config);
 
             // Apply typed areas filtering if configured
-            List<TypedArea> typedAreas = resolveTypedAreas(documentSource, config);
+            List<TypedArea> typedAreas = resolveTypedAreas(doc, documentSource, config);
             if (typedAreas != null && !typedAreas.isEmpty()) {
                 doc.filterLayoutTokensByTypedAreas(typedAreas);
                 // Apply specialized processing for figures and tables
@@ -3973,11 +3973,18 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
 
     /**
      * The typed areas of the request or, when it carries none and a layout detector is
-     * configured, the figure, table and paratext areas detected on the PDF.
+     * configured, the figure, table and paratext areas detected on the PDF. Where they come
+     * from is recorded in the document, for the TEI (see {@link TypedAreasSource}).
      */
-    protected List<TypedArea> resolveTypedAreas(DocumentSource documentSource, GrobidAnalysisConfig config) {
+    protected List<TypedArea> resolveTypedAreas(
+            Document doc, DocumentSource documentSource, GrobidAnalysisConfig config) {
         List<TypedArea> typedAreas = config.getTypedAreas();
-        if ((typedAreas != null && !typedAreas.isEmpty()) || !GrobidProperties.isLayoutDetectionEnabled()) {
+        if (typedAreas != null && !typedAreas.isEmpty()) {
+            doc.setTypedAreasSource(TypedAreasSource.request(typedAreas.size()));
+            return typedAreas;
+        }
+        if (!GrobidProperties.isLayoutDetectionEnabled()) {
+            doc.setTypedAreasSource(TypedAreasSource.none());
             return typedAreas;
         }
         long start = System.currentTimeMillis();
@@ -3988,6 +3995,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
         List<TypedArea> detected = LayoutRegionGrouper.toTypedAreas(regions);
         LOGGER.info("Layout detection: {} regions, {} typed areas in {} ms",
                 regions.size(), detected.size(), System.currentTimeMillis() - start);
+        doc.setTypedAreasSource(TypedAreasSource.detected(detector.describe(), detected.size()));
         return detected;
     }
 
