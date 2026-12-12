@@ -109,10 +109,11 @@ RUN pip install --no-cache-dir -r /export/export_layout_model-requirements.txt &
 # GROBID depends on the CPU build of ONNX Runtime. Its GPU build has the same Java classes and
 # only other native libraries, which let the layout detection engine "onnx" run on the GPU: the
 # GPU images take them from the onnxruntime_gpu jar (linux-x64 only) into
-# grobid-home/lib/lin-64/onnxruntime-gpu, where GROBID looks for them. Only for TORCH_BUILD=cu128
-# on amd64: the jar has no arm64 libraries, and the CUDA provider needs cuDNN, which the cuDNN 9
-# of the cu126 image does not run on the pre-Turing GPUs that image is for (DeLFT turns it off
-# there). Elsewhere the directory is empty and the layout model runs on the CPU.
+# grobid-home/lib/lin-64/onnxruntime-gpu, where GROBID looks for them. For TORCH_BUILD=cu128 and
+# cu126 on amd64: the jar has no arm64 libraries. Its CUDA provider has kernels from sm_60 on, and
+# the cuDNN of the cu126 build (9.10) still has them for the pre-Turing GPUs (P100, V100); only
+# cuDNN 9.11 and newer stop at sm_75. Elsewhere (cpu, arm64) the directory is empty and the layout
+# model runs on the CPU.
 # ONNXRUNTIME_VERSION must be the version of the onnxruntime dependency in build.gradle: the
 # runtime stage checks it.
 FROM python:3.12-slim-bookworm AS onnxruntime-gpu
@@ -120,7 +121,7 @@ ARG TARGETARCH
 ARG TORCH_BUILD=cu128
 ARG ONNXRUNTIME_VERSION=1.20.0
 RUN mkdir /onnxruntime-gpu && \
-    if [ "$TARGETARCH" = "amd64" ] && [ "$TORCH_BUILD" = "cu128" ]; then \
+    if [ "$TARGETARCH" = "amd64" ] && { [ "$TORCH_BUILD" = "cu128" ] || [ "$TORCH_BUILD" = "cu126" ]; }; then \
       python -c "import sys, urllib.request, zipfile; \
 v = sys.argv[1]; \
 jar = urllib.request.urlretrieve('https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime_gpu/%s/onnxruntime_gpu-%s.jar' % (v, v))[0]; \
@@ -201,7 +202,8 @@ RUN mkdir -p /data \
 #          GH200/GB200, DGX Spark, A100/L4/L40S on arm64 servers; not the T4G of AWS g5g).
 #   cu126: CUDA 12.6 build, via the [gpu-pre-turing] extra and the cu126 index, which still
 #          ships sm_60/sm_70 kernels (P100, V100). DeLFT turns cuDNN off by itself on those
-#          cards (cuDNN 9 stops at sm_75), the newer ones run it as well.
+#          cards (cuDNN 9.11 and newer stop at sm_75; the 9.10 of this build still runs on
+#          them), the newer ones run it as well.
 #   cpu:   CPU build from the PyTorch index. The default torch wheel on PyPI is a CUDA build
 #          on all of Linux, aarch64 included, and would pull several GB of cuda-toolkit /
 #          cudnn / nccl / triton wheels that no CPU host can use. 2.11.0+cpu still satisfies
@@ -230,7 +232,7 @@ RUN case "$TORCH_BUILD" in \
 # file name, as their place in the NVIDIA wheels changes between PyTorch releases; the build
 # fails if one is missing. Only where the onnxruntime-gpu stage provides the GPU libraries.
 RUN mkdir /opt/cuda-libs && \
-    if [ "$TARGETARCH" = "amd64" ] && [ "$TORCH_BUILD" = "cu128" ]; then \
+    if [ "$TARGETARCH" = "amd64" ] && { [ "$TORCH_BUILD" = "cu128" ] || [ "$TORCH_BUILD" = "cu126" ]; }; then \
       for lib in libcudart.so.12 libcublas.so.12 libcublasLt.so.12 libcufft.so.11 libcurand.so.10 libnvrtc.so.12 \
           libcudnn.so.9 libcudnn_adv.so.9 libcudnn_ops.so.9 libcudnn_cnn.so.9 libcudnn_graph.so.9 \
           libcudnn_engines_runtime_compiled.so.9 libcudnn_engines_precompiled.so.9 libcudnn_heuristic.so.9; do \

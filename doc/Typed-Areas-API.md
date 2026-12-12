@@ -341,8 +341,10 @@ Requirements of the `onnx` engine:
   `libonnxruntime_providers_shared.so` and `libonnxruntime_providers_cuda.so`, from
   `ai/onnxruntime/native/linux-x64/` in the `onnxruntime_gpu` jar of the same version as the
   `onnxruntime` dependency (Linux x86-64 only). The CUDA provider needs the CUDA 12 runtime,
-  cuBLAS, cuFFT, cuRAND, NVRTC and cuDNN 9 on `LD_LIBRARY_PATH`. The `-full-gpu` Docker image on
-  amd64 has all of it, taking the CUDA libraries from its PyTorch.
+  cuBLAS, cuFFT, cuRAND, NVRTC and cuDNN 9 on `LD_LIBRARY_PATH`, and a GPU of compute capability
+  6.0 or more (P100 and newer); cuDNN 9.11 and newer need 7.5 (Turing). The `-full-gpu` Docker
+  image on amd64 and the `-full-gpu-cu126` image (pre-Turing GPUs, cuDNN 9.10) have all of it,
+  taking the CUDA libraries from their PyTorch.
   With `device: "auto"` (default), the model runs on the GPU when ONNX Runtime has CUDA and an
   NVIDIA GPU is visible (`/dev/nvidia0`..., in Docker only with `--gpus`; not when
   `CUDA_VISIBLE_DEVICES` is empty or -1), on the CPU otherwise; `"cpu"` keeps it on the CPU,
