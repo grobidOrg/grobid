@@ -110,16 +110,16 @@ RUN pip install --no-cache-dir -r /export/export_layout_model-requirements.txt &
 # only other native libraries, which let the layout detection engine "onnx" run on the GPU: the
 # GPU images take them from the onnxruntime_gpu jar (linux-x64 only) into
 # grobid-home/lib/lin-64/onnxruntime-gpu, where GROBID looks for them. For TORCH_BUILD=cu128 and
-# cu126 on amd64: the jar has no arm64 libraries. The GPU build of ONNX Runtime 1.30 is for CUDA 12
-# and has kernels from sm_60 on, and the cuDNN of the cu126 build (9.10) still has them for the
-# pre-Turing GPUs (P100, V100); only cuDNN 9.11 and newer stop at sm_75. Elsewhere (cpu, arm64) the
-# directory is empty and the layout model runs on the CPU.
+# cu126 on amd64: the jar has no arm64 libraries. Its CUDA provider has kernels from sm_60 on, and
+# the cuDNN of the cu126 build (9.10) still has them for the pre-Turing GPUs (P100, V100); only
+# cuDNN 9.11 and newer stop at sm_75. Elsewhere (cpu, arm64) the directory is empty and the layout
+# model runs on the CPU.
 # ONNXRUNTIME_VERSION must be the version of the onnxruntime dependency in build.gradle: the
 # runtime stage checks it.
 FROM python:3.12-slim-bookworm AS onnxruntime-gpu
 ARG TARGETARCH
 ARG TORCH_BUILD=cu128
-ARG ONNXRUNTIME_VERSION=1.30.0
+ARG ONNXRUNTIME_VERSION=1.20.0
 RUN mkdir /onnxruntime-gpu && \
     if [ "$TARGETARCH" = "amd64" ] && { [ "$TORCH_BUILD" = "cu128" ] || [ "$TORCH_BUILD" = "cu126" ]; }; then \
       python -c "import sys, urllib.request, zipfile; \
@@ -323,17 +323,15 @@ COPY --from=layout-model /layout-model/ /opt/grobid/grobid-home/models/
 
 # the GPU libraries of ONNX Runtime (see the onnxruntime-gpu stage), read-only as well. The build
 # fails if they are not of the ONNX Runtime version GROBID was built with, or if a CUDA library
-# their CUDA provider needs is not found. libcuda.so.1 is left out: it is the one of the NVIDIA
-# driver, which the container gets from the host at run time (--gpus). cuDNN and cuFFT are loaded
-# by the provider when it starts, not linked: /opt/cuda-libs is checked to have them above.
-ARG ONNXRUNTIME_VERSION=1.30.0
+# their CUDA provider needs is not found.
+ARG ONNXRUNTIME_VERSION=1.20.0
 COPY --from=onnxruntime-gpu /onnxruntime-gpu/ /opt/grobid/grobid-home/lib/lin-64/onnxruntime-gpu/
 RUN gpu=/opt/grobid/grobid-home/lib/lin-64/onnxruntime-gpu && \
     if [ -f "$gpu/libonnxruntime_providers_cuda.so" ]; then \
       ls /opt/grobid/grobid-service/lib/onnxruntime-"$(cat $gpu/VERSION)".jar > /dev/null || \
         { echo "ONNXRUNTIME_VERSION $(cat $gpu/VERSION) is not the onnxruntime of build.gradle:" \
             $(ls /opt/grobid/grobid-service/lib | grep onnxruntime) >&2; exit 1; }; \
-      if ldd "$gpu/libonnxruntime_providers_cuda.so" | grep "not found" | grep -v "libcuda\.so\.1 "; then \
+      if ldd "$gpu/libonnxruntime_providers_cuda.so" | grep "not found"; then \
         echo "CUDA libraries of the ONNX Runtime CUDA provider not found (see /opt/cuda-libs)" >&2; exit 1; \
       fi; \
     fi
