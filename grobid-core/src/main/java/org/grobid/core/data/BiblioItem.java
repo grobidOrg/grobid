@@ -4256,6 +4256,7 @@ public class BiblioItem {
                 // check if the author exists in the obtained list
                 Person consolidatedAuthor = consolidatedBiblio.getFullAuthors().getFirst();
                 List<Person> extractedAuthors = extractedBiblio.getFullAuthors();
+                Person correspAuthor = null;
                 if (extractedAuthors != null) {
                     for (Person extractedAuthor : extractedAuthors) {
                         if (StringUtils.isNotBlank(extractedAuthor.getLastName())
@@ -4279,8 +4280,19 @@ public class BiblioItem {
                                         extractedAuthor.setMiddleName(consolidatedAuthor.getMiddleName());
                                     // crossref is considered more reliable than PDF annotations
                                     extractedAuthor.setORCID(consolidatedAuthor.getORCID());
+                                    if (correspAuthor == null)
+                                        correspAuthor = extractedAuthor;
                                 }
                             }
+                        }
+                    }
+                    // an ORCID identifies one person: the other authors cannot have the one that
+                    // the metadata provider gives to this author
+                    if (correspAuthor != null && StringUtils.isNotBlank(consolidatedAuthor.getORCID())) {
+                        for (Person extractedAuthor : extractedAuthors) {
+                            if (extractedAuthor != correspAuthor
+                                    && correspAuthor.getORCID().equals(extractedAuthor.getORCID()))
+                                extractedAuthor.clearORCID();
                         }
                     }
                 }
@@ -4298,6 +4310,13 @@ public class BiblioItem {
                 List<Person> extractedAuthors = extractedBiblio.getFullAuthors();
                 Set<Person> matchedConsolidatedAuthors = Collections.newSetFromMap(new IdentityHashMap<>());
                 Set<Person> matchedExtractedAuthors = Collections.newSetFromMap(new IdentityHashMap<>());
+                // An ORCID identifies one person: an extracted ORCID is not kept for an author when
+                // the metadata provider gives it to another author, or when it was already kept.
+                Set<String> usedOrcids = new HashSet<>();
+                for (Person consolidatedAuthor : consolidatedAuthors) {
+                    if (StringUtils.isNotBlank(consolidatedAuthor.getORCID()))
+                        usedOrcids.add(consolidatedAuthor.getORCID());
+                }
 
                 // Round 1: exact last-name match (case-insensitive) with a compatible first name.
                 for (Person consolidatedAuthor : consolidatedAuthors) {
@@ -4308,7 +4327,7 @@ public class BiblioItem {
                                 && StringUtils.isNotBlank(extractedAuthor.getLastName())
                                 && consolidatedAuthor.getLastName().equalsIgnoreCase(extractedAuthor.getLastName())
                                 && Person.firstNamesCompatible(consolidatedAuthor, extractedAuthor)) {
-                            mergeAuthorMetadataFromExtracted(consolidatedAuthor, extractedAuthor);
+                            mergeAuthorMetadataFromExtracted(consolidatedAuthor, extractedAuthor, usedOrcids);
                             matchedConsolidatedAuthors.add(consolidatedAuthor);
                             matchedExtractedAuthors.add(extractedAuthor);
                             break;
@@ -4341,7 +4360,7 @@ public class BiblioItem {
                         }
                     }
                     if (bestExtractedAuthor != null) {
-                        mergeAuthorMetadataFromExtracted(consolidatedAuthor, bestExtractedAuthor);
+                        mergeAuthorMetadataFromExtracted(consolidatedAuthor, bestExtractedAuthor, usedOrcids);
                         matchedConsolidatedAuthors.add(consolidatedAuthor);
                         matchedExtractedAuthors.add(bestExtractedAuthor);
                     }
@@ -4445,10 +4464,14 @@ public class BiblioItem {
      * Enrich a consolidated (metadata-provider) author in place with data from the matching
      * extracted (PDF) author: adopt the longer extracted first name, fill blank
      * middle/title/suffix/email, carry over affiliation data, markers and layout tokens, and keep
-     * the PDF-extracted ORCID when the consolidated one is missing. The last name is never
+     * the PDF-extracted ORCID when the consolidated one is missing and no other author has it
+     * (usedOrcids, which then receives it). The last name is never
      * overwritten so the metadata-provider surname is always preserved.
      */
-    private static void mergeAuthorMetadataFromExtracted(Person consolidatedAuthor, Person extractedAuthor) {
+    private static void mergeAuthorMetadataFromExtracted(
+            Person consolidatedAuthor,
+            Person extractedAuthor,
+            Set<String> usedOrcids) {
         if (StringUtils.isNotBlank(extractedAuthor.getFirstName())
                 && StringUtils.isNotBlank(consolidatedAuthor.getFirstName())
                 && extractedAuthor.getFirstName().length() > consolidatedAuthor.getFirstName().length())
@@ -4466,9 +4489,11 @@ public class BiblioItem {
             consolidatedAuthor.setMarkers(extractedAuthor.getMarkers());
         if (!CollectionUtils.isEmpty(extractedAuthor.getLayoutTokens()))
             consolidatedAuthor.setLayoutTokens(extractedAuthor.getLayoutTokens());
-        // preserve PDF-extracted ORCID when the metadata provider doesn't have one
+        // preserve PDF-extracted ORCID when the metadata provider doesn't have one, unless it is the
+        // ORCID of another author (an ORCID icon next to two names is read for both of them)
         if (StringUtils.isBlank(consolidatedAuthor.getORCID())
-                && StringUtils.isNotBlank(extractedAuthor.getORCID()))
+                && StringUtils.isNotBlank(extractedAuthor.getORCID())
+                && usedOrcids.add(extractedAuthor.getORCID()))
             consolidatedAuthor.setORCID(extractedAuthor.getORCID());
     }
 
