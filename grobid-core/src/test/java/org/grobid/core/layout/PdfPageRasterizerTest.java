@@ -23,12 +23,14 @@ import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThrows;
 
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 import org.apache.commons.io.FileUtils;
@@ -38,6 +40,40 @@ import org.junit.Test;
 import org.grobid.core.exceptions.GrobidException;
 
 public class PdfPageRasterizerTest {
+
+    @Test
+    public void testRgbOfBgrImageIsTheRgbOfGetRgb() {
+        assertSameAsGetRgb(randomImage(BufferedImage.TYPE_3BYTE_BGR, 37, 23));
+    }
+
+    @Test
+    public void testRgbOfOtherImageTypes() {
+        assertSameAsGetRgb(randomImage(BufferedImage.TYPE_INT_RGB, 17, 11));
+        assertSameAsGetRgb(randomImage(BufferedImage.TYPE_BYTE_GRAY, 17, 11));
+    }
+
+    private static BufferedImage randomImage(int type, int width, int height) {
+        Random random = new Random(42);
+        BufferedImage image = new BufferedImage(width, height, type);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                image.setRGB(x, y, random.nextInt(0x1000000));
+            }
+        }
+        return image;
+    }
+
+    private static void assertSameAsGetRgb(BufferedImage image) {
+        int width = image.getWidth();
+        int[] argb = image.getRGB(0, 0, width, image.getHeight(), null, 0, width);
+        int[] expected = new int[argb.length * 3];
+        for (int i = 0; i < argb.length; i++) {
+            expected[3 * i] = (argb[i] >> 16) & 0xff;
+            expected[3 * i + 1] = (argb[i] >> 8) & 0xff;
+            expected[3 * i + 2] = argb[i] & 0xff;
+        }
+        assertThat(PdfPageRasterizer.rgb(image), is(expected));
+    }
 
     @Test
     public void testPageFilesInPageOrder() throws IOException {

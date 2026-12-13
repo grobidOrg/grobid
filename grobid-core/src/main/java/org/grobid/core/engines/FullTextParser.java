@@ -28,7 +28,6 @@ import org.grobid.core.exceptions.GrobidResourceException;
 import org.grobid.core.features.FeatureFactory;
 import org.grobid.core.features.FeaturesVectorFulltext;
 import org.grobid.core.lang.Language;
-import org.grobid.core.jni.PaddleLayoutDetector;
 import org.grobid.core.layout.*;
 import org.grobid.core.lexicon.Lexicon;
 import org.grobid.core.tokenization.TaggingTokenCluster;
@@ -43,6 +42,7 @@ import org.slf4j.LoggerFactory;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
@@ -98,29 +98,49 @@ public class FullTextParser extends AbstractParser {
                                GrobidModels.Flavor flavor,
                                String md5Str,
                                GrobidAnalysisConfig config) throws Exception {
-        DocumentSource documentSource =
-            DocumentSource.fromPdf(inputPdf, config.getStartPage(), config.getEndPage(),
-                config.getPdfAssetPath() != null, true, false);
-        documentSource.setMD5(md5Str);
-        return processing(documentSource, flavor, config);
+        // the layout detection only needs the PDF: it runs while pdfalto and the segmentation work
+        Future<TypedAreasDetection.Result> layoutDetection = TypedAreasDetection.start(inputPdf, config);
+        try {
+            DocumentSource documentSource =
+                DocumentSource.fromPdf(inputPdf, config.getStartPage(), config.getEndPage(),
+                    config.getPdfAssetPath() != null, true, false);
+            documentSource.setMD5(md5Str);
+            documentSource.setLayoutDetection(layoutDetection);
+            return processing(documentSource, flavor, config);
+        } finally {
+            stopLayoutDetection(layoutDetection);
+        }
     }
 
     public Document processingHeaderFunding(File inputPdf,
                                             GrobidAnalysisConfig config) throws Exception {
-        DocumentSource documentSource =
-            DocumentSource.fromPdf(inputPdf, config.getStartPage(), config.getEndPage(),
-                config.getPdfAssetPath() != null, true, false);
-        return processingHeaderFunding(documentSource, config);
+        return processingHeaderFunding(inputPdf, null, config);
     }
 
     public Document processingHeaderFunding(File inputPdf,
                                             String md5Str,
                                             GrobidAnalysisConfig config) throws Exception {
-        DocumentSource documentSource =
-            DocumentSource.fromPdf(inputPdf, config.getStartPage(), config.getEndPage(),
-                config.getPdfAssetPath() != null, true, false);
-        documentSource.setMD5(md5Str);
-        return processingHeaderFunding(documentSource, config);
+        Future<TypedAreasDetection.Result> layoutDetection = TypedAreasDetection.start(inputPdf, config);
+        try {
+            DocumentSource documentSource =
+                DocumentSource.fromPdf(inputPdf, config.getStartPage(), config.getEndPage(),
+                    config.getPdfAssetPath() != null, true, false);
+            documentSource.setMD5(md5Str);
+            documentSource.setLayoutDetection(layoutDetection);
+            return processingHeaderFunding(documentSource, config);
+        } finally {
+            stopLayoutDetection(layoutDetection);
+        }
+    }
+
+    /**
+     * Stop a background layout detection the processing did not wait for, because it failed
+     * before (pdfalto, segmentation...); nothing happens when the detection is over.
+     */
+    private static void stopLayoutDetection(Future<TypedAreasDetection.Result> layoutDetection) {
+        if (layoutDetection != null) {
+            layoutDetection.cancel(true);
+        }
     }
 
     /**
@@ -3983,20 +4003,17 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
             doc.setTypedAreasSource(TypedAreasSource.request(typedAreas.size()));
             return typedAreas;
         }
-        if (!GrobidProperties.isLayoutDetectionEnabled()) {
+        if (!TypedAreasDetection.needed(config)) {
             doc.setTypedAreasSource(TypedAreasSource.none());
             return typedAreas;
         }
-        long start = System.currentTimeMillis();
-        LayoutDetector detector = GrobidProperties.LAYOUT_DETECTION_ONNX.equals(GrobidProperties.getLayoutDetectionEngine())
-                ? OnnxLayoutDetector.getInstance()
-                : PaddleLayoutDetector.getInstance();
-        List<LayoutRegion> regions = detector.detect(documentSource.getPdfFile());
-        List<TypedArea> detected = LayoutRegionGrouper.toTypedAreas(regions);
-        LOGGER.info("Layout detection: {} regions, {} typed areas in {} ms",
-                regions.size(), detected.size(), System.currentTimeMillis() - start);
-        doc.setTypedAreasSource(TypedAreasSource.detected(detector.describe(), detected.size()));
-        return detected;
+        // started in the background when the request came in with the PDF, here otherwise
+        Future<TypedAreasDetection.Result> pending = documentSource.getLayoutDetection();
+        TypedAreasDetection.Result detected = pending != null
+                ? TypedAreasDetection.await(pending, documentSource.getPdfFile())
+                : TypedAreasDetection.detect(documentSource.getPdfFile());
+        doc.setTypedAreasSource(TypedAreasSource.detected(detected.detector(), detected.areas().size()));
+        return detected.areas();
     }
 
     /**
