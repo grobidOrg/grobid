@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Header `doi` field in the end-to-end evaluation of the full model. It is part of the header instance-level results, which are therefore not comparable with the benchmarks published before it was evaluated
 - arXiv corpus (`COMET_arxiv_1091`, authors and affiliations of arXiv preprints, test split of cometadata/arxiv-author-affiliations) in the end-to-end evaluation workflow, scored with the vendored author/affiliation scorer (`.github/scripts/evaluation/score_arxiv.py`) and selected with the label `corpus:arxiv`; the light flavors, which extract no affiliation, are scored on their authors only
 - Labels `flavor:article/light` and `flavor:article/light-ref` of the end-to-end evaluation workflow, which evaluate the light flavors of a pull request, each with its own report, comment and baseline
+- Input `glutton_url` of the end-to-end evaluation workflow: the biblio-glutton instance of a manual run with consolidation, taking precedence over the repository variable `GROBID_EVAL_GLUTTON_URL` and over the instance of `grobid-evaluation.yaml`; the instance used is written in the report
 - Three variants of the full Docker image, from `Dockerfile.delft` with the new `TORCH_BUILD` build argument: `{version}-full-gpu` (CUDA 12.8, linux/amd64 for Turing and newer GPUs and linux/arm64 for Ampere and newer, e.g. GH200, GB200, DGX Spark; `{version}-full` stays as its alias), `{version}-full-gpu-cu126` (CUDA 12.6, which also runs on pre-Turing GPUs such as V100 and P100, linux/amd64) and `{version}-full-cpu` (CPU-only PyTorch, without the CUDA libraries, linux/amd64 and linux/arm64)
 
 ### Changed
@@ -25,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
 
 ### Fixed
+- A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored
 - BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence
 
 ### Removed

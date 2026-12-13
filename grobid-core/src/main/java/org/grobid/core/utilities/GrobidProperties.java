@@ -427,11 +427,14 @@ public class GrobidProperties {
         return pathFile.getAbsolutePath();
     }
 
+    /**
+     * The base URL of the biblio-glutton service, without trailing slash: the paths of the
+     * service ({@code /service/lookup}) are appended to it, and biblio-glutton rejects
+     * {@code //service/lookup}.
+     */
     public static String getGluttonUrl() {
-        if (StringUtils.isEmpty(grobidConfig.grobid.consolidation.glutton.url))
-            return null;
-        else
-            return grobidConfig.grobid.consolidation.glutton.url;
+        String url = StringUtils.stripEnd(StringUtils.trim(grobidConfig.grobid.consolidation.glutton.url), "/");
+        return StringUtils.isEmpty(url) ? null : url;
     }
 
     public static void setGluttonUrl(final String theUrl) {
