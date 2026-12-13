@@ -71,6 +71,12 @@ jobs:
     # - name: Setup runtime (example)
     #   uses: actions/setup-example@v1
 
+    # The autobuild of java-kotlin downloads every Gradle dependency. Without a cache, each run
+    # gets them from Maven Central, which sometimes answers 429 (Too Many Requests) to the runners.
+    - name: Set up the Gradle dependency cache
+      if: matrix.language == 'java-kotlin'
+      uses: gradle/actions/setup-gradle@v6
+
     # Initializes the CodeQL tools for scanning.
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4.39.6
