@@ -132,6 +132,11 @@ public class Person {
         orcid = id;
     }
 
+    /** Remove the ORCID: setORCID(null) keeps the present one. */
+    public void clearORCID() {
+        orcid = null;
+    }
+
     public List<String> getAffiliationBlocks() {
         return affiliationBlocks;
     }
