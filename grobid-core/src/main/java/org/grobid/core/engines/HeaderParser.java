@@ -147,241 +147,13 @@ public class HeaderParser extends AbstractParser {
             boolean serialize) {
         try {
             SortedSet<DocumentPiece> documentHeaderParts = doc.getDocumentPart(SegmentationLabels.HEADER);
-            List<LayoutToken> tokenizations = doc.getTokenizations();
-
+            boolean found = false;
             if (documentHeaderParts != null) {
-                // List<LayoutToken> tokenizationsHeader =
-                // Document.getTokenizationParts(documentHeaderParts, tokenizations);
-
-                // String header = getSectionHeaderFeatured(doc, documentHeaderParts, true);
-                Pair<String, List<LayoutToken>> featuredHeader = getSectionHeaderFeatured(doc, documentHeaderParts);
-                String header = featuredHeader.getLeft();
-                List<LayoutToken> headerTokenization = featuredHeader.getRight();
-                String res = null;
-                List<TaggingTokenCluster> headerClusters = null;
-                if (StringUtils.isNotBlank(header)) {
-                    res = labelAndCapture(header, config);
-                    TaggingTokenClusteror headerClusteror = new TaggingTokenClusteror(
-                            GrobidModels.HEADER, res, headerTokenization);
-                    headerClusters = headerClusteror.cluster();
-                    resHeader = resultExtraction(res, headerTokenization, resHeader, headerClusters);
-                }
-
-                // language identification
-                StringBuilder contentSample = new StringBuilder();
-                if (resHeader.getTitle() != null) {
-                    contentSample.append(resHeader.getTitle());
-                }
-                if (resHeader.getAbstract() != null) {
-                    contentSample.append("\n");
-                    contentSample.append(resHeader.getAbstract());
-                }
-                if (contentSample.length() < 200) {
-                    // we can exploit more textual content to ensure that the language
-                    // identification will be
-                    // correct
-                    SortedSet<DocumentPiece> documentBodyParts = doc.getDocumentPart(SegmentationLabels.BODY);
-                    if (documentBodyParts != null) {
-                        String stringSample = Document.getTokenizationParts(documentBodyParts, tokenizations)
-                                .stream()
-                                .map(LayoutToken::toString)
-                                .collect(Collectors.joining(" "));
-
-                        contentSample.append(stringSample);
-                    }
-                    // In case we don't have text, it might be that someone is trying to process a
-                    // document that is not a scientific article,
-                    // one more attempt with the full header.
-                    if (contentSample.length() < 200) {
-                        String stringSample = Document
-                                .getTokenizationParts(doc.getDocumentPart(SegmentationLabels.HEADER), tokenizations)
-                                .stream()
-                                .map(LayoutToken::toString)
-                                .collect(Collectors.joining(" "));
-
-                        contentSample.append(stringSample);
-                    }
-                }
-                Language langu = languageUtilities.runLanguageId(contentSample.toString());
-                if (langu != null) {
-                    String lang = langu.getLang();
-                    doc.setLanguage(lang);
-                    resHeader.setLanguage(lang);
-                }
-
-                if (resHeader.getAbstract() != null) {
-                    resHeader.setAbstract(TextUtilities.dehyphenizeHard(resHeader.getAbstract()));
-                    // resHeader.setAbstract(TextUtilities.dehyphenize(resHeader.getAbstract()));
-                }
-                BiblioItem.cleanTitles(resHeader);
-                if (resHeader.getTitle() != null) {
-                    // String temp =
-                    // utilities.dehyphenizeHard(resHeader.getTitle());
-                    String temp = TextUtilities.dehyphenize(resHeader.getTitle());
-                    temp = temp.trim();
-                    if (temp.length() > 1) {
-                        if (temp.startsWith("1"))
-                            temp = temp.substring(1, temp.length());
-                        temp = temp.trim();
-                    }
-                    resHeader.setTitle(temp);
-                }
-                if (resHeader.getBookTitle() != null) {
-                    resHeader.setBookTitle(TextUtilities.dehyphenize(resHeader.getBookTitle()));
-                }
-
-                resHeader.setOriginalAuthors(resHeader.getAuthors());
-
-                List<List<LayoutToken>> authorSegments = new ArrayList<>();
-                List<LayoutToken> authorLayoutTokens = resHeader.getAuthorsTokensWorkingCopy();
-                if (isNotEmpty(authorLayoutTokens)) {
-                    // split the list of layout tokens when token "\t" is met
-                    List<LayoutToken> currentSegment = new ArrayList<>();
-                    for (LayoutToken theToken : authorLayoutTokens) {
-                        if (theToken.getText() != null && theToken.getText().equals("\t")) {
-                            if (currentSegment.size() > 0)
-                                authorSegments.add(currentSegment);
-                            currentSegment = new ArrayList<>();
-                        } else
-                            currentSegment.add(theToken);
-                    }
-                    // last segment
-                    if (currentSegment.size() > 0)
-                        authorSegments.add(currentSegment);
-
-                    List<List<Person>> authorBlocks = new ArrayList<>();
-                    for (int k = 0; k < authorSegments.size(); k++) {
-                        List<Person> localAuthors = parsers.getAuthorParser()
-                                .processingHeaderWithLayoutTokens(
-                                        authorSegments.get(k),
-                                        doc.getPDFAnnotations(),
-                                        config);
-                        authorBlocks.add(localAuthors != null ? localAuthors : new ArrayList<>());
-                    }
-                    // keep the author list, drop later blocks that re-mention it (contacts,
-                    // contributions, ORCID lists...)
-                    for (Person pers : AuthorBlockFilter.filter(authorBlocks)) {
-                        resHeader.addFullAuthor(pers);
-                    }
-                }
-
-                // remove invalid authors (no last name, noise, etc.)
-                resHeader.setFullAuthors(Person.sanityCheck(resHeader.getFullAuthors()));
-
-                // List<LayoutToken> tokenizationsAffiliation =
-                // resHeader.getLayoutTokens(TaggingLabels.HEADER_AFFILIATION);
-                List<List<LayoutToken>> tokenizationsAffiliation = resHeader.getAffiliationAddresslabeledTokens();
-                // resHeader.setFullAffiliations(
-                // parsers.getAffiliationAddressParser().processReflow(res, tokenizations));
-                resHeader.setFullAffiliations(
-                        parsers.getAffiliationAddressParser().processingLayoutTokens(tokenizationsAffiliation, config));
-                resHeader.attachEmails();
-
-                // Deduplicate authors BEFORE attachAffiliations: the HEADER model can label
-                // a corresponding-author footnote ("Corresponding author: X (email)") as
-                // <author>, producing a phantom Person that would otherwise grab a nearest
-                // affiliation by proximity and leak it into the real author via the
-                // dedup-merge loop in Person.deduplicate.
-                resHeader.setFullAuthors(Person.deduplicate(resHeader.getFullAuthors()));
-
-                // Pre-link affiliations whose preceding cluster is <author> to the
-                // matching Person. No-op when any marker exists. Runs after dedup so
-                // surname+initial matching resolves against the canonical authors list.
-                AuthorAffiliationAssigner.preLinkByPrecedingAuthorCluster(
-                        resHeader.getFullAuthors(),
-                        resHeader.getFullAffiliations(),
-                        headerClusters);
-
-                resHeader.attachAffiliations();
-
-                if (resHeader.getEditors() != null) {
-                    // TBD: consider segments also for editors, like for authors above
-                    resHeader
-                            .setFullEditors(parsers.getAuthorParser().processingHeader(resHeader.getEditors(), config));
-                    // must run AFTER fullEditors is populated, otherwise it is a no-op
-                    resHeader.attachEditorEmails();
-                }
-
-                // below using the reference strings to improve the metadata extraction, it will
-                // have to
-                // be reviewed for something safer as just a straightforward correction
-                /*
-                 * if (resHeader.getReference() != null) {
-                 * BiblioItem refer =
-                 * parsers.getCitationParser().processingString(resHeader.getReference(), 0);
-                 * BiblioItem.correct(resHeader, refer);
-                 * }
-                 */
-                // keyword post-processing
-                if (resHeader.getKeyword() != null) {
-                    String keywords = TextUtilities.dehyphenize(resHeader.getKeyword());
-                    keywords = BiblioItem.cleanKeywords(keywords);
-                    // resHeader.setKeyword(keywords.replace("\n", " ").replace(" ", " "));
-                    resHeader.setKeyword(keywords);
-                    List<Keyword> keywordsSegmented = BiblioItem.segmentKeywords(keywords);
-                    if (CollectionUtils.isNotEmpty(keywordsSegmented))
-                        resHeader.setKeywords(keywordsSegmented);
-                }
-
-                // DOI pass
-                List<String> dois = doc.getDOIMatches();
-                if (isNotEmpty(dois) && dois.size() == 1) {
-                    resHeader.setDOI(dois.get(0));
-                }
-
-                // normalization of dates
-                if (resHeader != null) {
-                    if (resHeader.getNormalizedPublicationDate() == null) {
-                        Optional<Date> normalisedPublicationDate = getNormalizedDate(
-                                resHeader.getPublicationDate(),
-                                config);
-                        if (normalisedPublicationDate.isPresent()) {
-                            resHeader.setNormalizedPublicationDate(normalisedPublicationDate.get());
-                        }
-                    } else {
-                        resHeader.setPublicationDate(toISOString(resHeader.getNormalizedPublicationDate()));
-                    }
-
-                    if (resHeader.getNormalizedSubmissionDate() == null) {
-                        Optional<Date> normalizedSubmissionDate = getNormalizedDate(
-                                resHeader.getSubmissionDate(),
-                                config);
-                        if (normalizedSubmissionDate.isPresent()) {
-                            resHeader.setNormalizedSubmissionDate(normalizedSubmissionDate.get());
-                        }
-                    } else {
-                        resHeader.setSubmissionDate(toISOString(resHeader.getNormalizedSubmissionDate()));
-                    }
-
-                    if (resHeader.getNormalizedDownloadDate() == null) {
-                        Optional<Date> normalizedDownloadDate = getNormalizedDate(resHeader.getDownloadDate(), config);
-                        if (normalizedDownloadDate.isPresent()) {
-                            resHeader.setNormalizedDownloadDate(normalizedDownloadDate.get());
-                        }
-                    } else {
-                        resHeader.setDownloadDate(toISOString(resHeader.getNormalizedDownloadDate()));
-                    }
-
-                    if (resHeader.getNormalizedServerDate() == null) {
-                        Optional<Date> normalizedServerDate = getNormalizedDate(resHeader.getServerDate(), config);
-                        if (normalizedServerDate.isPresent()) {
-                            resHeader.setNormalizedServerDate(normalizedServerDate.get());
-                        }
-                    } else {
-                        resHeader.setServerDate(toISOString(resHeader.getNormalizedServerDate()));
-                    }
-                }
-
-                // copyrights/license identification
-                if (StringUtils.isNotBlank(resHeader.getCopyright())) {
-                    if (GrobidProperties.getGrobidEngineName("copyright").equals("delft")) {
-                        CopyrightsLicense copyrightsLicense = LicenseClassifier.getInstance()
-                                .classify(resHeader.getCopyright());
-                        if (copyrightsLicense != null)
-                            resHeader.setCopyrightsLicense(copyrightsLicense);
-                    }
-                }
-
+                extractHeaderFields(config, doc, documentHeaderParts, resHeader);
+                found = true;
+            }
+            found |= fillFromCover(config, doc, documentHeaderParts, resHeader);
+            if (found) {
                 resHeader = consolidateHeader(resHeader, config.getConsolidateHeader());
 
                 // we don't need to serialize if we process the full text (it would be done 2
@@ -399,6 +171,304 @@ public class HeaderParser extends AbstractParser {
             throw new GrobidException("An exception occurred while running Grobid.", e);
         }
         return null;
+    }
+
+    /**
+     * Cover page fallback. The segmentation model can label a whole title page as cover (working
+     * papers, theses, reports), and the cover is never given to the header model, so a document
+     * whose title page holds the only title/author/affiliation block loses all three.
+     * Only when the header gave neither authors nor affiliations, the header model is applied to
+     * the cover and header pieces together, and only the fields still empty are taken from that
+     * result: authors with their affiliations, and the title. Nothing else is copied (abstract,
+     * statements, dates, language), and the cover text is not part of the body, so nothing is
+     * output twice.
+     *
+     * @return true if a field was filled
+     */
+    private boolean fillFromCover(
+            GrobidAnalysisConfig config,
+            Document doc,
+            SortedSet<DocumentPiece> documentHeaderParts,
+            BiblioItem resHeader) throws Exception {
+        if (isNotEmpty(resHeader.getFullAuthors()) || isNotEmpty(resHeader.getFullAffiliations()))
+            return false;
+        SortedSet<DocumentPiece> coverParts = doc.getDocumentPart(SegmentationLabels.COVER);
+        if (coverParts == null || coverParts.isEmpty())
+            return false;
+        SortedSet<DocumentPiece> frontParts = new TreeSet<>(coverParts);
+        if (documentHeaderParts != null)
+            frontParts.addAll(documentHeaderParts);
+
+        // the document language stays the one found on the header (or none)
+        String language = doc.getLanguage();
+        BiblioItem fromCover = new BiblioItem();
+        extractHeaderFields(config, doc, frontParts, fromCover);
+        doc.setLanguage(language);
+
+        boolean filled = false;
+        if (isNotEmpty(fromCover.getFullAuthors())) {
+            resHeader.setFullAuthors(fromCover.getFullAuthors());
+            resHeader.setAuthors(fromCover.getAuthors());
+            resHeader.setOriginalAuthors(fromCover.getOriginalAuthors());
+            resHeader.setFullAffiliations(fromCover.getFullAffiliations());
+            filled = true;
+        }
+        if (StringUtils.isBlank(resHeader.getTitle()) && StringUtils.isNotBlank(fromCover.getTitle())) {
+            resHeader.setTitle(fromCover.getTitle());
+            resHeader.setLayoutTokensForLabel(
+                    fromCover.getLayoutTokens(TaggingLabels.HEADER_TITLE),
+                    TaggingLabels.HEADER_TITLE);
+            filled = true;
+        }
+        if (filled)
+            LOGGER.debug(
+                    "Header fields filled from the cover: {} authors, title: {}",
+                    resHeader.getFullAuthors() == null ? 0 : resHeader.getFullAuthors().size(),
+                    resHeader.getTitle());
+        return filled;
+    }
+
+    /**
+     * Apply the header model to the given document pieces and fill the extracted fields
+     * (no consolidation, no serialization).
+     */
+    private void extractHeaderFields(
+            GrobidAnalysisConfig config,
+            Document doc,
+            SortedSet<DocumentPiece> documentHeaderParts,
+            BiblioItem resHeader) throws Exception {
+        List<LayoutToken> tokenizations = doc.getTokenizations();
+        // List<LayoutToken> tokenizationsHeader =
+        // Document.getTokenizationParts(documentHeaderParts, tokenizations);
+
+        // String header = getSectionHeaderFeatured(doc, documentHeaderParts, true);
+        Pair<String, List<LayoutToken>> featuredHeader = getSectionHeaderFeatured(doc, documentHeaderParts);
+        String header = featuredHeader.getLeft();
+        List<LayoutToken> headerTokenization = featuredHeader.getRight();
+        String res = null;
+        List<TaggingTokenCluster> headerClusters = null;
+        if (StringUtils.isNotBlank(header)) {
+            res = labelAndCapture(header, config);
+            TaggingTokenClusteror headerClusteror = new TaggingTokenClusteror(
+                    GrobidModels.HEADER, res, headerTokenization);
+            headerClusters = headerClusteror.cluster();
+            resHeader = resultExtraction(res, headerTokenization, resHeader, headerClusters);
+        }
+
+        // language identification
+        StringBuilder contentSample = new StringBuilder();
+        if (resHeader.getTitle() != null) {
+            contentSample.append(resHeader.getTitle());
+        }
+        if (resHeader.getAbstract() != null) {
+            contentSample.append("\n");
+            contentSample.append(resHeader.getAbstract());
+        }
+        if (contentSample.length() < 200) {
+            // we can exploit more textual content to ensure that the language
+            // identification will be
+            // correct
+            SortedSet<DocumentPiece> documentBodyParts = doc.getDocumentPart(SegmentationLabels.BODY);
+            if (documentBodyParts != null) {
+                String stringSample = Document.getTokenizationParts(documentBodyParts, tokenizations)
+                        .stream()
+                        .map(LayoutToken::toString)
+                        .collect(Collectors.joining(" "));
+
+                contentSample.append(stringSample);
+            }
+            // In case we don't have text, it might be that someone is trying to process a
+            // document that is not a scientific article,
+            // one more attempt with the full header.
+            if (contentSample.length() < 200) {
+                String stringSample = Document
+                        .getTokenizationParts(doc.getDocumentPart(SegmentationLabels.HEADER), tokenizations)
+                        .stream()
+                        .map(LayoutToken::toString)
+                        .collect(Collectors.joining(" "));
+
+                contentSample.append(stringSample);
+            }
+        }
+        Language langu = languageUtilities.runLanguageId(contentSample.toString());
+        if (langu != null) {
+            String lang = langu.getLang();
+            doc.setLanguage(lang);
+            resHeader.setLanguage(lang);
+        }
+
+        if (resHeader.getAbstract() != null) {
+            resHeader.setAbstract(TextUtilities.dehyphenizeHard(resHeader.getAbstract()));
+            // resHeader.setAbstract(TextUtilities.dehyphenize(resHeader.getAbstract()));
+        }
+        BiblioItem.cleanTitles(resHeader);
+        if (resHeader.getTitle() != null) {
+            // String temp =
+            // utilities.dehyphenizeHard(resHeader.getTitle());
+            String temp = TextUtilities.dehyphenize(resHeader.getTitle());
+            temp = temp.trim();
+            if (temp.length() > 1) {
+                if (temp.startsWith("1"))
+                    temp = temp.substring(1, temp.length());
+                temp = temp.trim();
+            }
+            resHeader.setTitle(temp);
+        }
+        if (resHeader.getBookTitle() != null) {
+            resHeader.setBookTitle(TextUtilities.dehyphenize(resHeader.getBookTitle()));
+        }
+
+        resHeader.setOriginalAuthors(resHeader.getAuthors());
+
+        List<List<LayoutToken>> authorSegments = new ArrayList<>();
+        List<LayoutToken> authorLayoutTokens = resHeader.getAuthorsTokensWorkingCopy();
+        if (isNotEmpty(authorLayoutTokens)) {
+            // split the list of layout tokens when token "\t" is met
+            List<LayoutToken> currentSegment = new ArrayList<>();
+            for (LayoutToken theToken : authorLayoutTokens) {
+                if (theToken.getText() != null && theToken.getText().equals("\t")) {
+                    if (currentSegment.size() > 0)
+                        authorSegments.add(currentSegment);
+                    currentSegment = new ArrayList<>();
+                } else
+                    currentSegment.add(theToken);
+            }
+            // last segment
+            if (currentSegment.size() > 0)
+                authorSegments.add(currentSegment);
+
+            List<List<Person>> authorBlocks = new ArrayList<>();
+            for (int k = 0; k < authorSegments.size(); k++) {
+                List<Person> localAuthors = parsers.getAuthorParser()
+                        .processingHeaderWithLayoutTokens(
+                                authorSegments.get(k),
+                                doc.getPDFAnnotations(),
+                                config);
+                authorBlocks.add(localAuthors != null ? localAuthors : new ArrayList<>());
+            }
+            // keep the author list, drop later blocks that re-mention it (contacts,
+            // contributions, ORCID lists...)
+            for (Person pers : AuthorBlockFilter.filter(authorBlocks)) {
+                resHeader.addFullAuthor(pers);
+            }
+        }
+
+        // remove invalid authors (no last name, noise, etc.)
+        resHeader.setFullAuthors(Person.sanityCheck(resHeader.getFullAuthors()));
+
+        // List<LayoutToken> tokenizationsAffiliation =
+        // resHeader.getLayoutTokens(TaggingLabels.HEADER_AFFILIATION);
+        List<List<LayoutToken>> tokenizationsAffiliation = resHeader.getAffiliationAddresslabeledTokens();
+        // resHeader.setFullAffiliations(
+        // parsers.getAffiliationAddressParser().processReflow(res, tokenizations));
+        resHeader.setFullAffiliations(
+                parsers.getAffiliationAddressParser().processingLayoutTokens(tokenizationsAffiliation, config));
+        resHeader.attachEmails();
+
+        // Deduplicate authors BEFORE attachAffiliations: the HEADER model can label
+        // a corresponding-author footnote ("Corresponding author: X (email)") as
+        // <author>, producing a phantom Person that would otherwise grab a nearest
+        // affiliation by proximity and leak it into the real author via the
+        // dedup-merge loop in Person.deduplicate.
+        resHeader.setFullAuthors(Person.deduplicate(resHeader.getFullAuthors()));
+
+        // Pre-link affiliations whose preceding cluster is <author> to the
+        // matching Person. No-op when any marker exists. Runs after dedup so
+        // surname+initial matching resolves against the canonical authors list.
+        AuthorAffiliationAssigner.preLinkByPrecedingAuthorCluster(
+                resHeader.getFullAuthors(),
+                resHeader.getFullAffiliations(),
+                headerClusters);
+
+        resHeader.attachAffiliations();
+
+        if (resHeader.getEditors() != null) {
+            // TBD: consider segments also for editors, like for authors above
+            resHeader
+                    .setFullEditors(parsers.getAuthorParser().processingHeader(resHeader.getEditors(), config));
+            // must run AFTER fullEditors is populated, otherwise it is a no-op
+            resHeader.attachEditorEmails();
+        }
+
+        // below using the reference strings to improve the metadata extraction, it will
+        // have to
+        // be reviewed for something safer as just a straightforward correction
+        /*
+         * if (resHeader.getReference() != null) {
+         * BiblioItem refer =
+         * parsers.getCitationParser().processingString(resHeader.getReference(), 0);
+         * BiblioItem.correct(resHeader, refer);
+         * }
+         */
+        // keyword post-processing
+        if (resHeader.getKeyword() != null) {
+            String keywords = TextUtilities.dehyphenize(resHeader.getKeyword());
+            keywords = BiblioItem.cleanKeywords(keywords);
+            // resHeader.setKeyword(keywords.replace("\n", " ").replace(" ", " "));
+            resHeader.setKeyword(keywords);
+            List<Keyword> keywordsSegmented = BiblioItem.segmentKeywords(keywords);
+            if (CollectionUtils.isNotEmpty(keywordsSegmented))
+                resHeader.setKeywords(keywordsSegmented);
+        }
+
+        // DOI pass
+        List<String> dois = doc.getDOIMatches();
+        if (isNotEmpty(dois) && dois.size() == 1) {
+            resHeader.setDOI(dois.get(0));
+        }
+
+        // normalization of dates
+        if (resHeader != null) {
+            if (resHeader.getNormalizedPublicationDate() == null) {
+                Optional<Date> normalisedPublicationDate = getNormalizedDate(
+                        resHeader.getPublicationDate(),
+                        config);
+                if (normalisedPublicationDate.isPresent()) {
+                    resHeader.setNormalizedPublicationDate(normalisedPublicationDate.get());
+                }
+            } else {
+                resHeader.setPublicationDate(toISOString(resHeader.getNormalizedPublicationDate()));
+            }
+
+            if (resHeader.getNormalizedSubmissionDate() == null) {
+                Optional<Date> normalizedSubmissionDate = getNormalizedDate(
+                        resHeader.getSubmissionDate(),
+                        config);
+                if (normalizedSubmissionDate.isPresent()) {
+                    resHeader.setNormalizedSubmissionDate(normalizedSubmissionDate.get());
+                }
+            } else {
+                resHeader.setSubmissionDate(toISOString(resHeader.getNormalizedSubmissionDate()));
+            }
+
+            if (resHeader.getNormalizedDownloadDate() == null) {
+                Optional<Date> normalizedDownloadDate = getNormalizedDate(resHeader.getDownloadDate(), config);
+                if (normalizedDownloadDate.isPresent()) {
+                    resHeader.setNormalizedDownloadDate(normalizedDownloadDate.get());
+                }
+            } else {
+                resHeader.setDownloadDate(toISOString(resHeader.getNormalizedDownloadDate()));
+            }
+
+            if (resHeader.getNormalizedServerDate() == null) {
+                Optional<Date> normalizedServerDate = getNormalizedDate(resHeader.getServerDate(), config);
+                if (normalizedServerDate.isPresent()) {
+                    resHeader.setNormalizedServerDate(normalizedServerDate.get());
+                }
+            } else {
+                resHeader.setServerDate(toISOString(resHeader.getNormalizedServerDate()));
+            }
+        }
+
+        // copyrights/license identification
+        if (StringUtils.isNotBlank(resHeader.getCopyright())) {
+            if (GrobidProperties.getGrobidEngineName("copyright").equals("delft")) {
+                CopyrightsLicense copyrightsLicense = LicenseClassifier.getInstance()
+                        .classify(resHeader.getCopyright());
+                if (copyrightsLicense != null)
+                    resHeader.setCopyrightsLicense(copyrightsLicense);
+            }
+        }
     }
 
     /**
