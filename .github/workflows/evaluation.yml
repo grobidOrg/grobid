@@ -547,6 +547,8 @@ jobs:
           PDF=$(find "data/${DATASET}" -iname '*.pdf' | wc -l)
           TEI=$(find "data/${DATASET}" -name '*.fulltext*.tei.xml' | wc -l)
           SECONDS_SPENT=$(grep -oE 'PDF files processed in [0-9.]+' predict.log | grep -oE '[0-9.]+$' | tail -n 1)
+          # the runners do not all have the same CPU: the report gives them next to the processing time
+          CPU=$(lscpu | sed -n 's/^Model name: *//p' | head -n 1)
           echo "${TEI} TEI produced for ${PDF} PDF in ${SECONDS_SPENT:-?} seconds"
           # jatsEval exits 0 whatever happened
           if [ "${TEI}" -eq 0 ]; then
@@ -558,8 +560,8 @@ jobs:
           fi
           mkdir -p out
           jq -n --arg dataset "${DATASET}" --argjson shard "${SHARD}" --argjson pdf "${PDF}" --argjson tei "${TEI}" \
-            --argjson seconds "${SECONDS_SPENT:-0}" \
-            '{dataset: $dataset, shard: $shard, pdf: $pdf, tei: $tei, seconds: $seconds}' \
+            --argjson seconds "${SECONDS_SPENT:-0}" --arg cpu "${CPU}" \
+            '{dataset: $dataset, shard: $shard, pdf: $pdf, tei: $tei, seconds: $seconds, cpu: $cpu}' \
             > "out/stats-${DATASET}-${SHARD}.json"
           # the TEI and the gold data, everything the score job needs: it does not download the
           # gold data again, which would double the requests to Hugging Face and their rate limits
@@ -786,13 +788,12 @@ jobs:
               echo "- **Baseline:** none available"
             fi
             echo ""
-            echo "| dataset | PDF | TEI produced | without TEI | processing time (s, all shards) |"
-            echo "|---|---|---|---|---|"
-            jq -rs 'group_by(.dataset)[]
-              | "| \(.[0].dataset) | \(map(.pdf) | add) | \(map(.tei) | add) | \(map(.pdf - .tei) | add) | \(map(.seconds) | add | round) |"' \
-              stats/*.json
-            echo ""
+            python3 .github/scripts/evaluation/processing_time.py --stats stats --baseline baseline
           } > reports/overview.md
+          # the per-shard statistics, with the reports: the processing time of the later runs
+          # is compared with them
+          mkdir -p reports/stats
+          cp stats/*.json reports/stats/
           # a pull request comment holds at most 65536 characters: the datasets are dealt
           # into as many comments as needed, under comments/
           {
