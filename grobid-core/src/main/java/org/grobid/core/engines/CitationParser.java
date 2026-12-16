@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.grobid.core.GrobidModels;
+import org.grobid.core.analyzers.GrobidAnalyzer;
 import org.grobid.core.data.BibDataSet;
 import org.grobid.core.data.BiblioItem;
 import org.grobid.core.data.Date;
@@ -61,6 +62,24 @@ public class CitationParser extends AbstractParser {
 
     public Lexicon lexicon = Lexicon.getInstance();
     private EngineParsers parsers;
+
+    /**
+     * Tokenizes text the way the citation model sees it: GROBID's default tokenization,
+     * then {@link #retokenizeForModel(List)}. The citation trainer must tokenize its
+     * training data with the same methods, or the model is trained on tokens it never
+     * sees at inference.
+     */
+    public static List<LayoutToken> tokenizeForModel(String text) {
+        return retokenizeForModel(GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text));
+    }
+
+    /**
+     * Splits already tokenized text the way the citation model sees it: where a letter
+     * meets a digit, or a digit meets a non-digit ("S58" becomes "S", "58").
+     */
+    public static List<LayoutToken> retokenizeForModel(List<LayoutToken> tokens) {
+        return GrobidAnalyzer.getInstance().retokenizeSubdigitsFromLayoutToken(tokens);
+    }
 
     public CitationParser(EngineParsers parsers, CntManager cntManager) {
         super(GrobidModels.CITATION, cntManager);
@@ -104,8 +123,7 @@ public class CitationParser extends AbstractParser {
                 if (StringUtils.isBlank(input)) {
                     tokenList.add(new ArrayList<LayoutToken>());
                 } else {
-                    List<LayoutToken> tokens = analyzer.tokenizeWithLayoutToken(input);
-                    tokens = analyzer.retokenizeSubdigitsFromLayoutToken(tokens);
+                    List<LayoutToken> tokens = tokenizeForModel(input);
                     tokenList.add(tokens);
                 }
             }
@@ -160,7 +178,7 @@ public class CitationParser extends AbstractParser {
 
         int p = 0;
         for (List<LayoutToken> tokens : tokenList) {
-            tokenList.set(p, analyzer.retokenizeSubdigitsFromLayoutToken(tokens));
+            tokenList.set(p, retokenizeForModel(tokens));
             p++;
         }
 
@@ -752,8 +770,7 @@ public class CitationParser extends AbstractParser {
                 if (StringUtils.isBlank(input))
                     continue;
 
-                List<LayoutToken> tokenizations = analyzer.tokenizeWithLayoutToken(input);
-                tokenizations = analyzer.retokenizeSubdigitsFromLayoutToken(tokenizations);
+                List<LayoutToken> tokenizations = tokenizeForModel(input);
 
                 // an empty reference must not discard the training data of all the other ones
                 if (tokenizations.size() == 0)
