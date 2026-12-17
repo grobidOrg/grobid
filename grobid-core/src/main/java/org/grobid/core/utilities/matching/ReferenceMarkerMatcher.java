@@ -291,6 +291,7 @@ public class ReferenceMarkerMatcher {
             if (minusPos < 0) {
                 res.add(new Pair<>(LayoutTokensUtil.toText(s), s));
             } else {
+                boolean expanded = false;
                 try {
                     LayoutToken minusTok = s.get(minusPos);
                     List<LayoutToken> leftNumberToks = s.subList(0, minusPos);
@@ -322,11 +323,16 @@ public class ReferenceMarkerMatcher {
                             else
                                 res.add(new Pair<>(String.valueOf(i), tokPtr));
                         }
+                        expanded = true;
                     }
                 } catch (Exception e) {
                     LOGGER.debug("Cannot parse citation reference range: " + s);
                 }
 
+                // a range that is too long, descending or not numerical stays one label, so that its text is kept
+                if (!expanded) {
+                    res.add(new Pair<>(LayoutTokensUtil.toText(s), s));
+                }
             }
         }
         return res;
@@ -444,7 +450,9 @@ public class ReferenceMarkerMatcher {
                         for (int i = 1; i < yearSplit.size(); i++) {
                             List<LayoutToken> toksI = yearSplit.get(i);
                             if (i == yearSplit.size() - 1 && leftover != null) {
-                                List<LayoutToken> lastSegmentTokens = toksI.subList(toksI.size() - 1, toksI.size());
+                                // a copy, adding to the sub-list would also add the leftover to toksI
+                                List<LayoutToken> lastSegmentTokens = new ArrayList<>(
+                                        toksI.subList(toksI.size() - 1, toksI.size()));
                                 lastSegmentTokens.addAll(leftover);
                                 result.add(
                                         new Pair<>(
