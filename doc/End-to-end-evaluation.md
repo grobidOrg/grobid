@@ -88,11 +88,11 @@ Three more JATS corpora are read directly from the public datasets published by 
 
 | corpus | dataset | release | articles |
 | --- | --- | --- | ---: |
-| `ORE_94` | [elifepathways/sciencebeam-dataset-ore](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-ore) | v2.0.0 | 94 |
-| `SciELO-preprints_209` | [elifepathways/sciencebeam-dataset-scielo-preprints](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-preprints) | v3.0.0 | 209 |
-| `SciELO-BR_133` | [elifepathways/sciencebeam-dataset-scielo-br](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-br) | v4.0.0 | 133 |
+| `ORE_55` | [elifepathways/sciencebeam-dataset-ore](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-ore) | v2.0.0 | 55 |
+| `SciELO-preprints_125` | [elifepathways/sciencebeam-dataset-scielo-preprints](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-preprints) | v3.0.0 | 125 |
+| `SciELO-BR_94` | [elifepathways/sciencebeam-dataset-scielo-br](https://huggingface.co/datasets/elifepathways/sciencebeam-dataset-scielo-br) | v4.0.0 | 94 |
 
-* Only the `test` split is used: the dataset holds it out as a benchmark. The train and validation splits are left out.
+* Only the `validation` split is used. The `test` split, which the dataset holds out as a benchmark, and the `train` split are left out.
 * Each dataset stores one parquet row per article, holding the PDF and its JATS. `.github/scripts/evaluation/fetch_dataset.py` writes them into the [directory structure](#directory-structure) below. Use `<id>/<id>.pdf` and `<id>/<id>.xml`; characters other than letters, digits, `.`, `_` and `-` in the id become `_`. The release is pinned in the script (`PARQUET_CORPORA`), so that scores stay comparable when the datasets are updated.
 * The gold is the `xml` column. It holds the JATS as corrected by the publishers of the dataset (the publisher's original is in `xml_upstream`).
 * The SciELO Preprints are mostly in Portuguese and Spanish. Their gold abstracts start with their heading (`Resumo`, `Resumen`), which, unlike `Abstract`, is not stripped from the gold. This keeps their strict abstract scores low.
@@ -326,9 +326,9 @@ On a pull request, the corpora are selected with labels too:
 | `corpus:plos` | `PLOS_1000` |
 | `corpus:elife` | `eLife_984` |
 | `corpus:arxiv` | `COMET_arxiv_1091` |
-| `corpus:ore` <!-- codespell:ignore ore --> | `ORE_94` |
-| `corpus:scielo-preprints` | `SciELO-preprints_209` |
-| `corpus:scielo-br` | `SciELO-BR_133` |
+| `corpus:ore` <!-- codespell:ignore ore --> | `ORE_55` |
+| `corpus:scielo-preprints` | `SciELO-preprints_125` |
+| `corpus:scielo-br` | `SciELO-BR_94` |
 
 Adding `evaluation:crf` or `evaluation:delft` evaluates the corpora labelled on the pull request, or all of them if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.
 
@@ -373,7 +373,7 @@ The scripts used by the workflow are under `.github/scripts/evaluation/`. `fetch
 
 ```bash
 > python .github/scripts/evaluation/fetch_dataset.py --dataset PLOS_1000 --output ABS_PATH_TO/grobid-eval-datasets
-> python .github/scripts/evaluation/fetch_dataset.py --dataset SciELO-preprints_209 --output ABS_PATH_TO/grobid-eval-datasets
+> python .github/scripts/evaluation/fetch_dataset.py --dataset SciELO-preprints_125 --output ABS_PATH_TO/grobid-eval-datasets
 > python .github/scripts/evaluation/compare_reports.py --reports ./reports --baseline ./reports-master
 ```
 

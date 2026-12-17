@@ -14,12 +14,12 @@ The arXiv corpus is in a private dataset: HF_TOKEN must hold a token that can re
 (the workflow passes its secret HF_TOKEN_COMET).
 
 The corpora of PARQUET_CORPORA (Open Research Europe, SciELO Preprints and SciELO Brazil,
-published by elifepathways) are read instead from the test split of their own dataset, at a
+published by elifepathways) are read instead from the validation split of their own dataset, at a
 pinned release: one parquet row per document, holding the PDF and its JATS. --repo and --revision
 do not apply to them. The translations the JATS carries as <sub-article article-type="translation">
 are removed from the gold, because the PDF holds only the main article.
 
-    fetch_dataset.py --dataset ORE_94 --output data
+    fetch_dataset.py --dataset ORE_55 --output data
 
 The files land under <output>/<dataset>/<article>/, the layout `jatsEval` expects.
 """
@@ -38,13 +38,13 @@ from huggingface_hub import HfApi, hf_hub_download
 
 DEFAULT_REPO = "sciencialab/grobid-evaluation"
 # corpus directory -> (dataset, release tag, split directory) of the corpora published as parquet
-# files: the held-out test split, whose `xml` column is the JATS as corrected by the publishers of
+# files: the validation split, whose `xml` column is the JATS as corrected by the publishers of
 # the dataset. The corpus names avoid "elife", "pmc", "plos" and "biorxiv", which select scoring
 # rules in EndToEndEvaluation.
 PARQUET_CORPORA = {
-    "ORE_94": ("elifepathways/sciencebeam-dataset-ore", "v2.0.0", "pdf-jats/test"),
-    "SciELO-preprints_209": ("elifepathways/sciencebeam-dataset-scielo-preprints", "v3.0.0", "pdf-jats/test"),
-    "SciELO-BR_133": ("elifepathways/sciencebeam-dataset-scielo-br", "v4.0.0", "pdf-jats/test"),
+    "ORE_55": ("elifepathways/sciencebeam-dataset-ore", "v2.0.0", "pdf-jats/validation"),
+    "SciELO-preprints_125": ("elifepathways/sciencebeam-dataset-scielo-preprints", "v3.0.0", "pdf-jats/validation"),
+    "SciELO-BR_94": ("elifepathways/sciencebeam-dataset-scielo-br", "v4.0.0", "pdf-jats/validation"),
 }
 # opening and closing tags of the JATS sub-articles, and the attribute of a translation
 SUB_ARTICLE_TAG = re.compile(r"<(/?)sub-article\b([^>]*)>")
