@@ -990,6 +990,73 @@ public class AuthorAffiliationAssigner {
     }
 
     /**
+     * Keep a repeated affiliation once (runs after {@link #assign}).
+     * <p>
+     * The HEADER model labels every affiliation block it finds, so an affiliation
+     * printed twice (under the authors and again in a first-page footnote, for
+     * instance) gives two {@link Affiliation} objects with the same text. An author
+     * linked to several of them keeps the first one, and a copy held by no author
+     * is removed from the list instead of being written under an author without name.
+     * Copies linked to different authors are kept.
+     * <p>
+     * Two affiliations repeat each other when they have the same words and numbers in
+     * the same order: "Hospital No. 1" and "Hospital No. 2" are different, and so are
+     * an institution and one of its departments.
+     *
+     * @param authors      list of authors (repeated affiliations removed in place)
+     * @param affiliations list of affiliations (repeats held by no author removed in
+     *                     place)
+     */
+    public static void removeRepeatedAffiliations(List<Person> authors, List<Affiliation> affiliations) {
+        if (CollectionUtils.isEmpty(authors) || CollectionUtils.isEmpty(affiliations)) {
+            return;
+        }
+
+        Set<Affiliation> linked = Collections.newSetFromMap(new IdentityHashMap<>());
+        Set<List<String>> linkedTexts = new HashSet<>();
+        for (Person aut : authors) {
+            if (CollectionUtils.isEmpty(aut.getAffiliations())) {
+                continue;
+            }
+            List<Affiliation> distinct = new ArrayList<>();
+            Set<List<String>> seen = new HashSet<>();
+            for (Affiliation aff : aut.getAffiliations()) {
+                List<String> text = wordsAndNumbers(aff.getRawAffiliationString());
+                if (text.isEmpty() || seen.add(text)) {
+                    distinct.add(aff);
+                } else {
+                    LOGGER.debug(
+                            "Repeated affiliation '{}' removed from author '{}'",
+                            aff.getRawAffiliationString(),
+                            aut.getLastName());
+                }
+            }
+            if (distinct.size() < aut.getAffiliations().size()) {
+                aut.setAffiliations(distinct);
+            }
+            linked.addAll(distinct);
+            linkedTexts.addAll(seen);
+        }
+
+        affiliations.removeIf(
+                aff -> !linked.contains(aff)
+                        && linkedTexts.contains(wordsAndNumbers(aff.getRawAffiliationString())));
+    }
+
+    /** Lowercase words and numbers of an affiliation text, in order, without punctuation. */
+    private static List<String> wordsAndNumbers(String text) {
+        List<String> words = new ArrayList<>();
+        if (text != null) {
+            for (String word : text.toLowerCase(Locale.ROOT).split("[^\\p{L}\\p{M}\\p{N}]+")) {
+                if (!word.isEmpty()) {
+                    words.add(word);
+                }
+            }
+        }
+        return words;
+    }
+
+    /**
      * Get authors that have no affiliations assigned yet.
      */
     private static List<Person> getFloatingAuthors(List<Person> authors) {
