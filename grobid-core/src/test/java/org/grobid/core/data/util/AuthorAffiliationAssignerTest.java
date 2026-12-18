@@ -1390,6 +1390,69 @@ public class AuthorAffiliationAssignerTest {
     }
 
     @Test
+    public void testRepeated_sameTextUnderTwoMarkersIsKeptTwice() {
+        // the paper numbers the two as different affiliations (two sites of a centre, for instance)
+        Person smith = person("Smith");
+        Affiliation six = affWithMarker("Bernstein Centre for Computational Neuroscience, Germany", "6");
+        Affiliation seven = affWithMarker("Bernstein Centre for Computational Neuroscience, Germany", "7");
+        Affiliation sixAgain = affWithMarker("Bernstein Centre for Computational Neuroscience, Germany", "6");
+        smith.addAffiliation(six);
+        smith.addAffiliation(seven);
+        smith.addAffiliation(sixAgain);
+        List<Affiliation> affs = new ArrayList<>(Arrays.asList(six, seven, sixAgain));
+
+        AuthorAffiliationAssigner.removeRepeatedAffiliations(Arrays.asList(smith), affs);
+
+        assertThat(smith.getAffiliations(), is(Arrays.asList(six, seven)));
+        assertThat(affs, is(Arrays.asList(six, seven)));
+    }
+
+    @Test
+    public void testRepeated_copyWithoutMarkerGivesWayToTheOnesWithMarker() {
+        Person smith = person("Smith");
+        Affiliation footnote = affiliation("University of Oslo");
+        Affiliation one = affWithMarker("University of Oslo", "1");
+        Affiliation two = affWithMarker("University of Oslo", "2");
+        smith.addAffiliation(footnote);
+        smith.addAffiliation(one);
+        smith.addAffiliation(two);
+        List<Affiliation> affs = new ArrayList<>(Arrays.asList(footnote, one, two));
+
+        AuthorAffiliationAssigner.removeRepeatedAffiliations(Arrays.asList(smith), affs);
+
+        assertThat(smith.getAffiliations(), is(Arrays.asList(one, two)));
+        assertThat(affs, is(Arrays.asList(one, two)));
+    }
+
+    @Test
+    public void testRepeated_unlinkedCopyUnderAnotherMarkerIsKept() {
+        Person smith = person("Smith");
+        Affiliation linked = affWithMarker("University of Oslo", "1");
+        Affiliation otherMarker = affWithMarker("University of Oslo", "2");
+        Affiliation sameMarker = affWithMarker("University of Oslo", " 1 ");
+        Affiliation noMarker = affiliation("University of Oslo");
+        smith.addAffiliation(linked);
+        List<Affiliation> affs = new ArrayList<>(Arrays.asList(linked, otherMarker, sameMarker, noMarker));
+
+        AuthorAffiliationAssigner.removeRepeatedAffiliations(Arrays.asList(smith), affs);
+
+        assertThat(affs, is(Arrays.asList(linked, otherMarker)));
+    }
+
+    @Test
+    public void testRepeated_unlinkedCopyWithMarkerOfAnAffiliationLinkedWithoutMarkerIsDropped() {
+        Person smith = person("Smith");
+        Affiliation linked = affiliation("University of Oslo");
+        Affiliation copy = affWithMarker("University of Oslo", "2");
+        smith.addAffiliation(linked);
+        List<Affiliation> affs = new ArrayList<>(Arrays.asList(linked, copy));
+
+        AuthorAffiliationAssigner.removeRepeatedAffiliations(Arrays.asList(smith), affs);
+
+        assertThat(affs, is(Arrays.asList(linked)));
+    }
+
+    @Test
     public void testRepeated_copiesOfDifferentAuthorsAreKept() {
         Person smith = person("Smith");
         Person jones = person("Jones");

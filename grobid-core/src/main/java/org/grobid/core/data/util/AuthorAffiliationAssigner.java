@@ -995,13 +995,16 @@ public class AuthorAffiliationAssigner {
      * The HEADER model labels every affiliation block it finds, so an affiliation
      * printed twice (under the authors and again in a first-page footnote, for
      * instance) gives two {@link Affiliation} objects with the same text. An author
-     * linked to several of them keeps the first one, and a copy held by no author
-     * is removed from the list instead of being written under an author without name.
-     * Copies linked to different authors are kept.
+     * linked to several of them keeps one, and a copy held by no author is removed
+     * from the list instead of being written under an author without name. Copies
+     * linked to different authors are kept.
      * <p>
      * Two affiliations repeat each other when they have the same words and numbers in
-     * the same order: "Hospital No. 1" and "Hospital No. 2" are different, and so are
-     * an institution and one of its departments.
+     * the same order ("Hospital No. 1" and "Hospital No. 2" are different, and so are
+     * an institution and one of its departments) and their markers do not tell them
+     * apart: the same marker, or no marker on one of them. The same text under two
+     * markers stays twice, since the paper numbers it as two affiliations. Among the
+     * copies of an author, the ones with a marker are kept, the first of each marker.
      *
      * @param authors      list of authors (repeated affiliations removed in place)
      * @param affiliations list of affiliations (repeats held by no author removed in
@@ -1013,34 +1016,58 @@ public class AuthorAffiliationAssigner {
         }
 
         Set<Affiliation> linked = Collections.newSetFromMap(new IdentityHashMap<>());
-        Set<List<String>> linkedTexts = new HashSet<>();
+        // the markers under which each text is linked to an author, "" when without marker
+        Map<List<String>, Set<String>> linkedTexts = new HashMap<>();
         for (Person aut : authors) {
             if (CollectionUtils.isEmpty(aut.getAffiliations())) {
                 continue;
             }
+            Map<List<String>, Set<String>> markersOfText = new HashMap<>();
+            for (Affiliation aff : aut.getAffiliations()) {
+                markersOfText
+                        .computeIfAbsent(wordsAndNumbers(aff.getRawAffiliationString()), k -> new HashSet<>())
+                        .add(markerOf(aff));
+            }
             List<Affiliation> distinct = new ArrayList<>();
-            Set<List<String>> seen = new HashSet<>();
+            Map<List<String>, Set<String>> kept = new HashMap<>();
             for (Affiliation aff : aut.getAffiliations()) {
                 List<String> text = wordsAndNumbers(aff.getRawAffiliationString());
-                if (text.isEmpty() || seen.add(text)) {
-                    distinct.add(aff);
-                } else {
+                String marker = markerOf(aff);
+                // a copy without marker repeats the ones that have a marker, whatever their order
+                boolean repeat = !text.isEmpty()
+                        && ((marker.isEmpty() && markersOfText.get(text).size() > 1)
+                                || !kept.computeIfAbsent(text, k -> new HashSet<>())
+                                        .add(marker));
+                if (repeat) {
                     LOGGER.debug(
                             "Repeated affiliation '{}' removed from author '{}'",
                             aff.getRawAffiliationString(),
                             aut.getLastName());
+                } else {
+                    distinct.add(aff);
                 }
             }
             if (distinct.size() < aut.getAffiliations().size()) {
                 aut.setAffiliations(distinct);
             }
             linked.addAll(distinct);
-            linkedTexts.addAll(seen);
+            kept.forEach((text, markers) -> linkedTexts.computeIfAbsent(text, k -> new HashSet<>()).addAll(markers));
         }
 
-        affiliations.removeIf(
-                aff -> !linked.contains(aff)
-                        && linkedTexts.contains(wordsAndNumbers(aff.getRawAffiliationString())));
+        affiliations.removeIf(aff -> {
+            Set<String> markers = linked.contains(aff) ? null
+                    : linkedTexts.get(wordsAndNumbers(aff.getRawAffiliationString()));
+            if (markers == null) {
+                return false;
+            }
+            String marker = markerOf(aff);
+            return marker.isEmpty() || markers.contains(marker) || markers.contains("");
+        });
+    }
+
+    /** The marker of an affiliation, "" when it has none. */
+    private static String markerOf(Affiliation aff) {
+        return StringUtils.trimToEmpty(aff.getMarker());
     }
 
     /** Lowercase words and numbers of an affiliation text, in order, without punctuation. */
