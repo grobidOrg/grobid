@@ -361,7 +361,7 @@ project("grobid-core") {
         implementation "joda-time:joda-time:2.15.1"
         implementation "org.apache.lucene:lucene-analyzers-common:4.10.4"
         implementation 'black.ninia:jep:4.3.2'
-        implementation 'org.apache.opennlp:opennlp-tools:2.5.11'
+        implementation 'org.apache.opennlp:opennlp-tools:2.5.14'
 
         // jruby-complete bundles BouncyCastle in its gem stdlib; 9.4.16.0 ships BouncyCastle 1.86 (fixes CVE-2026-5598).
         implementation "org.jruby:jruby-complete:9.4.16.0"
