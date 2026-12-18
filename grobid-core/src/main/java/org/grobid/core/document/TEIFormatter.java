@@ -2432,10 +2432,42 @@ public class TEIFormatter {
         }
     }
 
+    /**
+     * Normalize a reference label (BibDataSet.refSymbol) into a candidate @n grouping value.
+     * Strips leading/trailing punctuation and whitespace (e.g. "15." or "(15)" -> "15") and
+     * returns null when nothing usable remains.
+     *
+     * @param refSymbol the propagated reference label (footnote number), possibly null
+     * @return the normalized label, or null when blank/absent
+     */
+    protected static String deriveGroupLabel(String refSymbol) {
+        if (StringUtils.isBlank(refSymbol)) {
+            return null;
+        }
+        String label = TextUtilities
+                .removeLeadingAndTrailingChars(refSymbol, "([{<,. \n", ")}]>,.: \n")
+                .trim();
+        return StringUtils.isBlank(label) ? null : label;
+    }
+
     public StringBuilder toTEIReferences(
             StringBuilder tei,
             List<BibDataSet> bds,
             GrobidAnalysisConfig config) throws Exception {
+        return toTEIReferences(tei, bds, config, null);
+    }
+
+    /**
+     * Write the bibliographical references. With the article/footnotes-refs flavor, the label of
+     * each reference (the number of the footnote it comes from) is exposed as @n on its biblStruct,
+     * so that the references of a same footnote can be grouped. No @n is written otherwise.
+     */
+    public StringBuilder toTEIReferences(
+            StringBuilder tei,
+            List<BibDataSet> bds,
+            GrobidAnalysisConfig config,
+            GrobidModels.Flavor flavor) throws Exception {
+        boolean withGroupLabel = flavor == GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS;
         tei.append("\t\t\t<div type=\"references\">\n\n");
 
         if ((bds == null) || (bds.size() == 0))
@@ -2448,6 +2480,9 @@ public class TEIFormatter {
                 for (BibDataSet bib : bds) {
                     BiblioItem bit = bib.getResBib();
                     bit.setReference(bib.getRawBib());
+                    if (withGroupLabel) {
+                        bit.setTeiGroupLabel(deriveGroupLabel(bib.getRefSymbol()));
+                    }
                     if (bit != null) {
                         tei.append("\n" + bit.toTEI(p, 0, config));
                     } else {

@@ -17,6 +17,7 @@ package org.grobid.service.util;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
@@ -230,6 +231,42 @@ public class GrobidDebugUtilsTest {
         String body = GrobidDebugUtils.formatResponseBody(collector, Collections.singleton("citation"));
 
         assertThat(body, is(""));
+    }
+
+    @Test
+    public void testFormatResponseBody_filterOnBaseName_shouldSelectFlavoredModel() {
+        // A flavored run records under the hyphenated flavor name, e.g.
+        // "segmentation-article-footnotes-refs"; asking for "segmentation" must still match.
+        DebugLabelingCollector collector = new DebugLabelingCollector();
+        collector.record(
+                GrobidModels.modelFor("segmentation/article/footnotes-refs"),
+                "the\tsegmentation\toutput");
+        collector.record(
+                GrobidModels.modelFor("reference-segmenter/article/footnotes-refs"),
+                "the\treference\toutput");
+        collector.record(GrobidModels.CITATION, "the\tcitation\toutput");
+
+        String body = GrobidDebugUtils.formatResponseBody(
+                collector,
+                Set.of("segmentation", "reference-segmenter"));
+
+        assertThat(body, containsString("=== model: segmentation-article-footnotes-refs ==="));
+        assertThat(body, containsString("=== model: reference-segmenter-article-footnotes-refs ==="));
+        assertThat(body, not(containsString("=== model: citation ===")));
+    }
+
+    @Test
+    public void testFormatResponseBody_filterOnFlavoredName_shouldSelectOnlyThatFlavor() {
+        DebugLabelingCollector collector = new DebugLabelingCollector();
+        collector.record(GrobidModels.SEGMENTATION, "the\tbase\toutput");
+        collector.record(
+                GrobidModels.modelFor("segmentation/article/light"),
+                "the\tflavored\toutput");
+
+        String body = GrobidDebugUtils.formatResponseBody(collector, Set.of("segmentation-article-light"));
+
+        assertThat(body, containsString("=== model: segmentation-article-light ==="));
+        assertThat(body, not(containsString("=== model: segmentation ===")));
     }
 
     @Test
