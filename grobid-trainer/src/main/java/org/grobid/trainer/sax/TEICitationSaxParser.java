@@ -25,6 +25,7 @@ import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
 import org.grobid.core.analyzers.*;
+import org.grobid.core.engines.CitationParser;
 import org.grobid.core.lang.Language;
 import org.grobid.core.layout.LayoutToken;
 import org.grobid.core.utilities.UnicodeUtil;
@@ -276,11 +277,13 @@ public class TEICitationSaxParser extends DefaultHandler {
             return;
         }
 
-        // we segment the text
-        List<LayoutToken> localTokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text);
+        // we segment the text as CitationParser does at inference, so that the model
+        // is trained on the same tokens it is asked to label
+        List<LayoutToken> localTokens = CitationParser.tokenizeForModel(text);
 
         if (isEmpty(localTokens)) {
-            localTokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text, new Language("en", 1.0));
+            localTokens = CitationParser.retokenizeForModel(
+                    GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text, new Language("en", 1.0)));
         }
 
         if (isEmpty(localTokens)) {
