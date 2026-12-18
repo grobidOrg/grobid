@@ -17,6 +17,7 @@ package org.grobid.core.engines;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.hamcrest.CoreMatchers.startsWith;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import java.io.File;
@@ -235,6 +236,26 @@ public class FeatureGenerationGoldenTest {
         try {
             Document document = tokenizedDocument(source);
             assertGolden("segmentation.txt", new Segmentation().getAllLinesFeatured(document));
+        } finally {
+            source.close(true, true, true);
+        }
+    }
+
+    @Test
+    public void getAllLinesFeatured_footnotesRefsFlavor_appendsItsFeaturesToTheStandardOnes() throws Exception {
+        DocumentSource source = samplePdf();
+        try {
+            String[] standard = new Segmentation().getAllLinesFeatured(tokenizedDocument(source)).split("\n");
+            String[] flavored = new Segmentation(GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS)
+                    .getAllLinesFeatured(tokenizedDocument(source))
+                    .split("\n");
+
+            assertThat(flavored.length, is(standard.length));
+            for (int i = 0; i < standard.length; i++) {
+                // the flavor keeps the standard features and adds nine of its own
+                assertThat(flavored[i], startsWith(standard[i] + " "));
+                assertThat(flavored[i].split(" ").length, is(standard[i].split(" ").length + 9));
+            }
         } finally {
             source.close(true, true, true);
         }
