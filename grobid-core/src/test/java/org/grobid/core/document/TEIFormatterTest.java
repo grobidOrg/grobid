@@ -32,6 +32,7 @@ import nu.xom.Node;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import org.grobid.core.GrobidModels;
 import org.grobid.core.analyzers.GrobidAnalyzer;
 import org.grobid.core.data.BibDataSet;
 import org.grobid.core.data.BiblioItem;
@@ -109,7 +110,11 @@ public class TEIFormatterTest {
                 bibDataSet("16", "Doe, Property (2012)"));
 
         StringBuilder tei = new TEIFormatter(null, null)
-                .toTEIReferences(new StringBuilder(), bds, GrobidAnalysisConfig.defaultInstance());
+                .toTEIReferences(
+                        new StringBuilder(),
+                        bds,
+                        GrobidAnalysisConfig.defaultInstance(),
+                        GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS);
         String xml = tei.toString();
 
         // every labelled reference carries its footnote number as @n, with xml:ids left as b0/b1/b2;
@@ -124,11 +129,40 @@ public class TEIFormatterTest {
         List<BibDataSet> bds = Arrays.asList(bibDataSet(null, "Doe, Property (2012)"));
 
         StringBuilder tei = new TEIFormatter(null, null)
-                .toTEIReferences(new StringBuilder(), bds, GrobidAnalysisConfig.defaultInstance());
+                .toTEIReferences(
+                        new StringBuilder(),
+                        bds,
+                        GrobidAnalysisConfig.defaultInstance(),
+                        GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS);
         String xml = tei.toString();
 
         // no usable label -> @n is omitted
         assertThat(xml, containsString("xml:id=\"b0\">"));
+        assertThat(xml, not(containsString(" n=\"")));
+    }
+
+    @Test
+    public void testToTEIReferences_standardProcessingOmitsN() throws Exception {
+        List<BibDataSet> bds = Arrays.asList(
+                bibDataSet("[1]", "Smith, Contract Law (2010)"),
+                bibDataSet("[2]", "Jones, Tort Law (2011)"));
+
+        // without flavor
+        String xml = new TEIFormatter(null, null)
+                .toTEIReferences(new StringBuilder(), bds, GrobidAnalysisConfig.defaultInstance())
+                .toString();
+        assertThat(xml, containsString("xml:id=\"b0\">"));
+        assertThat(xml, containsString("xml:id=\"b1\">"));
+        assertThat(xml, not(containsString(" n=\"")));
+
+        // with another flavor
+        xml = new TEIFormatter(null, null)
+                .toTEIReferences(
+                        new StringBuilder(),
+                        bds,
+                        GrobidAnalysisConfig.defaultInstance(),
+                        GrobidModels.Flavor.ARTICLE_LIGHT_WITH_REFERENCES)
+                .toString();
         assertThat(xml, not(containsString(" n=\"")));
     }
 

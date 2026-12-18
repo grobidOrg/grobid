@@ -2454,6 +2454,20 @@ public class TEIFormatter {
             StringBuilder tei,
             List<BibDataSet> bds,
             GrobidAnalysisConfig config) throws Exception {
+        return toTEIReferences(tei, bds, config, null);
+    }
+
+    /**
+     * Write the bibliographical references. With the article/footnotes-refs flavor, the label of
+     * each reference (the number of the footnote it comes from) is exposed as @n on its biblStruct,
+     * so that the references of a same footnote can be grouped. No @n is written otherwise.
+     */
+    public StringBuilder toTEIReferences(
+            StringBuilder tei,
+            List<BibDataSet> bds,
+            GrobidAnalysisConfig config,
+            GrobidModels.Flavor flavor) throws Exception {
+        boolean withGroupLabel = flavor == GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS;
         tei.append("\t\t\t<div type=\"references\">\n\n");
 
         if ((bds == null) || (bds.size() == 0))
@@ -2466,10 +2480,9 @@ public class TEIFormatter {
                 for (BibDataSet bib : bds) {
                     BiblioItem bit = bib.getResBib();
                     bit.setReference(bib.getRawBib());
-                    // expose the reference label (the footnote number propagated in the
-                    // article/footnotes-refs flavour) as @n so consumers can group references that
-                    // belong to the same footnote.
-                    bit.setTeiGroupLabel(deriveGroupLabel(bib.getRefSymbol()));
+                    if (withGroupLabel) {
+                        bit.setTeiGroupLabel(deriveGroupLabel(bib.getRefSymbol()));
+                    }
                     if (bit != null) {
                         tei.append("\n" + bit.toTEI(p, 0, config));
                     } else {
