@@ -11,9 +11,9 @@ one of A's lines with an extra <lb/>, the split is inserted into A.
 Existing <lb/> in A are left untouched.
 
 Usage:
-  python sync_lb_positions.py                     # default directories
+  python sync_lb_positions.py --dir-b /path/to/B                   # A defaults to the footnotes-refs segmentation data
   python sync_lb_positions.py --dir-a /path/to/A --dir-b /path/to/B
-  python sync_lb_positions.py --dry-run            # preview without writing
+  python sync_lb_positions.py --dir-b /path/to/B --dry-run         # preview without writing
 """
 
 import argparse
@@ -33,7 +33,6 @@ _DEFAULT_DIR_A = (
     / "article"
     / "footnotes-refs"
 )
-_DEFAULT_DIR_B = Path("/Users/lfoppiano/Downloads/grobid-law/segmentation-generated")
 
 NS = {"tei": "http://www.tei-c.org/ns/1.0"}
 
@@ -473,8 +472,8 @@ def main():
         help=f"Root of target A directory (default: {_DEFAULT_DIR_A})",
     )
     parser.add_argument(
-        "--dir-b", type=Path, default=_DEFAULT_DIR_B,
-        help=f"Root of reference B directory (default: {_DEFAULT_DIR_B})",
+        "--dir-b", type=Path, required=True,
+        help="Root of reference B directory (machine-generated TEI files)",
     )
     parser.add_argument(
         "--dry-run", action="store_true",
