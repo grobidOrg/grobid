@@ -1,5 +1,8 @@
 # Benchmarks
 
+These are the results of the first iteration of the segmentation model of the `article/footnotes-refs` flavor,
+which was then called `article/dh-law-footnotes`. They do not describe the models currently shipped.
+
 ## Iterations batch 1,2,3 
 Date: 2025-10-25
 
