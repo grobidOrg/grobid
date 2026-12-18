@@ -1695,7 +1695,7 @@ public class FullTextParser extends AbstractParser {
             }
             doc.produceStatistics();
 
-            String fulltext = parsers.getSegmentationParser(flavor).getAllFeatured(doc);
+            String fulltext = parsers.getSegmentationParser(flavor).getAllLinesFeatured(doc);
             //List<LayoutToken> tokenizations = doc.getTokenizationsFulltext();
             List<LayoutToken> tokenizations = doc.getTokenizations();
 

@@ -33,7 +33,6 @@ import org.grobid.core.utilities.UnicodeUtil;
 import org.grobid.trainer.sax.TEISegmentationArticleLightRefSaxParser;
 import org.grobid.trainer.sax.TEISegmentationArticleLightSaxParser;
 import org.grobid.trainer.sax.TEISegmentationSaxParser;
-import org.grobid.trainer.sax.TEISegmentationTokenLevelSaxParser;
 
 public class SegmentationTrainer extends AbstractTrainer {
 
@@ -161,8 +160,6 @@ public class SegmentationTrainer extends AbstractTrainer {
                     parser = new TEISegmentationArticleLightSaxParser();
                 } else if (flavor == Flavor.ARTICLE_LIGHT_WITH_REFERENCES) {
                     parser = new TEISegmentationArticleLightRefSaxParser();
-                } else if (flavor == Flavor.ARTICLE_FOOTNOTES_REFS_TOKEN) {
-                    parser = new TEISegmentationTokenLevelSaxParser();
                 } else {
                     parser = new TEISegmentationSaxParser();
                 }

@@ -59,10 +59,6 @@ public class TrainerRegistry {
         map.put("segmentation-light", () -> new SegmentationTrainer(Flavor.ARTICLE_LIGHT));
         map.put("segmentation-light-ref", () -> new SegmentationTrainer(Flavor.ARTICLE_LIGHT_WITH_REFERENCES));
         map.put(
-                "segmentation-article-footnotes-refs-token",
-                () -> new SegmentationTrainer(Flavor.ARTICLE_FOOTNOTES_REFS_TOKEN));
-
-        map.put(
                 "reference-segmenter-article-footnotes-refs",
                 () -> new ReferenceSegmenterTrainer(Flavor.ARTICLE_FOOTNOTES_REFS));
 

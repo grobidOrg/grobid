@@ -666,7 +666,6 @@ project(":grobid-trainer") {
         "train_segmentation_article_light"                      : ["org.grobid.trainer.SegmentationTrainer", "article/light"],
         "train_segmentation_article_light_ref"                  : ["org.grobid.trainer.SegmentationTrainer", "article/light-ref"],
         "train_segmentation_article_footnotes_refs"             : ["org.grobid.trainer.SegmentationTrainer", "article/footnotes-refs"],
-        "train_segmentation_article_footnotes_refs_token"       : ["org.grobid.trainer.SegmentationTrainer", "article/footnotes-refs-token"],
         "train_reference_segmenter"                             : ["org.grobid.trainer.ReferenceSegmenterTrainer", ""],
         "train_reference_segmenter_article_footnotes_refs"      : ["org.grobid.trainer.ReferenceSegmenterTrainer", "article/footnotes-refs"],
         "train_segmentation_ietf"                               : ["org.grobid.trainer.SegmentationTrainer", "sdo/ietf"],

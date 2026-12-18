@@ -1167,11 +1167,11 @@ Generate blank training data (raw features + empty TEI template) from a PDF with
 ```bash
 curl --location 'http://localhost:8070/api/createTrainingBlank' \
 --form 'input=@"PATH_DOCUMENT"' \
---form 'flavor=article/footnotes-refs-token' \
+--form 'flavor=article/footnotes-refs' \
 --output output_name.zip
 ```
 
-The `flavor` parameter is optional. When set, the generated raw feature files will use the feature extraction strategy of that flavor (e.g., token-level features for `article/footnotes-refs-token`).
+The `flavor` parameter is optional. When set, the generated raw feature files will use the feature extraction strategy of that flavor.
 
 ## Parallel mode
 
