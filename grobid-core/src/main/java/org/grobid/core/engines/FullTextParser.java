@@ -610,7 +610,8 @@ public class FullTextParser extends AbstractParser {
                 annexTables,
                 annexEquations,
                 markerTypes,
-                config
+                config,
+                flavor
             );
             return doc;
         } catch (GrobidException e) {
@@ -3293,7 +3294,8 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                        List<Table> annexTables,
                        List<Equation> annexEquations,
                        List<MarkerType> markerTypes,
-                       GrobidAnalysisConfig config) {
+                       GrobidAnalysisConfig config,
+                       GrobidModels.Flavor flavor) {
         if (doc.getBlocks() == null) {
             return;
         }
@@ -3609,7 +3611,7 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
                 config
             );
 
-            tei = teiFormatter.toTEIReferences(tei, resCitations, config);
+            tei = teiFormatter.toTEIReferences(tei, resCitations, config, flavor);
             doc.calculateTeiIdToBibDataSets();
 
             tei.append("\t\t</back>\n");
