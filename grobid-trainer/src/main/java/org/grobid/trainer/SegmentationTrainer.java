@@ -170,11 +170,6 @@ public class SegmentationTrainer extends AbstractTrainer {
 
                 List<String> labeled = parser.getLabeledResult();
 
-                // For article/footnotes-refs flavor, remap low-support labels
-                //                if (flavor == Flavor.ARTICLE_FOOTNOTES_REFS) {
-                //                    labeled = remapLowSupportLabels(labeled);
-                //                }
-
                 // we can now add the features
                 // we open the featured file
                 try {
@@ -584,32 +579,6 @@ public class SegmentationTrainer extends AbstractTrainer {
             sb.append("=====\n");
             return sb.toString();
         }
-    }
-
-    /**
-     * Remap low-support segmentation labels to parent labels for the article/footnotes-refs flavor.
-     * <acknowledgement>/<annex>/<funding>/<conflict> → <body>
-     */
-    private static List<String> remapLowSupportLabels(List<String> labeled) {
-        List<String> remapped = new ArrayList<>(labeled.size());
-        for (String line : labeled) {
-            line = line.replace("I-<acknowledgement>", "I-<body>")
-                    .replace("<acknowledgement>", "<body>")
-                    .replace("I-<annex>", "I-<body>")
-                    .replace("<annex>", "<body>")
-                    .replace("I-<funding>", "I-<body>")
-                    .replace("<funding>", "<body>")
-                    .replace("I-<conflict>", "I-<body>")
-                    .replace("<conflict>", "<body>")
-                    .replace("I-<toc>", "I-<body>")
-                    .replace("<toc>", "<body>")
-                    .replace("I-<titlePage>", "I-<header>")
-                    .replace("<titlePage>", "<header>")
-                    .replace("I-<cover>", "I-<header>")
-                    .replace("<cover>", "<header>");
-            remapped.add(line);
-        }
-        return remapped;
     }
 
     public static void main(String[] args) throws Exception {
