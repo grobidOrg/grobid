@@ -49,7 +49,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 0 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 0 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 0 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 0 ..>.. 5 10 0 1 0 0 1
 holds potential holds h ho hol hold BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 0 ,,. 3 8 0 0 0 0 1
 effectiveness of effectiveness e ef eff effe BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 0 , 1 9 0 0 0 0 1
 among adults, among a am amo amon BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 0 , 1 8 0 0 0 0 1
@@ -88,7 +88,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 1 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 1 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 1 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 1 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 1 0 ..>.. 5 10 0 1 0 0 1
 überwiegend im überwiegend ü üb übe über BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 1 0 -, 2 8 0 0 0 0 1
 d. h. d. d d. d. d. BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 1 0 ..,- 4 9 0 0 0 0 1
 steuerte Lernaktivitäten steuerte s st ste steu BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 1 0 (,) 3 9 0 0 0 0 1
@@ -140,7 +140,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 2 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 2 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 2 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 2 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 2 0 ..>.. 5 10 0 1 0 0 1
 Da selbstgesteuerte da D Da Da Da BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 1 0 0 0 0 0 0 2 0 ---- 4 8 0 0 0 0 1
 sen zwar sen s se sen sen BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 2 0 , 1 9 0 0 0 0 1
 wird, stellt wird, w wi wir wird BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 2 0 ,,- 3 10 0 0 0 0 1
@@ -182,7 +182,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 ..>.. 5 10 0 1 0 0 1
 «[…] die «[…] « «[ «[… «[…] BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 ALLCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 «[]-- 5 9 0 0 0 0 1
 nismen auf nismen n ni nis nism BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 [], 3 10 0 0 0 0 1
 mit dem mit m mi mit mit BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 ,- 2 9 0 0 0 0 1
@@ -222,7 +222,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 ..>.. 5 10 0 1 0 0 1
 3. Bedingungen 3. 3 3. 3. 3. BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 ALLCAP CONTAINSDIGITS 0 0 0 0 0 0 0 0 3 0 .- 2 10 0 0 0 0 1
 formalen Erwachsenenbildung formalen f fo for form BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 3 0 no 0 3 0 0 0 0 1
 3.1 Gamification 3.1 3 3. 3.1 3.1 BLOCKSTART PAGEIN NEWFONT SAMEFONTSIZE 1 1 ALLCAP CONTAINSDIGITS 0 0 0 0 0 0 0 0 3 1 . 1 3 0 0 0 0 1
@@ -265,7 +265,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 4 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 4 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 4 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 4 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 4 0 ..>.. 5 10 0 1 0 0 1
 aufweist, diese aufweist, a au auf aufw BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 4 0 ,:. 3 9 0 0 0 0 1
 Pusztai (2020) pusztai P Pu Pus Pusz BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 1 0 0 0 0 0 0 4 0 ()- 3 9 0 0 0 0 1
 bildung, während bildung, b bi bil bild BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 4 0 ,.() 4 9 0 0 0 0 1
@@ -311,7 +311,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 0 ..>.. 5 10 0 1 0 0 1
 -nimmt gerade -nimmt - -n -ni -nim BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 0 -,, 3 9 0 0 0 0 1
 genügend Raum genügend g ge gen genü BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 0 . 1 9 0 0 0 0 1
 sich auch sich s si sic sich BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 1 0 0 0 0 0 0 5 0 . 1 5 0 0 0 0 1
@@ -355,7 +355,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 0 ..>.. 5 10 0 1 0 0 1
 Kim und kim K Ki Kim Kim BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 1 0 0 0 0 0 0 5 0 ()- 3 8 0 0 0 0 1
 Alter. Dafür alter. A Al Alt Alte BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 5 0 ., 2 10 0 0 0 0 1
 sich mit sich s si sic sich BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 1 0 0 0 0 0 0 5 0 : 1 7 0 0 0 0 1
@@ -400,7 +400,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 6 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 6 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 6 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 6 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 6 0 ..>.. 5 10 0 1 0 0 1
 wurden. Zudem wurden. w wu wur wurd BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 6 0 .,- 3 9 0 0 0 0 1
 lerisch die lerisch l le ler leri BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 6 0 ., 2 8 0 0 0 0 1
 deren Wahrnehmung deren d de der dere BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 6 0 : 1 8 0 0 0 0 1
@@ -443,7 +443,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 7 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 7 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 7 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 0 ..>.. 5 10 0 1 0 0 1
 vom Lernen vom v vo vom vom BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 0 ,(- 3 9 0 0 0 0 1
 ziter Bildungsintention ziter z zi zit zite BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 0 ), 2 10 0 0 0 0 1
 Gamification übertragen: gamification G Ga Gam Gami BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 7 0 : 1 2 0 0 0 0 1
@@ -488,7 +488,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 8 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 8 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 8 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 8 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 8 0 ..>.. 5 10 0 1 0 0 1
 bevorstehenden Bewerbungsverfahren bevorstehenden b be bev bevo BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 8 0 .- 2 9 0 0 0 0 1
 gene (zum gene g ge gen gene BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 1 0 0 0 0 0 0 8 0 () 2 10 0 0 0 0 1
 Bildung und bildung B Bi Bil Bild BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 8 0 no 0 9 0 0 0 0 1
@@ -532,7 +532,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 9 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 9 0 ..>.. 5 10 0 1 0 0 1
 Neuheitseffekts (Kim neuheitseffekts N Ne Neu Neuh BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 ()- 3 10 0 0 0 0 1
 ver Einstellungen ver v ve ver ver BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 9 0 ()- 3 10 0 0 0 0 1
 sichtigung finden. sichtigung s si sic sich BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 9 0 .- 2 9 0 0 0 0 1
@@ -575,7 +575,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 9 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 9 0 ..>.. 5 10 0 1 0 0 1
 Hamari, Juho, hamari, H Ha Ham Hama BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 9 0 ,,,..«?- 8 10 0 0 0 0 1
 Review of review R Re Rev Revi BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 9 0 ». 2 9 0 0 0 0 1
 system sciences, system s sy sys syst BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 9 0 ,,-. 4 3 0 0 0 0 1
@@ -622,7 +622,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 10 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 10 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 10 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 10 0 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 10 0 ..>.. 5 10 0 1 0 0 1
 Meinungsbarometer.info. 2017. meinungsbarometer.info. M Me Mei Mein BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 10 0 ...«. 5 10 0 0 0 0 1
 motivierend welche motivierend m mo mot moti BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 10 0 -[.]».- 7 9 0 0 0 0 1
 tps://www.meinungsbarometer.info/beitrag/Erwachsene-duerfen-Spielmechanismen- tps://www.meinungsbarometer.info/beitrag/Erwachsene-duerfen-Spielmechanismen- tps://www.meinungsbarometer.info/beitrag/erwachsene-duerfen-spielmechanismen- t tp tps tps: BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 10 0 ://..//--- 10 8 0 0 0 0 1
@@ -669,7 +669,7 @@ René Barth rené R Re Ren René BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INI
 Pädagogik Pädagogik pädagogik P Pä Päd Päda BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 11 0 no 0 10 0 1 0 0 0
 Zeitschrift für zeitschrift Z Ze Zei Zeit BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 11 0 no 0 10 0 1 0 0 0
 Medien Medien medien M Me Med Medi BLOCKSTART PAGEIN NEWFONT HIGHERFONT 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 11 0 no 0 10 0 1 0 0 0
-www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 11 1 .... 4 10 0 1 0 0 1
+www.medienpaed.com > www.medienpaed.com w ww www www. BLOCKSTART PAGEIN NEWFONT LOWERFONT 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 11 1 ..>.. 5 10 0 1 0 0 1
 Unity Technologies. unity U Un Uni Unit BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 11 1 ..«..»..://../. 15 10 0 0 0 0 1
 Vermeir, Julie vermeir, V Ve Ver Verm BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 11 2 ,.,.,,.. 8 10 0 0 0 0 1
 Ryckeghem. 2020. ryckeghem. R Ry Ryc Ryck BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 11 2 ..«: 4 9 0 0 0 0 1
