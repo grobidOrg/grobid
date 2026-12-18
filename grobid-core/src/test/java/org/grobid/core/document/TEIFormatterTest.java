@@ -15,7 +15,9 @@
  */
 package org.grobid.core.document;
 
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
@@ -29,10 +31,13 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.analyzers.GrobidAnalyzer;
+import org.grobid.core.data.BiblioItem;
 import org.grobid.core.data.Figure;
 import org.grobid.core.data.Note;
 import org.grobid.core.data.Table;
+import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.layout.TypedAreasSource;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.LayoutTokensUtil;
 
@@ -41,6 +46,30 @@ public class TEIFormatterTest {
     @BeforeClass
     public static void setInitialContext() throws Exception {
         GrobidProperties.getInstance();
+    }
+
+    @Test
+    public void testHeaderParametersSayWhereTheTypedAreasComeFrom() {
+        Document doc = Document.createFromText("A title");
+        doc.setTypedAreasSource(TypedAreasSource.detected("onnx; PP-DocLayout-L; cuda", 4));
+
+        String tei = new TEIFormatter(doc, null)
+                .toTEIHeader(new BiblioItem(), null, null, null, null, GrobidAnalysisConfig.defaultInstance())
+                .toString();
+
+        assertThat(tei, containsString(", typedAreas=detected (onnx; PP-DocLayout-L; cuda; 4 areas)</label>"));
+    }
+
+    @Test
+    public void testHeaderParametersWithoutTypedAreasSource() {
+        Document doc = Document.createFromText("A title");
+
+        String tei = new TEIFormatter(doc, null)
+                .toTEIHeader(new BiblioItem(), null, null, null, null, GrobidAnalysisConfig.defaultInstance())
+                .toString();
+
+        assertThat(tei, containsString("<label type=\"parameters\">"));
+        assertThat(tei, not(containsString("typedAreas=")));
     }
 
     @Test
