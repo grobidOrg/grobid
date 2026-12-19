@@ -1663,8 +1663,12 @@ public class TEIFormatter {
      *   <li>the outline is within the size limits of {@link OutlineIndex};</li>
      *   <li>the head has exactly the title of an outline entry (see {@link OutlineIndex#key}), and
      *   that title is not carried by entries at different depths;</li>
-     *   <li>the outline agrees with the section numbering: for the matched heads that carry a
-     *   number, outline depth minus numbering depth ("2.1" is 2) is the same everywhere.</li>
+     *   <li>the outline agrees with the section numbering of the head: among the matched heads
+     *   that carry a number, outline depth minus numbering depth ("2.1" is 2) has one most frequent
+     *   value, and a numbered head off that value gets no level. Typical cases are an outline cut
+     *   at a maximum depth and a numbered list restarted inside a sub-section. Without a most
+     *   frequent value, or when the outline puts heads of several numbering depths at one single
+     *   depth, the piece gets no level.</li>
      * </ul>
      */
     static SectionLevelInfo computeSectionLevels(List<TaggingTokenCluster> clusters, DocumentNode outlineRoot) {
@@ -1678,9 +1682,9 @@ public class TEIFormatter {
         }
 
         Map<TaggingTokenCluster, Integer> depths = new IdentityHashMap<>();
-        int minDepth = Integer.MAX_VALUE;
-        // outline depth minus numbering depth, taken from the first matched numbered head
-        Integer numberingOffset = null;
+        // for the matched heads carrying a number: outline depth minus numbering depth
+        Map<TaggingTokenCluster, Integer> numberingOffsets = new IdentityHashMap<>();
+        Set<Integer> numberingDepths = new HashSet<>();
 
         for (TaggingTokenCluster cluster : clusters) {
             if (cluster == null || !TaggingLabels.SECTION.equals(cluster.getTaggingLabel())) {
@@ -1703,23 +1707,62 @@ public class TEIFormatter {
             }
 
             if (numbered != null) {
-                int offset = depth - numberingDepth(numbered.b);
-                if (numberingOffset == null) {
-                    numberingOffset = offset;
-                } else if (offset != numberingOffset) {
-                    // the outline contradicts the numbering of the document: do not use it
-                    return none;
-                }
+                int numberingDepth = numberingDepth(numbered.b);
+                numberingOffsets.put(cluster, depth - numberingDepth);
+                numberingDepths.add(numberingDepth);
             }
             depths.put(cluster, depth);
-            minDepth = Math.min(minDepth, depth);
         }
 
+        if (new HashSet<>(numberingOffsets.values()).size() > 1) {
+            // the outline and the numbering disagree on some heads
+            if (new HashSet<>(depths.values()).size() == 1 && numberingDepths.size() > 1) {
+                // one outline depth for heads of several numbering depths: no hierarchy to read
+                return none;
+            }
+            Integer reference = mostFrequent(numberingOffsets.values());
+            if (reference == null) {
+                return none;
+            }
+            for (Map.Entry<TaggingTokenCluster, Integer> entry : numberingOffsets.entrySet()) {
+                if (!reference.equals(entry.getValue())) {
+                    depths.remove(entry.getKey());
+                }
+            }
+        }
+
+        int minDepth = Integer.MAX_VALUE;
+        for (int depth : depths.values()) {
+            minDepth = Math.min(minDepth, depth);
+        }
         Map<TaggingTokenCluster, Integer> levels = new IdentityHashMap<>();
         for (Map.Entry<TaggingTokenCluster, Integer> entry : depths.entrySet()) {
             levels.put(entry.getKey(), entry.getValue() - minDepth + 1);
         }
         return new SectionLevelInfo(levels, !levels.isEmpty());
+    }
+
+    /**
+     * The value occurring more often than any other, or null when two values share the first place.
+     */
+    static Integer mostFrequent(Collection<Integer> values) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        for (Integer value : values) {
+            counts.merge(value, 1, Integer::sum);
+        }
+        Integer best = null;
+        int bestCount = 0;
+        boolean tie = false;
+        for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
+            if (entry.getValue() > bestCount) {
+                best = entry.getKey();
+                bestCount = entry.getValue();
+                tie = false;
+            } else if (entry.getValue() == bestCount) {
+                tie = true;
+            }
+        }
+        return tie ? null : best;
     }
 
     private static boolean hasAdjacentSectionHeads(List<TaggingTokenCluster> clusters) {

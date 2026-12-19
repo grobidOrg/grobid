@@ -603,6 +603,89 @@ public class TEIFormatterTest {
     }
 
     @Test
+    public void testComputeSectionLevels_outlineCutAtMaximumDepth_onlyTheDeeperHeadNotLevelled() {
+        // the outline has two levels only: "2.1.1 Sources" sits next to "2.1 Data"
+        DocumentNode root = new DocumentNode();
+        DocumentNode methods = new DocumentNode("2 Methods", null);
+        root.addChild(methods);
+        methods.addChild(new DocumentNode("2.1 Data", null));
+        methods.addChild(new DocumentNode("2.1.1 Sources", null));
+        root.addChild(new DocumentNode("3 Results", null));
+
+        TaggingTokenCluster methodsHead = sectionCluster("2 Methods");
+        TaggingTokenCluster data = sectionCluster("2.1 Data");
+        TaggingTokenCluster sources = sectionCluster("2.1.1 Sources");
+        TaggingTokenCluster results = sectionCluster("3 Results");
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(methodsHead, data, sources, results),
+                root);
+
+        assertThat(info.levels.get(methodsHead), is(1));
+        assertThat(info.levels.get(data), is(2));
+        assertThat(info.levels.get(results), is(1));
+        assertThat(info.levels.containsKey(sources), is(false));
+    }
+
+    @Test
+    public void testComputeSectionLevels_numberedListRestartedInASubSection_notLevelled() {
+        // "1. Case one" is a list item numbered locally, three levels down in the outline
+        DocumentNode root = new DocumentNode();
+        DocumentNode results = new DocumentNode("6. Results", null);
+        DocumentNode stability = new DocumentNode("6.1. Stability", null);
+        root.addChild(new DocumentNode("5. Setup", null));
+        root.addChild(results);
+        results.addChild(stability);
+        stability.addChild(new DocumentNode("1. Case one", null));
+
+        TaggingTokenCluster setup = sectionCluster("5. Setup");
+        TaggingTokenCluster resultsHead = sectionCluster("6. Results");
+        TaggingTokenCluster stabilityHead = sectionCluster("6.1. Stability");
+        TaggingTokenCluster caseOne = sectionCluster("1. Case one");
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(setup, resultsHead, stabilityHead, caseOne),
+                root);
+
+        assertThat(info.levels.get(setup), is(1));
+        assertThat(info.levels.get(resultsHead), is(1));
+        assertThat(info.levels.get(stabilityHead), is(2));
+        assertThat(info.levels.containsKey(caseOne), is(false));
+    }
+
+    @Test
+    public void testComputeSectionLevels_headWithoutNumberKeptWhenANumberedHeadIsDropped() {
+        DocumentNode root = new DocumentNode();
+        DocumentNode methods = new DocumentNode("2 Methods", null);
+        root.addChild(methods);
+        methods.addChild(new DocumentNode("2.1 Data", null));
+        methods.addChild(new DocumentNode("2.1.1 Sources", null));
+        methods.addChild(new DocumentNode("Ethics", null));
+        root.addChild(new DocumentNode("3 Results", null));
+
+        TaggingTokenCluster methodsHead = sectionCluster("2 Methods");
+        TaggingTokenCluster data = sectionCluster("2.1 Data");
+        TaggingTokenCluster sources = sectionCluster("2.1.1 Sources");
+        TaggingTokenCluster ethics = sectionCluster("Ethics");
+        TaggingTokenCluster results = sectionCluster("3 Results");
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(methodsHead, data, sources, ethics, results),
+                root);
+
+        assertThat(info.levels.get(ethics), is(2));
+        assertThat(info.levels.containsKey(sources), is(false));
+    }
+
+    @Test
+    public void testMostFrequent() {
+        assertThat(TEIFormatter.mostFrequent(List.of(0, 0, -1)), is(0));
+        assertThat(TEIFormatter.mostFrequent(List.of(1)), is(1));
+        assertThat(TEIFormatter.mostFrequent(List.of(0, -1)), is((Integer) null));
+        assertThat(TEIFormatter.mostFrequent(List.of(0, 0, 1, 1, 2)), is((Integer) null));
+    }
+
+    @Test
     public void testComputeSectionLevels_oversizedOutlineIgnored() {
         DocumentNode root = buildOutline();
         for (int i = 0; i <= OutlineIndex.MAX_ENTRIES; i++) {
