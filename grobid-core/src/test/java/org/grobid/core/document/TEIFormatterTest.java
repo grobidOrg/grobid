@@ -519,22 +519,110 @@ public class TEIFormatterTest {
     }
 
     @Test
-    public void testFindOutlineDepthForHead_matchesWhenOutlineOmitsSectionNumber() {
-        // Many outlines store the plain title while the detected head carries a number. A short
-        // title like "Results" scores below the similarity threshold against "2. Results", so the
-        // number-stripped fallback is what makes the head matchable at all.
+    public void testComputeSectionLevels_matchesWhenOutlineOmitsSectionNumber() {
+        // Many outlines store the plain title while the detected head carries a number: the head is
+        // then looked up without its number.
         DocumentNode root = new DocumentNode();
         DocumentNode results = new DocumentNode("Results", null);
         DocumentNode sub = new DocumentNode("Design of Primers for U. virens Detection", null);
         root.addChild(results);
         results.addChild(sub);
 
-        // root is depth 0; results depth 1; sub depth 2
-        assertThat(TEIFormatter.findOutlineDepthForHead(root, "2. Results"), is(1));
-        assertThat(
-                TEIFormatter.findOutlineDepthForHead(root, "2.1. Design of Primers for U. virens Detection"),
-                is(2));
-        assertThat(TEIFormatter.findOutlineDepthForHead(root, "Nonexistent section"), is(-1));
+        TaggingTokenCluster resultsHead = sectionCluster("2. Results");
+        TaggingTokenCluster subHead = sectionCluster("2.1. Design of Primers for U. virens Detection");
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(List.of(resultsHead, subHead), root);
+
+        assertThat(info.levels.get(resultsHead), is(1));
+        assertThat(info.levels.get(subHead), is(2));
+    }
+
+    @Test
+    public void testComputeSectionLevels_nearlyTheSameTitleIsNotAMatch() {
+        TaggingTokenCluster methods = sectionCluster("2 Methods");
+        TaggingTokenCluster data = sectionCluster("2.1 Data");
+        // one letter away from the outline entry "3.1 Findings"
+        TaggingTokenCluster finding = sectionCluster("3.1 Finding");
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(methods, data, finding),
+                buildOutline());
+
+        assertThat(info.levels.get(methods), is(1));
+        assertThat(info.levels.get(data), is(2));
+        assertThat(info.levels.containsKey(finding), is(false));
+    }
+
+    @Test
+    public void testComputeSectionLevels_titleAtSeveralOutlineDepthsNotLevelled() {
+        // "Results" is both a main section and a sub-section of "2 Methods" in the outline
+        DocumentNode root = buildOutline();
+        root.getChildren().get(0).addChild(new DocumentNode("Results", null));
+        root.getChildren().get(0).getChildren().get(0).addChild(new DocumentNode("Results", null));
+
+        TaggingTokenCluster methods = sectionCluster("2 Methods");
+        TaggingTokenCluster data = sectionCluster("2.1 Data");
+        TaggingTokenCluster results = sectionCluster("Results");
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(List.of(methods, data, results), root);
+
+        assertThat(info.levels.get(methods), is(1));
+        assertThat(info.levels.get(data), is(2));
+        assertThat(info.levels.containsKey(results), is(false));
+    }
+
+    @Test
+    public void testComputeSectionLevels_flatOutlineContradictingNumbering_nothingLevelled() {
+        // the outline lists every head at the same level while the numbering shows two levels
+        DocumentNode root = new DocumentNode();
+        root.addChild(new DocumentNode("2 Methods", null));
+        root.addChild(new DocumentNode("2.1 Data", null));
+        root.addChild(new DocumentNode("3 Results", null));
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(sectionCluster("2 Methods"), sectionCluster("2.1 Data"), sectionCluster("3 Results")),
+                root);
+
+        assertThat(info.active, is(false));
+        assertThat(info.levels.isEmpty(), is(true));
+    }
+
+    @Test
+    public void testComputeSectionLevels_subSectionMatchedOnABareMainTitle_nothingLevelled() {
+        // the outline only knows a main section "Results"; the head "5.2 Results" is a sub-section
+        // that would wrongly take its level
+        DocumentNode root = new DocumentNode();
+        root.addChild(new DocumentNode("Methods", null));
+        root.addChild(new DocumentNode("Results", null));
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(sectionCluster("2 Methods"), sectionCluster("5.2 Results")),
+                root);
+
+        assertThat(info.levels.isEmpty(), is(true));
+    }
+
+    @Test
+    public void testComputeSectionLevels_oversizedOutlineIgnored() {
+        DocumentNode root = buildOutline();
+        for (int i = 0; i <= OutlineIndex.MAX_ENTRIES; i++) {
+            root.addChild(new DocumentNode("Entry " + i, null));
+        }
+
+        SectionLevelInfo info = TEIFormatter.computeSectionLevels(
+                List.of(sectionCluster("2 Methods"), sectionCluster("2.1 Data")),
+                root);
+
+        assertThat(info.active, is(false));
+        assertThat(info.levels.isEmpty(), is(true));
+    }
+
+    @Test
+    public void testNumberingDepth() {
+        assertThat(TEIFormatter.numberingDepth("2"), is(1));
+        assertThat(TEIFormatter.numberingDepth("2."), is(1));
+        assertThat(TEIFormatter.numberingDepth("2.1"), is(2));
+        assertThat(TEIFormatter.numberingDepth("12.10.3."), is(3));
     }
 
     @Test

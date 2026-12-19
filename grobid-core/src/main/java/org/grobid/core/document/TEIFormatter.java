@@ -1638,7 +1638,7 @@ public class TEIFormatter {
     /**
      * Per-head hierarchy level derived from the PDF outline: 1 for a main section, 2 for a
      * sub-section, and so on. Keyed by cluster identity (not head text, which can repeat across a
-     * document). {@code active} is true when the outline gives enough signal to annotate this piece.
+     * document). {@code active} is true when at least one head of this piece received a level.
      */
     static class SectionLevelInfo {
         final Map<TaggingTokenCluster, Integer> levels;
@@ -1651,17 +1651,78 @@ public class TEIFormatter {
     }
 
     /**
-     * Compute, for each SECTION head that can be located in the document outline, its hierarchy level:
-     * 1 for the shallowest matched section, +1 for each outline level below it. The outline is the
-     * only signal that reveals when a section returns to a higher level (the "ascent"), which cannot
-     * be inferred from the text alone. Activated only when the outline exists, the piece has at least
-     * one pair of adjacent section heads (evidence of hierarchy), and at least one head matched.
+     * Compute, for each SECTION head found in the document outline, its hierarchy level: 1 for the
+     * shallowest matched section, +1 for each outline level below it. The outline is the only
+     * signal that reveals when a section returns to a higher level (the "ascent"), which cannot
+     * be inferred from the text alone.
+     *
+     * The outline comes from the PDF and is not trusted, so levels are produced only when all of
+     * the following hold, and nothing at all otherwise:
+     * <ul>
+     *   <li>the piece has at least one pair of adjacent section heads (evidence of hierarchy);</li>
+     *   <li>the outline is within the size limits of {@link OutlineIndex};</li>
+     *   <li>the head has exactly the title of an outline entry (see {@link OutlineIndex#key}), and
+     *   that title is not carried by entries at different depths;</li>
+     *   <li>the outline agrees with the section numbering: for the matched heads that carry a
+     *   number, outline depth minus numbering depth ("2.1" is 2) is the same everywhere.</li>
+     * </ul>
      */
     static SectionLevelInfo computeSectionLevels(List<TaggingTokenCluster> clusters, DocumentNode outlineRoot) {
+        SectionLevelInfo none = new SectionLevelInfo(new IdentityHashMap<>(), false);
+        if (outlineRoot == null || !hasAdjacentSectionHeads(clusters)) {
+            return none;
+        }
+        OutlineIndex outline = OutlineIndex.of(outlineRoot);
+        if (outline.isEmpty()) {
+            return none;
+        }
+
         Map<TaggingTokenCluster, Integer> depths = new IdentityHashMap<>();
         int minDepth = Integer.MAX_VALUE;
+        // outline depth minus numbering depth, taken from the first matched numbered head
+        Integer numberingOffset = null;
 
-        boolean hasAdjacentSectionHeads = false;
+        for (TaggingTokenCluster cluster : clusters) {
+            if (cluster == null || !TaggingLabels.SECTION.equals(cluster.getTaggingLabel())) {
+                continue;
+            }
+            String head = LayoutTokensUtil.normalizeDehyphenizeText(cluster.concatTokens());
+            if (head.length() > OutlineIndex.MAX_LABEL_LENGTH) {
+                continue;
+            }
+            org.grobid.core.utilities.Pair<String, String> numbered = getSectionNumber(head);
+
+            // the head as labelled first; then without its number, since many outlines store the
+            // bare title ("Results") while the head carries a number ("2. Results")
+            int depth = outline.depthOf(head);
+            if (depth == OutlineIndex.NOT_FOUND && numbered != null) {
+                depth = outline.depthOf(numbered.a);
+            }
+            if (depth <= 0) {
+                continue;
+            }
+
+            if (numbered != null) {
+                int offset = depth - numberingDepth(numbered.b);
+                if (numberingOffset == null) {
+                    numberingOffset = offset;
+                } else if (offset != numberingOffset) {
+                    // the outline contradicts the numbering of the document: do not use it
+                    return none;
+                }
+            }
+            depths.put(cluster, depth);
+            minDepth = Math.min(minDepth, depth);
+        }
+
+        Map<TaggingTokenCluster, Integer> levels = new IdentityHashMap<>();
+        for (Map.Entry<TaggingTokenCluster, Integer> entry : depths.entrySet()) {
+            levels.put(entry.getKey(), entry.getValue() - minDepth + 1);
+        }
+        return new SectionLevelInfo(levels, !levels.isEmpty());
+    }
+
+    private static boolean hasAdjacentSectionHeads(List<TaggingTokenCluster> clusters) {
         TaggingLabel previousLabel = null;
         for (TaggingTokenCluster cluster : clusters) {
             if (cluster == null) {
@@ -1669,46 +1730,26 @@ public class TEIFormatter {
             }
             TaggingLabel clusterLabel = cluster.getTaggingLabel();
             if (TaggingLabels.SECTION.equals(clusterLabel) && TaggingLabels.SECTION.equals(previousLabel)) {
-                hasAdjacentSectionHeads = true;
+                return true;
             }
             previousLabel = clusterLabel;
         }
-
-        if (hasAdjacentSectionHeads && outlineRoot != null) {
-            for (TaggingTokenCluster cluster : clusters) {
-                if (cluster == null || !TaggingLabels.SECTION.equals(cluster.getTaggingLabel())) {
-                    continue;
-                }
-                String clusterContent = LayoutTokensUtil.normalizeDehyphenizeText(cluster.concatTokens());
-                int depth = findOutlineDepthForHead(outlineRoot, clusterContent);
-                if (depth > 0) {
-                    depths.put(cluster, depth);
-                    minDepth = Math.min(minDepth, depth);
-                }
-            }
-        }
-
-        Map<TaggingTokenCluster, Integer> levels = new IdentityHashMap<>();
-        for (Map.Entry<TaggingTokenCluster, Integer> entry : depths.entrySet()) {
-            levels.put(entry.getKey(), entry.getValue() - minDepth + 1);
-        }
-        boolean active = hasAdjacentSectionHeads && !levels.isEmpty();
-        return new SectionLevelInfo(levels, active);
+        return false;
     }
 
     /**
-     * Depth of the outline node matching a section head, or -1 if none. Tries the head text as
-     * labelled first (keeping the section number to disambiguate same-titled sections), then retries
-     * with the number stripped, since many outlines store the bare title ("Results") while the head
-     * carries a number ("2. Results") that pushes a short title below the similarity threshold.
+     * Depth expressed by a section number: the count of its numeric components, 1 for "2" or "2.",
+     * 2 for "2.1", 3 for "2.1.3."
      */
-    static int findOutlineDepthForHead(DocumentNode outlineRoot, String headText) {
-        int depth = DocumentNode.findNodeDepth(outlineRoot, headText, 0);
-        if (depth < 0) {
-            org.grobid.core.utilities.Pair<String, String> numb = getSectionNumber(headText);
-            if (numb != null && StringUtils.isNotBlank(numb.a)) {
-                depth = DocumentNode.findNodeDepth(outlineRoot, numb.a, 0);
+    static int numberingDepth(String sectionNumber) {
+        int depth = 0;
+        boolean inNumber = false;
+        for (int i = 0; i < sectionNumber.length(); i++) {
+            boolean digit = Character.isDigit(sectionNumber.charAt(i));
+            if (digit && !inNumber) {
+                depth++;
             }
+            inNumber = digit;
         }
         return depth;
     }

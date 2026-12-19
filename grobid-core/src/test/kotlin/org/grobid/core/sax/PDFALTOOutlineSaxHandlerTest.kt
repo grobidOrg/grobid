@@ -18,8 +18,8 @@ package org.grobid.core.sax
 import org.easymock.EasyMock
 import org.grobid.core.document.Document
 import org.grobid.core.document.DocumentNode
-import org.grobid.core.document.DocumentNode.findNodeDepth
 import org.grobid.core.document.DocumentSource
+import org.grobid.core.document.OutlineIndex
 import org.hamcrest.CoreMatchers
 import org.hamcrest.collection.IsCollectionWithSize
 import org.junit.Assert
@@ -96,7 +96,7 @@ class PDFALTOOutlineSaxHandlerTest {
         assertThat(titleChildLabels, CoreMatchers.hasItem("Acknowledgements"))
         assertThat(titleChildLabels, CoreMatchers.hasItem("References"))
 
-        val introDepth = findNodeDepth(root, "Introduction", 0)
+        val introDepth = OutlineIndex.of(root).depthOf("1 Introduction")
         assertThat(introDepth, CoreMatchers.`is`<Int?>(2))
     }
 
@@ -117,9 +117,10 @@ class PDFALTOOutlineSaxHandlerTest {
         )
 
         // Labels here carry soft hyphens and a '|' number separator (e.g. "1|INTRODUCTION"),
-        // so this also exercises normalization in findNodeDepth.
-        val introDepth = findNodeDepth(root, "Introduction", 0)
-        assertThat(introDepth, CoreMatchers.`is`<Int?>(2))
+        // so this also exercises the title normalisation of the outline index.
+        val index = OutlineIndex.of(root)
+        assertThat(index.depthOf("1 Introduction"), CoreMatchers.`is`<Int?>(2))
+        assertThat(index.depthOf("3.3 X-ray structures"), CoreMatchers.`is`<Int?>(3))
     }
 
     @Test
@@ -230,5 +231,68 @@ class PDFALTOOutlineSaxHandlerTest {
 //        assertThat(root.getChildren().get(4).getChildren().get(2).getBoundingBox().getHeight(), is(0.0));
 //        assertThat(root.getChildren().get(4).getChildren().get(2).getBoundingBox().getX(), is(68.000));
 //        assertThat(root.getChildren().get(4).getChildren().get(2).getBoundingBox().getWidth(), is(0.0));
+    }
+
+    private fun parse(xml: String) {
+        spf.newSAXParser().parse(xml.byteInputStream(), target)
+    }
+
+    private fun item(id: Int, label: String, nested: String = "") = "<ITEM ID=\"$id\"><STRING>$label</STRING>$nested</ITEM>"
+
+    @Test
+    fun testParsing_tooManyEntries_outlineIsDropped() {
+        val items = (0..OutlineIndex.MAX_ENTRIES).joinToString("") { item(it, "Section $it") }
+
+        Assert.assertThrows(org.xml.sax.SAXException::class.java) {
+            parse("<TOCITEMS><TOCITEMLIST level=\"0\">$items</TOCITEMLIST></TOCITEMS>")
+        }
+        assertThat(target!!.rootNode, CoreMatchers.nullValue())
+    }
+
+    @Test
+    fun testParsing_tooDeep_outlineIsDropped() {
+        var nested = ""
+        for (level in OutlineIndex.MAX_DEPTH downTo 0) {
+            val parent = if (level == 0) "" else " idItemParent=\"${level - 1}\""
+            nested = "<TOCITEMLIST level=\"$level\"$parent>${item(level, "Level $level", nested)}</TOCITEMLIST>"
+        }
+
+        Assert.assertThrows(org.xml.sax.SAXException::class.java) {
+            parse("<TOCITEMS>$nested</TOCITEMS>")
+        }
+        assertThat(target!!.rootNode, CoreMatchers.nullValue())
+    }
+
+    @Test
+    fun testParsing_deepestAcceptedOutline_isKept() {
+        var nested = ""
+        for (level in OutlineIndex.MAX_DEPTH - 1 downTo 0) {
+            val parent = if (level == 0) "" else " idItemParent=\"${level - 1}\""
+            nested = "<TOCITEMLIST level=\"$level\"$parent>${item(level, "Level $level", nested)}</TOCITEMLIST>"
+        }
+
+        parse("<TOCITEMS>$nested</TOCITEMS>")
+
+        val index = OutlineIndex.of(target!!.rootNode)
+        assertThat(index.depthOf("Level 0"), CoreMatchers.`is`<Int?>(1))
+        assertThat(
+            index.depthOf("Level ${OutlineIndex.MAX_DEPTH - 1}"),
+            CoreMatchers.`is`<Int?>(OutlineIndex.MAX_DEPTH),
+        )
+    }
+
+    @Test
+    fun testParsing_overlongTitle_entryKeptWithoutLabel() {
+        val longTitle = "x".repeat(OutlineIndex.MAX_LABEL_LENGTH * 20)
+        val items = item(0, longTitle, "<TOCITEMLIST level=\"1\" idItemParent=\"0\">${item(1, "1.1 Background")}</TOCITEMLIST>") +
+            item(2, "2 Methods")
+
+        parse("<TOCITEMS><TOCITEMLIST level=\"0\">$items</TOCITEMLIST></TOCITEMS>")
+
+        val root = target!!.rootNode
+        assertThat<MutableList<DocumentNode?>?>(root.getChildren(), IsCollectionWithSize.hasSize<DocumentNode?>(2))
+        assertThat<String?>(root.getChildren().get(0).getLabel(), CoreMatchers.nullValue())
+        assertThat<String?>(root.getChildren().get(0).getChildren().get(0).getLabel(), CoreMatchers.`is`("1.1 Background"))
+        assertThat<String?>(root.getChildren().get(1).getLabel(), CoreMatchers.`is`("2 Methods"))
     }
 }
