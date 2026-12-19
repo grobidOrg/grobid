@@ -555,6 +555,20 @@ public class AffiliationAddressParserTest {
         assertThat(aff.getInstitutions(), hasSize(2));
     }
 
+    @Test
+    public void testResultExtractionLayoutTokens_joinsSettlementSplitAcrossLines() {
+        String result = makeCrfRow("Gronin", "I-<settlement>")
+                + makeCrfRow("-", "<settlement>")
+                + makeCrfRow("gen", "<settlement>");
+        List<LayoutToken> tokens = LayoutTokensUtil.getLayoutTokensForTokenizedText(
+                Arrays.asList("Gronin", "-", "\n", "gen"));
+
+        List<Affiliation> affiliations = target.resultExtractionLayoutTokens(result, tokens);
+
+        assertThat(affiliations, hasSize(1));
+        assertThat(affiliations.get(0).getSettlement(), is("Groningen"));
+    }
+
     /**
      * Build a synthetic CRF feature-vector row in the 23-column format that
      * {@link AffiliationAddressParser#resultExtractionLayoutTokens(String, List)}

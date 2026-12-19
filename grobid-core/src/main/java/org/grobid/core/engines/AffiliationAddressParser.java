@@ -217,12 +217,8 @@ public class AffiliationAddressParser extends AbstractParser {
             TaggingLabel clusterLabel = cluster.getTaggingLabel();
             Engine.getCntManager().i(clusterLabel);
 
-            String clusterContent = LayoutTokensUtil.normalizeText(LayoutTokensUtil.toText(cluster.concatTokens()));
-            //String clusterContent = LayoutTokensUtil.toText(cluster.concatTokens());
-            //String clusterContent = LayoutTokensUtil.normalizeDehyphenizeText(cluster.concatTokens());
-            //String clusterNonDehypenizedContent = LayoutTokensUtil.toText(cluster.concatTokens());
-
             List<LayoutToken> tokens = cluster.concatTokens();
+            String clusterContent = LayoutTokensUtil.normalizeDehyphenizeText(tokens);
 
             // HEADER segment-boundary force-split: when callers (e.g. HeaderParser)
             // pass several <affiliation> clusters as separate List<LayoutToken>
