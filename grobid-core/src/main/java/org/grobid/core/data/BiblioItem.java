@@ -3550,6 +3550,7 @@ public class BiblioItem {
      */
     public void attachAffiliations() {
         AuthorAffiliationAssigner.assign(fullAuthors, fullAffiliations, originalAuthors);
+        AuthorAffiliationAssigner.removeRepeatedAffiliations(fullAuthors, fullAffiliations);
     }
 
     /**
