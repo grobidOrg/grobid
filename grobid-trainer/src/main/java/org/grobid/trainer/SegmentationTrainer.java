@@ -49,6 +49,21 @@ public class SegmentationTrainer extends AbstractTrainer {
     }
 
     @Override
+    protected File getCorpusPath() {
+        if (flavor != null) {
+            // Use the flavor's folder path directly for the corpus, because getModelFlavor
+            // may have fallen back to the base model (when no trained model file exists yet),
+            // which would resolve to the wrong corpus directory.
+            String flavorFolder = "segmentation/" + flavor.getLabel();
+            File theFile = new File(getFilePath2Resources(), "dataset/" + flavorFolder + "/corpus");
+            if (theFile.exists()) {
+                return theFile;
+            }
+        }
+        return super.getCorpusPath();
+    }
+
+    @Override
     public int createCRFPPData(File corpusPath, File outputFile) {
         return addFeaturesSegmentation(
                 corpusPath.getAbsolutePath() + "/tei",
@@ -99,25 +114,21 @@ public class SegmentationTrainer extends AbstractTrainer {
             double splitRatio) {
         int totalExamples = 0;
         try {
-            System.out.println("sourceTEIPathLabel: " + sourceTEIPathLabel);
-            System.out.println("sourceRawPathLabel: " + sourceRawPathLabel);
-            System.out.println("trainingOutputPath: " + trainingOutputPath);
-            System.out.println("evalOutputPath: " + evalOutputPath);
+            LOGGER.info("sourceTEIPathLabel: " + sourceTEIPathLabel);
+            LOGGER.info("sourceRawPathLabel: " + sourceRawPathLabel);
+            LOGGER.info("trainingOutputPath: " + trainingOutputPath);
+            LOGGER.info("evalOutputPath: " + evalOutputPath);
 
             // we need first to generate the labeled files from the TEI annotated files
             File input = new File(sourceTEIPathLabel);
             // we process all tei files in the output directory
-            File[] refFiles = input.listFiles(new FilenameFilter() {
-                public boolean accept(File dir, String name) {
-                    return name.endsWith(".tei.xml") || name.endsWith(".tei");
-                }
-            });
+            File[] refFiles = input.listFiles((dir, name) -> name.endsWith(".tei.xml") || name.endsWith(".tei"));
 
             if (refFiles == null) {
                 return 0;
             }
 
-            System.out.println(refFiles.length + " tei files");
+            LOGGER.info(refFiles.length + " tei files");
 
             // the file for writing the training data
             OutputStream os2 = null;

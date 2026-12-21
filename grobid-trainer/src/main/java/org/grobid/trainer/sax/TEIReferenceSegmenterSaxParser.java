@@ -38,28 +38,37 @@ public class TEIReferenceSegmenterSaxParser extends DefaultHandler {
     private StringBuilder accumulator = new StringBuilder(); // Accumulate parsed text
     private StringBuilder allContent = new StringBuilder();
 
-    //    private String output = null;
     private String currentTag = null;
 
-    private List<String> labeled = null; // store line by line the labeled data
-    //    public List<List<OffsetPosition>> placesPositions = null; // list of offset positions of place names
+    private List<String> labeled = null; // store line by line the labelled data
 
-    //private Writer writerAddress = null; // writer for the address model
-    //    private Writer writerCORA = null; // writer for conversion into TEI header model
+    // The new TEI corpus files carry a full <teiHeader> with biblStruct, sourceDesc
+    // <bibl>, <label> elements (e.g. "GROBID", "PDF-TEI Editor") and lots of free
+    // text — all of which would otherwise be consumed and counted as references.
+    private boolean inTeiHeader = false;
+
+    // A <bibl type="footnote"> is a footnote without any reference that reached the
+    // reference segmenter (e.g. commentary only). The whole element, footnote number
+    // included, is labelled <other> so the model learns to skip it instead of passing
+    // it to the citation model as a reference.
+    private static final String FOOTNOTE_BIBL_TYPE = "footnote";
+    private boolean inFootnoteBibl = false;
+    // true once the first token of the current footnote bibl got its I-<other>, so that
+    // the label and the text that follows form a single <other> segment
+    private boolean footnoteBiblStarted = false;
 
     //    public int n = 0;
     public Lexicon lexicon = Lexicon.getInstance();
     private int totalReferences = 0;
-
-    //    public void setTEIHeaderOutput(Writer writer) {
-    //        writerCORA = writer;
-    //    }
 
     public TEIReferenceSegmenterSaxParser() {
         labeled = new ArrayList<String>();
     }
 
     public void characters(char[] buffer, int start, int length) {
+        if (inTeiHeader) {
+            return;
+        }
         accumulator.append(buffer, start, length);
         //if (allContent != null) {
         //	allContent.append(buffer, start, length);
@@ -76,6 +85,15 @@ public class TEIReferenceSegmenterSaxParser extends DefaultHandler {
 
     public void endElement(String uri, String localName, String qName) throws SAXException {
 
+        if (qName.equals("teiHeader")) {
+            inTeiHeader = false;
+            accumulator.setLength(0);
+            return;
+        }
+        if (inTeiHeader) {
+            return;
+        }
+
         if (qName.equals("label")) {
             String text = getText();
             writeField(text);
@@ -88,8 +106,10 @@ public class TEIReferenceSegmenterSaxParser extends DefaultHandler {
             accumulator.setLength(0);
         } else if (qName.equals("bibl")) {
             String text = getText();
-            currentTag = "<reference>";
+            currentTag = inFootnoteBibl ? "<other>" : "<reference>";
             writeField(text);
+            inFootnoteBibl = false;
+            footnoteBiblStarted = false;
             if (allContent != null) {
                 if (allContent.length() != 0) {
                     allContent.append(" ");
@@ -101,68 +121,17 @@ public class TEIReferenceSegmenterSaxParser extends DefaultHandler {
             // we note a line break
             accumulator.append(" @newline ");
         }
-
-        //        if (((qName.equals("addrLine")) ||
-        //                (qName.equals("settlement")) ||
-        //                (qName.equals("region")) ||
-        //                (qName.equals("postCode")) ||
-        //                (qName.equals("postBox")) ||
-        //                (qName.equals("marker")) ||
-        //                (qName.equals("country") ||
-        //                        (qName.equals("orgName"))))) {
-        //            String text = getText();
-        //            writeField(text);
-        //            if (allContent != null) {
-        //                if (allContent.length() != 0) {
-        //                    allContent.append(" ");
-        //                }
-        //                allContent.append(text);
-        //            }
-        //            accumulator.setLength(0);
-        //        } else if (qName.equals("lb") | qName.equals("pb")) {
-        //            // we note a line break
-        //            accumulator.append(" @newline ");
-        //        } else if (qName.equals("affiliation")) {
-        //            String text = getText();
-        //            if (text.length() > 0) {
-        //                currentTag = "<other>";
-        //                writeField(text);
-        //                if (allContent != null) {
-        //                    if (allContent.length() != 0) {
-        //                        allContent.append(" ");
-        //                    }
-        //                    allContent.append(text);
-        //                }
-        //            }
-        //            accumulator.setLength(0);
-        //        } else if (qName.equals("author")) {
-        //            String text = getText();
-        //            if (text.length() > 0) {
-        //                currentTag = "<other>";
-        //                writeField(text);
-        //                if (allContent != null) {
-        //                    if (allContent.length() != 0) {
-        //                        allContent.append(" ");
-        //                    }
-        //                    allContent.append(text);
-        //                }
-        //            }
-        //            labeled.add("\n \n");
-        //
-        //            String allString = allContent.toString().trim();
-        //            allString = allString.replace("@newline", "");
-        //            List<OffsetPosition> toto = lexicon.inCityNames(allString);
-        //            placesPositions.add(toto);
-        //            allContent = null;
-        //            allString = null;
-        //
-        //            accumulator.setLength(0);
-        //        } else {
-        //            accumulator.setLength(0);
-        //        }
     }
 
     public void startElement(String namespaceURI, String localName, String qName, Attributes atts) throws SAXException {
+        if (qName.equals("teiHeader")) {
+            inTeiHeader = true;
+            accumulator.setLength(0);
+            return;
+        }
+        if (inTeiHeader) {
+            return;
+        }
         if (!qName.equals("lb") && !qName.equals("pb")) {
             String text = getText();
             if (text.length() > 0) {
@@ -180,36 +149,57 @@ public class TEIReferenceSegmenterSaxParser extends DefaultHandler {
         if (qName.equals("bibl")) {
             currentTag = null;
             accumulator.setLength(0);
-            totalReferences++;
+            inFootnoteBibl = FOOTNOTE_BIBL_TYPE.equals(atts.getValue("type"));
+            footnoteBiblStarted = false;
+            if (!inFootnoteBibl) {
+                totalReferences++;
+            }
         } else if (qName.equals("label")) {
-            currentTag = "<label>";
+            currentTag = inFootnoteBibl ? "<other>" : "<label>";
         }
     }
 
     private void writeField(String text) {
-        // we segment the text
-        StringTokenizer st = new StringTokenizer(text, " \n\t" + TextUtilities.fullPunctuations, true);
-        boolean begin = true;
-        while (st.hasMoreTokens()) {
-            String tok = st.nextToken().trim();
-            if (tok.length() == 0) {
-                continue;
-            }
-            if (tok.equals("@newline")) {
-                labeled.add("@newline");
-            } else if (tok.equals("+PAGE+")) {
-                // page break - no influence here
-                labeled.add("@newline");
-            } else {
-                if (tok.length() > 0) {
-                    if (begin) {
-                        labeled.add(tok + " I-" + currentTag);
-                        begin = false;
-                    } else {
-                        labeled.add(tok + " " + currentTag);
+        // The accumulator contains "@newline" sentinels from <lb/>/<pb/> events.
+        // We strip them: the reference-segmenter trainer does not consume @newline
+        // rows (its matching loop only keys on real tokens), and each emitted
+        // @newline row would steal a slot from the trainer's tiny per-token
+        // matching window — silently dropping bibl-starting tokens that carry
+        // I-<reference> / I-<label>. Pre-split on the marker so the punctuation
+        // tokenizer (which has '@' as a delimiter via TextUtilities.fullPunctuations)
+        // never gets a chance to shred it into "@" and "newline".
+        final String marker = "@newline";
+        boolean begin = !(inFootnoteBibl && footnoteBiblStarted);
+        int start = 0;
+        while (true) {
+            int idx = text.indexOf(marker, start);
+            String segment = (idx < 0) ? text.substring(start) : text.substring(start, idx);
+
+            StringTokenizer st = new StringTokenizer(
+                    segment, " \n\t" + TextUtilities.fullPunctuations, true);
+            while (st.hasMoreTokens()) {
+                String tok = st.nextToken().trim();
+                if (tok.length() == 0) {
+                    continue;
+                }
+                if (tok.equals("+PAGE+")) {
+                    continue;
+                }
+                if (begin) {
+                    labeled.add(tok + " I-" + currentTag);
+                    begin = false;
+                    if (inFootnoteBibl) {
+                        footnoteBiblStarted = true;
                     }
+                } else {
+                    labeled.add(tok + " " + currentTag);
                 }
             }
+
+            if (idx < 0) {
+                break;
+            }
+            start = idx + marker.length();
         }
     }
 

@@ -97,6 +97,7 @@ public enum GrobidModels implements GrobidModel {
         BLANK("blank"),
         ARTICLE_LIGHT("article/light"),
         ARTICLE_LIGHT_WITH_REFERENCES("article/light-ref"),
+        ARTICLE_FOOTNOTES_REFS("article/footnotes-refs"),
         _3GPP("sdo/3gpp"),
         IETF("sdo/ietf");
 

@@ -35,6 +35,7 @@ At the moment, the flavored processes are available as follows:
 |-----------------------------------------------------------|-----------------------|----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Article lightweight structure                             | `article/light`       | `segmentation`, `header`, `fulltext`   | Simplified process for flavors of scientific articles that extracts title, authors, publication date and DOI from the header, everything else is considered as the fulltext body which is further segmented into paragraphs | Simple model that can work with any document and bring the advantage of pdfalto processing which solves many issue with text ordering and column recognition.                                                                                  | All noise not being part of the article, such as references, page numbers, head notes, and footnotes are also included in the body. No tables or figures recognition. |
 | Article lightweight structure with references             | `article/light-ref`   | `segmentation`, `header`, `fulltext`   | Same as the `article/light` with the the reference citations                                                                                                                                                                | Variation of the `article/light` that includes the recognition of references. More versatile than `article/light` in the realm of variation of scientific articles, such as corrections, erratums, letters which may contain references.       |                                                                                                                                                                       |
+| Article with references in footnotes                      | `article/footnotes-refs` | `segmentation`, `reference-segmenter`  | Processing of articles, typically in law and the humanities, where the bibliographical references are given in the footnotes instead of a final reference list                                                              |
 | Internet Engineering Task Force (IETF) Standard Documents | `sdo/ietf`            | `segmentation`, `header`               | Processing of the IETF Standard documentation                                                                                                                                                                               | Supports the procesisng of a different flavor of documents                                                                                                                                                                                     |                                                                                                                                                                       |
 
 ### Standard specification documents (IETF, 3GPP)
@@ -68,6 +69,35 @@ The body is not formatted as a structured text, but as a single paragraph.
 </body>
 ```
 
+### Article with references in footnotes (`article/footnotes-refs`)
+
+In law and in the humanities, articles often have no final reference list: the bibliographical references are given in the footnotes, and one footnote can contain several references mixed with commentary. 
+With the standard processing these footnotes are treated as plain notes and their content is not extracted as bibliographical references.
+
+This flavor uses two specialised models, all the other models are the standard ones:
+
+- the `segmentation` model identifies the footnotes that contain bibliographical references as bibliographical sections, the other footnotes remain normal footnotes;
+- the `reference-segmenter` model segments these footnotes into individual references, using the footnote number as label. 
+
+When a footnote contains several references, each of them receives the number of the footnote. 
+In the TEI result, this number is given by the attribute `@n` of each `<biblStruct>`, so that the references of a same footnote can be grouped:
+
+```xml
+<listBibl>
+    <biblStruct xml:id="b3" n="2">...</biblStruct>
+    <biblStruct xml:id="b4" n="2">...</biblStruct>
+    <biblStruct xml:id="b5" n="3">...</biblStruct>
+</listBibl>
+```
+
+Example for processing an article with references in footnotes: 
+```shell
+curl -v --form input=@./article.pdf --form "flavor=article/footnotes-refs" localhost:8070/api/processFulltextDocument
+```
+
+The `segmentation` model of this flavor is a CRF Wapiti model. 
+The `reference-segmenter` model follows the engine configured for the standard `reference-segmenter` model: Deep Learning (`BidLSTM_ChainCRF_FEATURES`) with the full image, CRF Wapiti otherwise.
+
 ## Training the specialised flavor models  
 
 The training data for the flavors modes `article/light` and `article/light-ref` are following the same structure as the standard models. 
@@ -90,6 +120,14 @@ or the header model for the flavor `article/light-ref`:
 
 ```shell
 ./gradlew train_header_article_light_ref
+```
+
+The training data of the flavor `article/footnotes-refs` do not follow the standard guidelines, but the [annotation guidelines](https://github.com/mpilhlt/fossil/blob/main/docs/guidelines.md) of the [FOSSIL](https://github.com/mpilhlt/fossil) dataset: in the segmentation training data, the footnotes containing bibliographical references are annotated as `<listBibl>`, and in the reference-segmenter training data each reference of a footnote is annotated as a `<bibl>`. 
+The two models of this flavor are trained with: 
+
+```shell
+./gradlew train_segmentation_article_footnotes_refs
+./gradlew train_reference_segmenter_article_footnotes_refs
 ```
 
 ## Adding a new flavor (for developers)
@@ -184,3 +222,8 @@ The benchmarks results are listed here with links to the full reports.
 (*) avg. micro F1 Ratcliff/Obershelp@0.95
 
 (+) Instance-level f-score (RatcliffObershelp)
+
+### Article with references in footnotes
+
+The flavor `article/footnotes-refs` is not covered by the end-to-end evaluation. 
+The results of the first iteration of its segmentation model are available [here](benchmarks/flavors/article_footnotes_refs/readme.md).
