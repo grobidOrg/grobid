@@ -39,9 +39,8 @@
     "use_crf": true,
     "use_chain_crf": false,
     "fold_number": 1,
-    "batch_size": 5,
+    "batch_size": 3,
     "transformer_name": null,
-    "use_ELMo": false,
     "features_map_to_index": {
         "9": {
             "LINEEND": 1,
