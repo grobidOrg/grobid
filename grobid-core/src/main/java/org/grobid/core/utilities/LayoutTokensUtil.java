@@ -17,6 +17,7 @@ package org.grobid.core.utilities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -69,6 +70,14 @@ public class LayoutTokensUtil {
     public static String normalizeDehyphenizeText(List<LayoutToken> tokens) {
         return StringUtils
                 .normalizeSpace(LayoutTokensUtil.toText(LayoutTokensUtil.dehyphenize(tokens)).replace("\n", " "));
+    }
+
+    /**
+     * Same as {@link #normalizeDehyphenizeText(List)}, but with {@link #dehyphenize(List, Predicate)}.
+     */
+    public static String normalizeDehyphenizeText(List<LayoutToken> tokens, Predicate<String> isKnownWord) {
+        return StringUtils
+                .normalizeSpace(toText(dehyphenize(tokens, isKnownWord)).replace("\n", " "));
     }
 
     public static String toText(List<LayoutToken> tokens) {
@@ -258,6 +267,52 @@ public class LayoutTokensUtil {
             } else {
                 output.add(currentToken);
             }
+        }
+        return output;
+    }
+
+    /**
+     * Conservative dehyphenization, for names, where a hyphen at the end of a line can belong to the name
+     * (Yuseong-gu, Gif-sur-Yvette). A wrongly removed hyphen cannot be recovered, a wrongly kept one can,
+     * so the hyphen is removed only if the joined word is a known one:
+     * <ul>
+     * <li>known joined word: the hyphen and the line break are removed (Gronin-/gen, Groningen)</li>
+     * <li>otherwise the hyphen stays and only the line break is removed (Yuseong-/gu, Yuseong-gu)</li>
+     * <li>a dash that does not directly follow a word is a separator, and is left as it is
+     * (Toulouse -/Oncopole, Toulouse - Oncopole)</li>
+     * </ul>
+     *
+     * @param isKnownWord tells whether the word obtained by joining the two parts exists
+     */
+    public static List<LayoutToken> dehyphenize(List<LayoutToken> tokens, Predicate<String> isKnownWord) {
+        List<LayoutToken> output = new ArrayList<>();
+
+        for (int i = 0; i < tokens.size(); i++) {
+            LayoutToken token = tokens.get(i);
+            boolean followsWord = i > 0 && !isWhitespaceToken(tokens.get(i - 1));
+            if (!token.getText().equals("-") || token.isSubscript() || token.isSuperscript() || !followsWord) {
+                output.add(token);
+                continue;
+            }
+
+            int next = i + 1;
+            boolean lineBreak = false;
+            while (next < tokens.size() && isWhitespaceToken(tokens.get(next))) {
+                lineBreak |= newLineToken(tokens.get(next).getText());
+                next++;
+            }
+            if (next == tokens.size() || !(lineBreak || !isOnSameLine(token, tokens.get(next)))) {
+                output.add(token);
+                continue;
+            }
+
+            boolean join = doesRequireDehypenisation(tokens, i)
+                    && isKnownWord.test(tokens.get(i - 1).getText() + tokens.get(next).getText());
+            if (!join) {
+                output.add(token);
+            }
+            // skip the line break, and the spaces around it
+            i = next - 1;
         }
         return output;
     }

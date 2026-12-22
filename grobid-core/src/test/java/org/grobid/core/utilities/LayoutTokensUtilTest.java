@@ -23,6 +23,7 @@ import static org.junit.Assert.assertThat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
@@ -545,5 +546,50 @@ public class LayoutTokensUtilTest {
         List<BoundingBox> boxes = Arrays.asList(lineBox(100), lineBox(170), lineBox(240));
 
         assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(false));
+    }
+
+    private static final Predicate<String> KNOWN = Arrays.asList("Groningen", "Gifsur")::contains;
+
+    @Test
+    public void testDehyphenizeKnownWords_lineBreakFromCoordinates_shouldJoinKnownWordOnly() {
+        // no newline token: the line break is only visible in the coordinates
+        assertThat(dehyphenized(token("Gronin", 100), token("-", 100), token("gen", 112)), is("Groningen"));
+        assertThat(dehyphenized(token("Yuseong", 100), token("-", 100), token("gu", 112)), is("Yuseong-gu"));
+        assertThat(
+                dehyphenized(token("Yuseong", 100), token("-", 100), token(" ", 100), token("gu", 112)),
+                is("Yuseong-gu"));
+    }
+
+    @Test
+    public void testDehyphenizeKnownWords_sameLine_shouldNotChange() {
+        assertThat(dehyphenized(token("Gronin", 100), token("-", 100), token("gen", 100)), is("Gronin-gen"));
+        assertThat(
+                dehyphenized(token("Gronin", 100), token("-", 100), token(" ", 100), token("gen", 100)),
+                is("Gronin- gen"));
+    }
+
+    @Test
+    public void testDehyphenizeKnownWords_postcode_shouldCloseTheGap() {
+        assertThat(
+                dehyphenized(token("F", 100), token("-", 100), token("\n", -1), token("75015", 112)),
+                is("F-75015"));
+    }
+
+    @Test
+    public void testDehyphenizeKnownWords_hyphenWithoutWordBefore_shouldNotChange() {
+        // the hyphen opens a labelled segment: the other half of the word is not in these tokens
+        assertThat(dehyphenized(token("-", 100), token("\n", -1), token("lands", 112)), is("- lands"));
+        assertThat(dehyphenized(token("Gronin", 100), token("-", 100), token("\n", -1)), is("Gronin-"));
+    }
+
+    private static String dehyphenized(LayoutToken... tokens) {
+        return LayoutTokensUtil.normalizeDehyphenizeText(Arrays.asList(tokens), KNOWN);
+    }
+
+    private static LayoutToken token(String text, double y) {
+        LayoutToken token = new LayoutToken(text);
+        token.setY(y);
+        token.setHeight(10);
+        return token;
     }
 }

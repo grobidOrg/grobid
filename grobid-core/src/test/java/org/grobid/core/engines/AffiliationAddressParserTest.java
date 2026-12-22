@@ -569,6 +569,57 @@ public class AffiliationAddressParserTest {
         assertThat(affiliations.get(0).getSettlement(), is("Groningen"));
     }
 
+    @Test
+    public void testResultExtractionLayoutTokens_unknownJoinedWord_shouldKeepHyphen() {
+        assertThat(settlement("Yuseong", "-", "\n", "gu"), is("Yuseong-gu"));
+        assertThat(settlement("Gif", "-", "\n", "sur", "-", "Yvette"), is("Gif-sur-Yvette"));
+        assertThat(settlement("Aix", "-", "\n", "en", "-", "Provence"), is("Aix-en-Provence"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_capitalisedContinuation_shouldKeepHyphen() {
+        assertThat(settlement("Beer", "-", "\n", "Sheva"), is("Beer-Sheva"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_spacedDashAtLineEnd_shouldKeepTheGap() {
+        assertThat(settlement("Toulouse", " ", "-", "\n", "Oncopole"), is("Toulouse - Oncopole"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_splitWord_shouldAlsoJoinInRawAffiliation() {
+        List<LayoutToken> tokens = LayoutTokensUtil.getLayoutTokensForTokenizedText(
+                Arrays.asList("Univer", "-", "\n", "sity", " ", "of", " ", "Gronin", "-", "\n", "gen"));
+        String result = makeCrfRow("Univer", "I-<institution>")
+                + makeCrfRow("-", "<institution>")
+                + makeCrfRow("sity", "<institution>")
+                + makeCrfRow("of", "<institution>")
+                + makeCrfRow("Gronin", "<institution>")
+                + makeCrfRow("-", "<institution>")
+                + makeCrfRow("gen", "<institution>");
+
+        List<Affiliation> affiliations = target.resultExtractionLayoutTokens(result, tokens);
+
+        assertThat(affiliations, hasSize(1));
+        assertThat(affiliations.get(0).getInstitutions(), is(Arrays.asList("University of Groningen")));
+        assertThat(affiliations.get(0).getRawAffiliationString(), is("University of Groningen"));
+    }
+
+    /** The settlement extracted from the given tokens, all labelled as one settlement. */
+    private String settlement(String... texts) {
+        StringBuilder result = new StringBuilder();
+        for (String text : texts) {
+            if (!text.trim().isEmpty()) {
+                result.append(makeCrfRow(text, result.length() == 0 ? "I-<settlement>" : "<settlement>"));
+            }
+        }
+        List<Affiliation> affiliations = target.resultExtractionLayoutTokens(
+                result.toString(),
+                LayoutTokensUtil.getLayoutTokensForTokenizedText(Arrays.asList(texts)));
+        assertThat(affiliations, hasSize(1));
+        return affiliations.get(0).getSettlement();
+    }
+
     /**
      * Build a synthetic CRF feature-vector row in the 23-column format that
      * {@link AffiliationAddressParser#resultExtractionLayoutTokens(String, List)}

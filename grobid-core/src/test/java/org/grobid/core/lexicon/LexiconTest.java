@@ -37,6 +37,19 @@ import org.grobid.core.utilities.OffsetPosition;
 
 public class LexiconTest {
     @Test
+    public void testIsKnownNameWord() {
+        Lexicon lexicon = Lexicon.builder().build();
+
+        assertThat(lexicon.isKnownNameWord("Groningen"), is(true));
+        assertThat(lexicon.isKnownNameWord("University"), is(true));
+        assertThat(lexicon.isKnownNameWord("Universität"), is(true));
+        assertThat(lexicon.isKnownNameWord("Yuseonggu"), is(false));
+        assertThat(lexicon.isKnownNameWord("Gifsur"), is(false));
+        assertThat(lexicon.isKnownNameWord(""), is(false));
+        assertThat(lexicon.isKnownNameWord(null), is(false));
+    }
+
+    @Test
     public void testCharacterPositionsUrlPattern_URL_shouldReturnCorrectInterval() throws Exception {
         final String input = "This work was distributed on http:// github.com/myUsername/MyProject";
         List<LayoutToken> tokenisedInput = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(input);
