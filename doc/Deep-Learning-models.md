@@ -42,7 +42,7 @@ Finally, the model `fulltext` (structuring the content body of a document) is cu
 
 GROBID ships the following DeLFT models under `grobid-home/models/`, trained with the `glove-840B` word embeddings, and with DeLFT 0.4.x except where noted:
 
-- `BidLSTM_CRF_FEATURES`: `header`, `header-article-light`, `header-article-light-ref`, `reference-segmenter`, `citation`, `affiliation-address`, `name-header`, `name-citation`, `date`, `funding-acknowledgement` (trained with DeLFT 1.x) and `patent-citation`,
+- `BidLSTM_CRF_FEATURES`: `header`, `header-article-light`, `header-article-light-ref`, `reference-segmenter`, `citation`, `affiliation-address`, `name-header` (trained with DeLFT 1.x), `name-citation`, `date`, `funding-acknowledgement` (trained with DeLFT 1.x) and `patent-citation`,
 - `BidLSTM_ChainCRF_FEATURES`: `header`, `header-article-light`, `header-article-light-ref`, `reference-segmenter` and `citation`,
 - the text classifiers `copyright` and `license` (`copyright_gru` and `license_gru`).
 
