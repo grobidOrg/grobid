@@ -258,7 +258,9 @@ public class TEIHeaderSaxParserTest {
                                 "O <title>",
                                 "' <title>",
                                 "Neil <title>",
-                                "<draft> <title>")));
+                                "< <title>",
+                                "draft <title>",
+                                "> <title>")));
     }
 
     @Test
