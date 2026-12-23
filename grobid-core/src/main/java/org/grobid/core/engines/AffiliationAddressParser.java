@@ -152,7 +152,7 @@ public class AffiliationAddressParser extends AbstractParser {
 
     /**
      * @param documentTokens the tokens of the whole document, used to recognise the words split at the end of a
-     *                       line. Can be null, only the lexicon is used then.
+     *                       line. Can be null, only the lexicon and the word pieces are used then.
      */
     public List<Affiliation> processingLayoutTokens(
             List<List<LayoutToken>> tokenizations,
@@ -204,13 +204,16 @@ public class AffiliationAddressParser extends AbstractParser {
 
     /**
      * Whether two parts separated by a hyphen at the end of a line are one word. The document decides if it
-     * prints the word elsewhere, with or without the hyphen, otherwise the lexicon.
+     * prints the word elsewhere, with or without the hyphen, otherwise the lexicon, and for the words it does
+     * not have, the word pieces.
      */
     private boolean isSplitWord(String left, String right, DocumentWords documentWords) {
         if (documentWords.hasHyphenated(left, right)) {
             return false;
         }
-        return documentWords.hasJoined(left, right) || lexicon.isKnownNameWord(left + right);
+        return documentWords.hasJoined(left, right)
+                || lexicon.isKnownNameWord(left + right)
+                || lexicon.isLikelyOneWord(left, right);
     }
 
     protected List<Affiliation> resultExtractionLayoutTokens(

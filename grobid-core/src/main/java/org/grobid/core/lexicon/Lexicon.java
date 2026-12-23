@@ -65,6 +65,7 @@ public class Lexicon {
     private Set<String> dictionary_de = null;
     // single words of the location and funder names, lower case
     private volatile Set<String> nameWords = null;
+    private volatile WordPieces wordPieces = null;
     private Set<String> lastNames = null;
     private Set<String> firstNames = null;
     private Map<String, String> countryCodes = null;
@@ -832,6 +833,27 @@ public class Lexicon {
                 || inDictionary(lowerCased, Language.EN)
                 || inDictionary(lowerCased, Language.DE)
                 || inDictionary(StringUtils.capitalize(lowerCased), Language.DE);
+    }
+
+    /**
+     * Whether two parts separated by a hyphen are more likely one word than two, for the words that are not in the
+     * lexicon. See {@link WordPieces#isOneWord(String, String)}.
+     */
+    public boolean isLikelyOneWord(String left, String right) {
+        if (StringUtils.isBlank(left) || StringUtils.isBlank(right)) {
+            return false;
+        }
+        if (wordPieces == null) {
+            loadWordPieces();
+        }
+        return wordPieces.isOneWord(left, right);
+    }
+
+    private synchronized void loadWordPieces() {
+        if (wordPieces == null) {
+            wordPieces = WordPieces.load(
+                    new File(GrobidProperties.getGrobidHomePath() + "/lexicon/wordpieces/xlm-roberta.pieces"));
+        }
     }
 
     private synchronized void loadNameWords() {
