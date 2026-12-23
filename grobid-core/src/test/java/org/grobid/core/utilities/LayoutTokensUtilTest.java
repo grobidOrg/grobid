@@ -23,7 +23,7 @@ import static org.junit.Assert.assertThat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.function.BiPredicate;
 import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 
@@ -548,7 +548,7 @@ public class LayoutTokensUtilTest {
         assertThat(LayoutTokensUtil.tooFarAwayVertically(boxes, 100), is(false));
     }
 
-    private static final Predicate<String> KNOWN = Arrays.asList("Groningen", "Gifsur")::contains;
+    private static final BiPredicate<String, String> KNOWN = (left, right) -> (left + right).equals("Groningen");
 
     @Test
     public void testDehyphenizeKnownWords_lineBreakFromCoordinates_shouldJoinKnownWordOnly() {

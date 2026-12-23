@@ -17,7 +17,7 @@ package org.grobid.core.utilities;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.function.BiPredicate;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -73,11 +73,11 @@ public class LayoutTokensUtil {
     }
 
     /**
-     * Same as {@link #normalizeDehyphenizeText(List)}, but with {@link #dehyphenize(List, Predicate)}.
+     * Same as {@link #normalizeDehyphenizeText(List)}, but with {@link #dehyphenize(List, BiPredicate)}.
      */
-    public static String normalizeDehyphenizeText(List<LayoutToken> tokens, Predicate<String> isKnownWord) {
+    public static String normalizeDehyphenizeText(List<LayoutToken> tokens, BiPredicate<String, String> isSplitWord) {
         return StringUtils
-                .normalizeSpace(toText(dehyphenize(tokens, isKnownWord)).replace("\n", " "));
+                .normalizeSpace(toText(dehyphenize(tokens, isSplitWord)).replace("\n", " "));
     }
 
     public static String toText(List<LayoutToken> tokens) {
@@ -274,17 +274,17 @@ public class LayoutTokensUtil {
     /**
      * Conservative dehyphenization, for names, where a hyphen at the end of a line can belong to the name
      * (Yuseong-gu, Gif-sur-Yvette). A wrongly removed hyphen cannot be recovered, a wrongly kept one can,
-     * so the hyphen is removed only if the joined word is a known one:
+     * so the hyphen is removed only if there is evidence that the two parts are one word:
      * <ul>
-     * <li>known joined word: the hyphen and the line break are removed (Gronin-/gen, Groningen)</li>
+     * <li>split word: the hyphen and the line break are removed (Gronin-/gen, Groningen)</li>
      * <li>otherwise the hyphen stays and only the line break is removed (Yuseong-/gu, Yuseong-gu)</li>
      * <li>a dash that does not directly follow a word is a separator, and is left as it is
      * (Toulouse -/Oncopole, Toulouse - Oncopole)</li>
      * </ul>
      *
-     * @param isKnownWord tells whether the word obtained by joining the two parts exists
+     * @param isSplitWord tells whether the parts before and after the hyphen are one word
      */
-    public static List<LayoutToken> dehyphenize(List<LayoutToken> tokens, Predicate<String> isKnownWord) {
+    public static List<LayoutToken> dehyphenize(List<LayoutToken> tokens, BiPredicate<String, String> isSplitWord) {
         List<LayoutToken> output = new ArrayList<>();
 
         for (int i = 0; i < tokens.size(); i++) {
@@ -307,7 +307,7 @@ public class LayoutTokensUtil {
             }
 
             boolean join = doesRequireDehypenisation(tokens, i)
-                    && isKnownWord.test(tokens.get(i - 1).getText() + tokens.get(next).getText());
+                    && isSplitWord.test(tokens.get(i - 1).getText(), tokens.get(next).getText());
             if (!join) {
                 output.add(token);
             }
@@ -323,7 +323,7 @@ public class LayoutTokensUtil {
      * the y coordinates are compared with a tolerance of half the smallest token height. Without coordinates
      * or heights, fall back to the exact comparison.
      */
-    private static boolean isOnSameLine(LayoutToken a, LayoutToken b) {
+    static boolean isOnSameLine(LayoutToken a, LayoutToken b) {
         if (a.getY() == -1 || b.getY() == -1 || a.getHeight() <= 0 || b.getHeight() <= 0) {
             return a.getY() == b.getY();
         }

@@ -36,6 +36,7 @@ import org.grobid.core.data.Affiliation;
 import org.grobid.core.factory.GrobidFactory;
 import org.grobid.core.features.FeaturesVectorAffiliationAddress;
 import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.utilities.DocumentWords;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.LayoutTokensUtil;
 import org.grobid.core.utilities.OffsetPosition;
@@ -605,8 +606,26 @@ public class AffiliationAddressParserTest {
         assertThat(affiliations.get(0).getRawAffiliationString(), is("University of Groningen"));
     }
 
-    /** The settlement extracted from the given tokens, all labelled as one settlement. */
+    @Test
+    public void testResultExtractionLayoutTokens_wordPrintedInDocument_shouldFollowTheDocument() {
+        String[] split = {"Mihoga", "-", "\n", "oka"};
+        assertThat(settlement(split), is("Mihoga-oka"));
+        assertThat(settlement(documentWords("in", " ", "Mihogaoka", ","), split), is("Mihogaoka"));
+        // the hyphenated form wins, also over the lexicon
+        String[] known = {"Gronin", "-", "\n", "gen"};
+        assertThat(settlement(documentWords("Gronin", "-", "gen"), known), is("Gronin-gen"));
+    }
+
+    private static DocumentWords documentWords(String... texts) {
+        return new DocumentWords(LayoutTokensUtil.getLayoutTokensForTokenizedText(Arrays.asList(texts)));
+    }
+
     private String settlement(String... texts) {
+        return settlement(new DocumentWords(null), texts);
+    }
+
+    /** The settlement extracted from the given tokens, all labelled as one settlement. */
+    private String settlement(DocumentWords documentWords, String... texts) {
         StringBuilder result = new StringBuilder();
         for (String text : texts) {
             if (!text.trim().isEmpty()) {
@@ -615,7 +634,8 @@ public class AffiliationAddressParserTest {
         }
         List<Affiliation> affiliations = target.resultExtractionLayoutTokens(
                 result.toString(),
-                LayoutTokensUtil.getLayoutTokensForTokenizedText(Arrays.asList(texts)));
+                LayoutTokensUtil.getLayoutTokensForTokenizedText(Arrays.asList(texts)),
+                documentWords);
         assertThat(affiliations, hasSize(1));
         return affiliations.get(0).getSettlement();
     }
