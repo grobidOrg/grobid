@@ -1635,6 +1635,168 @@ public class TEIFormatter {
         return buffer;
     }
 
+    /**
+     * Per-head hierarchy level derived from the PDF outline: 1 for a main section, 2 for a
+     * sub-section, and so on. Keyed by cluster identity (not head text, which can repeat across a
+     * document). {@code active} is true when at least one head of this piece received a level.
+     */
+    static class SectionLevelInfo {
+        final Map<TaggingTokenCluster, Integer> levels;
+        final boolean active;
+
+        SectionLevelInfo(Map<TaggingTokenCluster, Integer> levels, boolean active) {
+            this.levels = levels;
+            this.active = active;
+        }
+    }
+
+    /**
+     * Compute, for each SECTION head found in the document outline, its hierarchy level: 1 for the
+     * shallowest matched section, +1 for each outline level below it. The outline is the only
+     * signal that reveals when a section returns to a higher level (the "ascent"), which cannot
+     * be inferred from the text alone.
+     *
+     * The outline comes from the PDF and is not trusted, so levels are produced only when all of
+     * the following hold, and nothing at all otherwise:
+     * <ul>
+     *   <li>the piece has at least one pair of adjacent section heads (evidence of hierarchy);</li>
+     *   <li>the outline is within the size limits of {@link OutlineIndex};</li>
+     *   <li>the head has exactly the title of an outline entry (see {@link OutlineIndex#key}), and
+     *   that title is not carried by entries at different depths;</li>
+     *   <li>the outline agrees with the section numbering of the head: among the matched heads
+     *   that carry a number, outline depth minus numbering depth ("2.1" is 2) has one most frequent
+     *   value, and a numbered head off that value gets no level. Typical cases are an outline cut
+     *   at a maximum depth and a numbered list restarted inside a sub-section. Without a most
+     *   frequent value, or when the outline puts heads of several numbering depths at one single
+     *   depth, the piece gets no level.</li>
+     * </ul>
+     */
+    static SectionLevelInfo computeSectionLevels(List<TaggingTokenCluster> clusters, DocumentNode outlineRoot) {
+        SectionLevelInfo none = new SectionLevelInfo(new IdentityHashMap<>(), false);
+        if (outlineRoot == null || !hasAdjacentSectionHeads(clusters)) {
+            return none;
+        }
+        OutlineIndex outline = OutlineIndex.of(outlineRoot);
+        if (outline.isEmpty()) {
+            return none;
+        }
+
+        Map<TaggingTokenCluster, Integer> depths = new IdentityHashMap<>();
+        // for the matched heads carrying a number: outline depth minus numbering depth
+        Map<TaggingTokenCluster, Integer> numberingOffsets = new IdentityHashMap<>();
+        Set<Integer> numberingDepths = new HashSet<>();
+
+        for (TaggingTokenCluster cluster : clusters) {
+            if (cluster == null || !TaggingLabels.SECTION.equals(cluster.getTaggingLabel())) {
+                continue;
+            }
+            String head = LayoutTokensUtil.normalizeDehyphenizeText(cluster.concatTokens());
+            if (head.length() > OutlineIndex.MAX_LABEL_LENGTH) {
+                continue;
+            }
+            org.grobid.core.utilities.Pair<String, String> numbered = getSectionNumber(head);
+
+            // the head as labelled first; then without its number, since many outlines store the
+            // bare title ("Results") while the head carries a number ("2. Results")
+            int depth = outline.depthOf(head);
+            if (depth == OutlineIndex.NOT_FOUND && numbered != null) {
+                depth = outline.depthOf(numbered.a);
+            }
+            if (depth <= 0) {
+                continue;
+            }
+
+            if (numbered != null) {
+                int numberingDepth = numberingDepth(numbered.b);
+                numberingOffsets.put(cluster, depth - numberingDepth);
+                numberingDepths.add(numberingDepth);
+            }
+            depths.put(cluster, depth);
+        }
+
+        if (new HashSet<>(numberingOffsets.values()).size() > 1) {
+            // the outline and the numbering disagree on some heads
+            if (new HashSet<>(depths.values()).size() == 1 && numberingDepths.size() > 1) {
+                // one outline depth for heads of several numbering depths: no hierarchy to read
+                return none;
+            }
+            Integer reference = mostFrequent(numberingOffsets.values());
+            if (reference == null) {
+                return none;
+            }
+            for (Map.Entry<TaggingTokenCluster, Integer> entry : numberingOffsets.entrySet()) {
+                if (!reference.equals(entry.getValue())) {
+                    depths.remove(entry.getKey());
+                }
+            }
+        }
+
+        int minDepth = Integer.MAX_VALUE;
+        for (int depth : depths.values()) {
+            minDepth = Math.min(minDepth, depth);
+        }
+        Map<TaggingTokenCluster, Integer> levels = new IdentityHashMap<>();
+        for (Map.Entry<TaggingTokenCluster, Integer> entry : depths.entrySet()) {
+            levels.put(entry.getKey(), entry.getValue() - minDepth + 1);
+        }
+        return new SectionLevelInfo(levels, !levels.isEmpty());
+    }
+
+    /**
+     * The value occurring more often than any other, or null when two values share the first place.
+     */
+    static Integer mostFrequent(Collection<Integer> values) {
+        Map<Integer, Integer> counts = new HashMap<>();
+        for (Integer value : values) {
+            counts.merge(value, 1, Integer::sum);
+        }
+        Integer best = null;
+        int bestCount = 0;
+        boolean tie = false;
+        for (Map.Entry<Integer, Integer> entry : counts.entrySet()) {
+            if (entry.getValue() > bestCount) {
+                best = entry.getKey();
+                bestCount = entry.getValue();
+                tie = false;
+            } else if (entry.getValue() == bestCount) {
+                tie = true;
+            }
+        }
+        return tie ? null : best;
+    }
+
+    private static boolean hasAdjacentSectionHeads(List<TaggingTokenCluster> clusters) {
+        TaggingLabel previousLabel = null;
+        for (TaggingTokenCluster cluster : clusters) {
+            if (cluster == null) {
+                continue;
+            }
+            TaggingLabel clusterLabel = cluster.getTaggingLabel();
+            if (TaggingLabels.SECTION.equals(clusterLabel) && TaggingLabels.SECTION.equals(previousLabel)) {
+                return true;
+            }
+            previousLabel = clusterLabel;
+        }
+        return false;
+    }
+
+    /**
+     * Depth expressed by a section number: the count of its numeric components, 1 for "2" or "2.",
+     * 2 for "2.1", 3 for "2.1.3."
+     */
+    static int numberingDepth(String sectionNumber) {
+        int depth = 0;
+        boolean inNumber = false;
+        for (int i = 0; i < sectionNumber.length(); i++) {
+            boolean digit = Character.isDigit(sectionNumber.charAt(i));
+            if (digit && !inNumber) {
+                depth++;
+            }
+            inNumber = digit;
+        }
+        return depth;
+    }
+
     public StringBuilder toTEITextPiece(
             StringBuilder buffer,
             String result,
@@ -1664,6 +1826,11 @@ public class TEIFormatter {
 
         List<Element> divResults = new ArrayList<>();
 
+        // When the PDF provides an outline (table of content), annotate each section head with its
+        // hierarchy level (1 = main section, 2 = sub-section, ...). The div structure is left flat and
+        // identical to the outline-less output; only a @level attribute is added on matched heads.
+        SectionLevelInfo sectionLevelInfo = computeSectionLevels(clusters, doc.getOutlineRoot());
+
         Element curDiv = teiElement("div");
         if (config.isGenerateTeiIds()) {
             String divID = KeyGen.getKey().substring(0, 7);
@@ -1692,6 +1859,12 @@ public class TEIFormatter {
                     head.appendChild(numb.a);
                 } else {
                     head.appendChild(clusterContent);
+                }
+
+                // hierarchy level from the PDF outline, when this head could be located in it
+                Integer level = sectionLevelInfo.levels.get(cluster);
+                if (level != null) {
+                    head.addAttribute(new Attribute("level", String.valueOf(level)));
                 }
 
                 if (config.isGenerateTeiIds()) {
@@ -2407,7 +2580,7 @@ public class TEIFormatter {
         return result;
     }
 
-    private org.grobid.core.utilities.Pair<String, String> getSectionNumber(String text) {
+    private static org.grobid.core.utilities.Pair<String, String> getSectionNumber(String text) {
         Matcher m1 = BasicStructureBuilder.headerNumbering1.matcher(text);
         Matcher m2 = BasicStructureBuilder.headerNumbering2.matcher(text);
         Matcher m3 = BasicStructureBuilder.headerNumbering3.matcher(text);
