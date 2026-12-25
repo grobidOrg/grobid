@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 - Training a flavor that has no model on disk yet (its first training) read the corpus of the standard model and replaced the standard model, without a message: the flavor is now always trained on its own corpus, into its own model. A flavor without corpus, or an unknown flavor name, is an error
 - A Python 3.13 environment was rejected when starting GROBID with DeLFT models, although documented as supported. The versions accepted are now those of DeLFT 1.x, 3.10 to 3.13
+- `grobid-home/scripts/install_jep_lib.sh` built JEP 4.0.2 while GROBID uses 4.3.2, and reported a success when the library could not be copied: it installs the version of `build.gradle` and stops on error
 - An affiliation printed twice in the header (under the authors and again in a first-page footnote, for instance) was attached twice to the same author, or written a second time under an author without name: it is now kept once (the same text under two different markers is kept twice)
 - A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored
 - BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence
