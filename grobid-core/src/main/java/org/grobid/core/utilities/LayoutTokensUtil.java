@@ -17,6 +17,7 @@ package org.grobid.core.utilities;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiPredicate;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -69,6 +70,14 @@ public class LayoutTokensUtil {
     public static String normalizeDehyphenizeText(List<LayoutToken> tokens) {
         return StringUtils
                 .normalizeSpace(LayoutTokensUtil.toText(LayoutTokensUtil.dehyphenize(tokens)).replace("\n", " "));
+    }
+
+    /**
+     * Same as {@link #normalizeDehyphenizeText(List)}, but with {@link #dehyphenize(List, BiPredicate)}.
+     */
+    public static String normalizeDehyphenizeText(List<LayoutToken> tokens, BiPredicate<String, String> isSplitWord) {
+        return StringUtils
+                .normalizeSpace(toText(dehyphenize(tokens, isSplitWord)).replace("\n", " "));
     }
 
     public static String toText(List<LayoutToken> tokens) {
@@ -263,12 +272,58 @@ public class LayoutTokensUtil {
     }
 
     /**
+     * Conservative dehyphenization, for names, where a hyphen at the end of a line can belong to the name
+     * (Yuseong-gu, Gif-sur-Yvette). A wrongly removed hyphen cannot be recovered, a wrongly kept one can,
+     * so the hyphen is removed only if there is evidence that the two parts are one word:
+     * <ul>
+     * <li>split word: the hyphen and the line break are removed (Gronin-/gen, Groningen)</li>
+     * <li>otherwise the hyphen stays and only the line break is removed (Yuseong-/gu, Yuseong-gu)</li>
+     * <li>a dash that does not directly follow a word is a separator, and is left as it is
+     * (Toulouse -/Oncopole, Toulouse - Oncopole)</li>
+     * </ul>
+     *
+     * @param isSplitWord tells whether the parts before and after the hyphen are one word
+     */
+    public static List<LayoutToken> dehyphenize(List<LayoutToken> tokens, BiPredicate<String, String> isSplitWord) {
+        List<LayoutToken> output = new ArrayList<>();
+
+        for (int i = 0; i < tokens.size(); i++) {
+            LayoutToken token = tokens.get(i);
+            boolean followsWord = i > 0 && !isWhitespaceToken(tokens.get(i - 1));
+            if (!token.getText().equals("-") || token.isSubscript() || token.isSuperscript() || !followsWord) {
+                output.add(token);
+                continue;
+            }
+
+            int next = i + 1;
+            boolean lineBreak = false;
+            while (next < tokens.size() && isWhitespaceToken(tokens.get(next))) {
+                lineBreak |= newLineToken(tokens.get(next).getText());
+                next++;
+            }
+            if (next == tokens.size() || !(lineBreak || !isOnSameLine(token, tokens.get(next)))) {
+                output.add(token);
+                continue;
+            }
+
+            boolean join = doesRequireDehypenisation(tokens, i)
+                    && isSplitWord.test(tokens.get(i - 1).getText(), tokens.get(next).getText());
+            if (!join) {
+                output.add(token);
+            }
+            // skip the line break, and the spaces around it
+            i = next - 1;
+        }
+        return output;
+    }
+
+    /**
      * Whether two tokens with no newline between them sit on the same line. A dash set in another font than
      * the surrounding words has a slightly different VPOS (e.g. 352.7365 vs 352.6647 in Elsevier PDFs), so
      * the y coordinates are compared with a tolerance of half the smallest token height. Without coordinates
      * or heights, fall back to the exact comparison.
      */
-    private static boolean isOnSameLine(LayoutToken a, LayoutToken b) {
+    static boolean isOnSameLine(LayoutToken a, LayoutToken b) {
         if (a.getY() == -1 || b.getY() == -1 || a.getHeight() <= 0 || b.getHeight() <= 0) {
             return a.getY() == b.getY();
         }

@@ -36,6 +36,7 @@ import org.grobid.core.data.Affiliation;
 import org.grobid.core.factory.GrobidFactory;
 import org.grobid.core.features.FeaturesVectorAffiliationAddress;
 import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.utilities.DocumentWords;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.LayoutTokensUtil;
 import org.grobid.core.utilities.OffsetPosition;
@@ -553,6 +554,90 @@ public class AffiliationAddressParserTest {
         Affiliation aff = affiliations.get(0);
         assertThat(aff.getMarker(), is("1"));
         assertThat(aff.getInstitutions(), hasSize(2));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_joinsSettlementSplitAcrossLines() {
+        String result = makeCrfRow("Gronin", "I-<settlement>")
+                + makeCrfRow("-", "<settlement>")
+                + makeCrfRow("gen", "<settlement>");
+        List<LayoutToken> tokens = LayoutTokensUtil.getLayoutTokensForTokenizedText(
+                Arrays.asList("Gronin", "-", "\n", "gen"));
+
+        List<Affiliation> affiliations = target.resultExtractionLayoutTokens(result, tokens);
+
+        assertThat(affiliations, hasSize(1));
+        assertThat(affiliations.get(0).getSettlement(), is("Groningen"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_unknownJoinedWord_shouldKeepHyphen() {
+        assertThat(settlement("Yuseong", "-", "\n", "gu"), is("Yuseong-gu"));
+        assertThat(settlement("Gif", "-", "\n", "sur", "-", "Yvette"), is("Gif-sur-Yvette"));
+        assertThat(settlement("Aix", "-", "\n", "en", "-", "Provence"), is("Aix-en-Provence"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_capitalisedContinuation_shouldKeepHyphen() {
+        assertThat(settlement("Beer", "-", "\n", "Sheva"), is("Beer-Sheva"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_spacedDashAtLineEnd_shouldKeepTheGap() {
+        assertThat(settlement("Toulouse", " ", "-", "\n", "Oncopole"), is("Toulouse - Oncopole"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_splitWord_shouldAlsoJoinInRawAffiliation() {
+        List<LayoutToken> tokens = LayoutTokensUtil.getLayoutTokensForTokenizedText(
+                Arrays.asList("Univer", "-", "\n", "sity", " ", "of", " ", "Gronin", "-", "\n", "gen"));
+        String result = makeCrfRow("Univer", "I-<institution>")
+                + makeCrfRow("-", "<institution>")
+                + makeCrfRow("sity", "<institution>")
+                + makeCrfRow("of", "<institution>")
+                + makeCrfRow("Gronin", "<institution>")
+                + makeCrfRow("-", "<institution>")
+                + makeCrfRow("gen", "<institution>");
+
+        List<Affiliation> affiliations = target.resultExtractionLayoutTokens(result, tokens);
+
+        assertThat(affiliations, hasSize(1));
+        assertThat(affiliations.get(0).getInstitutions(), is(Arrays.asList("University of Groningen")));
+        assertThat(affiliations.get(0).getRawAffiliationString(), is("University of Groningen"));
+    }
+
+    @Test
+    public void testResultExtractionLayoutTokens_wordPrintedInDocument_shouldFollowTheDocument() {
+        String[] split = {"Mihoga", "-", "\n", "oka"};
+        assertThat(settlement(split), is("Mihoga-oka"));
+        assertThat(settlement(documentWords("in", " ", "Mihogaoka", ","), split), is("Mihogaoka"));
+        // the hyphenated form wins, also over the lexicon
+        String[] known = {"Gronin", "-", "\n", "gen"};
+        assertThat(settlement(documentWords("Gronin", "-", "gen"), known), is("Gronin-gen"));
+    }
+
+    private static DocumentWords documentWords(String... texts) {
+        return new DocumentWords(LayoutTokensUtil.getLayoutTokensForTokenizedText(Arrays.asList(texts)));
+    }
+
+    private String settlement(String... texts) {
+        return settlement(new DocumentWords(null), texts);
+    }
+
+    /** The settlement extracted from the given tokens, all labelled as one settlement. */
+    private String settlement(DocumentWords documentWords, String... texts) {
+        StringBuilder result = new StringBuilder();
+        for (String text : texts) {
+            if (!text.trim().isEmpty()) {
+                result.append(makeCrfRow(text, result.length() == 0 ? "I-<settlement>" : "<settlement>"));
+            }
+        }
+        List<Affiliation> affiliations = target.resultExtractionLayoutTokens(
+                result.toString(),
+                LayoutTokensUtil.getLayoutTokensForTokenizedText(Arrays.asList(texts)),
+                documentWords);
+        assertThat(affiliations, hasSize(1));
+        return affiliations.get(0).getSettlement();
     }
 
     /**

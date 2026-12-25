@@ -19,8 +19,10 @@ import static org.grobid.core.utilities.Utilities.convertStringOffsetToTokenOffs
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -52,12 +54,18 @@ import org.grobid.core.utilities.*;
  */
 public class Lexicon {
     private static final Logger LOGGER = LoggerFactory.getLogger(Lexicon.class);
+    // everything but letters, combining marks and hyphens
+    private static final Pattern NAME_WORD_SEPARATOR = Pattern.compile("[^\\p{L}\\p{M}-]+");
+
     // private static volatile Boolean instanceController = false;
     private static volatile Lexicon instance;
 
     // gazetteers
     private Set<String> dictionary_en = null;
     private Set<String> dictionary_de = null;
+    // single words of the location and funder names, lower case
+    private volatile Set<String> nameWords = null;
+    private volatile WordPieces wordPieces = null;
     private Set<String> lastNames = null;
     private Set<String> firstNames = null;
     private Map<String, String> countryCodes = null;
@@ -806,6 +814,69 @@ public class Lexicon {
         } catch (PatternSyntaxException e) {
             throw new GrobidResourceException("Error when compiling lexicon matcher for locations.", e);
         }
+    }
+
+    /**
+     * Whether a word is a common word, or is part of the name of a location or of a funder (funders include
+     * most universities and research organisations). The case is ignored. A part of a hyphenated name is
+     * not a word: Yuseong-gu gives neither "yuseong" nor "yuseonggu".
+     */
+    public boolean isKnownNameWord(String word) {
+        if (StringUtils.isBlank(word)) {
+            return false;
+        }
+        if (nameWords == null) {
+            loadNameWords();
+        }
+        String lowerCased = word.toLowerCase(Locale.ROOT);
+        return nameWords.contains(lowerCased)
+                || inDictionary(lowerCased, Language.EN)
+                || inDictionary(lowerCased, Language.DE)
+                || inDictionary(StringUtils.capitalize(lowerCased), Language.DE);
+    }
+
+    /**
+     * Whether two parts separated by a hyphen are more likely one word than two, for the words that are not in the
+     * lexicon. See {@link WordPieces#isOneWord(String, String)}.
+     */
+    public boolean isLikelyOneWord(String left, String right) {
+        if (StringUtils.isBlank(left) || StringUtils.isBlank(right)) {
+            return false;
+        }
+        if (wordPieces == null) {
+            loadWordPieces();
+        }
+        return wordPieces.isOneWord(left, right);
+    }
+
+    private synchronized void loadWordPieces() {
+        if (wordPieces == null) {
+            wordPieces = WordPieces.load(
+                    new File(GrobidProperties.getGrobidHomePath() + "/lexicon/wordpieces/xlm-roberta.pieces"));
+        }
+    }
+
+    private synchronized void loadNameWords() {
+        if (nameWords != null) {
+            return;
+        }
+        Set<String> words = new HashSet<>();
+        for (String path : new String[]{"/lexicon/places/location.txt", "/lexicon/organisations/funders.txt"}) {
+            File file = new File(GrobidProperties.getGrobidHomePath() + path);
+            try (BufferedReader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    for (String word : NAME_WORD_SEPARATOR.split(line)) {
+                        if (!word.isEmpty() && word.indexOf('-') == -1) {
+                            words.add(word.toLowerCase(Locale.ROOT));
+                        }
+                    }
+                }
+            } catch (IOException e) {
+                throw new GrobidResourceException("Cannot read the lexicon file " + file.getAbsolutePath(), e);
+            }
+        }
+        nameWords = words;
     }
 
     public void initPersonTitles() {
