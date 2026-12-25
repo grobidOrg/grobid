@@ -228,7 +228,7 @@ public abstract class AbstractTrainer implements Trainer {
                             + " for the model "
                             + model.getModelName()
                             + ". Creating it.");
-            dirModelPath.mkdir();
+            dirModelPath.mkdirs();
             //throw new GrobidException("Cannot find the destination directory " + dirModelPath.getAbsolutePath() + " for the model " + model.toString());
         }
 
@@ -662,7 +662,12 @@ public abstract class AbstractTrainer implements Trainer {
     }
 
     protected File getCorpusPath() {
-        return GrobidProperties.getCorpusPath(getFilePath2Resources(), model);
+        File corpusPath = GrobidProperties.getCorpusPath(getFilePath2Resources(), model);
+        if (!corpusPath.isDirectory()) {
+            throw new GrobidException(
+                    "No training corpus for the model " + model + ": " + corpusPath.getAbsolutePath());
+        }
+        return corpusPath;
     }
 
     protected File getTemplatePath() {
@@ -821,24 +826,29 @@ public abstract class AbstractTrainer implements Trainer {
     }
 
     /**
+     * The flavor given as first argument, null (the standard model) when there is none. An unknown flavor
+     * is an error: training the standard model instead would replace it.
+     */
+    static GrobidModels.Flavor parseFlavor(String[] args) {
+        if (args.length == 0 || StringUtils.isBlank(args[0])) {
+            return null;
+        }
+        GrobidModels.Flavor flavor = GrobidModels.Flavor.fromLabel(args[0]);
+        if (flavor == null) {
+            throw new GrobidException(
+                    "Unknown flavor '" + args[0] + "', must be one of " + GrobidModels.Flavor.getLabels());
+        }
+        return flavor;
+    }
+
+    /**
      * Shared main() logic for flavor-aware trainers.
      */
     public static void trainAndEvaluate(
             String[] args,
             Supplier<? extends Trainer> defaultFactory,
             Function<GrobidModels.Flavor, ? extends Trainer> flavorFactory) {
-        GrobidModels.Flavor theFlavor = null;
-        if (args.length > 0) {
-            theFlavor = GrobidModels.Flavor.fromLabel(args[0]);
-            if (theFlavor == null) {
-                System.out.println(
-                        "Warning, the flavor is not recognized, "
-                                +
-                                "must be one of "
-                                + GrobidModels.Flavor.getLabels()
-                                + ", defaulting training with no flavor...");
-            }
-        }
+        GrobidModels.Flavor theFlavor = parseFlavor(args);
         GrobidProperties.getInstance();
         Trainer trainer = (theFlavor == null) ? defaultFactory.get() : flavorFactory.apply(theFlavor);
         runTraining(trainer);

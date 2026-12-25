@@ -182,11 +182,28 @@ public enum GrobidModels implements GrobidModel {
         return folderName;
     }
 
+    /**
+     * The model of a flavor, whether it exists on disk or not. This is the one to use for training: the
+     * fallback of {@link #getModelFlavor} would train on the corpus of the standard model and replace it.
+     *
+     * @return the flavored model, or {@code model} itself when {@code flavor} is null
+     */
+    public static GrobidModel getModelFlavorWithoutFallback(GrobidModel model, Flavor flavor) {
+        if (flavor == null) {
+            return model;
+        }
+        return modelFor(model.toString() + "/" + flavor.getLabel().toLowerCase());
+    }
+
+    /**
+     * The model of a flavor to use for processing documents: the standard model when the flavor has no
+     * trained model on disk.
+     */
     public static GrobidModel getModelFlavor(GrobidModel model, Flavor flavor) {
         if (flavor == null) {
             return model;
         }
-        GrobidModel grobidModel = modelFor(model.toString() + "/" + flavor.getLabel().toLowerCase());
+        GrobidModel grobidModel = getModelFlavorWithoutFallback(model, flavor);
         if (flavoredModelExistsOnDisk(grobidModel)) {
             return grobidModel;
         }

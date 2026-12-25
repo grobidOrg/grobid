@@ -99,4 +99,16 @@ public class GrobidModelsTest {
         assertThat(modelFlavor.getModelPath(), not(containsString("ietf")));
         assertThat(modelFlavor.getModelPath(), endsWith("date/model.wapiti"));
     }
+
+    @Test
+    public void testGrobidFlavor_missingWithoutFallback_shouldReturnTheFlavor() throws Exception {
+        GrobidModel modelFlavor = GrobidModels
+                .getModelFlavorWithoutFallback(GrobidModels.DATE, GrobidModels.Flavor.IETF);
+        assertThat(modelFlavor.getFolderName(), is("date/sdo/ietf"));
+        assertThat(modelFlavor.getModelPath(), endsWith("date/sdo/ietf/model.wapiti"));
+
+        assertThat(
+                GrobidModels.getModelFlavorWithoutFallback(GrobidModels.DATE, null),
+                is((GrobidModel) GrobidModels.DATE));
+    }
 }
