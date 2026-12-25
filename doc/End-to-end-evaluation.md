@@ -257,22 +257,22 @@ Typical invocations:
 
 ```bash
 # run every dataset under the root, executing GROBID on the PDFs, with the pre-flight check
-> sh grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets -s master -r 1
+> bash grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets -s master -r 1
 
 # only re-evaluate existing TEI (do not re-run GROBID) on 10% of the files, writing reports to ./reports
-> sh grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets -r 0 -f 0.1 -o ./reports
+> bash grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets -r 0 -f 0.1 -o ./reports
 
 # restrict to a subset of datasets with a glob pattern
-> sh grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets -p 'PLOS_*'
+> bash grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets -p 'PLOS_*'
 
 # report config issues but run anyway (e.g. benchmarking a variant configuration)
-> sh grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets --warn
+> bash grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets --warn
 
 # skip the pre-flight check entirely
-> sh grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets --skip-checks
+> bash grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets --skip-checks
 
 # print the commands without executing them
-> sh grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets --dry-run
+> bash grobid-home/scripts/run_evaluation.sh -d ABS_PATH_TO/grobid-eval-datasets --dry-run
 ```
 
 Options (run with `-h` for the full list):
@@ -375,6 +375,12 @@ The scripts used by the workflow are under `.github/scripts/evaluation/`. `fetch
 > python .github/scripts/evaluation/fetch_dataset.py --dataset PLOS_1000 --output ABS_PATH_TO/grobid-eval-datasets
 > python .github/scripts/evaluation/fetch_dataset.py --dataset SciELO-preprints_209 --output ABS_PATH_TO/grobid-eval-datasets
 > python .github/scripts/evaluation/compare_reports.py --reports ./reports --baseline ./reports-master
+```
+
+The reports written by `run_evaluation.sh` end with the suffix of the run (`-s`, `master` by default). When it differs between the two runs, give both suffixes, otherwise no report has a baseline of the same name and no delta is shown:
+
+```bash
+> python .github/scripts/evaluation/compare_reports.py --reports ./reports --suffix my-branch --baseline ./reports-master --baseline-suffix master
 ```
 
 ## Evaluation results
