@@ -175,7 +175,9 @@ public class TEIReferenceSegmenterSaxParserTest {
                         "O <reference>",
                         "' <reference>",
                         "Neil <reference>",
-                        "<2010> <reference>"));
+                        "< <reference>",
+                        "2010 <reference>",
+                        "> <reference>"));
     }
 
     @Test

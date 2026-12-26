@@ -175,8 +175,8 @@ photometry on photometry p ph pho phot BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 
 and the and a an and and BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 4 2 (- 2 9 1 0 0 0 1
 Cue, Angelholm, cue, C Cu Cue Cue, BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 4 2 ,,).// 6 9 1 0 0 0 1
 Fig 2. fig F Fi Fig Fig BLOCKSTART PAGEIN NEWFONT LOWERFONT 1 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 4 4 .).()(),()( 11 9 1 0 0 0 1
-membrane with membrane m me mem memb BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 4 4 ,,),()(),() 11 9 1 0 0 0 1
-(polyether sulfone (polyether ( (p (po (pol BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 4 4 ()()() 6 9 1 0 0 0 1
+membrane with membrane m me mem memb BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 4 4 ,,),()(<),() 12 9 1 0 0 0 1
+(polyether sulfone (polyether ( (p (po (pol BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 4 4 ()()(<) 7 9 1 0 0 0 1
 LED. b) led. L LE LED LED. BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 ALLCAP NODIGIT 0 0 1 0 0 0 0 0 4 4 .)().) 6 10 1 0 0 0 1
 Platform's reflectance-based platform's P Pl Pla Plat BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 4 4 '-,. 4 9 1 0 0 0 1
 https://doi.org/10.1371/journal.pone.0297918.g002 https://doi.org/10.1371/journal.pone.0297918.g002 https://doi.org/10.1371/journal.pone.0297918.g002 h ht htt http BLOCKSTART PAGEIN NEWFONT SAMEFONTSIZE 0 0 NOCAPS CONTAINSDIGITS 0 0 0 0 1 0 0 1 5 9 ://././... 10 10 1 0 0 0 1

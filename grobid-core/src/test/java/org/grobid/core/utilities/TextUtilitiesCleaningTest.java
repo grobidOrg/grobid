@@ -223,11 +223,12 @@ public class TextUtilitiesCleaningTest {
     public void punctuationProfile_quotesAndSymbols_shouldBeIncluded() {
         assertThat(TextUtilities.punctuationProfile("\"Title\" #1 @ $5 * a/b"), is("\"\"#@$*/"));
         assertThat(TextUtilities.punctuationProfile("“Title” – ‘sub’ «x»"), is("“”–‘’«»"));
+        assertThat(TextUtilities.punctuationProfile("a <b> c"), is("<>"));
     }
 
     @Test
     public void punctuationProfile_charactersOutsideTheList_shouldBeIgnored() {
-        assertThat(TextUtilities.punctuationProfile("a + b = c & d % e < f > g"), is(""));
+        assertThat(TextUtilities.punctuationProfile("a + b = c & d % e"), is(""));
     }
 
     // filterLine

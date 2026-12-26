@@ -160,8 +160,10 @@ public class AffiliationAddressParser extends AbstractParser {
             List<LayoutToken> documentTokens) {
         List<Affiliation> results = null;
         try {
+            // No affiliation for the authors, not "not parsed": with null, the TEI falls back on the raw header
+            // affiliation, which can be the one of an editor, and gives it to a nameless author.
             if (CollectionUtils.isEmpty(tokenizations)) {
-                return null;
+                return new ArrayList<>();
             }
 
             List<LayoutToken> tokenizationsAffiliation = new ArrayList<>();
