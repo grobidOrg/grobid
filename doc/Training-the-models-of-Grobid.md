@@ -44,6 +44,11 @@ The models are located under `grobid/grobid-home/models`. Each of these models c
 The sub-project grobid-trainer is be used for training. The training data is located under the grobid-trainer/resources folder, more precisely under `grobid/grobid-trainer/resources/dataset/*MODEL*/corpus/`
 where *MODEL* is the name of the model (so for instance, `grobid/grobid-trainer/resources/dataset/date/corpus/`).
 
+Trainers read corpus files in case-sensitive filename order, independent of directory listing order.
+Names are compared as returned by the filesystem, without Unicode normalization. Compared with
+older versions, the new order can change generated data files, retrained model bytes, and
+cross-validation folds or scores. Existing models are unaffected until retrained.
+
 When generating a new model, a segmentation of data can be done (e.g. 80%-20%) between TEI files for training and for evaluating. This segmentation can be done following two manner:
 
 - manually: annotated data are moved into two folders, data for training have to be present under `grobid/grobid-trainer/resources/dataset/*MODEL*/corpus/`, and data for evaluation under `grobid/grobid-trainer/resources/dataset/*MODEL*/evaluation/`.

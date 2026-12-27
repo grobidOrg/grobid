@@ -18,6 +18,7 @@ package org.grobid.trainer;
 import java.awt.*;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FilenameFilter;
 import java.io.IOException;
 import java.io.Writer;
 import java.nio.file.Files;
@@ -97,6 +98,14 @@ public abstract class AbstractTrainer implements Trainer {
 
     public void setEvaluationModelPath(File evaluationModelPath) {
         this.evaluationModelPath = evaluationModelPath;
+    }
+
+    static File[] listCorpusFiles(File directory, FilenameFilter filter) {
+        File[] files = directory.listFiles(filter);
+        if (files != null) {
+            Arrays.sort(files, Comparator.comparing(File::getName));
+        }
+        return files;
     }
 
     @Override
