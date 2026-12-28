@@ -981,6 +981,7 @@ public class GrobidRestService implements GrobidPaths {
     @POST
     public Response processStatelessReferencesDocumentReturnXml_post(
             @FormDataParam(INPUT) InputStream inputStream,
+            @FormDataParam(FLAVOR) String flavor,
             @DefaultValue("0") @FormDataParam(CONSOLIDATE_CITATIONS) String consolidate,
             @DefaultValue("0") @FormDataParam(INCLUDE_RAW_CITATIONS) String includeRawCitations,
             @DefaultValue("0") @FormDataParam(DEBUG_MODE) String debugMode,
@@ -989,6 +990,7 @@ public class GrobidRestService implements GrobidPaths {
         boolean includeRaw = validateIncludeRawParam(includeRawCitations);
         return restProcessFiles.processStatelessReferencesDocument(
                 inputStream,
+                validateModelFlavor(flavor),
                 consol,
                 includeRaw,
                 ExpectedResponseType.XML,
@@ -1002,12 +1004,14 @@ public class GrobidRestService implements GrobidPaths {
     @PUT
     public Response processStatelessReferencesDocumentReturnXml(
             @FormDataParam(INPUT) InputStream inputStream,
+            @FormDataParam(FLAVOR) String flavor,
             @DefaultValue("0") @FormDataParam(CONSOLIDATE_CITATIONS) String consolidate,
             @DefaultValue("0") @FormDataParam(INCLUDE_RAW_CITATIONS) String includeRawCitations,
             @DefaultValue("0") @FormDataParam(DEBUG_MODE) String debugMode,
             @FormDataParam(MODELS) String models) {
         return processStatelessReferencesDocumentReturnXml_post(
                 inputStream,
+                flavor,
                 consolidate,
                 includeRawCitations,
                 debugMode,
@@ -1020,6 +1024,7 @@ public class GrobidRestService implements GrobidPaths {
     @POST
     public Response processStatelessReferencesDocumentReturnBibTeX_post(
             @FormDataParam(INPUT) InputStream inputStream,
+            @FormDataParam(FLAVOR) String flavor,
             @DefaultValue("0") @FormDataParam(CONSOLIDATE_CITATIONS) String consolidate,
             @DefaultValue("0") @FormDataParam(INCLUDE_RAW_CITATIONS) String includeRawCitations,
             @DefaultValue("0") @FormDataParam(DEBUG_MODE) String debugMode,
@@ -1028,6 +1033,7 @@ public class GrobidRestService implements GrobidPaths {
         boolean includeRaw = validateIncludeRawParam(includeRawCitations);
         return restProcessFiles.processStatelessReferencesDocument(
                 inputStream,
+                validateModelFlavor(flavor),
                 consol,
                 includeRaw,
                 ExpectedResponseType.BIBTEX,
@@ -1041,12 +1047,14 @@ public class GrobidRestService implements GrobidPaths {
     @PUT
     public Response processStatelessReferencesDocumentReturnBibTeX(
             @FormDataParam(INPUT) InputStream inputStream,
+            @FormDataParam(FLAVOR) String flavor,
             @DefaultValue("0") @FormDataParam(CONSOLIDATE_CITATIONS) String consolidate,
             @DefaultValue("0") @FormDataParam(INCLUDE_RAW_CITATIONS) String includeRawCitations,
             @DefaultValue("0") @FormDataParam(DEBUG_MODE) String debugMode,
             @FormDataParam(MODELS) String models) {
         return processStatelessReferencesDocumentReturnBibTeX_post(
                 inputStream,
+                flavor,
                 consolidate,
                 includeRawCitations,
                 debugMode,

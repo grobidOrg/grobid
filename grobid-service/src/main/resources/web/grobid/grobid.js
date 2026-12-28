@@ -1542,7 +1542,7 @@ var grobid = (function($) {
 			$('#includeRawCitationsBlock').show();
             $('#segmentSentencesBlock').hide();
             $('#teiCoordinatesBlock').hide();
-            $('#flavorBlock').hide();
+            $('#flavorBlock').show();
 			setBaseUrl('processReferences');
 		}
 		else if (selected == 'processAffiliations') {
