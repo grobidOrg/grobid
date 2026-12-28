@@ -19,6 +19,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -53,6 +54,7 @@ import org.glassfish.jersey.media.multipart.FormDataParam;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
+import org.junit.function.ThrowingRunnable;
 import org.mockito.ArgumentCaptor;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
@@ -64,6 +66,7 @@ import org.grobid.core.engines.tagging.TaggerFactory;
 import org.grobid.core.factory.AbstractEngineFactory;
 import org.grobid.core.factory.GrobidPoolingFactory;
 import org.grobid.core.utilities.GrobidProperties;
+import org.grobid.service.exceptions.GrobidServiceException;
 import org.grobid.service.process.GrobidRestProcessFiles;
 import org.grobid.service.process.GrobidRestProcessString;
 import org.grobid.service.process.GrobidRestProcessTraining;
@@ -791,19 +794,47 @@ public class GrobidRestServiceParamsTest {
     }
 
     @Test
-    public void processFulltextAssetDocument_post_unknownFlavor_isNotRejectedAndRoutesNullFlavor() throws Exception {
-        assertThat(fulltextAssetFlavorFor(POST_FULLTEXT_ASSET, "article/heavy"), is(nullValue()));
-        // the enum constant name is not a label
-        assertThat(fulltextAssetFlavorFor(POST_FULLTEXT_ASSET, "ARTICLE_LIGHT"), is(nullValue()));
+    public void processFulltextAssetDocument_post_emptyFlavor_routesNullFlavor() throws Exception {
+        // the console sends an empty value for "No flavor"
         assertThat(fulltextAssetFlavorFor(POST_FULLTEXT_ASSET, ""), is(nullValue()));
+        assertThat(fulltextAssetFlavorFor(POST_FULLTEXT_ASSET, " "), is(nullValue()));
     }
 
     @Test
-    public void processFulltextAssetDocument_put_knownAndUnknownFlavor_routeFlavorAndNull() throws Exception {
+    public void unknownFlavor_isRejectedWithTheKnownLabels() {
+        assertUnknownFlavor("article/heavy", () -> fulltextAssetFlavorFor(POST_FULLTEXT_ASSET, "article/heavy"));
+        assertUnknownFlavor("article/heavy", () -> fulltextAssetFlavorFor(PUT_FULLTEXT_ASSET, "article/heavy"));
+        // the enum constant name is not a label
+        assertUnknownFlavor("ARTICLE_LIGHT", () -> fulltextAssetFlavorFor(POST_FULLTEXT_ASSET, "ARTICLE_LIGHT"));
+        assertUnknownFlavor(
+                "article/heavy",
+                () -> target.processStatelessReferencesDocumentReturnXml_post(
+                        input,
+                        "article/heavy",
+                        "0",
+                        "0",
+                        "0",
+                        null));
+        assertUnknownFlavor(
+                "article/heavy",
+                () -> target.processStatelessReferencesDocumentReturnBibTeX_post(
+                        input,
+                        "article/heavy",
+                        "0",
+                        "0",
+                        "0",
+                        null));
+        assertUnknownFlavor(
+                "article/heavy",
+                () -> target.createTraining_post(input, filePart("paper.pdf"), "article/heavy"));
+        verifyNoMoreInteractions(restProcessFiles, restProcessTraining);
+    }
+
+    @Test
+    public void processFulltextAssetDocument_put_knownFlavor_routesTheFlavor() throws Exception {
         assertThat(
                 fulltextAssetFlavorFor(PUT_FULLTEXT_ASSET, "article/light-ref"),
                 is(GrobidModels.Flavor.ARTICLE_LIGHT_WITH_REFERENCES));
-        assertThat(fulltextAssetFlavorFor(PUT_FULLTEXT_ASSET, "article/heavy"), is(nullValue()));
     }
 
     @Test
@@ -1324,6 +1355,17 @@ public class GrobidRestServiceParamsTest {
     }
 
     // helpers
+
+    private static void assertUnknownFlavor(String flavor, ThrowingRunnable call) {
+        GrobidServiceException exception = assertThrows(GrobidServiceException.class, call);
+        assertThat(exception.getResponseCode(), is(Response.Status.BAD_REQUEST));
+        assertThat(
+                exception.getMessage(),
+                is(
+                        "[GENERAL] Unknown flavor: "
+                                + flavor
+                                + ". Known flavors: blank, article/light, article/light-ref, sdo/3gpp, sdo/ietf"));
+    }
 
     private static FormDataBodyPart coordinatePart(String value) {
         FormDataBodyPart part = mock(FormDataBodyPart.class);

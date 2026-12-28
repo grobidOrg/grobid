@@ -36,6 +36,7 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.UriInfo;
+import org.apache.commons.lang3.StringUtils;
 import org.glassfish.jersey.media.multipart.FormDataBodyPart;
 import org.glassfish.jersey.media.multipart.FormDataParam;
 import org.slf4j.Logger;
@@ -51,6 +52,7 @@ import org.grobid.core.layout.AreaType;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.service.data.FlavorInfo;
 import org.grobid.service.data.ServiceInfo;
+import org.grobid.service.exceptions.GrobidServiceException;
 import org.grobid.service.process.GrobidRestProcessFiles;
 import org.grobid.service.process.GrobidRestProcessGeneric;
 import org.grobid.service.process.GrobidRestProcessString;
@@ -476,8 +478,26 @@ public class GrobidRestService implements GrobidPaths {
                 typedAreasList);
     }
 
+    /**
+     * The flavor of the given label, or null if there is no label. A known flavor without trained
+     * models is accepted, the standard models are then used.
+     *
+     * @throws GrobidServiceException (BAD_REQUEST) if the label is not the one of a known flavor
+     */
     private GrobidModels.Flavor validateModelFlavor(String flavor) {
-        return GrobidModels.Flavor.fromLabel(flavor);
+        if (StringUtils.isBlank(flavor)) {
+            return null;
+        }
+        GrobidModels.Flavor validated = GrobidModels.Flavor.fromLabel(flavor);
+        if (validated == null) {
+            throw new GrobidServiceException(
+                    "Unknown flavor: "
+                            + abbreviate(flavor)
+                            + ". Known flavors: "
+                            + String.join(", ", GrobidModels.Flavor.getLabels()),
+                    Response.Status.BAD_REQUEST);
+        }
+        return validated;
     }
 
     private List<String> collectCoordinates(List<FormDataBodyPart> coordinates) {
