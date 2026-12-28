@@ -104,7 +104,7 @@ public class PatentParserTrainer extends AbstractTrainer {
 
             // we convert the xml files into the usual CRF label format
             // we process all xml files in the output directory
-            final File[] refFiles = corpusPath.listFiles(new FilenameFilter() {
+            final File[] refFiles = listCorpusFiles(corpusPath, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");
                 }
@@ -346,7 +346,7 @@ public class PatentParserTrainer extends AbstractTrainer {
             while (fileList.size() > 0) {
                 File file = fileList.removeFirst();
                 if (file.isDirectory()) {
-                    for (File subFile : file.listFiles()) {
+                    for (File subFile : listCorpusFiles(file, null)) {
                         fileList.addLast(subFile);
                     }
                 } else {
