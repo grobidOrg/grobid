@@ -20,9 +20,11 @@ import static org.grobid.core.GrobidModels.Flavor.BLANK;
 import java.io.File;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 
 import com.codahale.metrics.annotation.Timed;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -47,6 +49,7 @@ import org.grobid.core.factory.AbstractEngineFactory;
 import org.grobid.core.factory.GrobidPoolingFactory;
 import org.grobid.core.layout.AreaType;
 import org.grobid.core.utilities.GrobidProperties;
+import org.grobid.service.data.FlavorInfo;
 import org.grobid.service.data.ServiceInfo;
 import org.grobid.service.process.GrobidRestProcessFiles;
 import org.grobid.service.process.GrobidRestProcessGeneric;
@@ -165,6 +168,18 @@ public class GrobidRestService implements GrobidPaths {
     @GET
     public ServiceInfo getVersion() {
         return new ServiceInfo(GrobidProperties.getVersion(), GrobidProperties.getRevision());
+    }
+
+    /**
+     * The flavors known to this service, each with the models available for it.
+     */
+    @Path(GrobidPaths.PATH_FLAVORS)
+    @Produces(MediaType.APPLICATION_JSON)
+    @GET
+    public List<FlavorInfo> getFlavors() {
+        return Arrays.stream(GrobidModels.Flavor.values())
+                .map(FlavorInfo::new)
+                .collect(Collectors.toList());
     }
 
     /**

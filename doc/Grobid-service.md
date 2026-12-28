@@ -172,6 +172,38 @@ The consolidation parameters (`consolidateHeader`, `consolidateCitations`, `cons
 
 The consolidation for header can use a fourth value (`3`), restricting the consolidation to the usage of DOI only, if a DOI has been extracted in the header section.
 
+### Available flavors
+
+#### /api/flavors
+
+List the [flavors](Grobid-specialized-processes.md) known to the service, which are the values accepted by the parameter `flavor` of the other services.
+
+|  method   |  request type         |  response type     |  parameters            |  requirement  |  description  |
+|---        |---                    |---                 |---                     |---            |---            |
+| GET       |                       | `application/json` |                        |               |               |
+
+Response status codes:
+
+|     HTTP Status code |   reason                                               |
+|---                   |---                                                     |
+|         200          |     Successful operation.                              |
+
+```console
+curl localhost:8070/api/flavors
+```
+
+```json
+[
+  {"flavor": "blank", "models": []},
+  {"flavor": "article/light", "models": ["segmentation", "header", "fulltext"]},
+  {"flavor": "article/light-ref", "models": ["segmentation", "header", "fulltext"]},
+  {"flavor": "sdo/3gpp", "models": []},
+  {"flavor": "sdo/ietf", "models": ["segmentation", "header"]}
+]
+```
+
+`models` names the models that have their own variant for the flavor in the `grobid-home` of the service. The standard models are used for the others, so a flavor with an empty list gives the same result as no flavor. The exception is `blank`, for which the full text service extracts the text without applying any model.
+
 ### PDF to TEI conversion services
 
 #### /api/processHeaderDocument
