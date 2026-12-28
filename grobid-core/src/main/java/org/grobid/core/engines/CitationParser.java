@@ -538,9 +538,25 @@ public class CitationParser extends AbstractParser {
             ReferenceSegmenter referenceSegmenter,
             int consolidate,
             GrobidAnalysisConfig config) {
+        return processingReferenceSection(input, null, md5Str, referenceSegmenter, consolidate, config);
+    }
+
+    /**
+     * Extract and parse the references of a PDF file.
+     *
+     * @param flavor the flavor of the segmentation model used to find the references in the
+     *               document, null for the standard model
+     */
+    public List<BibDataSet> processingReferenceSection(
+            File input,
+            GrobidModels.Flavor flavor,
+            String md5Str,
+            ReferenceSegmenter referenceSegmenter,
+            int consolidate,
+            GrobidAnalysisConfig config) {
         DocumentSource documentSource = DocumentSource.fromPdf(input);
         documentSource.setMD5(md5Str);
-        return processingReferenceSection(documentSource, referenceSegmenter, consolidate, config);
+        return processingReferenceSection(documentSource, flavor, referenceSegmenter, consolidate, config);
     }
 
     public List<BibDataSet> processingReferenceSection(
@@ -555,6 +571,21 @@ public class CitationParser extends AbstractParser {
             ReferenceSegmenter referenceSegmenter,
             int consolidate,
             GrobidAnalysisConfig debugConfig) {
+        return processingReferenceSection(documentSource, null, referenceSegmenter, consolidate, debugConfig);
+    }
+
+    /**
+     * Extract and parse the references of a document.
+     *
+     * @param flavor the flavor of the segmentation model used to find the references in the
+     *               document, null for the standard model
+     */
+    public List<BibDataSet> processingReferenceSection(
+            DocumentSource documentSource,
+            GrobidModels.Flavor flavor,
+            ReferenceSegmenter referenceSegmenter,
+            int consolidate,
+            GrobidAnalysisConfig debugConfig) {
         List<BibDataSet> results;
         try {
             // Build a segmentation config that carries any debug collector forward so the
@@ -564,7 +595,7 @@ public class CitationParser extends AbstractParser {
             if (debugConfig != null) {
                 builder.debugLabelingCollector(debugConfig.getDebugLabelingCollector());
             }
-            Document doc = parsers.getSegmentationParser().processing(documentSource, builder.build());
+            Document doc = parsers.getSegmentationParser(flavor).processing(documentSource, builder.build());
             results = processingReferenceSection(doc, referenceSegmenter, consolidate, debugConfig);
         } catch (GrobidException e) {
             LOGGER.error("An exception occurred while running Grobid.", e);

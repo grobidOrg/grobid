@@ -1037,10 +1037,17 @@ public class GrobidRestServiceParamsTest {
 
     @Test
     public void processStatelessReferencesDocumentReturnXml_allParamsSet_routesParsedValuesAsXml() {
-        Response response = target.processStatelessReferencesDocumentReturnXml(input, "1", "1", "1", "citation");
+        Response response = target.processStatelessReferencesDocumentReturnXml(
+                input,
+                "article/light-ref",
+                "1",
+                "1",
+                "1",
+                "citation");
 
         verify(restProcessFiles).processStatelessReferencesDocument(
                 same(input),
+                eq(GrobidModels.Flavor.ARTICLE_LIGHT_WITH_REFERENCES),
                 eq(1),
                 eq(true),
                 eq(ExpectedResponseType.XML),
@@ -1052,10 +1059,11 @@ public class GrobidRestServiceParamsTest {
 
     @Test
     public void processStatelessReferencesDocumentReturnBibTeX_allParamsSet_routesParsedValuesAsBibTeX() {
-        Response response = target.processStatelessReferencesDocumentReturnBibTeX(input, "2", "0", "0", null);
+        Response response = target.processStatelessReferencesDocumentReturnBibTeX(input, null, "2", "0", "0", null);
 
         verify(restProcessFiles).processStatelessReferencesDocument(
                 same(input),
+                isNull(),
                 eq(2),
                 eq(false),
                 eq(ExpectedResponseType.BIBTEX),

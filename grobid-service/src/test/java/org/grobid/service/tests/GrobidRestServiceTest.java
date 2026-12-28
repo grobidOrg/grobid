@@ -666,6 +666,25 @@ public class GrobidRestServiceTest {
     }
 
     @Test
+    public void processReferences_flavor_usesTheSegmentationModelOfTheFlavor() {
+        FormDataMultiPart form = new FormDataMultiPart();
+        form.field("input", sample4(), MediaType.MULTIPART_FORM_DATA_TYPE);
+        form.field("flavor", "article/light-ref");
+        form.field("debugMode", "true");
+
+        Response response = getClient().target(baseUrl() + GrobidPaths.PATH_REFERENCES)
+                .request()
+                .post(Entity.entity(form, MediaType.MULTIPART_FORM_DATA));
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        String body = response.readEntity(String.class);
+        assertTrue(body.contains("=== model: segmentation-article-light-ref ==="));
+        assertFalse(body.contains("=== model: segmentation ==="));
+        assertTrue(body.contains("=== model: reference-segmenter ==="));
+        assertTrue(body.contains("=== model: citation ==="));
+    }
+
+    @Test
     public void processFulltextDocument_debugModeUnknownModel_returns400() {
         FormDataMultiPart form = new FormDataMultiPart();
         form.field("input", sample4(), MediaType.MULTIPART_FORM_DATA_TYPE);
