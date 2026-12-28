@@ -19,6 +19,11 @@ import static org.junit.Assert.*;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.google.inject.Guice;
 import io.dropwizard.testing.junit.DropwizardAppRule;
@@ -36,10 +41,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.grobid.core.GrobidModels;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.service.GrobidPaths;
 import org.grobid.service.GrobidRestService;
 import org.grobid.service.GrobidServiceConfiguration;
+import org.grobid.service.data.FlavorInfo;
 import org.grobid.service.data.ServiceInfo;
 import org.grobid.service.main.GrobidServiceApplication;
 import org.grobid.service.module.GrobidServiceModuleTest;
@@ -265,6 +272,26 @@ public class GrobidRestServiceTest {
         ServiceInfo responseEntity = resp.readEntity(ServiceInfo.class);
         assertEquals(GrobidProperties.getVersion(), responseEntity.getVersion());
         assertEquals(GrobidProperties.getRevision(), responseEntity.getRevision());
+    }
+
+    @Test
+    public void getFlavors_returnsTheLabelsWithTheirModels() throws Exception {
+        Response resp = getClient().target(baseUrl() + GrobidPaths.PATH_FLAVORS)
+                .request()
+                .get();
+
+        assertEquals(Response.Status.OK.getStatusCode(), resp.getStatus());
+        assertTrue(resp.getHeaderString("Content-Type").startsWith(MediaType.APPLICATION_JSON));
+        List<FlavorInfo> flavors = resp.readEntity(new GenericType<List<FlavorInfo>>() {
+        });
+        assertEquals(
+                GrobidModels.Flavor.getLabels(),
+                flavors.stream().map(FlavorInfo::getFlavor).collect(Collectors.toList()));
+        Map<String, List<String>> models = flavors.stream()
+                .collect(Collectors.toMap(FlavorInfo::getFlavor, FlavorInfo::getModels));
+        assertEquals(Arrays.asList("segmentation", "header", "fulltext"), models.get("article/light"));
+        assertEquals(Arrays.asList("segmentation", "header"), models.get("sdo/ietf"));
+        assertEquals(Collections.emptyList(), models.get("sdo/3gpp"));
     }
 
     @Test
