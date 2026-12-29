@@ -176,7 +176,7 @@ The consolidation for header can use a fourth value (`3`), restricting the conso
 
 #### /api/flavors
 
-List the [flavors](Grobid-specialized-processes.md) known to the service, which are the values accepted by the parameter `flavor` of the other services.
+List the [flavors](Grobid-specialized-processes.md) known to the service, which are the values accepted by the parameter `flavor` of the other services. Another value yields `400`, with the list of the known flavors in the message.
 
 |  method   |  request type         |  response type     |  parameters            |  requirement  |  description  |
 |---        |---                    |---                 |---                     |---            |---            |

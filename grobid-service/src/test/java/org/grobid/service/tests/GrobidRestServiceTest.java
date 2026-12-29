@@ -698,6 +698,21 @@ public class GrobidRestServiceTest {
     }
 
     @Test
+    public void processFulltextDocument_unknownFlavor_returns400WithTheKnownLabels() {
+        FormDataMultiPart form = new FormDataMultiPart();
+        form.field("input", sample4(), MediaType.MULTIPART_FORM_DATA_TYPE);
+        form.field("flavor", "article/heavy");
+
+        Response response = getClient().target(baseUrl() + GrobidPaths.PATH_FULL_TEXT)
+                .request()
+                .post(Entity.entity(form, MediaType.MULTIPART_FORM_DATA));
+        assertEquals(Response.Status.BAD_REQUEST.getStatusCode(), response.getStatus());
+        String body = response.readEntity(String.class);
+        assertTrue(body, body.contains("Unknown flavor: article/heavy"));
+        assertTrue(body, body.contains("article/light-ref"));
+    }
+
+    @Test
     public void processFulltextDocument_debugModeFalse_returnsXmlAsBefore() {
         FormDataMultiPart form = new FormDataMultiPart();
         form.field("input", sample4(), MediaType.MULTIPART_FORM_DATA_TYPE);
