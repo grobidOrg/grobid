@@ -20,6 +20,9 @@ on:
         required: true
         default: 'latest-crf'
 
+# Only talks to Docker Hub, with the credentials of the step below.
+permissions: {}
+
 jobs:
   retag:
     runs-on: ubuntu-latest

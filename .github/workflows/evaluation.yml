@@ -95,8 +95,6 @@ concurrency:
 
 permissions:
   contents: read
-  actions: read
-  pull-requests: write
 
 env:
   EVAL_DATASET_REPO: sciencialab/grobid-evaluation
@@ -131,6 +129,9 @@ jobs:
           && (contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:crf"')
               || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read # compares the commits of the pull request
+      actions: read # looks for its latest evaluation
     outputs:
       profile: ${{ steps.resolve.outputs.profile }}
       consolidation: ${{ steps.resolve.outputs.consolidation }}
@@ -371,6 +372,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Set up JDK
         uses: actions/setup-java@v6.3.0
         with:
@@ -426,6 +429,8 @@ jobs:
         if: env.PROFILE == 'delft'
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Set up JDK
         uses: actions/setup-java@v6.3.0
         with:
@@ -601,6 +606,8 @@ jobs:
       DATASET: ${{ matrix.dataset }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       # jatsEval scores the JATS corpora, score_arxiv.py the arXiv corpus
       - name: Set up JDK
         if: matrix.dataset != 'COMET_arxiv_1091'
@@ -700,6 +707,10 @@ jobs:
     runs-on: ubuntu-latest
     # one report, and one pull request comment, per flavor evaluated
     name: report${{ matrix.flavor != '' && format(' ({0})', matrix.flavor) || '' }}
+    permissions:
+      contents: read
+      actions: read # downloads the baseline reports
+      pull-requests: write # posts the comments
     strategy:
       fail-fast: false
       matrix:
@@ -713,6 +724,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Download the reports
         uses: actions/download-artifact@v8
         with:

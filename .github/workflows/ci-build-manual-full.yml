@@ -21,6 +21,9 @@ on:
         required: true
         default: true
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,6 +31,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
+        persist-credentials: false
         fetch-tags: true
         fetch-depth: 0
     - name: Set up JDK 21
@@ -81,6 +85,7 @@ jobs:
           sudo rm -rf "$AGENT_TOOLSDIRECTORY"
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           fetch-tags: true
           fetch-depth: 0
       - name: Compute GROBID version
@@ -175,6 +180,7 @@ jobs:
   docker-merge:
     needs: [ docker-build ]
     runs-on: ubuntu-latest
+    permissions: {}
 
     steps:
       - name: Download digests

@@ -15,6 +15,9 @@ on:
         required: true
         default: "latest-onnx"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,6 +25,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
       with:
+        persist-credentials: false
         fetch-tags: true
         fetch-depth: 0
     - name: Set up JDK 21
@@ -42,6 +46,7 @@ jobs:
         run: sudo rm -rf /usr/share/dotnet && sudo rm -rf /opt/ghc && sudo rm -rf "/usr/local/share/boost" && sudo rm -rf "$AGENT_TOOLSDIRECTORY"
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           fetch-tags: true
           fetch-depth: 0
       - name: Compute GROBID version
