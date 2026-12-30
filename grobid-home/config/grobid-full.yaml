@@ -182,7 +182,7 @@ grobid:
         nbMaxIterations: 1500
       delft:
         # deep learning parameters
-        architecture: "BidLSTM_CRF_FEATURES"
+        architecture: "BidLSTM_ChainCRF_FEATURES"
         #transformer: "allenai/scibert_scivocab_cased"
         runtime:
           # parameters used at runtime/prediction
