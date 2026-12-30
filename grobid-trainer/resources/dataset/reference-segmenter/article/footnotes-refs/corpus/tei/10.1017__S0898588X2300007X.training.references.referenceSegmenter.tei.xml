@@ -84,8 +84,19 @@
   <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
 		<listBibl>
 
-   <!-- reference 1 missing -->
-			
+			<bibl><label>1</label> C. Vann Woodward, Reunion and Reaction: The Compromise of 1877 and the End of Reconstruction (New York: Oxford <lb/><lb/>University Press, 1966). </bibl>
+			<bibl>The literature on the 1876 election is vast and includes at least three main research emphases. First, many <lb/>studies focus less on the actual election itself and instead examine the policy outcomes of the election, namely, what it meant for <lb/>Reconstruction and, especially, how it was detrimental to the voting rights of African American Southerners for decades there-<lb/>after. See, among others, Keith Ian Polakoff, The Politics of Inertia: The Election of 1876 and the End of Reconstruction (Baton <lb/>Rouge: Louisiana State University Press, 1973); </bibl>
+			<bibl>Eric Foner, Reconstruction: America's Unfinished Revolution, 1863-1877 (New <lb/>York: Harper &amp; Row, 1988); </bibl>
+			<bibl>William Gillette, Retreat From Reconstruction, 1869-1879 (Baton Rouge: Louisiana State University <lb/>Press, 1979). </bibl>
+			<bibl>Second, scholars have focused on the hours, days, and weeks after the election, examining the counting of ballots in <lb/>the disputed states and the machinations of the party leaders as each party sought to win the state battles. Studies of this type are <lb/>many and this is just a small sampling: Ronald F. King, "Counting the Votes: South Carolina's Stolen Election of 1876, " The Journal <lb/>of Interdisciplinary History 32, no. 2 (Autumn, 2001), 169-91; </bibl>
+			<bibl>Jerrell H. Shofner, "Fraud and Intimidation in the Florida Election <lb/>of 1876, " The Florida Historical Quarterly 42, no. 4 (April, 1964): 321-30; </bibl>
+			<bibl>Philip W. Kennedy, "Oregon and the Disputed Election <lb/>of 1876, " The Pacific Northwest Quarterly 60, no. 3 (July, 1969): 135-44; </bibl>
+			<bibl>T. B. Tunnell Jr., "The Negro, the Republican Party, and <lb/>the Election of 1876 in Louisiana, " The Journal of the Louisiana Historical Association 7, no. 2 (Spring, 1966): 101-16. </bibl>
+			<bibl>And, third, <lb/>there has been seemingly endless debate on the "Compromise" that led to Hayes's eventual election, an ostensible backroom deal <lb/>between Republicans and Southern Democrats wherein the latter agreed to Hayes's election in exchange, depending on the scholar, <lb/>for various prizes, such as the end of Reconstruction and thus the support of "home rule" in the Southern states, the promise of <lb/>political appointments in the Hayes administration, and/or economic benefits to the Southern states, among other goods. As part <lb/>of this debate, a number of scholars question that there was anything truly approaching a backroom deal or compromise at all, <lb/>no matter the supposed prizes. The most important work here is Woodward's Reunion and Reaction. Not only would this book <lb/>essentially provide the scholarly narrative of the 1876 election and its aftermath for a generation of scholars, but it would motivate <lb/>many works responding to and criticizing its main tenets. </bibl>
+			<bibl>For instance, see Michael Les Benedict, "Southern Democrats in the <lb/>Crisis of 1876-1877: A Reconsideration of Reunion and Reaction, " The Journal of Southern History 46, no. 4 (November, 1980): <lb/>489-524; </bibl>
+			<bibl>Allan Paskin, "Was There a Compromise of 1877?" The Journal of American History 60, no. 1 (June, 1973): 63-75. </bibl>
+			<bibl>The <lb/>so-called Compromise figures prominently in most of the recent studies of the election as well, such as Roy Morris, Jr., Fraud of <lb/>the Century: Rutherford B. Hayes, Samuel Tilden, and the Stolen Election of 1876 (New York: Simon &amp; Schuster, 2003); </bibl>
+			<bibl>Michael F. <lb/>Holt, By One Vote: The Disputed Presidential Election of 1876 (Lawrence: University Press of Kansas, 2008). <lb/></bibl>
 			<bibl><label>2</label> The first edition, cited in this article, is Carroll J. Glynn, Susan Herbst, Garrett J. <lb/><lb/>O'Keefe, and Robert Shapiro, Public Opinion (Boulder, CO: Westview Press, 1999). <lb/></bibl>
 			<bibl><label>3</label> Glynn et al., Public Opinion, 48. <lb/></bibl>
 			<bibl><label>4</label> Ibid., 20-22. <lb/></bibl>
@@ -95,8 +106,7 @@
 			<bibl><label>8</label> Ibid., 58. <lb/><lb/></bibl>
 			<bibl><label>10</label> The term "counterrevolution" is from George C. Rable, But There Was No Peace: The <lb/><lb/>Role of Violence in the Politics of Reconstruction (Athens: The University of Georgia Press), <lb/>1984. <lb/></bibl>
 
-	<!-- reference 11 missing -->
-			
+			<bibl><label>11</label> Highlighting South Carolina is predominantly in the interest of time. The rifle clubs of <lb/><lb/>these three states were similar in their operations, actions, and influence, though Florida's <lb/>rifle clubs were the least organized and influential of the three (see Rable, But There Was No <lb/>Peace, 180). Moreover, the rifle clubs of South Carolina-because of the substantial tumult <lb/>before and after the election down there-probably got the most attention nationally and <lb/>thus were influential in shaping public opinion beyond the state's borders. <lb/></bibl>
 			<bibl><label>13</label> There was also a sideshow in Oregon, where the status of one of the Republican elec-<lb/><lb/>tors was called into question. For an extended discussion of this aspect of the election, see <lb/>Harold C. Dippre, "Corruption and the Disputed Election Vote of Oregon in the 1876, " <lb/>Oregon Historical Quarterly 67, no. 3 (September, 1966): 257-72. <lb/></bibl>
 			<bibl><label>14</label> Florida would resolve its controversy over the state elections more smoothly than <lb/><lb/>South Carolina and Louisiana, inaugurating Democratic governor George F. Drew in early <lb/>January 1877. For more on the Florida saga, see Jerrell H. Shofner, "Florida Courts and the <lb/>Disputed Election of 1876, " The Florida Historical Quarterly 48, no. 1 (July, 1969): 26-46. <lb/></bibl>
 			<bibl><label>15</label> Morris, Fraud of the Century, 201. <lb/><lb/></bibl>
@@ -213,8 +223,7 @@
 			<bibl><label>109</label> "No Surrender!" <lb/></bibl>
 			<bibl><label>110</label> Though widely suspected at the time, given Watterson's close relationship with the <lb/><lb/>Tilden camp, Watterson himself later recounted planning the speech with Tilden. See <lb/>Henry Watterson, "The Hayes-Tilden Contest for the Presidency: Inside History of a Great <lb/>Political Crisis, " Century Magazine 86 (May 1913): 17. <lb/><lb/></bibl>
 
-    <!-- reference 111 missing -->
-			
+			<bibl><label>111</label> As noted earlier, Watterson's famous quote in the title of this article is not ver-<lb/><lb/>batim what he said in the speech. However, the formulation "100,000 unarmed men <lb/>in Washington" became the popular manifestation of his words. See, for instance, <lb/>"Washington: The Great Democratic Powwow. " <lb/></bibl>
 			<bibl><label>112</label> "Voice of the People: What the Conventions Did on Jan. 8, " Nashville Tennessean, <lb/><lb/>January 12, 1877. <lb/></bibl>
 			<bibl><label>113</label> "NO SURRENDER: Speech of Hon. Henry Watterson at the Great Democratic Mass <lb/><lb/>Meeting at Washinton Monday, " Louisville Courier-Journal, January 12, 1877. The Courier-<lb/>Journal, perhaps not surprisingly, published a longer and more exhaustive account of <lb/>Watterson's speech than most of the other newspapers. <lb/></bibl>
 			<bibl><label>114</label> "Washington: Henry Jackson Watterson's 100,000 Unarmed Men, " San Francisco <lb/><lb/>Chronicle, January 10, 1877. <lb/></bibl>

@@ -84,8 +84,9 @@
   <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
 		<listBibl>
 
-    <!-- references 1,2 and 3 missing -->
-	
+			<bibl><label>1 <lb/><lb/></label> American Psychiatric Association, Diagnostic and <lb/>Statistical Manual of Mental Disorders (Washington, <lb/>DC: American Psychiatric Association, 2013). <lb/><lb/></bibl>
+			<bibl><label>2 <lb/><lb/></label> M. Smith, Hyperactive: The Controversial History of <lb/>ADHD (London: Reaktion, 2012), 75-7. <lb/><lb/></bibl>
+			<bibl><label>3 <lb/><lb/></label> H. Kutchins, and S. A. Kirk, Making Us Crazy: DSM, <lb/>the Psychiatric Bible and the Creation of Psychiatric <lb/>Disorders (New York: Free Press, 1999). <lb/></bibl>
 			<bibl><label>4 <lb/><lb/></label> E. Watters, Crazy Like Us: The Globalization of the <lb/>American Psyche (New York: Free Press, 2010). <lb/><lb/></bibl>
 			<bibl><label>5 <lb/><lb/></label> P. M. Doraiswamy, 'Are We Homogenizing the Global <lb/>View of a Normal Mind?' Edge, 2013, &lt;https://www. <lb/><lb/>edge.org/response-detail/23855&gt;, accessed 6 May <lb/>2016. <lb/><lb/></bibl>
 			<bibl><label>6 <lb/><lb/></label> M. W. Laufer, E. Denhoff and G. Solomons, <lb/>'Hyperkinetic Impulse Disorder in Children's Behavior <lb/>Problems', Psychosomatic Medicine, 1957, 19, 45. <lb/><lb/></bibl>

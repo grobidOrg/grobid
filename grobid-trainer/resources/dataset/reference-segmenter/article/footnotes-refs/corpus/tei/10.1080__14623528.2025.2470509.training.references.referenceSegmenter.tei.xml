@@ -84,8 +84,7 @@
   <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
 		<listBibl>
 
-    <!-- reference 1 missing -->
-			
+			<bibl><label>1</label> Binaifer Nowrojee, Shattered Lives: Sexual Violence during the Rwandan Genocide and its Aftermath (New York: Human <lb/>Rights Watch, 1996), 4. <lb/></bibl>
 			<bibl><label>2</label> Nowrojee, Shattered Lives; </bibl>
 			<bibl>and Claire Bradford Di Caro, "Call it What it is: Genocide through Male Rape and Sexual <lb/>Violence in the Former Yugoslavia and Rwanda," Duke Journal of Comparative &amp; International Law 30 (2019): 57-<lb/>91. https://scholarship.law.duke.edu/djcil/vol30/iss1/2. <lb/></bibl>
 			<bibl><label>3</label> Usta Kaitesi, Genocidal Gender and Sexual Violence (Cambridge: Intersentia, 2014), 76. <lb/></bibl>
@@ -128,6 +127,7 @@
 			<bibl>and Hollie Nyseth Brehm, Christopher Uggen, and Jean-Damascène Gasanabo, <lb/><lb/>"Genocide, Justice, and Rwanda's Gacaca Courts," Journal of Contemporary Criminal Justice 30, no. 3 (2014): 333-52. <lb/>http://journals.sagepub.com/doi/abs/10.1177/1043986214536660. <lb/></bibl>
 			<bibl><label>29</label> Emily Amick, "Trying International Crimes on Local Lawns: The Adjudication of Genocide Sexual Violence Crimes in <lb/>Rwanda's Gacaca Courts," Columbia Journal of Gender and Law 20, no. 2 (2011): 1-97. link.gale.com/apps/doc/ <lb/>A269338508/AONE?u=james_cook&amp;sid=bookmark-AONE&amp;xid=43943edb. <lb/></bibl>
 			<bibl><label>30</label> Burnet, "Rape as a Weapon." <lb/></bibl>
+			<bibl><label>31</label> Sampling through associations and/or support groups facilitates referral to existing support in the instance of re-trau-<lb/>matization of participants. Interviewing victim-survivors who were not a member of an association required me to <lb/>identify additional suitable support services, which I discuss in detail in Herrmann, "Experiences, Challenges, and <lb/>Lessons." <lb/></bibl>
 			<bibl><label>32</label> Republic of Rwanda, Organic Law N° 16/2004, 19 June 2004, p. 1; </bibl>
 			<bibl>Kaitesi, Genocidal Gender, 68. <lb/></bibl>
 			<bibl><label>33</label> Burnet, "Rape as a Weapon," 1. <lb/></bibl>
@@ -198,8 +198,7 @@
 			<bibl><label>90</label> For a more in-depth analysis of gacaca's contributions to healing and reconciliation, as well as its limitations see <lb/>Rafferty, "Analysing the Justice Needs." <lb/></bibl>
 			<bibl><label>91</label> Ibid. <lb/><lb/></bibl>
 
-     <!-- reference 92 missing -->
-			
+			<bibl><label>92</label> The participants' perspectives on perpetrator responsibility by way of apologies, as well as on punishment are dis-<lb/>cussed in detail in Rafferty, "I Wanted Them to Be Punished." <lb/></bibl>
 			<bibl><label>93</label> Mannergren Selimovic, "Gender, Narrative and Affect"; </bibl>
 			<bibl>and Fox, After Genocide. <lb/><lb/></bibl>
 			<bibl><label>94</label> Mannergren Selimovic, "Gender, Narrative and Affect." <lb/></bibl>

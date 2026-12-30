@@ -84,8 +84,7 @@
   <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
 		<listBibl>
 
-     <!-- reference 1 missing -->
-			
+			<bibl><label>1</label> Hermínio Martins, 'The Technocene: On Bodies, Minds and Markets' in Ravi Rajan and Danielle Crawford <lb/>(eds), The Technocene: Reflections on Bodies, Minds, and Markets (Anthem Press, 2018). <lb/></bibl>
 			<bibl><label>2</label> For an overview of discussions on the 'ontological or metaphysical status of legal persons' see Her-<lb/>mansson's contribution to this volume. <lb/></bibl>
 			<bibl><label>3</label> As Dewey insists '"person" signifies what law makes it signify' (John Dewey, 'The Historical Background <lb/>of Corporate Legal Personality' (1926) 35 Yale Law Journal 655, at 655. <lb/></bibl>
 			<bibl><label>4</label> Meir Dan-Cohen, Rights, Persons, and Organization: A Legal Theory for a Bureaucratic Society (Quid Pro <lb/>Books, 2016). <lb/></bibl>
