@@ -212,7 +212,7 @@ public enum GrobidModels implements GrobidModel {
      * @return the standard models for which the flavor has its own variant, empty if there is none
      */
     public static List<GrobidModel> getFlavoredModels(Flavor flavor) {
-        return Stream.of(SEGMENTATION, HEADER, FULLTEXT)
+        return Stream.of(SEGMENTATION, HEADER, REFERENCE_SEGMENTER, FULLTEXT)
                 .filter(model -> flavoredModelExistsOnDisk(modelFor(model + "/" + flavor.getLabel())))
                 .collect(Collectors.toList());
     }

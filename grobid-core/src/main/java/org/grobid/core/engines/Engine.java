@@ -280,8 +280,8 @@ public class Engine implements Closeable {
     }
 
     /**
-     * Apply a parsing model to the reference block of a PDF file, which is found by the
-     * segmentation model of a flavor
+     * Apply a parsing model to the reference block of a PDF file, which is found and segmented by
+     * the segmentation and reference-segmenter models of a flavor
      *
      * @param inputFile   the path of the PDF file to be processed
      * @param flavor      the flavor to use, null for the standard models
@@ -304,7 +304,7 @@ public class Engine implements Closeable {
                         inputFile,
                         flavor,
                         md5Str,
-                        parsers.getReferenceSegmenterParser(),
+                        parsers.getReferenceSegmenterParser(flavor),
                         consolidate,
                         config);
     }

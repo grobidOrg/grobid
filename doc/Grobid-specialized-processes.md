@@ -97,6 +97,8 @@ Example for processing an article with references in footnotes:
 curl -v --form input=@./article.pdf --form "flavor=article/footnotes-refs" localhost:8070/api/processFulltextDocument
 ```
 
+The service `/api/processReferences` accepts this flavor too, with the same two models and the same attribute `@n`, to extract only the references.
+
 The `segmentation` model of this flavor is a CRF Wapiti model. 
 The `reference-segmenter` model follows the engine configured for the standard `reference-segmenter` model: Deep Learning (`BidLSTM_ChainCRF_FEATURES`) with the full image, CRF Wapiti otherwise.
 

@@ -197,6 +197,7 @@ curl localhost:8070/api/flavors
   {"flavor": "blank", "models": []},
   {"flavor": "article/light", "models": ["segmentation", "header", "fulltext"]},
   {"flavor": "article/light-ref", "models": ["segmentation", "header", "fulltext"]},
+  {"flavor": "article/footnotes-refs", "models": ["segmentation", "reference-segmenter"]},
   {"flavor": "sdo/3gpp", "models": []},
   {"flavor": "sdo/ietf", "models": ["segmentation", "header"]}
 ]
@@ -337,7 +338,7 @@ Extract and convert all the bibliographical references present in the input docu
 | POST, PUT | `multipart/form-data` | `application/xml`  | `input`                | required      | PDF file to be processed |
 |           |                       |                    | `consolidateCitations` | optional      | `consolidateCitations` is a string of value `0` (no consolidation, default value) or `1` (consolidate and inject all extra metadata), or `2` (consolidate the citation and inject DOI only). |
 |           |                       |                    | `includeRawCitations`  | optional      | `includeRawCitations` is a boolean value, `0` (default. do not include raw reference string in the result) or `1` (include raw reference string in the result). |
-|           |                       |                    | `flavor`               | optional      | Indicate which flavor to apply, see [`/api/flavors`](#apiflavors). The references are searched in the document with the segmentation model of the flavor, and then segmented and parsed with the standard models, as in the full text service. A flavor whose segmentation model does not label references, such as `article/light`, yields `204`. |
+|           |                       |                    | `flavor`               | optional      | Indicate which flavor to apply, see [`/api/flavors`](#apiflavors). The references are searched in the document with the segmentation model of the flavor, then segmented with its reference-segmenter model if it has one (`article/footnotes-refs`), and parsed with the standard models, as in the full text service. A flavor whose segmentation model does not label references, such as `article/light`, yields `204`. |
 |           |                       |                    | `debugMode`            | optional      | If `1` or `true`, replaces the response with a `text/plain` dump of the raw CRF/sequence-labelling output of each model invoked during processing. See [Debug raw labelling output](#debug-raw-labelling-output). |
 |           |                       |                    | `models`               | optional      | Comma-separated list of model names to include in the debug response (e.g. `segmentation,reference-segmenter,citation`). Only meaningful when `debugMode` is enabled. The pipeline still runs in full; this only filters the response. Unknown model names yield `400`. |
 

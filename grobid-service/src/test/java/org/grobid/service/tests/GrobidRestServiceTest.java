@@ -291,6 +291,7 @@ public class GrobidRestServiceTest {
                 .collect(Collectors.toMap(FlavorInfo::getFlavor, FlavorInfo::getModels));
         assertEquals(Arrays.asList("segmentation", "header", "fulltext"), models.get("article/light"));
         assertEquals(Arrays.asList("segmentation", "header"), models.get("sdo/ietf"));
+        assertEquals(Arrays.asList("segmentation", "reference-segmenter"), models.get("article/footnotes-refs"));
         assertEquals(Collections.emptyList(), models.get("sdo/3gpp"));
     }
 
@@ -682,6 +683,24 @@ public class GrobidRestServiceTest {
         assertFalse(body.contains("=== model: segmentation ==="));
         assertTrue(body.contains("=== model: reference-segmenter ==="));
         assertTrue(body.contains("=== model: citation ==="));
+    }
+
+    @Test
+    public void processReferences_footnotesRefsFlavor_usesTheReferenceSegmenterOfTheFlavor() {
+        FormDataMultiPart form = new FormDataMultiPart();
+        form.field("input", sample4(), MediaType.MULTIPART_FORM_DATA_TYPE);
+        form.field("flavor", "article/footnotes-refs");
+        form.field("debugMode", "true");
+
+        Response response = getClient().target(baseUrl() + GrobidPaths.PATH_REFERENCES)
+                .request()
+                .post(Entity.entity(form, MediaType.MULTIPART_FORM_DATA));
+        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
+
+        String body = response.readEntity(String.class);
+        assertTrue(body.contains("=== model: segmentation-article-footnotes-refs ==="));
+        assertTrue(body.contains("=== model: reference-segmenter-article-footnotes-refs ==="));
+        assertFalse(body.contains("=== model: reference-segmenter ==="));
     }
 
     @Test

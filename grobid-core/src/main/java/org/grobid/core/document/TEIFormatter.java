@@ -2623,6 +2623,22 @@ public class TEIFormatter {
         return StringUtils.isBlank(label) ? null : label;
     }
 
+    /**
+     * With the article/footnotes-refs flavor, set the label of each reference (the number of the
+     * footnote it comes from) as its group label, written as @n on its biblStruct, so that the
+     * references of a same footnote can be grouped. Nothing is set for the other flavors.
+     */
+    public static void setGroupLabels(List<BibDataSet> bds, GrobidModels.Flavor flavor) {
+        if (bds == null || flavor != GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS) {
+            return;
+        }
+        for (BibDataSet bib : bds) {
+            if (bib.getResBib() != null) {
+                bib.getResBib().setTeiGroupLabel(deriveGroupLabel(bib.getRefSymbol()));
+            }
+        }
+    }
+
     public StringBuilder toTEIReferences(
             StringBuilder tei,
             List<BibDataSet> bds,
@@ -2631,16 +2647,15 @@ public class TEIFormatter {
     }
 
     /**
-     * Write the bibliographical references. With the article/footnotes-refs flavor, the label of
-     * each reference (the number of the footnote it comes from) is exposed as @n on its biblStruct,
-     * so that the references of a same footnote can be grouped. No @n is written otherwise.
+     * Write the bibliographical references, with the group labels of the flavor, see
+     * {@link #setGroupLabels}.
      */
     public StringBuilder toTEIReferences(
             StringBuilder tei,
             List<BibDataSet> bds,
             GrobidAnalysisConfig config,
             GrobidModels.Flavor flavor) throws Exception {
-        boolean withGroupLabel = flavor == GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS;
+        setGroupLabels(bds, flavor);
         tei.append("\t\t\t<div type=\"references\">\n\n");
 
         if ((bds == null) || (bds.size() == 0))
@@ -2653,9 +2668,6 @@ public class TEIFormatter {
                 for (BibDataSet bib : bds) {
                     BiblioItem bit = bib.getResBib();
                     bit.setReference(bib.getRawBib());
-                    if (withGroupLabel) {
-                        bit.setTeiGroupLabel(deriveGroupLabel(bib.getRefSymbol()));
-                    }
                     if (bit != null) {
                         tei.append("\n" + bit.toTEI(p, 0, config));
                     } else {

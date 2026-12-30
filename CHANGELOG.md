@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
-- Parameter `flavor` for `/api/processReferences`, which selects the segmentation model as in `/api/processFulltextDocument` #1715
+- Parameter `flavor` for `/api/processReferences`, which selects the segmentation and reference-segmenter models as in `/api/processFulltextDocument` #1715
 - `GET /api/flavors` lists the flavors known to the service, each with the models that have a variant for it in `grobid-home` #1715
 - BlingFire sentence segmentation rules customised for scientific and technical text, with one model per language (English, German and French) under `grobid-home/sentence-segmentation/blingfire/`: additional abbreviations ("Fig.", "Vol.", "Proc.", German and French abbreviations) and no break after a bullet or number starting a paragraph. With BlingFire selected, a missing model file is an error
 - Header `doi` field in the end-to-end evaluation of the full model. It is part of the header instance-level results, which are therefore not comparable with the benchmarks published before it was evaluated

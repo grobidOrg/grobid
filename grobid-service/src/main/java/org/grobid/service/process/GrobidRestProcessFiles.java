@@ -44,6 +44,7 @@ import org.grobid.core.data.BiblioItem;
 import org.grobid.core.data.PatentItem;
 import org.grobid.core.document.Document;
 import org.grobid.core.document.DocumentSource;
+import org.grobid.core.document.TEIFormatter;
 import org.grobid.core.engines.Engine;
 import org.grobid.core.engines.config.DebugCaptureContext;
 import org.grobid.core.engines.config.DebugLabelingCollector;
@@ -1036,6 +1037,7 @@ public class GrobidRestProcessFiles {
                         "\t<teiHeader/>\n\t<text>\n\t\t<front/>\n\t\t"
                                 +
                                 "<body/>\n\t\t<back>\n\t\t\t<div>\n\t\t\t\t<listBibl>\n");
+                TEIFormatter.setGroupLabels(bibDataSetList, flavor);
                 int p = 0;
                 for (BibDataSet bibDataSet : bibDataSetList) {
                     result.append(bibDataSet.toTEI(p, includeRawCitations));
