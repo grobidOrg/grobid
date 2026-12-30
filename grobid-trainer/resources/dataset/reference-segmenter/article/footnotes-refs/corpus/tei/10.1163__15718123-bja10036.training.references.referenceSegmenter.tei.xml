@@ -1,15 +1,9 @@
-<?xml-model href="https://mpilhlt.github.io/grobid-footnote-flavour/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://mpilhlt.github.io/fossil/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
   <fileDesc xml:id="_10.1163__15718123-bja10036">
     <titleStmt>
       <title level="a">Shifting Priorities: Are Attitudes Changing at the International Criminal Court about Trials in absentia?</title>
-      <author>
-        <persName>
-          <forename>Caleb H.</forename>
-          <surname>Wheeler</surname>
-        </persName>
-      </author>
       <respStmt>
         <persName xml:id="sandfort">Johanna Sandfort</persName>
         <resp>Annotator</resp>
@@ -24,16 +18,11 @@
       </respStmt>
     </titleStmt>
     <publicationStmt>
-      <publisher>Walter de Gruyter GmbH</publisher>
       <availability>
         <licence target="https://creativecommons.org/licenses/by/4.0/"/>
       </availability>
-      <date type="publication">2021</date>
-      <idno type="DOI">10.1163/15718123-bja10036</idno>
-      <ptr target="https://doi.org/10.1163/15718123-bja10036"/>
     </publicationStmt>
     <sourceDesc>
-      <bibl>Caleb H. Wheeler. (2021). Shifting Priorities: Are Attitudes Changing at the International Criminal Court about Trials in absentia?. International Criminal Law Review, 21(1), 97-125. DOI: 10.1163/15718123-bja10036</bibl>
       <biblStruct>
         <analytic>
           <title level="a">Shifting Priorities: Are Attitudes Changing at the International Criminal Court about Trials in absentia?</title>
@@ -46,6 +35,7 @@
         </analytic>
         <monogr>
           <title level="j">International Criminal Law Review</title>
+          <idno type="ISSN">1567-536X</idno>
           <imprint>
             <biblScope unit="volume">21</biblScope>
             <biblScope unit="issue">1</biblScope>
@@ -60,6 +50,25 @@
     </sourceDesc>
   </fileDesc>
   <encodingDesc>
+    <editorialDecl>
+      <interpretation type="primary" n="Reference segmentation guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#reference-segmentation-model" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L52-L78" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="data-correction" n="Data correction guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#data-correction" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L17-L25" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="schema-fragment" n="Reference segmentation schema source">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/schema/grobid.training.references.referenceSegmenter.rng" subtype="human" type="xml"/>
+        </p>
+      </interpretation>
+    </editorialDecl>
     <appInfo>
       <application version="1.0" ident="pdf-tei-editor" type="editor">
         <label>PDF-TEI Editor</label>
@@ -76,6 +85,11 @@
       </application>
     </appInfo>
   </encodingDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="en"/>
+    </langUsage>
+  </profileDesc>
   <revisionDesc>
     <change when="2026-03-24T08:02:07.604467Z" status="extraction">
       <note type="label">Extraction</note>
@@ -110,6 +124,21 @@
     </change>
     <change when="2026-04-24T15:04:24.880Z" status="approved" who="#kazuyo">
       <desc>review</desc>
+    </change>
+    <change when="2026-12-13T17:25:39Z" status="approved">
+      <desc>Converted the TEI header to the current layout: titleStmt/author duplicating the source authors removed; bibliographic data moved from publicationStmt to sourceDesc/biblStruct; sourceDesc/bibl removed.</desc>
+    </change>
+    <change when="2026-12-25T11:16:46.110111Z" status="approved" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
+    <change xml:id="h-232a51140d603b6f" when="2026-12-25T11:19:14.292Z" status="approved" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
+    <change xml:id="h-bf10e7f1b1aab7f0" when="2026-12-25T11:19:43.516Z" status="approved" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
+    <change xml:id="h-1905d3e095108b7c" when="2026-12-25T11:20:20.114Z" status="in-review" who="#kazuyo">
+      <desc>Updated document rules</desc>
     </change>
   </revisionDesc>
 </teiHeader>
@@ -223,7 +252,10 @@ ECtHR, Sibgatullin v. Russia, App. No. 32165/02, Judgment, 14 September 2009, pa
           <bibl><label>83</label> Ibid.<lb/> </bibl>
           <bibl><label>84</label> Kenya Code of Criminal Procedure (revised edition 2012), section 206.<lb/> </bibl>
           <bibl><label>85</label> Ibid.<lb/> </bibl>
-          <bibl><label/>86 Ibid., section 194.<lb/> </bibl>
+
+      <!-- cannot uodate below with a closing label -->
+          <bibl><label>86</label> Ibid., section 194.<lb/> </bibl>
+          
         <bibl><label>87</label> Douglas Brown, Criminal Procedure in Uganda and Kenya (Sweet &amp; Maxwell, London, 1965), p.<lb/> 
         47;</bibl> <bibl>see also Kenya Code of Criminal Procedure, supra note 84, section 153.<lb/> </bibl>
         <bibl><label>88</label> Pakistan Code of Criminal Procedure (1898, as amended by Act 2 of 1997), Art. 512.<lb/> </bibl>
@@ -287,5 +319,7 @@ Martin Böse, 'Harmonizing Procedural Rights Indirectly: The Framework Decision 
           <bibl><label>130</label> Wheeler, supra note 59, p. 198.</bibl>
         </listBibl>
     </text>
+
+
 
 </TEI>
