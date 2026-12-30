@@ -1364,7 +1364,7 @@ public class GrobidRestServiceParamsTest {
                 is(
                         "[GENERAL] Unknown flavor: "
                                 + flavor
-                                + ". Known flavors: blank, article/light, article/light-ref, sdo/3gpp, sdo/ietf"));
+                                + ". Known flavors: blank, article/light, article/light-ref, article/footnotes-refs, sdo/3gpp, sdo/ietf"));
     }
 
     private static FormDataBodyPart coordinatePart(String value) {
