@@ -110,6 +110,9 @@ public class GrobidModelsTest {
         assertThat(
                 GrobidModels.getFlavoredModels(GrobidModels.Flavor.IETF),
                 is(Arrays.<GrobidModel>asList(GrobidModels.SEGMENTATION, GrobidModels.HEADER)));
+        assertThat(
+                GrobidModels.getFlavoredModels(GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS),
+                is(Arrays.<GrobidModel>asList(GrobidModels.SEGMENTATION, GrobidModels.REFERENCE_SEGMENTER)));
     }
 
     @Test

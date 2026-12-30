@@ -17,6 +17,7 @@ package org.grobid.service.process;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -847,6 +848,43 @@ public class GrobidRestProcessFilesTest {
                 eq(INPUT_MD5),
                 eq(1),
                 isNull());
+    }
+
+    @Test
+    public void processStatelessReferencesDocument_footnotesRefsFlavor_writesTheFootnoteNumber() throws Exception {
+        assertThat(
+                referencesOfFootnote("12.", GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS),
+                containsString("xml:id=\"b0\" n=\"12\""));
+    }
+
+    @Test
+    public void processStatelessReferencesDocument_otherFlavors_doNotWriteTheReferenceLabel() throws Exception {
+        assertThat(
+                referencesOfFootnote("12.", GrobidModels.Flavor.ARTICLE_LIGHT_WITH_REFERENCES),
+                not(containsString(" n=\"")));
+    }
+
+    private String referencesOfFootnote(String footnoteNumber, GrobidModels.Flavor flavor) throws Exception {
+        BiblioItem biblio = new BiblioItem();
+        biblio.setTitle("A title");
+        BibDataSet reference = new BibDataSet();
+        reference.setResBib(biblio);
+        reference.setRefSymbol(footnoteNumber);
+        when(engine.processReferences(any(File.class), eq(flavor), eq(INPUT_MD5), eq(0), isNull()))
+                .thenAnswer(recordOriginFileAndReturn(Arrays.asList(reference)));
+
+        Response response = callWithPooledEngine(
+                () -> target.processStatelessReferencesDocument(
+                        input,
+                        flavor,
+                        0,
+                        false,
+                        ExpectedResponseType.XML,
+                        false,
+                        null));
+
+        assertThat(response.getStatus(), is(Response.Status.OK.getStatusCode()));
+        return (String) response.getEntity();
     }
 
     @Test

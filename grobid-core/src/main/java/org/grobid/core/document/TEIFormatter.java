@@ -2605,10 +2605,57 @@ public class TEIFormatter {
         }
     }
 
+    /**
+     * Normalize a reference label (BibDataSet.refSymbol) into a candidate @n grouping value.
+     * Strips leading/trailing punctuation and whitespace (e.g. "15." or "(15)" -> "15") and
+     * returns null when nothing usable remains.
+     *
+     * @param refSymbol the propagated reference label (footnote number), possibly null
+     * @return the normalized label, or null when blank/absent
+     */
+    protected static String deriveGroupLabel(String refSymbol) {
+        if (StringUtils.isBlank(refSymbol)) {
+            return null;
+        }
+        String label = TextUtilities
+                .removeLeadingAndTrailingChars(refSymbol, "([{<,. \n", ")}]>,.: \n")
+                .trim();
+        return StringUtils.isBlank(label) ? null : label;
+    }
+
+    /**
+     * With the article/footnotes-refs flavor, set the label of each reference (the number of the
+     * footnote it comes from) as its group label, written as @n on its biblStruct, so that the
+     * references of a same footnote can be grouped. Nothing is set for the other flavors.
+     */
+    public static void setGroupLabels(List<BibDataSet> bds, GrobidModels.Flavor flavor) {
+        if (bds == null || flavor != GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS) {
+            return;
+        }
+        for (BibDataSet bib : bds) {
+            if (bib.getResBib() != null) {
+                bib.getResBib().setTeiGroupLabel(deriveGroupLabel(bib.getRefSymbol()));
+            }
+        }
+    }
+
     public StringBuilder toTEIReferences(
             StringBuilder tei,
             List<BibDataSet> bds,
             GrobidAnalysisConfig config) throws Exception {
+        return toTEIReferences(tei, bds, config, null);
+    }
+
+    /**
+     * Write the bibliographical references, with the group labels of the flavor, see
+     * {@link #setGroupLabels}.
+     */
+    public StringBuilder toTEIReferences(
+            StringBuilder tei,
+            List<BibDataSet> bds,
+            GrobidAnalysisConfig config,
+            GrobidModels.Flavor flavor) throws Exception {
+        setGroupLabels(bds, flavor);
         tei.append("\t\t\t<div type=\"references\">\n\n");
 
         if ((bds == null) || (bds.size() == 0))

@@ -52,7 +52,7 @@ You can check whether the service is up and running by opening the following URL
 The service provides also an admin console, reachable at <http://yourhost:8071> where some additional checks like ping, metrics, hearthbeat are available.
 We recommend, in particular to have a look at the metrics (using the [Metric library](https://metrics.dropwizard.io/4.2.0/getting-started/)) which are providing the rate of execution as well as the throughput of each entry point.
 
-In addition, metrics in [Prometheus](https://prometheus.io/) exposition format are available at <http://yourhost:8071/metrics/prometheus>. This includes both the application metrics (rate/throughput per entry point) and JVM/process metrics (heap, GC, threads, CPU). A Prometheus server can scrape this endpoint and the metrics can then be visualised and alerted on in [Grafana](https://grafana.com/). The service can also **push** metrics over OTLP (e.g. to Grafana Cloud) instead of being scraped. See [Monitoring with Prometheus](Monitoring.md) for a step-by-step setup of both the pull and push paths.  
+In addition, metrics in [Prometheus](https://prometheus.io/) exposition format are available at <http://yourhost:8071/metrics/prometheus>. This includes both the application metrics (rate/throughput per entry point) and JVM/process metrics (heap, GC, threads, CPU). A Prometheus server can scrape this endpoint and the metrics can then be visualised and alerted on in [Grafana](https://grafana.com/). The service can also **push** metrics over OTLP (e.g. to Grafana Cloud) instead of being scraped. See [Monitoring with Prometheus](Monitoring.md) for a step-by-step setup of both the pull and push paths.
 
 ## Configure the server
 
@@ -197,6 +197,7 @@ curl localhost:8070/api/flavors
   {"flavor": "blank", "models": []},
   {"flavor": "article/light", "models": ["segmentation", "header", "fulltext"]},
   {"flavor": "article/light-ref", "models": ["segmentation", "header", "fulltext"]},
+  {"flavor": "article/footnotes-refs", "models": ["segmentation", "reference-segmenter"]},
   {"flavor": "sdo/3gpp", "models": []},
   {"flavor": "sdo/ietf", "models": ["segmentation", "header"]}
 ]
@@ -337,7 +338,7 @@ Extract and convert all the bibliographical references present in the input docu
 | POST, PUT | `multipart/form-data` | `application/xml`  | `input`                | required      | PDF file to be processed |
 |           |                       |                    | `consolidateCitations` | optional      | `consolidateCitations` is a string of value `0` (no consolidation, default value) or `1` (consolidate and inject all extra metadata), or `2` (consolidate the citation and inject DOI only). |
 |           |                       |                    | `includeRawCitations`  | optional      | `includeRawCitations` is a boolean value, `0` (default. do not include raw reference string in the result) or `1` (include raw reference string in the result). |
-|           |                       |                    | `flavor`               | optional      | Indicate which flavor to apply, see [`/api/flavors`](#apiflavors). The references are searched in the document with the segmentation model of the flavor, and then segmented and parsed with the standard models, as in the full text service. A flavor whose segmentation model does not label references, such as `article/light`, yields `204`. |
+|           |                       |                    | `flavor`               | optional      | Indicate which flavor to apply, see [`/api/flavors`](#apiflavors). The references are searched in the document with the segmentation model of the flavor, then segmented with its reference-segmenter model if it has one (`article/footnotes-refs`), and parsed with the standard models, as in the full text service. A flavor whose segmentation model does not label references, such as `article/light`, yields `204`. |
 |           |                       |                    | `debugMode`            | optional      | If `1` or `true`, replaces the response with a `text/plain` dump of the raw CRF/sequence-labelling output of each model invoked during processing. See [Debug raw labelling output](#debug-raw-labelling-output). |
 |           |                       |                    | `models`               | optional      | Comma-separated list of model names to include in the debug response (e.g. `segmentation,reference-segmenter,citation`). Only meaningful when `debugMode` is enabled. The pipeline still runs in full; this only filters the response. Unknown model names yield `400`. |
 
@@ -411,6 +412,8 @@ The models captured are:
 | `funding-acknowledgement` | parses the funding/acknowledgement section when present                              |
 
 The `models` parameter — a comma-separated list of canonical model names — restricts the response to a subset of these. The full pipeline still runs (cascaded models depend on upstream output), so `models` is purely a response filter. Unknown names cause a `400 Bad Request`.
+
+When a request also sets `flavor`, the models that have a flavored variant are reported under their flavored name — `segmentation` becomes `segmentation-article-footnotes-refs` for `flavor=article/footnotes-refs`, for instance — so that the dump makes explicit which model actually ran. Filtering on the base name (`models=segmentation`) selects the flavored variants too.
 
 > **Note:** the dump format is the raw CRF tagger output and tracks the underlying feature-vector schema of each model, so it is **not guaranteed stable across GROBID releases**.
 
@@ -1196,6 +1199,19 @@ curl --location 'http://localhost:8070/api/createTraining' \
 ```
 
 The zip file will contain the training data as described in the [general principles](training/General-principles.md) of GROBID training data.
+
+### createTrainingBlank
+
+Generate blank training data (raw features + empty TEI template) from a PDF without requiring a trained model. This is useful for creating training data from scratch.
+
+```bash
+curl --location 'http://localhost:8070/api/createTrainingBlank' \
+--form 'input=@"PATH_DOCUMENT"' \
+--form 'flavor=article/footnotes-refs' \
+--output output_name.zip
+```
+
+The `flavor` parameter is optional. When set, the generated raw feature files will use the feature extraction strategy of that flavor.
 
 ## Parallel mode
 
