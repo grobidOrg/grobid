@@ -644,6 +644,91 @@ class BiblioItemTest {
     }
 
     @Test
+    fun correct_2authors_shouldDropPdfOrcid_whenCrossrefGivesItToAnotherAuthor() {
+        // grobid#1695: CrossRef result (bibo) has the ORCID for the first author only
+        val biblio1 = BiblioItem()
+        var authors: MutableList<Person?> = mutableListOf()
+        val crossrefAuthor1 = createPerson("John", "Doe")
+        crossrefAuthor1.setORCID("http://orcid.org/0000-0003-0321-3557")
+        authors.add(crossrefAuthor1)
+        authors.add(createPerson("Jane", "Will"))
+        biblio1.setFullAuthors(authors)
+
+        // PDF-extracted (bib): the icon of the first author was also read for the second one
+        val biblio2 = BiblioItem()
+        authors = mutableListOf()
+        val pdfAuthor1 = createPerson("John", "Doe")
+        pdfAuthor1.setORCID("0000-0003-0321-3557")
+        authors.add(pdfAuthor1)
+        val pdfAuthor2 = createPerson("Jane", "Will")
+        pdfAuthor2.setORCID("0000-0003-0321-3557")
+        authors.add(pdfAuthor2)
+        biblio2.setFullAuthors(authors)
+
+        BiblioItem.correct(biblio2, biblio1)
+
+        Assert.assertThat(biblio2.getFullAuthors().get(0).getORCID(), CoreMatchers.`is`("0000-0003-0321-3557"))
+        Assert.assertNull(biblio2.getFullAuthors().get(1).getORCID())
+    }
+
+    @Test
+    fun correct_2authors_shouldKeepPdfOrcidOnce_whenCrossrefHasNone() {
+        // CrossRef result (bibo) has no ORCIDs
+        val biblio1 = BiblioItem()
+        var authors: MutableList<Person?> = mutableListOf()
+        authors.add(createPerson("John", "Doe"))
+        authors.add(createPerson("Jane", "Will"))
+        biblio1.setFullAuthors(authors)
+
+        // PDF-extracted (bib) has the same ORCID for the two authors
+        val biblio2 = BiblioItem()
+        authors = mutableListOf()
+        val pdfAuthor1 = createPerson("John", "Doe")
+        pdfAuthor1.setORCID("0000-0003-0321-3557")
+        authors.add(pdfAuthor1)
+        val pdfAuthor2 = createPerson("Jane", "Will")
+        pdfAuthor2.setORCID("0000-0003-0321-3557")
+        authors.add(pdfAuthor2)
+        biblio2.setFullAuthors(authors)
+
+        BiblioItem.correct(biblio2, biblio1)
+
+        Assert.assertThat(biblio2.getFullAuthors().get(0).getORCID(), CoreMatchers.`is`("0000-0003-0321-3557"))
+        Assert.assertNull(biblio2.getFullAuthors().get(1).getORCID())
+    }
+
+    @Test
+    fun correct_1author_shouldDropPdfOrcidOfTheOtherAuthors_whenCrossrefGivesItToTheAuthor() {
+        // CrossRef result (bibo) with the corresponding author only, with ORCID
+        val biblio1 = BiblioItem()
+        var authors: MutableList<Person?> = mutableListOf()
+        val crossrefAuthor = createPerson("John", "Doe")
+        crossrefAuthor.setORCID("0000-0003-0321-3557")
+        authors.add(crossrefAuthor)
+        biblio1.setFullAuthors(authors)
+
+        // PDF-extracted (bib): two authors with this ORCID, and one with another ORCID
+        val biblio2 = BiblioItem()
+        authors = mutableListOf()
+        val pdfAuthor1 = createPerson("John", "Doe")
+        pdfAuthor1.setORCID("0000-0003-0321-3557")
+        authors.add(pdfAuthor1)
+        val pdfAuthor2 = createPerson("Jane", "Will")
+        pdfAuthor2.setORCID("0000-0003-0321-3557")
+        authors.add(pdfAuthor2)
+        val pdfAuthor3 = createPerson("Ann", "Lee")
+        pdfAuthor3.setORCID("0000-0002-9413-3976")
+        authors.add(pdfAuthor3)
+        biblio2.setFullAuthors(authors)
+
+        BiblioItem.correct(biblio2, biblio1)
+
+        Assert.assertThat(biblio2.getFullAuthors().get(0).getORCID(), CoreMatchers.`is`("0000-0003-0321-3557"))
+        Assert.assertNull(biblio2.getFullAuthors().get(1).getORCID())
+        Assert.assertThat(biblio2.getFullAuthors().get(2).getORCID(), CoreMatchers.`is`("0000-0002-9413-3976"))
+    }
+
+    @Test
     @Throws(Exception::class)
     fun testCleanDOIxPrefix1_shouldRemovePrefix() {
         val doi = "doi:10.1063/1.1905789"

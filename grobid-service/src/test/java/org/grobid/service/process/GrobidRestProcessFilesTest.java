@@ -841,7 +841,12 @@ public class GrobidRestProcessFilesTest {
         assertEngineBorrowedAndReturnedOnce();
         assertTempFileRemoved();
         // no analysis configuration is given to the engine outside of the debug mode
-        verify(engine).processReferences(any(File.class), eq(INPUT_MD5), eq(1), isNull());
+        verify(engine).processReferences(
+                any(File.class),
+                eq(GrobidModels.Flavor.ARTICLE_LIGHT),
+                eq(INPUT_MD5),
+                eq(1),
+                isNull());
     }
 
     @Test
@@ -876,7 +881,7 @@ public class GrobidRestProcessFilesTest {
     public void processStatelessReferencesDocument_debugMode_returns200WithRawLabellingAsText() throws Exception {
         whenReferencesAreProcessed().thenAnswer(recordOriginFileAndThen(invocation -> {
             assertThat(DebugCaptureContext.isActive(), is(true));
-            GrobidAnalysisConfig config = invocation.getArgument(3);
+            GrobidAnalysisConfig config = invocation.getArgument(4);
             config.getDebugLabelingCollector().record(GrobidModels.REFERENCE_SEGMENTER, "segmenter output\n");
             config.getDebugLabelingCollector().record(GrobidModels.CITATION, "citation output\n");
             return Collections.<BibDataSet>emptyList();
@@ -1186,6 +1191,7 @@ public class GrobidRestProcessFilesTest {
         return target
                 .processStatelessReferencesDocument(
                         input,
+                        GrobidModels.Flavor.ARTICLE_LIGHT,
                         1,
                         includeRawCitations,
                         expectedResponseType,
@@ -1235,6 +1241,7 @@ public class GrobidRestProcessFilesTest {
         return when(
                 engine.processReferences(
                         any(File.class),
+                        eq(GrobidModels.Flavor.ARTICLE_LIGHT),
                         eq(INPUT_MD5),
                         eq(1),
                         nullable(GrobidAnalysisConfig.class)));

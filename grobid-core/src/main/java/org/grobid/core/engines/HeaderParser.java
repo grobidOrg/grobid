@@ -274,7 +274,11 @@ public class HeaderParser extends AbstractParser {
                 // resHeader.setFullAffiliations(
                 // parsers.getAffiliationAddressParser().processReflow(res, tokenizations));
                 resHeader.setFullAffiliations(
-                        parsers.getAffiliationAddressParser().processingLayoutTokens(tokenizationsAffiliation, config));
+                        parsers.getAffiliationAddressParser()
+                                .processingLayoutTokens(
+                                        tokenizationsAffiliation,
+                                        config,
+                                        doc.getTokenizations()));
                 resHeader.attachEmails();
 
                 // Deduplicate authors BEFORE attachAffiliations: the HEADER model can label

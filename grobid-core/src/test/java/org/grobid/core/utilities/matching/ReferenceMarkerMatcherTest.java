@@ -95,6 +95,8 @@ public class ReferenceMarkerMatcherTest {
         assertThat(ordinals(matcher, "[1–3]"), contains(0, 1, 2));
         // a range that cannot be expanded stays one unresolved marker, so its text is kept
         assertThat(ordinals(matcher, "[1]–[30]"), contains(-1));
+        assertThat(ordinals(matcher, "[1–30]"), contains(-1));
+        assertThat(ordinals(matcher, "[2,5–30]"), contains(1, -1));
 
         // a range joined across a line break is expanded too
         List<TaggingTokenCluster> merged = ReferenceMarkerMatcher.mergeBracketedRanges(
@@ -109,6 +111,41 @@ public class ReferenceMarkerMatcherTest {
                         .map(r -> r.getBibDataSet().getResBib().getOrdinal())
                         .collect(Collectors.toList()),
                 contains(0, 1, 2));
+    }
+
+    private static List<String> texts(String callout) throws Exception {
+        ReferenceMarkerMatcher matcher = new ReferenceMarkerMatcher(
+                new ArrayList<>(), CntManagerFactory.getCntManager());
+        return matcher.match(GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(callout))
+                .stream()
+                .map(ReferenceMarkerMatcher.MatchResult::getText)
+                .collect(Collectors.toList());
+    }
+
+    @Test
+    public void testRangeThatCannotBeExpandedKeepsItsText() throws Exception {
+        // too long
+        assertThat(texts("[1-30]"), contains("[1-30]"));
+        assertThat(texts("[2,5-30]"), contains("[2,", "5-30]"));
+        assertThat(texts("[5-30,40]"), contains("[5-30,", "40]"));
+        // descending
+        assertThat(texts("[8-5]"), contains("[8-5]"));
+        // an expandable range is not affected
+        assertThat(texts("[2,5-7]"), contains("[2,", "[5]", "[6]", "[7]"));
+    }
+
+    @Test
+    public void testYearListDoesNotRepeatTheClosingBracket() throws Exception {
+        List<String> texts = texts("(Grafton et al. 1995, 1998)");
+        assertThat(texts, hasSize(2));
+        assertThat(texts.get(0), is("(Grafton et al. 1995"));
+        assertThat(texts.get(1).endsWith("1998)"), is(true));
+        assertThat(texts.get(1).endsWith("))"), is(false));
+
+        // two author names in the same chunk
+        texts = texts("(Grafton 1995, Quill 1998)");
+        assertThat(texts, hasSize(2));
+        assertThat(texts.get(1).endsWith("1998)"), is(true));
     }
 
     private static List<Integer> ordinals(ReferenceMarkerMatcher matcher, String callout) throws Exception {

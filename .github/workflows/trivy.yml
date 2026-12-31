@@ -27,13 +27,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Build CRF image from Dockerfile.crf
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         with:
           context: .
           file: Dockerfile.crf
@@ -48,8 +50,9 @@ jobs:
       #     docker build -t docker.io/lfoppiano/grobid:${{ github.sha }} -f Dockerfile.delft
 
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
+          version: 'v0.77.0' # the default of v0.36.0 is v0.70.0
           image-ref: 'docker.io/lfoppiano/grobid:${{ github.sha }}'
           format: 'sarif'
           output: 'trivy-results.sarif'
@@ -57,6 +60,6 @@ jobs:
           scanners: 'vuln'
 
       - name: Upload Trivy scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4.39.6
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: 'trivy-results.sarif'

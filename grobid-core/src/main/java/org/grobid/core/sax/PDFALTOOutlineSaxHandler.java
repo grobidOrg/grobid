@@ -24,12 +24,17 @@ import org.xml.sax.helpers.*;
 
 import org.grobid.core.document.Document;
 import org.grobid.core.document.DocumentNode;
+import org.grobid.core.document.OutlineIndex;
 import org.grobid.core.layout.BoundingBox;
 
 /**
  *  SAX parser for ALTO XML representation of the outline/bookmark present in PDF files
  *  obtained via pdfalto.
  *
+ *  The outline is whatever the PDF contains, so it is bounded while it is read: beyond
+ *  {@link OutlineIndex#MAX_ENTRIES} entries or {@link OutlineIndex#MAX_DEPTH} nested levels the
+ *  parsing is aborted and the document gets no outline at all, and a title beyond
+ *  {@link OutlineIndex#MAX_LABEL_LENGTH} characters is not kept.
  */
 public class PDFALTOOutlineSaxHandler extends DefaultHandler {
     public static final Logger LOGGER = LoggerFactory.getLogger(PDFALTOOutlineSaxHandler.class);
@@ -44,16 +49,40 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
 
     private int currentLevel = -1;
     private int currentId = -1;
-    private int currentParentId = -1;
+    // parent id of the TOCITEMLIST currently open, one entry per nesting level;
+    // -1 when the list has no idItemParent (root list)
+    private Deque<Integer> currentParentIdStack = new ArrayDeque<>();
 
     private Map<Integer, DocumentNode> nodes = null;
+
+    private int nbEntries = 0;
+    // true when the text of the current element went beyond the accepted title length
+    private boolean textTruncated = false;
 
     public PDFALTOOutlineSaxHandler(Document doc) {
         this.doc = doc;
     }
 
     public void characters(char[] ch, int start, int length) {
+        // never buffer more than a title can be: a bookmark title has no size limit in a PDF
+        int room = OutlineIndex.MAX_LABEL_LENGTH + 1 - accumulator.length();
+        if (length > room) {
+            textTruncated = true;
+            length = Math.max(room, 0);
+        }
         accumulator.append(ch, start, length);
+    }
+
+    /**
+     * Give up on this outline: no partial tree is exposed, and the parsing stops here.
+     */
+    private void reject(String reason) throws SAXException {
+        root = null;
+        nodes = null;
+        currentNode = null;
+        String message = "PDF outline ignored: " + reason;
+        LOGGER.warn(message);
+        throw new SAXException(message);
     }
 
     public String getText() {
@@ -70,7 +99,9 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
             java.lang.String qName) throws SAXException {
 
         if (qName.equals("STRING")) {
-            currentNode.setLabel(getText());
+            String text = getText();
+            // an over-long title is not a section title: the entry stays in the tree, unlabelled
+            currentNode.setLabel(textTruncated || text.length() > OutlineIndex.MAX_LABEL_LENGTH ? null : text);
         } else if (qName.equals("ITEM")) {
             //The box could come from a nested element
             if (box != null) {
@@ -80,7 +111,12 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
             box = null;
             label = null;
         } else if (qName.equals("TOCITEMLIST")) {
-            currentParentId = -1;
+            if (!currentParentIdStack.isEmpty()) {
+                currentParentIdStack.pop();
+            } else {
+                LOGGER.warn(
+                        "TOCITEMLIST end encountered with empty parent stack. Possible malformed outline structure.");
+            }
         } else if (qName.equals("LINK")) {
             // in case of nested item, we need to assign the box right away or we will lose it.
             if (box != null) {
@@ -100,6 +136,9 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
             root = new DocumentNode();
             nodes = new HashMap<Integer, DocumentNode>();
         } else if (qName.equals("ITEM")) {
+            if (++nbEntries > OutlineIndex.MAX_ENTRIES) {
+                reject("more than " + OutlineIndex.MAX_ENTRIES + " entries");
+            }
             currentNode = new DocumentNode();
             // get the node id
             int length = atts.getLength();
@@ -123,7 +162,8 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
             }
             currentNode.setId(currentId);
             nodes.put(currentId, currentNode);
-            if (currentParentId != -1) {
+            Integer currentParentId = currentParentIdStack.peek();
+            if (currentParentId != null && currentParentId != -1) {
                 DocumentNode father = nodes.get(currentParentId);
                 if (father == null)
                     LOGGER.warn("Father not yet encountered! id is " + currentParentId);
@@ -141,6 +181,9 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
             // we only consider annotation with attribute @subtype of value "Link"
             int length = atts.getLength();
 
+            // the root TOCITEMLIST has no idItemParent attribute
+            int parentId = -1;
+
             // Process attributes
             for (int i = 0; i < length; i++) {
                 // Get names and values for each attribute
@@ -157,13 +200,18 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
                         }
                     } else if (name.equals("idItemParent")) {
                         try {
-                            currentParentId = Integer.parseInt(value);
+                            parentId = Integer.parseInt(value);
                         } catch (Exception e) {
                             LOGGER.warn("Invalid parent id string (should be an integer): " + value);
-                            currentParentId = -1;
+                            parentId = -1;
                         }
                     }
                 }
+            }
+            // always push exactly one entry per TOCITEMLIST so that start/end events stay balanced
+            currentParentIdStack.push(parentId);
+            if (currentParentIdStack.size() > OutlineIndex.MAX_DEPTH) {
+                reject("more than " + OutlineIndex.MAX_DEPTH + " nested levels");
             }
         } else if (qName.equals("LINK")) {
             int length = atts.getLength();
@@ -244,6 +292,7 @@ public class PDFALTOOutlineSaxHandler extends DefaultHandler {
                     .fromPointAndDimensions(page, x, y, width, height);
         }
         accumulator.setLength(0);
+        textTruncated = false;
     }
 
 }

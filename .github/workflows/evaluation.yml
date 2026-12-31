@@ -101,8 +101,6 @@ concurrency:
 
 permissions:
   contents: read
-  actions: read
-  pull-requests: write
 
 env:
   EVAL_DATASET_REPO: sciencialab/grobid-evaluation
@@ -139,6 +137,9 @@ jobs:
               || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft"')
                 || contains(toJson(github.event.pull_request.labels.*.name), '"evaluation:delft-paddle"')))
     runs-on: ubuntu-latest
+    permissions:
+      contents: read # compares the commits of the pull request
+      actions: read # looks for its latest evaluation
     outputs:
       profile: ${{ steps.resolve.outputs.profile }}
       consolidation: ${{ steps.resolve.outputs.consolidation }}
@@ -381,13 +382,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up JDK
         uses: actions/setup-java@v6.3.0
         with:
           java-version: '21'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           # only the summary of the report job is of interest
           add-job-summary: never
@@ -404,7 +407,7 @@ jobs:
             --exclude='*.lock' --exclude='gc.properties' modules-2
           ls -lh gradle-dependencies.tar
       - name: Upload the build dependencies
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: gradle-dependencies
           path: gradle-dependencies.tar
@@ -436,13 +439,15 @@ jobs:
       - name: Create more disk space
         if: startsWith(env.PROFILE, 'delft')
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up JDK
         uses: actions/setup-java@v6.3.0
         with:
           java-version: '21'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           # only the summary of the report job is of interest
           add-job-summary: never
@@ -452,7 +457,7 @@ jobs:
       - name: Download the build dependencies
         id: gradle-dependencies
         continue-on-error: true
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: gradle-dependencies
           path: ${{ runner.temp }}/gradle-dependencies
@@ -464,7 +469,7 @@ jobs:
           rm -rf "${RUNNER_TEMP}/gradle-dependencies"
           echo "GRADLE_RO_DEP_CACHE=${HOME}/gradle-dependencies" >> "${GITHUB_ENV}"
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
       - name: Install the evaluation tools
@@ -525,7 +530,7 @@ jobs:
       - name: Set up Python for the layout model export
         if: env.PROFILE == 'delft-paddle'
         id: export-python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
           update-environment: false
@@ -604,20 +609,20 @@ jobs:
             | tar --null -czf "out/tei-${DATASET}-${SHARD}.tar.gz" -C data -T -
 
       - name: Upload the TEI
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: tei-${{ matrix.suffix }}--${{ matrix.dataset }}-${{ matrix.shard }}
           path: out/tei-*.tar.gz
           retention-days: 7
       - name: Upload the statistics
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: stats-${{ matrix.suffix }}--${{ matrix.dataset }}-${{ matrix.shard }}
           path: out/stats-*.json
           retention-days: 7
       - name: Upload the log
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: log-${{ matrix.suffix }}--${{ matrix.dataset }}-${{ matrix.shard }}
           path: |
@@ -640,7 +645,9 @@ jobs:
       FLAVOR: ${{ matrix.flavor }}
       DATASET: ${{ matrix.dataset }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       # jatsEval scores the JATS corpora, score_arxiv.py the arXiv corpus
       - name: Set up JDK
         if: matrix.dataset != 'COMET_arxiv_1091'
@@ -648,7 +655,7 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.5.0
         if: matrix.dataset != 'COMET_arxiv_1091'
         with:
           # only the summary of the report job is of interest
@@ -660,7 +667,7 @@ jobs:
         id: gradle-dependencies
         if: matrix.dataset != 'COMET_arxiv_1091'
         continue-on-error: true
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           name: gradle-dependencies
           path: ${{ runner.temp }}/gradle-dependencies
@@ -673,11 +680,11 @@ jobs:
           echo "GRADLE_RO_DEP_CACHE=${HOME}/gradle-dependencies" >> "${GITHUB_ENV}"
       - name: Set up Python
         if: matrix.dataset == 'COMET_arxiv_1091'
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.11'
       - name: Download the TEI and the gold data
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: tei-${{ matrix.suffix }}--${{ matrix.dataset }}-*
           merge-multiple: true
@@ -718,14 +725,14 @@ jobs:
           fi
           mv grobid-home/tmp/report.md "reports/report-${DATASET}.md"
       - name: Upload the report
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: report-${{ matrix.suffix }}--${{ matrix.dataset }}
           path: reports/report-*.md
           retention-days: 7
       - name: Upload the log
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: log-${{ matrix.suffix }}--${{ matrix.dataset }}-score
           # arxiv-eval-*.json: the matches of each article of the arXiv corpus
@@ -740,6 +747,10 @@ jobs:
     runs-on: ubuntu-latest
     # one report, and one pull request comment, per flavor evaluated
     name: report${{ matrix.flavor != '' && format(' ({0})', matrix.flavor) || '' }}
+    permissions:
+      contents: read
+      actions: read # downloads the baseline reports
+      pull-requests: write # posts the comments
     strategy:
       fail-fast: false
       matrix:
@@ -753,15 +764,17 @@ jobs:
       SUFFIX: ${{ matrix.suffix }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Download the reports
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: report-${{ matrix.suffix }}--*
           merge-multiple: true
           path: reports
       - name: Download the statistics
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: stats-${{ matrix.suffix }}--*
           merge-multiple: true
@@ -839,7 +852,7 @@ jobs:
 
       # also what later runs download as their baseline
       - name: Upload the reports
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ env.ARTIFACT }}
           path: reports/

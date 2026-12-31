@@ -17,7 +17,9 @@ package org.grobid.core.engines;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -239,52 +241,25 @@ public class AuthorParser {
             org.grobid.core.data.Person aut = new Person();
             boolean newMarker = false;
             String currentMarker = null;
+            // ORCID of the authors that precede the current one
+            Set<String> previousOrcids = new HashSet<>();
+            Person orcidAuthor = aut;
             List<TaggingTokenCluster> clusters = clusteror.cluster();
             for (TaggingTokenCluster cluster : clusters) {
                 if (cluster == null) {
                     continue;
                 }
 
-                if (pdfAnnotations != null) {
-                    for (LayoutToken authorsToken : cluster.concatTokens()) {
-                        for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
-                            BoundingBox intersectBox = pdfAnnotation.getIntersectionBox(authorsToken);
-                            if (intersectBox != null) {
-                                BoundingBox authorsBox = BoundingBox.fromLayoutToken(authorsToken);
-                                if (intersectBox.equals(authorsBox)) {
-                                } else {
-                                    double pixPerChar = authorsToken.getWidth() / authorsToken.getText().length();
-                                    int charsCovered = (int) ((intersectBox.getWidth() / pixPerChar) + 0.5);
-                                    if (StringUtils.isNotBlank(pdfAnnotation.getDestination())) {
-                                        Matcher orcidMatcher = TextUtilities.ORCIDPattern
-                                                .matcher(pdfAnnotation.getDestination());
-                                        if (orcidMatcher.find()) {
-                                            // !! here we consider the annot is at the tail or end of the names
-
-                                            // LF: sometimes there is no token at the end of the name, and the annotation covers all the name
-                                            // Add boundary check to prevent StringIndexOutOfBoundsException
-                                            int textLength = authorsToken.getText().length();
-                                            if (charsCovered > 0 && charsCovered < textLength) {
-                                                String newToken = authorsToken.getText()
-                                                        .substring(0, textLength - charsCovered);
-                                                if (StringUtils.isNotBlank(newToken)) {
-                                                    authorsToken.setText(newToken);
-                                                }
-                                            }
-                                            aut.setORCID(
-                                                    orcidMatcher.group(1)
-                                                            + "-"
-                                                            + orcidMatcher.group(2)
-                                                            + "-"
-                                                            + orcidMatcher.group(3)
-                                                            + "-"
-                                                            + orcidMatcher.group(4));
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                if (aut != orcidAuthor) {
+                    // the previous cluster started a new author
+                    if (orcidAuthor.getORCID() != null) {
+                        previousOrcids.add(orcidAuthor.getORCID());
                     }
+                    orcidAuthor = aut;
+                }
+                String orcid = orcidFromAnnotations(cluster.concatTokens(), pdfAnnotations, previousOrcids);
+                if (orcid != null) {
+                    aut.setORCID(orcid);
                 }
 
                 TaggingLabel clusterLabel = cluster.getTaggingLabel();
@@ -423,6 +398,65 @@ public class AuthorParser {
             throw new GrobidException("An exception occurred while running Grobid.", e);
         }
         return fullAuthors;
+    }
+
+    /**
+     * ORCID of the link annotation that partly covers one of the tokens, or null. The annotation is the
+     * ORCID icon at the end of a name: the part of the token under the icon is removed from the token text.
+     *
+     * The icon often touches the tokens on both of its sides, so the annotation of an author is also met
+     * with the first tokens of the next author. An ORCID identifies one person: the annotations that give
+     * an ORCID of excludedOrcids, the ORCID of the previous authors, are ignored.
+     */
+    static String orcidFromAnnotations(
+            List<LayoutToken> tokens,
+            List<PDFAnnotation> pdfAnnotations,
+            Set<String> excludedOrcids) {
+        if (pdfAnnotations == null || tokens == null) {
+            return null;
+        }
+        String orcid = null;
+        for (LayoutToken authorsToken : tokens) {
+            for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
+                if (StringUtils.isBlank(pdfAnnotation.getDestination())) {
+                    continue;
+                }
+                BoundingBox intersectBox = pdfAnnotation.getIntersectionBox(authorsToken);
+                if (intersectBox == null || intersectBox.equals(BoundingBox.fromLayoutToken(authorsToken))) {
+                    continue;
+                }
+                Matcher orcidMatcher = TextUtilities.ORCIDPattern.matcher(pdfAnnotation.getDestination());
+                if (!orcidMatcher.find()) {
+                    continue;
+                }
+                String candidate = orcidMatcher.group(1)
+                        + "-"
+                        + orcidMatcher.group(2)
+                        + "-"
+                        + orcidMatcher.group(3)
+                        + "-"
+                        + orcidMatcher.group(4);
+                if (excludedOrcids != null && excludedOrcids.contains(candidate)) {
+                    continue;
+                }
+
+                // !! here we consider the annot is at the tail or end of the names
+
+                // LF: sometimes there is no token at the end of the name, and the annotation covers all the name
+                // Add boundary check to prevent StringIndexOutOfBoundsException
+                int textLength = authorsToken.getText().length();
+                double pixPerChar = authorsToken.getWidth() / textLength;
+                int charsCovered = (int) ((intersectBox.getWidth() / pixPerChar) + 0.5);
+                if (charsCovered > 0 && charsCovered < textLength) {
+                    String newToken = authorsToken.getText().substring(0, textLength - charsCovered);
+                    if (StringUtils.isNotBlank(newToken)) {
+                        authorsToken.setText(newToken);
+                    }
+                }
+                orcid = candidate;
+            }
+        }
+        return orcid;
     }
 
     private boolean nameLabel(String label) {

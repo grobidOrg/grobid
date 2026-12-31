@@ -19,13 +19,21 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
 
+import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
 import org.junit.Before;
 import org.junit.Test;
+
+import org.grobid.core.engines.CitationParser;
+import org.grobid.core.layout.LayoutToken;
 
 public class TEICitationSaxParserTest {
 
@@ -54,4 +62,58 @@ public class TEICitationSaxParserTest {
 
     }
 
+    private static final String CITATION_TEI = "<TEI><text><back><listBibl><bibl>"
+            + "<author>Doe A</author>. "
+            + "<title level=\"a\">A study of GEANT4 in 3D</title>. "
+            + "<title level=\"j\">J Invent Res</title>. "
+            + "<date>2011a</date>;"
+            + "<biblScope unit=\"volume\">12</biblScope>:"
+            + "<biblScope unit=\"page\">S40-S56</biblScope>."
+            + "</bibl></listBibl></back></text></TEI>";
+
+    private void parse(String xml) throws Exception {
+        spf.newSAXParser().parse(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)), target);
+    }
+
+    private static boolean isWord(LayoutToken token) {
+        return !token.getText().trim().isEmpty();
+    }
+
+    @Test
+    public void testLetterPrefixedPageIsSplitAndKeptInsidePages() throws Exception {
+        parse(CITATION_TEI);
+
+        List<LayoutToken> tokens = target.getTokensResult().get(0);
+        List<String> labels = target.getLabeledResult().get(0);
+        List<String> pages = new ArrayList<>();
+        List<String> pageLabels = new ArrayList<>();
+        for (int i = 0; i < tokens.size(); i++) {
+            if (labels.get(i) != null && labels.get(i).endsWith("<pages>")) {
+                pages.add(tokens.get(i).getText());
+                pageLabels.add(labels.get(i));
+            }
+        }
+
+        assertThat(pages, is(List.of("S", "40", "-", "S", "56")));
+        assertThat(pageLabels, is(List.of("I-<pages>", "<pages>", "<pages>", "<pages>", "<pages>")));
+    }
+
+    @Test
+    public void testTrainingTokensMatchCitationParserTokens() throws Exception {
+        parse(CITATION_TEI);
+
+        List<LayoutToken> tokens = target.getTokensResult().get(0);
+        String text = tokens.stream().map(LayoutToken::getText).collect(Collectors.joining());
+        List<String> trainingTokens = tokens.stream()
+                .filter(TEICitationSaxParserTest::isWord)
+                .map(LayoutToken::getText)
+                .collect(Collectors.toList());
+        List<String> inferenceTokens = CitationParser.tokenizeForModel(text)
+                .stream()
+                .filter(TEICitationSaxParserTest::isWord)
+                .map(LayoutToken::getText)
+                .collect(Collectors.toList());
+
+        assertThat(trainingTokens, is(inferenceTokens));
+    }
 }

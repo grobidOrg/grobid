@@ -34,6 +34,7 @@ import org.grobid.core.layout.LayoutToken;
 import org.grobid.core.lexicon.Lexicon;
 import org.grobid.core.tokenization.TaggingTokenCluster;
 import org.grobid.core.tokenization.TaggingTokenClusteror;
+import org.grobid.core.utilities.DocumentWords;
 import org.grobid.core.utilities.LayoutTokensUtil;
 import org.grobid.core.utilities.OffsetPosition;
 import org.grobid.core.utilities.TextUtilities;
@@ -146,6 +147,17 @@ public class AffiliationAddressParser extends AbstractParser {
     public List<Affiliation> processingLayoutTokens(
             List<List<LayoutToken>> tokenizations,
             GrobidAnalysisConfig config) {
+        return processingLayoutTokens(tokenizations, config, null);
+    }
+
+    /**
+     * @param documentTokens the tokens of the whole document, used to recognise the words split at the end of a
+     *                       line. Can be null, only the lexicon and the word pieces are used then.
+     */
+    public List<Affiliation> processingLayoutTokens(
+            List<List<LayoutToken>> tokenizations,
+            GrobidAnalysisConfig config,
+            List<LayoutToken> documentTokens) {
         List<Affiliation> results = null;
         try {
             if (CollectionUtils.isEmpty(tokenizations)) {
@@ -169,7 +181,10 @@ public class AffiliationAddressParser extends AbstractParser {
                     .addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
 
             String res = labelAndCapture(affiliationSequenceWithFeatures, config);
-            results = resultExtractionLayoutTokens(res, tokenizationsAffiliation);
+            results = resultExtractionLayoutTokens(
+                    res,
+                    tokenizationsAffiliation,
+                    new DocumentWords(documentTokens));
         } catch (Exception e) {
             throw new GrobidException("An exception occurred while running Grobid.", e);
         }
@@ -184,6 +199,27 @@ public class AffiliationAddressParser extends AbstractParser {
      * @return lis of Affiliation objects
      */
     protected List<Affiliation> resultExtractionLayoutTokens(String result, List<LayoutToken> tokenizations) {
+        return resultExtractionLayoutTokens(result, tokenizations, new DocumentWords(null));
+    }
+
+    /**
+     * Whether two parts separated by a hyphen at the end of a line are one word. The document decides if it
+     * prints the word elsewhere, with or without the hyphen, otherwise the lexicon, and for the words it does
+     * not have, the word pieces.
+     */
+    private boolean isSplitWord(String left, String right, DocumentWords documentWords) {
+        if (documentWords.hasHyphenated(left, right)) {
+            return false;
+        }
+        return documentWords.hasJoined(left, right)
+                || lexicon.isKnownNameWord(left + right)
+                || lexicon.isLikelyOneWord(left, right);
+    }
+
+    protected List<Affiliation> resultExtractionLayoutTokens(
+            String result,
+            List<LayoutToken> tokenizations,
+            DocumentWords documentWords) {
         List<Affiliation> affiliations = new ArrayList<>();
         if (result == null)
             return affiliations;
@@ -217,12 +253,9 @@ public class AffiliationAddressParser extends AbstractParser {
             TaggingLabel clusterLabel = cluster.getTaggingLabel();
             Engine.getCntManager().i(clusterLabel);
 
-            String clusterContent = LayoutTokensUtil.normalizeText(LayoutTokensUtil.toText(cluster.concatTokens()));
-            //String clusterContent = LayoutTokensUtil.toText(cluster.concatTokens());
-            //String clusterContent = LayoutTokensUtil.normalizeDehyphenizeText(cluster.concatTokens());
-            //String clusterNonDehypenizedContent = LayoutTokensUtil.toText(cluster.concatTokens());
-
             List<LayoutToken> tokens = cluster.concatTokens();
+            String clusterContent = LayoutTokensUtil
+                    .normalizeDehyphenizeText(tokens, (left, right) -> isSplitWord(left, right, documentWords));
 
             // HEADER segment-boundary force-split: when callers (e.g. HeaderParser)
             // pass several <affiliation> clusters as separate List<LayoutToken>

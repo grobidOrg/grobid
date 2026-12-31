@@ -78,7 +78,7 @@ public class NameHeaderTrainer extends AbstractTrainer {
 
             // we convert the tei files into the usual CRF label format
             // we process all tei files in the output directory
-            final File[] refFiles = corpusDir.listFiles(new FilenameFilter() {
+            final File[] refFiles = listCorpusFiles(corpusDir, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".xml");
                 }

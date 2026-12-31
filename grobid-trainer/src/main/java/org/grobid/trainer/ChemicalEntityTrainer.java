@@ -89,7 +89,7 @@ public class ChemicalEntityTrainer extends AbstractTrainer {
 
             // then we convert the tei files into the usual CRF label format
             // we process all tei files in the output directory
-            File[] refFiles = corpusDir.listFiles(new FilenameFilter() {
+            File[] refFiles = listCorpusFiles(corpusDir, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".words.xml") && name.startsWith("WO");
                 }

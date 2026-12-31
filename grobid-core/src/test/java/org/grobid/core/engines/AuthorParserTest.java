@@ -18,21 +18,27 @@ package org.grobid.core.engines;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.analyzers.GrobidAnalyzer;
 import org.grobid.core.data.Person;
+import org.grobid.core.layout.BoundingBox;
 import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.layout.PDFAnnotation;
 import org.grobid.core.main.LibraryLoader;
 
 public class AuthorParserTest {
@@ -213,5 +219,92 @@ public class AuthorParserTest {
             lastNames.add(person.getLastName());
         }
         assertThat(lastNames, contains("Yan", "Chao", "Toba", "Koyasako", "Yasunaga", "Hirotsune", "Shen"));
+    }
+
+    /** Put the tokens on one line of page 1: 6 points per character, from x = 10. */
+    private static void layOutOnOneLine(List<LayoutToken> tokens) {
+        double x = 10;
+        for (LayoutToken token : tokens) {
+            token.setPage(1);
+            token.setX(x);
+            token.setY(100);
+            token.setHeight(10);
+            token.setWidth(6.0 * token.getText().length());
+            x += token.getWidth();
+        }
+    }
+
+    /** ORCID icon that starts in the middle of the first token and ends in the middle of the second one. */
+    private static PDFAnnotation orcidIconBetween(LayoutToken before, LayoutToken after, String orcid) {
+        double start = before.getX() + before.getWidth() / 2;
+        double end = after.getX() + after.getWidth() / 2;
+        PDFAnnotation annotation = new PDFAnnotation();
+        annotation.setType(PDFAnnotation.Type.URI);
+        annotation.setPageNumber(1);
+        annotation.setDestination("https://orcid.org/" + orcid);
+        annotation.setBoundingBoxes(List.of(BoundingBox.fromPointAndDimensions(1, start, 98, end - start, 13)));
+        return annotation;
+    }
+
+    private static LayoutToken nthToken(List<LayoutToken> tokens, String text, int occurrence) {
+        int seen = 0;
+        for (LayoutToken token : tokens) {
+            if (token.getText().equals(text) && ++seen == occurrence) {
+                return token;
+            }
+        }
+        throw new IllegalArgumentException("no occurrence " + occurrence + " of " + text);
+    }
+
+    @Test
+    public void test_orcidFromAnnotations_ignoresTheOrcidOfAPreviousAuthor() {
+        // grobid#1695: the icon after the markers of an author also touches the comma that follows it
+        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken("3 , Ewelina");
+        layOutOnOneLine(tokens);
+        LayoutToken marker = nthToken(tokens, "3", 1);
+        LayoutToken comma = nthToken(tokens, ",", 1);
+        List<PDFAnnotation> annotations = List.of(orcidIconBetween(marker, comma, "0000-0003-0321-3557"));
+        Set<String> previousOrcids = new HashSet<>();
+
+        String orcid = AuthorParser.orcidFromAnnotations(List.of(marker), annotations, previousOrcids);
+        assertEquals("0000-0003-0321-3557", orcid);
+
+        // the same icon, met with the token after it once the author is complete
+        previousOrcids.add(orcid);
+        assertNull(AuthorParser.orcidFromAnnotations(List.of(comma), annotations, previousOrcids));
+        assertEquals(",", comma.getText());
+    }
+
+    @Test
+    public void test_orcidFromAnnotations_noAnnotation() {
+        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken("Ann Lee");
+        layOutOnOneLine(tokens);
+        assertNull(AuthorParser.orcidFromAnnotations(tokens, null, new HashSet<>()));
+        assertNull(AuthorParser.orcidFromAnnotations(tokens, new ArrayList<>(), new HashSet<>()));
+    }
+
+    @Test
+    public void testHeaderOrcidIconNotGivenToTheNextAuthor() throws Exception {
+        // grobid#1695: the second author has no ORCID icon, and got the ORCID of the first one
+        AuthorParser parser = new AuthorParser();
+        String input = "Jing Yan 1 , Dan L Chao 1 , Shiori Toba 2 , Kotaro Koyasako 3\n";
+        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(input);
+        layOutOnOneLine(tokens);
+        List<PDFAnnotation> annotations = new ArrayList<>();
+        // icons after the marker of the first and of the third author
+        annotations.add(orcidIconBetween(nthToken(tokens, "1", 1), nthToken(tokens, ",", 1), "0000-0003-0321-3557"));
+        annotations.add(orcidIconBetween(nthToken(tokens, "2", 1), nthToken(tokens, ",", 3), "0000-0002-9413-3976"));
+
+        List<Person> persons = parser.processingHeaderWithLayoutTokens(tokens, annotations);
+
+        assertNotNull(persons);
+        assertEquals(4, persons.size());
+        assertEquals("Yan", persons.get(0).getLastName());
+        assertEquals("0000-0003-0321-3557", persons.get(0).getORCID());
+        assertEquals("Chao", persons.get(1).getLastName());
+        assertNull(persons.get(1).getORCID());
+        assertEquals("Toba", persons.get(2).getLastName());
+        assertEquals("0000-0002-9413-3976", persons.get(2).getORCID());
+        assertNull(persons.get(3).getORCID());
     }
 }

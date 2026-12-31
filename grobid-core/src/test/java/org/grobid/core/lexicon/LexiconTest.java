@@ -37,6 +37,42 @@ import org.grobid.core.utilities.OffsetPosition;
 
 public class LexiconTest {
     @Test
+    public void testIsKnownNameWord() {
+        Lexicon lexicon = Lexicon.builder().build();
+
+        assertThat(lexicon.isKnownNameWord("Groningen"), is(true));
+        assertThat(lexicon.isKnownNameWord("University"), is(true));
+        assertThat(lexicon.isKnownNameWord("Universität"), is(true));
+        assertThat(lexicon.isKnownNameWord("Yuseonggu"), is(false));
+        assertThat(lexicon.isKnownNameWord("Gifsur"), is(false));
+        assertThat(lexicon.isKnownNameWord(""), is(false));
+        assertThat(lexicon.isKnownNameWord(null), is(false));
+    }
+
+    @Test
+    public void testIsLikelyOneWord_splitWord_shouldBeOneWord() {
+        Lexicon lexicon = Lexicon.builder().build();
+
+        // not in the lexicon
+        assertThat(lexicon.isKnownNameWord("Leonhardstrasse"), is(false));
+        assertThat(lexicon.isLikelyOneWord("Leonhard", "strasse"), is(true));
+        assertThat(lexicon.isLikelyOneWord("Matemà", "tica"), is(true));
+        assertThat(lexicon.isLikelyOneWord("Myasnit", "skaya"), is(true));
+    }
+
+    @Test
+    public void testIsLikelyOneWord_secondPartIsAWord_shouldNotBeOneWord() {
+        Lexicon lexicon = Lexicon.builder().build();
+
+        assertThat(lexicon.isLikelyOneWord("Yuseong", "gu"), is(false));
+        assertThat(lexicon.isLikelyOneWord("Bunkyo", "ku"), is(false));
+        assertThat(lexicon.isLikelyOneWord("Gif", "sur"), is(false));
+        assertThat(lexicon.isLikelyOneWord("Bank", "und"), is(false));
+        assertThat(lexicon.isLikelyOneWord("", "gen"), is(false));
+        assertThat(lexicon.isLikelyOneWord("Gronin", null), is(false));
+    }
+
+    @Test
     public void testCharacterPositionsUrlPattern_URL_shouldReturnCorrectInterval() throws Exception {
         final String input = "This work was distributed on http:// github.com/myUsername/MyProject";
         List<LayoutToken> tokenisedInput = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(input);
