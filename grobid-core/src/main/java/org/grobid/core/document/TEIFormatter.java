@@ -202,6 +202,7 @@ public class TEIFormatter {
         tei.append("</title>\n");
 
         if (CollectionUtils.isNotEmpty(fundings)) {
+            Funding.assignIdentifiers(fundings);
             Map<String, Funder> funderSignatures = new TreeMap<>();
             for (Funding funding : fundings) {
                 if (funding.getFunder() != null && funding.getFunder().getFullName() != null) {
