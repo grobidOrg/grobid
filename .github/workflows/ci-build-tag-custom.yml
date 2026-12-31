@@ -20,12 +20,15 @@ on:
         required: true
         default: 'latest-crf'
 
+# Only talks to Docker Hub, with the credentials of the step below.
+permissions: {}
+
 jobs:
   retag:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Copy image preserving digest
         env:

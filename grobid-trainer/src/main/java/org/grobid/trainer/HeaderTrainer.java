@@ -109,7 +109,7 @@ public class HeaderTrainer extends AbstractTrainer {
         try {
             File pathh = new File(sourceFile);
             // we process all tei files in the output directory
-            File[] refFiles = pathh.listFiles(new FilenameFilter() {
+            File[] refFiles = listCorpusFiles(pathh, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".tei") || name.endsWith(".tei.xml");
                 }
@@ -137,6 +137,7 @@ public class HeaderTrainer extends AbstractTrainer {
                 writer3 = new OutputStreamWriter(os3, "UTF8");
             }
 
+            File[] refFiles2 = listCorpusFiles(new File(headerPath), null);
             for (File teifile : refFiles) {
                 String name = teifile.getName();
                 //System.out.println(name);
@@ -159,9 +160,7 @@ public class HeaderTrainer extends AbstractTrainer {
                 //System.out.println(labeled);
                 //System.out.println(parser2.getPDFName()+"._");
 
-                File refDir2 = new File(headerPath);
                 String headerFile = null;
-                File[] refFiles2 = refDir2.listFiles();
                 if (refFiles2 == null) {
                     System.out.println("raw header data path " + headerPath + " is not a valid directory");
                     continue;

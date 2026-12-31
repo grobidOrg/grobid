@@ -171,6 +171,11 @@ public interface GrobidPaths {
     String PATH_GET_VERSION = "version";
 
     /**
+     * path extension for getting the list of the flavors
+     */
+    String PATH_FLAVORS = "flavors";
+
+    /**
      * path to retrieve a model
      */
     String PATH_MODEL = "model";

@@ -64,7 +64,7 @@ public class ReferenceSegmenterTrainer extends AbstractTrainer {
 
             // we convert the tei files into the usual CRF label format
             // we process all tei files in the output directory
-            final File[] refFiles = teiCorpusDir.listFiles(new FilenameFilter() {
+            final File[] refFiles = listCorpusFiles(teiCorpusDir, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return (name.endsWith(".xml") || name.endsWith(".tei"));
                 }

@@ -37,6 +37,8 @@ At the moment, the flavored processes are available as follows:
 | Article lightweight structure with references             | `article/light-ref`   | `segmentation`, `header`, `fulltext`   | Same as the `article/light` with the the reference citations                                                                                                                                                                | Variation of the `article/light` that includes the recognition of references. More versatile than `article/light` in the realm of variation of scientific articles, such as corrections, erratums, letters which may contain references.       |                                                                                                                                                                       |
 | Internet Engineering Task Force (IETF) Standard Documents | `sdo/ietf`            | `segmentation`, `header`               | Processing of the IETF Standard documentation                                                                                                                                                                               | Supports the procesisng of a different flavor of documents                                                                                                                                                                                     |                                                                                                                                                                       |
 
+The flavors of a running service, and the models available for each of them, are listed by [`/api/flavors`](Grobid-service.md#apiflavors).
+
 ### Standard specification documents (IETF, 3GPP)
 
 The SDO IETF (Internet Engineering Task Force) and 3GPP (3rd Generation Partnership Project) are influential standardization bodies that create technical specifications for the telecommunications and networking industries. 
@@ -94,7 +96,7 @@ or the header model for the flavor `article/light-ref`:
 
 ## Adding a new flavor (for developers)
 
-Flavors are registered explicitly in the code rather than derived from arbitrary strings. This is intentional: a flavor only makes sense when a real, trained model exists behind it, so registration acts as a validation gate. An unregistered flavor name resolves silently to the default parser at training time and to the standard model at inference time, which would let a typo go unnoticed — registering the flavor is what guarantees it maps to a validated model.
+Flavors are registered explicitly in the code rather than derived from arbitrary strings. This is intentional: a flavor only makes sense when a real, trained model exists behind it, so registration acts as a validation gate. An unregistered flavor name resolves silently to the default parser at training time, which would let a typo go unnoticed, and is rejected by the service with a `400` error at inference time — registering the flavor is what guarantees it maps to a validated model.
 
 Adding a new flavor `xxx/yyy` (here for the `segmentation` model, the same pattern applies to `header` and `fulltext`) requires the following small, fixed set of changes:
 

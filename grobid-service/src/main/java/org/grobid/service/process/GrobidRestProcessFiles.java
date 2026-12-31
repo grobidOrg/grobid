@@ -929,6 +929,7 @@ public class GrobidRestProcessFiles {
      * Uploads the origin document, extract and parser all its references.
      *
      * @param inputStream          the data of origin document
+     * @param flavor               the flavor of the models to use, null for the standard models
      * @param consolidate          if the result has to be consolidated with CrossRef access.
      * @param includeRawCitations  determines whether the original citation (called "raw") should be included in the
      *                             output
@@ -937,11 +938,13 @@ public class GrobidRestProcessFiles {
      */
     public Response processStatelessReferencesDocument(
             final InputStream inputStream,
+            final GrobidModels.Flavor flavor,
             final int consolidate,
             final boolean includeRawCitations,
             ExpectedResponseType expectedResponseType) {
         return processStatelessReferencesDocument(
                 inputStream,
+                flavor,
                 consolidate,
                 includeRawCitations,
                 expectedResponseType,
@@ -951,6 +954,7 @@ public class GrobidRestProcessFiles {
 
     public Response processStatelessReferencesDocument(
             final InputStream inputStream,
+            final GrobidModels.Flavor flavor,
             final int consolidate,
             final boolean includeRawCitations,
             ExpectedResponseType expectedResponseType,
@@ -994,7 +998,7 @@ public class GrobidRestProcessFiles {
                 DebugCaptureContext.activate();
             }
             try {
-                bibDataSetList = engine.processReferences(originFile, md5Str, consolidate, debugConfig);
+                bibDataSetList = engine.processReferences(originFile, flavor, md5Str, consolidate, debugConfig);
             } finally {
                 if (debugMode) {
                     DebugCaptureContext.clear();

@@ -18,13 +18,12 @@ package org.grobid.core;
 import static org.grobid.core.engines.EngineParsers.LOGGER;
 
 import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -221,6 +220,20 @@ public enum GrobidModels implements GrobidModel {
     }
 
     /**
+     * The models that have a trained variant for the given flavor on disk, among those selected
+     * by flavor during the processing of a document. {@link #getModelFlavor} falls back to the
+     * standard model for the others.
+     *
+     * @param flavor the flavor
+     * @return the standard models for which the flavor has its own variant, empty if there is none
+     */
+    public static List<GrobidModel> getFlavoredModels(Flavor flavor) {
+        return Stream.of(SEGMENTATION, HEADER, FULLTEXT)
+                .filter(model -> flavoredModelExistsOnDisk(modelFor(model + "/" + flavor.getLabel())))
+                .collect(Collectors.toList());
+    }
+
+    /**
      * Returns true when a trained model file/directory for the flavored model exists on disk.
      *
      * The check is engine-aware because Wapiti and DeLFT use different on-disk layouts:
@@ -252,8 +265,9 @@ public enum GrobidModels implements GrobidModel {
         }
 
         // Wapiti (and any non-DL engine): file-based check at the flavor folder path.
-        String path = flavoredModel.getModelPath();
-        return path != null && Files.exists(Paths.get(path));
+        // The path is not taken from the model, which logs a warning when the file is missing.
+        File path = GrobidProperties.getModelPath(flavoredModel);
+        return path != null && path.exists();
     }
 
     public static GrobidModel modelFor(final String name) {

@@ -18,6 +18,8 @@ package org.grobid.core;
 import static org.hamcrest.CoreMatchers.*;
 import static org.junit.Assert.assertThat;
 
+import java.util.Arrays;
+
 import org.junit.BeforeClass;
 import org.junit.Test;
 
@@ -110,5 +112,21 @@ public class GrobidModelsTest {
         assertThat(
                 GrobidModels.getModelFlavorWithoutFallback(GrobidModels.DATE, null),
                 is((GrobidModel) GrobidModels.DATE));
+    }
+
+    @Test
+    public void testGetFlavoredModels_flavorsWithTrainedModels_shouldReturnTheModelsOnDisk() throws Exception {
+        assertThat(
+                GrobidModels.getFlavoredModels(GrobidModels.Flavor.ARTICLE_LIGHT),
+                is(Arrays.<GrobidModel>asList(GrobidModels.SEGMENTATION, GrobidModels.HEADER, GrobidModels.FULLTEXT)));
+        assertThat(
+                GrobidModels.getFlavoredModels(GrobidModels.Flavor.IETF),
+                is(Arrays.<GrobidModel>asList(GrobidModels.SEGMENTATION, GrobidModels.HEADER)));
+    }
+
+    @Test
+    public void testGetFlavoredModels_flavorWithoutTrainedModel_shouldBeEmpty() throws Exception {
+        assertThat(GrobidModels.getFlavoredModels(GrobidModels.Flavor.BLANK).isEmpty(), is(true));
+        assertThat(GrobidModels.getFlavoredModels(GrobidModels.Flavor._3GPP).isEmpty(), is(true));
     }
 }

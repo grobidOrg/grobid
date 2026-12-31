@@ -276,9 +276,33 @@ public class Engine implements Closeable {
             String md5Str,
             int consolidate,
             GrobidAnalysisConfig config) {
+        return processReferences(inputFile, null, md5Str, consolidate, config);
+    }
+
+    /**
+     * Apply a parsing model to the reference block of a PDF file, which is found by the
+     * segmentation model of a flavor
+     *
+     * @param inputFile   the path of the PDF file to be processed
+     * @param flavor      the flavor to use, null for the standard models
+     * @param md5Str      MD5 digest of the PDF file to be processed
+     * @param consolidate the consolidation option allows GROBID to exploit Crossref web services for improving header
+     *                    information. 0 (no consolidation, default value), 1 (consolidate the citation and inject extra
+     *                    metadata) or 2 (consolidate the citation and inject DOI only)
+     * @param config      carries the collector of the raw labelling in debug mode, null otherwise
+     * @return the list of parsed references as bibliographical objects enriched
+     *         with citation contexts
+     */
+    public List<BibDataSet> processReferences(
+            File inputFile,
+            GrobidModels.Flavor flavor,
+            String md5Str,
+            int consolidate,
+            GrobidAnalysisConfig config) {
         return parsers.getCitationParser()
                 .processingReferenceSection(
                         inputFile,
+                        flavor,
                         md5Str,
                         parsers.getReferenceSegmenterParser(),
                         consolidate,

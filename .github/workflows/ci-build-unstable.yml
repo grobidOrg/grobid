@@ -6,6 +6,8 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -19,14 +21,20 @@ jobs:
 
     runs-on: ${{ matrix.os }}
 
+    permissions:
+      contents: read
+      checks: write # the check run of "Publish Test Report"
+
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up JDK
         uses: actions/setup-java@v6.3.0
         with:
           java-version: '21'
           distribution: 'temurin'
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@v6.5.0
       - name: Check code formatting
         run: ./gradlew spotlessCheck
         continue-on-error: false
@@ -48,7 +56,7 @@ jobs:
         run: ./gradlew codeCoverageReport --info --stacktrace
 
       - name: Publish Test Report
-        uses: mikepenz/action-junit-report@v6
+        uses: mikepenz/action-junit-report@v6.7.1
         if: success() || failure() # always run even if the previous step fails
         # Creating the check run needs write access, which fork pull requests do not get.
         continue-on-error: ${{ github.event_name == 'pull_request' }}
@@ -58,7 +66,7 @@ jobs:
       # Coverage upload needs a writable GITHUB_TOKEN, which fork pull requests do not get.
       - name: Coveralls GitHub Action
         if: matrix.os == 'ubuntu-latest' && github.event_name == 'push'
-        uses: coverallsapp/github-action@v2
+        uses: coverallsapp/github-action@v2.3.8
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           format: jacoco
@@ -77,8 +85,9 @@ jobs:
           sudo rm -rf /opt/ghc
           sudo rm -rf "/usr/local/share/boost"
           sudo rm -rf "$AGENT_TOOLSDIRECTORY"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
           fetch-tags: true
       - name: Compute GROBID version
@@ -87,17 +96,17 @@ jobs:
           git fetch --tags --force
           echo "value=$(git describe --tags --always --first-parent)" >> "$GITHUB_OUTPUT"
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
       - name: Login to Docker Hub
         # Fork pushes and fork PRs have no Docker Hub credentials; they build without pushing.
         if: github.event_name == 'push' && github.event.repository.fork == false
-        uses: docker/login-action@v4
+        uses: docker/login-action@v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME_LFOPPIANO }}
           password: ${{ secrets.DOCKERHUB_TOKEN_LFOPPIANO }}
       - name: Build and push by digest
         id: build
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         with:
           context: .
           file: Dockerfile.crf
@@ -121,8 +130,9 @@ jobs:
           sudo rm -rf /opt/ghc
           sudo rm -rf "/usr/local/share/boost"
           sudo rm -rf "$AGENT_TOOLSDIRECTORY"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
           fetch-tags: true
       - name: Compute GROBID version
@@ -131,17 +141,17 @@ jobs:
           git fetch --tags --force
           echo "value=$(git describe --tags --always --first-parent)" >> "$GITHUB_OUTPUT"
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+        uses: docker/setup-buildx-action@v4.4.1
       - name: Login to Docker Hub
         # Fork pushes and fork PRs have no Docker Hub credentials; they build without pushing.
         if: github.event_name == 'push' && github.event.repository.fork == false
-        uses: docker/login-action@v4
+        uses: docker/login-action@v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME_LFOPPIANO }}
           password: ${{ secrets.DOCKERHUB_TOKEN_LFOPPIANO }}
       - name: Build and push by digest
         id: build
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@v7.4.0
         with:
           context: .
           file: Dockerfile.crf
@@ -158,9 +168,10 @@ jobs:
     # Fork pushes and fork PRs push no digests, so there is nothing to merge or publish.
     if: github.event_name == 'push' && github.event.repository.fork == false
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
       - name: Login to Docker Hub
-        uses: docker/login-action@v4
+        uses: docker/login-action@v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME_LFOPPIANO }}
           password: ${{ secrets.DOCKERHUB_TOKEN_LFOPPIANO }}
@@ -195,6 +206,7 @@ jobs:
     needs: [docker-merge]
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions: {}
     continue-on-error: true
     steps:
       - name: Trigger HF Space factory reboot

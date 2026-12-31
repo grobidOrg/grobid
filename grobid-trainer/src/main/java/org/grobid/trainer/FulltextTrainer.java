@@ -94,7 +94,7 @@ public class FulltextTrainer extends AbstractTrainer {
             // we need first to generate the labeled files from the TEI annotated files
             File input = new File(sourceTEIPathLabel);
             // we process all tei files in the output directory
-            File[] refFiles = input.listFiles(new FilenameFilter() {
+            File[] refFiles = listCorpusFiles(input, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".tei.xml");
                 }
