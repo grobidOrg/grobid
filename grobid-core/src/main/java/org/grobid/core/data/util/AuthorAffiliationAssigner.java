@@ -36,9 +36,11 @@ import org.grobid.core.tokenization.TaggingTokenCluster;
  * Affiliation.getMarker()</li>
  * <li>String-search marker matching — searches for affiliation markers in the
  * original author string (fallback for when name model misses markers)</li>
- * <li>Proximity matching — coordinate distance between layout tokens</li>
- * <li>Sequential fallback — last resort when no coordinates available</li>
+ * <li>Rescue of the affiliations left without author — each one goes to its
+ * nearest author by coordinates</li>
  * </ol>
+ * An author left without affiliation by the markers is not given the nearest
+ * affiliation: that link is another author's affiliation too often.
  */
 public class AuthorAffiliationAssigner {
 
@@ -104,17 +106,11 @@ public class AuthorAffiliationAssigner {
         // 3. Marker matching (string-search approach — robust to name model errors)
         assignByMarkers(authors, affiliations, originalAuthors);
 
-        // 4. Proximity matching (primary fallback for authors still without
-        // affiliations)
-        assignByProximity(authors, affiliations);
-
-        // 5. Sequential fallback (last resort when no coordinates available)
-        assignBySequence(authors, affiliations);
-
-        // 6. Orphan rescue: assign any remaining unlinked affiliations to the
-        //    nearest author by proximity (or sequentially if no coordinates).
-        //    This prevents affiliations from being completely lost when the
-        //    earlier strategies over-assigned some affiliations.
+        // 4. Orphan rescue: assign any remaining unlinked affiliation to its
+        //    nearest author by coordinates (or, without coordinates, to the
+        //    author with the fewest affiliations). Each affiliation goes to one
+        //    author only: an author the markers left without affiliation does
+        //    not pick the nearest one.
         rescueOrphanAffiliations(authors, affiliations);
     }
 
@@ -683,131 +679,6 @@ public class AuthorAffiliationAssigner {
     }
 
     /**
-     * Match remaining unmatched authors to affiliations using
-     * coordinate proximity (distance between layout token centroids).
-     * Multiple authors CAN share the same affiliation — each floating author
-     * independently picks its nearest affiliation.
-     */
-    static void assignByProximity(List<Person> authors, List<Affiliation> affiliations) {
-        List<Person> floatingAuthors = getFloatingAuthors(authors);
-
-        if (floatingAuthors.isEmpty()) {
-            LOGGER.debug("Proximity matching: no floating authors, skipping");
-            return;
-        }
-
-        // compute centroids for floating authors (only those with layout tokens)
-        Map<Person, double[]> authorCentroids = new LinkedHashMap<>();
-        for (Person aut : floatingAuthors) {
-            double[] centroid = computeCentroid(aut.getLayoutTokens());
-            if (centroid != null) {
-                authorCentroids.put(aut, centroid);
-            }
-        }
-
-        // Only consider affiliations not yet claimed by an earlier tier.
-        // When every affiliation has already been claimed (by preLink or marker
-        // matching), a floating author's affiliation is genuinely missing from
-        // the header (e.g. the HEADER model tagged it as <other>). Skip
-        // assignment in that case — forcing the nearest claimed affiliation
-        // onto an unrelated floating author is worse than leaving them empty.
-        Map<Affiliation, double[]> affCentroids = new LinkedHashMap<>();
-        for (Affiliation aff : affiliations) {
-            if (!aff.getFailAffiliation()) {
-                continue;
-            }
-            double[] centroid = computeCentroid(aff.getLayoutTokens());
-            if (centroid != null) {
-                affCentroids.put(aff, centroid);
-            }
-        }
-
-        if (authorCentroids.isEmpty() || affCentroids.isEmpty()) {
-            LOGGER.debug(
-                    "Proximity matching: insufficient coordinates (authors={}, affs={}), skipping",
-                    authorCentroids.size(),
-                    affCentroids.size());
-            return;
-        }
-
-        // Each floating author picks its nearest affiliation independently
-        // from the candidate pool above (multiple authors can still share the
-        // same affiliation — e.g. when none have been marker-matched).
-        for (Map.Entry<Person, double[]> autEntry : authorCentroids.entrySet()) {
-            Person aut = autEntry.getKey();
-            double[] autCentroid = autEntry.getValue();
-
-            Affiliation bestAff = null;
-            double bestDist = Double.MAX_VALUE;
-
-            for (Map.Entry<Affiliation, double[]> affEntry : affCentroids.entrySet()) {
-                Affiliation aff = affEntry.getKey();
-                double[] affCentroid = affEntry.getValue();
-                double dist = distance(autCentroid, affCentroid);
-                if (dist < bestDist) {
-                    bestDist = dist;
-                    bestAff = aff;
-                }
-            }
-
-            if (bestAff != null) {
-                aut.addAffiliation(bestAff);
-                bestAff.setFailAffiliation(false);
-                LOGGER.debug(
-                        "Proximity matching: author '{}' assigned to affiliation '{}' (distance={})",
-                        aut.getLastName(),
-                        bestAff.getRawAffiliationString(),
-                        bestDist);
-            }
-        }
-    }
-
-    /**
-     * Sequential fallback: last resort when no coordinates are available.
-     * - If fewer remaining affiliations than authors → distribute all remaining
-     * affiliations to all remaining authors
-     * - Otherwise → 1:1 sequential assignment
-     */
-    static void assignBySequence(List<Person> authors, List<Affiliation> affiliations) {
-        List<Person> floatingAuthors = getFloatingAuthors(authors);
-        List<Affiliation> floatingAffiliations = getFloatingAffiliations(affiliations);
-
-        if (floatingAuthors.isEmpty() || floatingAffiliations.isEmpty()) {
-            return;
-        }
-
-        LOGGER.debug(
-                "Sequential fallback: {} floating authors, {} floating affiliations",
-                floatingAuthors.size(),
-                floatingAffiliations.size());
-
-        if (floatingAffiliations.size() < floatingAuthors.size()) {
-            // Fewer affiliations than authors → distribute all to each author
-            for (Person aut : floatingAuthors) {
-                for (Affiliation aff : floatingAffiliations) {
-                    aut.addAffiliation(aff);
-                    aff.setFailAffiliation(false);
-                }
-            }
-            LOGGER.debug(
-                    "Sequential fallback: distributed {} affiliations to all {} floating authors",
-                    floatingAffiliations.size(),
-                    floatingAuthors.size());
-        } else {
-            // Equal or more affiliations than authors → 1:1 sequential
-            int p = 0;
-            for (Person aut : floatingAuthors) {
-                if (p < floatingAffiliations.size()) {
-                    aut.addAffiliation(floatingAffiliations.get(p));
-                    floatingAffiliations.get(p).setFailAffiliation(false);
-                    p++;
-                }
-            }
-            LOGGER.debug("Sequential fallback: assigned {} affiliations 1:1 sequentially", p);
-        }
-    }
-
-    /**
      * Compute the centroid (average X, average Y, page) of a list of layout
      * tokens.
      *
@@ -1081,19 +952,6 @@ public class AuthorAffiliationAssigner {
             }
         }
         return words;
-    }
-
-    /**
-     * Get authors that have no affiliations assigned yet.
-     */
-    private static List<Person> getFloatingAuthors(List<Person> authors) {
-        List<Person> floating = new ArrayList<>();
-        for (Person aut : authors) {
-            if (CollectionUtils.isEmpty(aut.getAffiliations())) {
-                floating.add(aut);
-            }
-        }
-        return floating;
     }
 
     /**
