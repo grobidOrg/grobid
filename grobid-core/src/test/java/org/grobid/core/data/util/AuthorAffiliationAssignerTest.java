@@ -596,16 +596,14 @@ public class AuthorAffiliationAssignerTest {
         AuthorAffiliationAssigner.assign(authors, affs, null);
 
         // Both authors share marker "1" → both get MIT
-        // Stanford (marker "2") has no matching author but gets rescued
-        // to the first author with fewest affiliations (Smith, since both have 1)
-        assertThat(a1.getAffiliations(), hasSize(2));
+        // Stanford (marker "2") has no matching author and stays without
+        // author: both authors already have their affiliation
+        assertThat(a1.getAffiliations(), hasSize(1));
         assertThat(a1.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
-        assertThat(a1.getAffiliations().get(1).getRawAffiliationString(), is("Stanford"));
         assertThat(a2.getAffiliations(), hasSize(1));
         assertThat(a2.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
-        // No affiliation should be orphaned
         assertFalse(aff1.getFailAffiliation());
-        assertFalse(aff2.getFailAffiliation());
+        assertTrue(aff2.getFailAffiliation());
     }
 
     @Test
@@ -710,6 +708,57 @@ public class AuthorAffiliationAssignerTest {
                     "Affiliation '" + aff.getRawAffiliationString() + "' should not be orphaned",
                     aff.getFailAffiliation());
         }
+    }
+
+    @Test
+    public void testOrphanRescue_authorWithAnAffiliationTakesNoOrphan() {
+        // Smith has MIT by marker. The leftover affiliation is nearest to
+        // Smith: it stays without author, and does not go to Jones either,
+        // who is further away.
+        Person smith = person("Smith");
+        smith.setLayoutTokens(tokensAt(100, 100, 1));
+        Person jones = person("Jones");
+        jones.setLayoutTokens(tokensAt(400, 100, 1));
+        List<Person> authors = Arrays.asList(smith, jones);
+
+        Affiliation mit = affiliation("MIT");
+        mit.setMarker("1");
+        mit.setLayoutTokens(tokensAt(100, 150, 1));
+        Affiliation leftover = affiliation("Present address: Stanford");
+        leftover.setLayoutTokens(tokensAt(100, 170, 1));
+        List<Affiliation> affs = Arrays.asList(mit, leftover);
+
+        AuthorAffiliationAssigner.assign(authors, affs, "Smith 1, Jones");
+
+        assertThat(smith.getAffiliations(), hasSize(1));
+        assertThat(smith.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
+        assertTrue(CollectionUtils.isEmpty(jones.getAffiliations()));
+        assertTrue(leftover.getFailAffiliation());
+    }
+
+    @Test
+    public void testOrphanRescue_authorWithoutAffiliationTakesTheOrphan() {
+        // Smith has MIT by marker. The leftover affiliation is nearest to
+        // Jones, who has no affiliation: Jones gets it.
+        Person smith = person("Smith");
+        smith.setLayoutTokens(tokensAt(100, 100, 1));
+        Person jones = person("Jones");
+        jones.setLayoutTokens(tokensAt(400, 100, 1));
+        List<Person> authors = Arrays.asList(smith, jones);
+
+        Affiliation mit = affiliation("MIT");
+        mit.setMarker("1");
+        mit.setLayoutTokens(tokensAt(100, 150, 1));
+        Affiliation leftover = affiliation("Stanford");
+        leftover.setLayoutTokens(tokensAt(400, 150, 1));
+        List<Affiliation> affs = Arrays.asList(mit, leftover);
+
+        AuthorAffiliationAssigner.assign(authors, affs, "Smith 1, Jones");
+
+        assertThat(smith.getAffiliations(), hasSize(1));
+        assertThat(jones.getAffiliations(), hasSize(1));
+        assertThat(jones.getAffiliations().get(0).getRawAffiliationString(), is("Stanford"));
+        assertFalse(leftover.getFailAffiliation());
     }
 
     // --- Null / empty tests ---

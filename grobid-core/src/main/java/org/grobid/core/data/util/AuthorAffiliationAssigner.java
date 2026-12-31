@@ -37,7 +37,7 @@ import org.grobid.core.tokenization.TaggingTokenCluster;
  * <li>String-search marker matching — searches for affiliation markers in the
  * original author string (fallback for when name model misses markers)</li>
  * <li>Rescue of the affiliations left without author — each one goes to its
- * nearest author by coordinates</li>
+ * nearest author by coordinates, unless that author already has an affiliation</li>
  * </ol>
  * An author left without affiliation by the markers is not given the nearest
  * affiliation: that link is another author's affiliation too often.
@@ -108,9 +108,10 @@ public class AuthorAffiliationAssigner {
 
         // 4. Orphan rescue: assign any remaining unlinked affiliation to its
         //    nearest author by coordinates (or, without coordinates, to the
-        //    author with the fewest affiliations). Each affiliation goes to one
-        //    author only: an author the markers left without affiliation does
-        //    not pick the nearest one.
+        //    author with the fewest affiliations), unless that author already
+        //    has an affiliation. Each affiliation goes to one author only: an
+        //    author the markers left without affiliation does not pick the
+        //    nearest one.
         rescueOrphanAffiliations(authors, affiliations);
     }
 
@@ -733,6 +734,11 @@ public class AuthorAffiliationAssigner {
      * For each orphan affiliation, find the nearest author by coordinate proximity
      * and add the affiliation to that author. If no coordinates are available,
      * assign to the author with the fewest affiliations.
+     * <p>
+     * The affiliation stays unassigned when that author already had an
+     * affiliation from an earlier strategy: an affiliation left over next to an
+     * author whose affiliations are known is another author's, or stray text,
+     * four times out of five.
      */
     static void rescueOrphanAffiliations(List<Person> authors, List<Affiliation> affiliations) {
         List<Affiliation> orphans = getFloatingAffiliations(affiliations);
@@ -741,6 +747,14 @@ public class AuthorAffiliationAssigner {
         }
 
         LOGGER.debug("Orphan rescue: {} affiliations still unassigned", orphans.size());
+
+        // Authors that an earlier strategy gave an affiliation to: they take no orphan.
+        Set<Person> alreadyLinked = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Person aut : authors) {
+            if (CollectionUtils.isNotEmpty(aut.getAffiliations())) {
+                alreadyLinked.add(aut);
+            }
+        }
 
         // Author centroids are invariant across orphans — compute them once.
         Map<Person, double[]> authorCentroids = new HashMap<>();
@@ -784,6 +798,13 @@ public class AuthorAffiliationAssigner {
             }
 
             if (bestAuthor != null) {
+                if (alreadyLinked.contains(bestAuthor)) {
+                    LOGGER.debug(
+                            "Orphan rescue: affiliation '{}' left unassigned — '{}' already has an affiliation",
+                            orphan.getRawAffiliationString(),
+                            bestAuthor.getLastName());
+                    continue;
+                }
                 if (isContentDuplicate(orphan, bestAuthor.getAffiliations())) {
                     LOGGER.debug(
                             "Orphan rescue: skipping affiliation '{}' — content-equivalent to one already on '{}'",
