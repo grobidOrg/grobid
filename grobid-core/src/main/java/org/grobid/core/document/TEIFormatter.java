@@ -214,7 +214,7 @@ public class TEIFormatter {
                 }
             }
 
-            Map<Funder, List<Funding>> fundingRelation = new HashMap<>();
+            Map<Funder, List<Funding>> fundingRelation = new LinkedHashMap<>();
             for (Funding funding : fundings) {
                 if (funding.getFunder() == null) {
                     List<Funding> localfundings = fundingRelation.get(Funder.EMPTY);
