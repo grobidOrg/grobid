@@ -86,6 +86,51 @@ RUN unzip -o /opt/grobid-source/grobid-home/build/distributions/grobid-home-*.zi
     chmod -R 755 /opt/grobid/grobid-home/pdfalto
 RUN rm -rf grobid-source
 
+# -------------------
+# layout detection model
+# -------------------
+# PP-DocLayout-L exported to ONNX for the layout detection engine "onnx" (layoutDetection in
+# grobid.yaml): downloaded from Hugging Face and converted with Paddle2ONNX in a stage of its own,
+# so that neither Paddle nor Python ends up in the image. Only the script and its pinned
+# requirements key this stage, so it stays cached across ordinary source changes.
+FROM python:3.12-slim-bookworm AS layout-model
+
+# Paddle needs OpenMP (libgomp), which the slim image does not have
+RUN apt-get update && \
+    apt-get -y --no-install-recommends install libgomp1 && \
+    rm -rf /var/lib/apt/lists/*
+COPY grobid-home/scripts/export_layout_model.py grobid-home/scripts/export_layout_model-requirements.txt /export/
+RUN pip install --no-cache-dir -r /export/export_layout_model-requirements.txt && \
+    python /export/export_layout_model.py --output /layout-model/PP-DocLayout-L
+
+# ------------------------------------------------
+# ONNX Runtime GPU libraries for the layout model
+# ------------------------------------------------
+# GROBID depends on the CPU build of ONNX Runtime. Its GPU build has the same Java classes and
+# only other native libraries, which let the layout detection engine "onnx" run on the GPU: the
+# GPU images take them from the onnxruntime_gpu jar (linux-x64 only) into
+# grobid-home/lib/lin-64/onnxruntime-gpu, where GROBID looks for them. For TORCH_BUILD=cu128 and
+# cu126 on amd64: the jar has no arm64 libraries. Its CUDA provider has kernels from sm_60 on, and
+# the cuDNN of the cu126 build (9.10) still has them for the pre-Turing GPUs (P100, V100); only
+# cuDNN 9.11 and newer stop at sm_75. Elsewhere (cpu, arm64) the directory is empty and the layout
+# model runs on the CPU.
+# ONNXRUNTIME_VERSION must be the version of the onnxruntime dependency in build.gradle: the
+# runtime stage checks it.
+FROM python:3.12-slim-bookworm AS onnxruntime-gpu
+ARG TARGETARCH
+ARG TORCH_BUILD=cu128
+ARG ONNXRUNTIME_VERSION=1.20.0
+RUN mkdir /onnxruntime-gpu && \
+    if [ "$TARGETARCH" = "amd64" ] && { [ "$TORCH_BUILD" = "cu128" ] || [ "$TORCH_BUILD" = "cu126" ]; }; then \
+      python -c "import sys, urllib.request, zipfile; \
+v = sys.argv[1]; \
+jar = urllib.request.urlretrieve('https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime_gpu/%s/onnxruntime_gpu-%s.jar' % (v, v))[0]; \
+z = zipfile.ZipFile(jar); \
+names = ['libonnxruntime.so', 'libonnxruntime4j_jni.so', 'libonnxruntime_providers_shared.so', 'libonnxruntime_providers_cuda.so']; \
+[open('/onnxruntime-gpu/' + n, 'wb').write(z.read('ai/onnxruntime/native/linux-x64/' + n)) for n in names]" "$ONNXRUNTIME_VERSION" && \
+      echo "$ONNXRUNTIME_VERSION" > /onnxruntime-gpu/VERSION; \
+    fi
+
 # -----------------------------------------------
 # JDK, as a bind-mount source for the JEP build
 # -----------------------------------------------
@@ -103,10 +148,15 @@ FROM eclipse-temurin:21.0.13.1_2-jre-noble
 # setting locale is likely useless but to be sure
 ENV LANG=C.UTF-8
 
-# install system dependencies and Python 3.11 via deadsnakes PPA
+# install system dependencies and Python 3.11 via deadsnakes PPA.
+# poppler-utils (pdftoppm) renders the pages for the layout detection engine "onnx"; with
+# fonts-urw-base35 and poppler-data, the PDF fonts that are not embedded (Times, Helvetica, ...)
+# are drawn as on the machines the detector was checked on: without them, the pages of such
+# PDFs change and so do some of the boxes. pdfalto's output does not depend on them.
 RUN apt-get update && \
     apt-get -y --no-install-recommends install \
-    bash build-essential gcc libxml2 libfontconfig unzip curl git \
+    bash build-essential gcc libxml2 libfontconfig poppler-utils fonts-urw-base35 poppler-data \
+    unzip curl git \
     musl gfortran software-properties-common && \
     add-apt-repository ppa:deadsnakes/ppa && \
     apt-get update && \
@@ -152,7 +202,8 @@ RUN mkdir -p /data \
 #          GH200/GB200, DGX Spark, A100/L4/L40S on arm64 servers; not the T4G of AWS g5g).
 #   cu126: CUDA 12.6 build, via the [gpu-pre-turing] extra and the cu126 index, which still
 #          ships sm_60/sm_70 kernels (P100, V100). DeLFT turns cuDNN off by itself on those
-#          cards (cuDNN 9 stops at sm_75), the newer ones run it as well.
+#          cards (cuDNN 9.11 and newer stop at sm_75; the 9.10 of this build still runs on
+#          them), the newer ones run it as well.
 #   cpu:   CPU build from the PyTorch index. The default torch wheel on PyPI is a CUDA build
 #          on all of Linux, aarch64 included, and would pull several GB of cuda-toolkit /
 #          cudnn / nccl / triton wheels that no CPU host can use. 2.11.0+cpu still satisfies
@@ -175,6 +226,21 @@ RUN case "$TORCH_BUILD" in \
     pip3 install --no-cache-dir "delft[${extras}]==${DELFT_VERSION}" \
       --extra-index-url "https://download.pytorch.org/whl/${TORCH_BUILD}" && \
     python3 -c "import sys, torch; cuda = str(torch.version.cuda); print('torch', torch.__version__, 'cuda', cuda); sys.exit(0 if cuda == '$expected_cuda' or cuda.startswith('$expected_cuda.') else 'torch ' + torch.__version__ + ' is not the $TORCH_BUILD build')"
+
+# The CUDA libraries the CUDA provider of ONNX Runtime needs (layout model on the GPU), from those
+# PyTorch installed, linked in /opt/cuda-libs, which is on LD_LIBRARY_PATH. They are looked up by
+# file name, as their place in the NVIDIA wheels changes between PyTorch releases; the build
+# fails if one is missing. Only where the onnxruntime-gpu stage provides the GPU libraries.
+RUN mkdir /opt/cuda-libs && \
+    if [ "$TARGETARCH" = "amd64" ] && { [ "$TORCH_BUILD" = "cu128" ] || [ "$TORCH_BUILD" = "cu126" ]; }; then \
+      for lib in libcudart.so.12 libcublas.so.12 libcublasLt.so.12 libcufft.so.11 libcurand.so.10 libnvrtc.so.12 \
+          libcudnn.so.9 libcudnn_adv.so.9 libcudnn_ops.so.9 libcudnn_cnn.so.9 libcudnn_graph.so.9 \
+          libcudnn_engines_runtime_compiled.so.9 libcudnn_engines_precompiled.so.9 libcudnn_heuristic.so.9; do \
+        found=$(find /usr/local/lib/python3.11/dist-packages -path "*/nvidia/*" -name "$lib" | head -1); \
+        if [ -z "$found" ]; then echo "$lib not found in the PyTorch install" >&2; exit 1; fi; \
+        ln -s "$found" "/opt/cuda-libs/$lib"; \
+      done; \
+    fi
 
 # Build JEP with temporary access to full JDK (needs javac + JNI headers).
 # The bind mount is only visible during this RUN step — zero overhead in the final image.
@@ -231,7 +297,7 @@ ENV OMP_NUM_THREADS=4 \
 
 # set python version and library paths (both arch paths included; only one will exist at runtime)
 ENV PYTHON_VERSION=3.11
-ENV LD_LIBRARY_PATH=/usr/local/lib/python3.11/dist-packages/jep:grobid-home/lib/lin-64:grobid-home/lib/lin_arm-64
+ENV LD_LIBRARY_PATH=/usr/local/lib/python3.11/dist-packages/jep:grobid-home/lib/lin-64:grobid-home/lib/lin_arm-64:/opt/cuda-libs
 ENV GROBID_SERVICE_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
 
 # Add Tini
@@ -250,6 +316,25 @@ COPY --from=builder /opt/grobid .
 # (/data is handled above, in the layer that fills it)
 RUN chgrp -R 0 /opt/grobid /tmp && \
     chmod -R g=u /opt/grobid /tmp
+
+# the layout detection model (see the layout-model stage), where the engine "onnx" looks for it
+# by default; read-only, so the group-0 permissions of the rest are not needed
+COPY --from=layout-model /layout-model/ /opt/grobid/grobid-home/models/
+
+# the GPU libraries of ONNX Runtime (see the onnxruntime-gpu stage), read-only as well. The build
+# fails if they are not of the ONNX Runtime version GROBID was built with, or if a CUDA library
+# their CUDA provider needs is not found.
+ARG ONNXRUNTIME_VERSION=1.20.0
+COPY --from=onnxruntime-gpu /onnxruntime-gpu/ /opt/grobid/grobid-home/lib/lin-64/onnxruntime-gpu/
+RUN gpu=/opt/grobid/grobid-home/lib/lin-64/onnxruntime-gpu && \
+    if [ -f "$gpu/libonnxruntime_providers_cuda.so" ]; then \
+      ls /opt/grobid/grobid-service/lib/onnxruntime-"$(cat $gpu/VERSION)".jar > /dev/null || \
+        { echo "ONNXRUNTIME_VERSION $(cat $gpu/VERSION) is not the onnxruntime of build.gradle:" \
+            $(ls /opt/grobid/grobid-service/lib | grep onnxruntime) >&2; exit 1; }; \
+      if ldd "$gpu/libonnxruntime_providers_cuda.so" | grep "not found"; then \
+        echo "CUDA libraries of the ONNX Runtime CUDA provider not found (see /opt/cuda-libs)" >&2; exit 1; \
+      fi; \
+    fi
 
 CMD ["./grobid-service/bin/grobid-service"]
 

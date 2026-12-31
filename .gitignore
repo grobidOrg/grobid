@@ -90,3 +90,6 @@ Dockerfile.software
 Dockerfile.datastet
 .run
 **/**/*pycache*
+
+# layout detection models exported by grobid-home/scripts/export_layout_model.py
+grobid-home/models/PP-DocLayout*

@@ -18,6 +18,7 @@ package org.grobid.core.document;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Future;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
@@ -27,6 +28,7 @@ import org.slf4j.LoggerFactory;
 import org.grobid.core.exceptions.GrobidException;
 import org.grobid.core.exceptions.GrobidExceptionStatus;
 import org.grobid.core.exceptions.GrobidResourceException;
+import org.grobid.core.layout.TypedAreasDetection;
 import org.grobid.core.process.ProcessRunner;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.KeyGen;
@@ -62,6 +64,8 @@ public class DocumentSource {
     private File pdfFile;
     private File xmlFile;
     boolean cleanupXml = false;
+    // the layout detection of the PDF started in the background, null when none was started
+    private Future<TypedAreasDetection.Result> layoutDetection = null;
 
     private String md5Str = null;
 
@@ -514,6 +518,15 @@ public class DocumentSource {
 
     public File getPdfFile() {
         return pdfFile;
+    }
+
+    /** The layout detection of the PDF started in the background (see {@link TypedAreasDetection#start}), or null. */
+    public Future<TypedAreasDetection.Result> getLayoutDetection() {
+        return layoutDetection;
+    }
+
+    public void setLayoutDetection(Future<TypedAreasDetection.Result> layoutDetection) {
+        this.layoutDetection = layoutDetection;
     }
 
     public void setPdfFile(File pdfFile) {

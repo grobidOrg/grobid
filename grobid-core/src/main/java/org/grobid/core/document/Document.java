@@ -177,6 +177,8 @@ public class Document implements Serializable {
     protected transient List<TypedArea> figureAreas = new ArrayList<>();
     protected transient List<TypedArea> tableAreas = new ArrayList<>();
     protected transient List<TypedArea> ignoredAreas = new ArrayList<>();
+    // where the typed areas come from (see TypedAreasSource), null when not resolved
+    protected transient String typedAreasSource = null;
 
     // tokens extracted from typed areas for specialized processing
     protected transient List<LayoutToken> figureTokens = new ArrayList<>();
@@ -1794,6 +1796,15 @@ public class Document implements Serializable {
 
     public void setIgnoredAreas(List<TypedArea> ignoredAreas) {
         this.ignoredAreas = ignoredAreas != null ? ignoredAreas : new ArrayList<>();
+    }
+
+    /** Where the typed areas of the document come from, see {@link org.grobid.core.layout.TypedAreasSource}. */
+    public String getTypedAreasSource() {
+        return typedAreasSource;
+    }
+
+    public void setTypedAreasSource(String typedAreasSource) {
+        this.typedAreasSource = typedAreasSource;
     }
 
     // Token getters and setters for typed areas
