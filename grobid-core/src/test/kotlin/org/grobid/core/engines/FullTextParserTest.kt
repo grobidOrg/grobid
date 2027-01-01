@@ -720,7 +720,9 @@ class FullTextParserTest {
 
         val discardedElements = tokens.subList(62, 71)
 
-        val output = FullTextParser.revertDiscardedTokensInMainResults(listOf(discardedElements), wapitiResults)
+        val output = FullTextParser.revertDiscardedTokensInMainResults(
+            listOf(discardedElements), wapitiResults, tokens.filter { it.text.isNotBlank() }, FIGURE_LABEL,
+        )
 
         val wapitiResultsAsList = convertResultsToList(output)
 
@@ -737,6 +739,36 @@ class FullTextParserTest {
         assertThat(paragraphsCount, `is`(5))
         assertThat(figuresCount, `is`(2))
         assertThat(tablesCount, `is`(1))
+    }
+
+    @Test
+    fun testRevertDiscardedFigureTokens_onlyChangesTheLaterIdenticalCaption() {
+        assertOnlyLaterCaptionReverted(FIGURE_LABEL)
+    }
+
+    @Test
+    fun testRevertDiscardedTableTokens_onlyChangesTheLaterIdenticalCaption() {
+        assertOnlyLaterCaptionReverted(TABLE_LABEL)
+    }
+
+    private fun assertOnlyLaterCaptionReverted(itemLabel: String) {
+        val caption = "Figure 3. Continued"
+        val tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken("$caption\nLead $caption\nAfter")
+        val featureTokens = tokens.filter { it.text.isNotBlank() }
+        val starts = tokens.indices.filter { tokens[it].text == "Figure" }
+        val discarded = tokens.subList(starts.last(), tokens.lastIndex)
+        val labels = listOf("I-$itemLabel", itemLabel, itemLabel, itemLabel, "I-$itemLabel",
+            itemLabel, itemLabel, itemLabel, itemLabel, "I-$PARAGRAPH_LABEL")
+        val results = featureTokens.zip(labels).joinToString("\n") { (token, label) ->
+            "${token.text}\tfeature\t$label"
+        }
+        val expectedLabels = labels.take(5) + "I-$PARAGRAPH_LABEL" + List(3) { PARAGRAPH_LABEL } + labels.last()
+        val expected = featureTokens.zip(expectedLabels).joinToString("\n") { (token, label) ->
+            "${token.text}\tfeature\t$label"
+        }
+
+        val output = FullTextParser.revertDiscardedTokensInMainResults(listOf(discarded), results, featureTokens, itemLabel)
+        assertThat(output, `is`(expected))
     }
 
     private fun convertResultsToList(output: String): MutableList<List<String>> = Arrays.stream(output.split("\n".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray())

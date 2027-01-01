@@ -276,7 +276,8 @@ public class FullTextParser extends AbstractParser {
                 ? TypedAreaMerger.forDocument(doc, typedAreaFigures, typedAreaTables) : null;
 
             // full text processing
-            featSeg = getBodyTextFeatured(doc, documentBodyParts);
+            List<LayoutToken> bodyFeatureTokens = new ArrayList<>();
+            featSeg = getBodyTextFeatured(doc, documentBodyParts, bodyFeatureTokens);
             String bodyResults = null;
             LayoutTokenization bodyTokenization = null;
             List<Figure> bodyFigures = null;
@@ -303,7 +304,7 @@ public class FullTextParser extends AbstractParser {
                 // Skip graphic object reassignment when user provided figure areas,
                 // since those areas already account for their graphic objects
                 if (doc.getFigureAreas().isEmpty()) {
-                    bodyResults = fixFiguresLabellingResults(doc, bodyResults);
+                    bodyResults = fixFiguresLabellingResults(doc, bodyResults, bodyFeatureTokens);
                 }
 
                 // Figures
@@ -329,7 +330,7 @@ public class FullTextParser extends AbstractParser {
                     typedAreaMerger != null
                 );
                 bodyResults = revertDiscardedTokensInMainResults(
-                    bodyFigureMerge.fragmentsToRevert, bodyResults, FIGURE_LABEL);
+                    bodyFigureMerge.fragmentsToRevert, bodyResults, bodyFeatureTokens, FIGURE_LABEL);
 
                 // Filter bad figures and recompute IDs in a single stream operation
                 final AtomicInteger figureIndex = new AtomicInteger(0);
@@ -361,7 +362,7 @@ public class FullTextParser extends AbstractParser {
                 bodyResults = revertResultsForBadItems(
                     badBodyTables, bodyResults, !(nbBodyTables > numberTablesFulltextModel), typedAreaMerger != null);
                 bodyResults = revertDiscardedTokensInMainResults(
-                    bodyTableMerge.fragmentsToRevert, bodyResults, TaggingLabels.TABLE_LABEL);
+                    bodyTableMerge.fragmentsToRevert, bodyResults, bodyFeatureTokens, TaggingLabels.TABLE_LABEL);
 
                 final AtomicInteger tableIndex = new AtomicInteger(0);
                 bodyTables = bodyTables.stream()
@@ -384,7 +385,8 @@ public class FullTextParser extends AbstractParser {
             // Same as the body: the typed-area tokens are already turned into figures and tables,
             // labelling them again would yield each annex figure and table twice
             documentBodyParts = doc.filterDocumentPiecesByExcludedTokens(documentBodyParts);
-            featSeg = getBodyTextFeatured(doc, documentBodyParts);
+            List<LayoutToken> annexFeatureTokens = new ArrayList<>();
+            featSeg = getBodyTextFeatured(doc, documentBodyParts, annexFeatureTokens);
             String annexResults = null;
             List<Figure> annexFigures = null;
             List<Table> annexTables = null;
@@ -421,7 +423,7 @@ public class FullTextParser extends AbstractParser {
                     typedAreaMerger != null
                 );
                 annexResults = revertDiscardedTokensInMainResults(
-                    annexFigureMerge.fragmentsToRevert, annexResults, FIGURE_LABEL);
+                    annexFigureMerge.fragmentsToRevert, annexResults, annexFeatureTokens, FIGURE_LABEL);
 
                 annexFigures = annexFigures.stream()
                     .filter(f -> !badAnnexFigures.contains(f))
@@ -454,7 +456,7 @@ public class FullTextParser extends AbstractParser {
                     typedAreaMerger != null
                 );
                 annexResults = revertDiscardedTokensInMainResults(
-                    annexTableMerge.fragmentsToRevert, annexResults, TaggingLabels.TABLE_LABEL);
+                    annexTableMerge.fragmentsToRevert, annexResults, annexFeatureTokens, TaggingLabels.TABLE_LABEL);
 
                 annexTables = annexTables.stream()
                     .filter(t -> !badAnnexTables.contains(t))
@@ -662,22 +664,12 @@ public class FullTextParser extends AbstractParser {
         }
     }
 
-    private static String fixFiguresLabellingResults(Document doc, String bodyResults) {
-        List<Triple<Figure, Figure, List<List<LayoutToken>>>> updatedFigures = doc.assignGraphicObjectsToFigures();
-        for(Triple<Figure, Figure, List<List<LayoutToken>>> update: updatedFigures) {
-            List<List<LayoutToken>> difference = update.getRight();
-
-            long nbDifferences = difference.stream()
-                .filter(llt -> !llt.isEmpty())
-                .count();
-
-            if (nbDifferences > 0) {
-                // In this case we assume they are figures
-                String updatedBodyResult = revertDiscardedTokensInMainResults(difference, bodyResults);
-                bodyResults = updatedBodyResult;
-            }
-        }
-        return bodyResults;
+    private static String fixFiguresLabellingResults(Document doc, String bodyResults, List<LayoutToken> featureTokens) {
+        List<List<LayoutToken>> discardedPieces = doc.assignGraphicObjectsToFigures().stream()
+            .flatMap(update -> update.getRight().stream())
+            .filter(piece -> !piece.isEmpty())
+            .collect(Collectors.toList());
+        return revertDiscardedTokensInMainResults(discardedPieces, bodyResults, featureTokens, FIGURE_LABEL);
     }
 
     static String revertResultsForBadItems(List<? extends Figure> badFiguresOrTables, String resultBody) {
@@ -806,69 +798,50 @@ public class FullTextParser extends AbstractParser {
         return blocks;
     }
 
-    static String revertDiscardedTokensInMainResults(List<List<LayoutToken>> layoutTokenPieces, String resultBody) {
-        return revertDiscardedTokensInMainResults(layoutTokenPieces, resultBody, FIGURE_LABEL);
-    }
+    static String revertDiscardedTokensInMainResults(
+        List<List<LayoutToken>> layoutTokenPieces,
+        String resultBody,
+        List<LayoutToken> featureTokens,
+        String itemLabel
+    ) {
+        if (CollectionUtils.isEmpty(layoutTokenPieces)) {
+            return resultBody;
+        }
 
-    static String revertDiscardedTokensInMainResults(List<List<LayoutToken>> layoutTokenPieces, String resultBody, String itemLabel) {
-        //LF: we update the resultBody sequence by reverting the tokens as <paragraph> elements
-        if (CollectionUtils.isNotEmpty(layoutTokenPieces)) {
-            List<List<String>> labelledResultsAsList = Arrays.stream(resultBody.split("\n"))
-                .map(l -> Arrays.stream(l.split("\t")).collect(Collectors.toList()))
-                .collect(Collectors.toList());
+        String[] rows = resultBody.split("\n");
+        if (rows.length != featureTokens.size()) {
+            throw new IllegalStateException("Fulltext result has " + rows.length + " rows for "
+                + featureTokens.size() + " feature tokens");
+        }
 
-            for (List<LayoutToken> tokens : layoutTokenPieces) {
-                // Find the index of the first layoutToken of the table in the tokenization
-                // False because we might have random sequences of tokens within the figures
-                List<Integer> candidateIndexes = findCandidateIndex(tokens, labelledResultsAsList, itemLabel, false);
-                if (candidateIndexes.isEmpty()) {
-                    LOGGER.warn("Cannot find the candidate index for fixing the results. Tokens: " + LayoutTokensUtil.toText(tokens));
+        // Fragments retain the original layout token instances, even when their text is identical.
+        Map<LayoutToken, Integer> rowByToken = new IdentityHashMap<>();
+        for (int i = 0; i < featureTokens.size(); i++) {
+            rowByToken.put(featureTokens.get(i), i);
+        }
+
+        String itemStart = "I-" + itemLabel;
+        for (List<LayoutToken> piece : layoutTokenPieces) {
+            boolean first = true;
+            for (LayoutToken token : piece) {
+                Integer row = rowByToken.get(token);
+                if (row == null) {
                     continue;
                 }
-
-                // At this point I have more than one candidate, which can be matched if the same first
-                // token is repeated in the sequence. The next step is to find the matching figure/table
-                // using a large sequence
-
-                List<String> sequenceTokenItemWithoutSpaces = tokens.stream()
-                    .map(LayoutToken::getText)
-                    .map(StringUtils::strip)
-                    .filter(StringUtils::isNotBlank)
-                    .collect(Collectors.toList());
-
-                //TODO: reduce candidate indexes after matching one sequence
-                int resultIndexCandidate = consolidateResultCandidateThroughSequence(candidateIndexes, labelledResultsAsList, sequenceTokenItemWithoutSpaces);
-
-                if (resultIndexCandidate > -1) {
-                    boolean first = true;
-                    for (int i = resultIndexCandidate; i < Math.min(resultIndexCandidate + sequenceTokenItemWithoutSpaces.size(), labelledResultsAsList.size()); i++) {
-                        List<String> line = labelledResultsAsList.get(i);
-                        String label = Iterables.getLast(line);
-                        if (first) {
-                            first = false;
-                            if (!label.startsWith("I-")) {
-                                line.set(line.size() - 1, label.replace(itemLabel, "I-" + TaggingLabels.PARAGRAPH_LABEL));
-                                continue;
-                            }
-                        } else {
-                            if (label.startsWith("I-")) {
-                                break;
-                            }
-                        }
-                        line.set(line.size() - 1, label.replace(itemLabel, TaggingLabels.PARAGRAPH_LABEL));
-                    }
-                } else {
-                    LOGGER.warn("Cannot find the result index candidate for fixing the results. Tokens " + LayoutTokensUtil.toText(tokens));
+                String line = rows[row];
+                int labelStart = line.lastIndexOf('\t') + 1;
+                String label = line.substring(labelStart);
+                if (!first && label.startsWith("I-")) {
+                    break;
                 }
+                if (label.equals(itemLabel) || label.equals(itemStart)) {
+                    rows[row] = line.substring(0, labelStart) + (first ? "I-" : "") + TaggingLabels.PARAGRAPH_LABEL;
+                }
+                first = false;
             }
-
-            String updatedResultBody = labelledResultsAsList.stream()
-                .map(l -> String.join("\t", l))
-                .collect(Collectors.joining("\n"));
-
-            resultBody = updatedResultBody;
         }
-        return resultBody;
+
+        return String.join("\n", rows);
     }
 
 
@@ -1125,6 +1098,12 @@ public class FullTextParser extends AbstractParser {
 
     static public Pair<String, LayoutTokenization> getBodyTextFeatured(Document doc,
                                                                        SortedSet<DocumentPiece> documentBodyParts) {
+        return getBodyTextFeatured(doc, documentBodyParts, null);
+    }
+
+    private static Pair<String, LayoutTokenization> getBodyTextFeatured(Document doc,
+                                                                       SortedSet<DocumentPiece> documentBodyParts,
+                                                                       List<LayoutToken> featureTokens) {
         if (CollectionUtils.isEmpty(documentBodyParts)) {
             return null;
         }
@@ -1591,6 +1570,9 @@ public class FullTextParser extends AbstractParser {
                             previousFeatures.lineStatus = "LINEEND";
                         }
                         fulltext.append(previousFeatures.printVector());
+                        if (featureTokens != null) {
+                            featureTokens.add(previousFeatures.token);
+                        }
                     }
 
                     n++;
@@ -1607,7 +1589,9 @@ public class FullTextParser extends AbstractParser {
         }
         if (previousFeatures != null) {
             fulltext.append(previousFeatures.printVector());
-
+            if (featureTokens != null) {
+                featureTokens.add(previousFeatures.token);
+            }
         }
 
         return Pair.of(fulltext.toString(),
