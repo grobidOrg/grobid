@@ -16,7 +16,10 @@
 package org.grobid.core.data.util;
 
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -34,13 +37,16 @@ import org.grobid.core.data.Person;
  * Each {@code <author>} cluster is parsed as a separate block. The first block yielding persons is
  * always kept; a later block is a re-mention when at least half of its persons are already in the
  * list (see {@link Person#isSamePerson(Person, Person)}), and is then dropped entirely, together
- * with the name fragments it contains. The rule looks only at the blocks themselves, never at their
+ * with the name fragments it contains, after completing the authors with what only it has (ORCID,
+ * affiliation markers, full forenames...). The rule looks only at the blocks themselves, never at their
  * wording or position.</p>
  * <p>When the author list itself is printed twice (repository cover page, journal first page), only
  * one of the two usually carries the affiliation markers. A re-mention therefore replaces the list,
- * instead of being dropped, when it names at least half of the persons of the list and more of its
- * persons have a marker with a letter or a digit. Symbols alone do not count: they usually mark the
- * corresponding author. A contact or contribution line names too few persons to replace the list.</p>
+ * instead of being dropped, when it names at least half of the persons of the list, no fewer persons
+ * than the list, and more of its persons have a marker with a letter or a digit. Symbols alone do not
+ * count: they usually mark the corresponding author. A contact or contribution line names fewer persons
+ * than the list and does not replace it. The replaced list then completes the new one, like any other
+ * re-mention.</p>
  * <p>Remaining exact duplicates are handled afterwards by {@link Person#deduplicate(List)}.</p>
  */
 public class AuthorBlockFilter {
@@ -53,6 +59,7 @@ public class AuthorBlockFilter {
      */
     public static List<Person> filter(List<List<Person>> blocks) {
         List<Person> result = new ArrayList<>();
+        List<List<Person>> reMentions = new ArrayList<>();
         if (CollectionUtils.isEmpty(blocks)) {
             return result;
         }
@@ -85,14 +92,20 @@ public class AuthorBlockFilter {
                     LOGGER.debug(
                             "Author block {} replaces the author list: more persons have an affiliation marker",
                             k);
-                    completeForenames(block, result);
+                    // before the other re-mentions: an author list is a better source than a contact line
+                    reMentions.add(0, result);
                     result = new ArrayList<>(block);
                     continue;
                 }
                 LOGGER.debug("Author block {} dropped: {} of {} persons already listed", k, known, named);
+                reMentions.add(block);
                 continue;
             }
             result.addAll(block);
+        }
+        // at the end: the list of a cover page can be cut, its last authors are then in a later block
+        for (List<Person> reMention : reMentions) {
+            completeAuthors(result, reMention);
         }
         return result;
     }
@@ -112,47 +125,79 @@ public class AuthorBlockFilter {
                 repeated++;
             }
         }
-        return repeated * 2 >= named;
+        long namedInBlock = block.stream().filter(person -> StringUtils.isNotBlank(person.getLastName())).count();
+        // a list with fewer persons, such as a contact line, would lose authors
+        return repeated * 2 >= named && namedInBlock >= named;
     }
 
     private static long countWithAffiliationMarker(List<Person> persons) {
         return persons.stream()
                 .filter(person -> StringUtils.isNotBlank(person.getLastName()))
-                .filter(
-                        person -> CollectionUtils.emptyIfNull(person.getMarkers())
-                                .stream()
-                                .anyMatch(marker -> marker.chars().anyMatch(Character::isLetterOrDigit)))
+                .filter(AuthorBlockFilter::hasAffiliationMarker)
                 .count();
     }
 
-    /** Gives the persons known only by their initials the forenames that the other list has in full. */
-    private static void completeForenames(List<Person> persons, List<Person> others) {
-        for (Person person : persons) {
-            if (!hasOnlyInitials(person)) {
+    /**
+     * Completes the authors with what a later mention of them has and they have not, such as the ORCID. A
+     * mention that can be of several authors ("J. Wang"), or an author that can be several persons of the
+     * block, is ignored.
+     *
+     * The affiliation markers are only taken from a block that names most of the authors, which is the author
+     * list printed again: the marker of a contact line can be for something else.
+     */
+    private static void completeAuthors(List<Person> authors, List<Person> block) {
+        Map<Person, List<Person>> mentionsOfAuthor = new IdentityHashMap<>();
+        for (Person mention : block) {
+            Person author = onlyAuthorOf(mention, authors);
+            if (author != null) {
+                mentionsOfAuthor.computeIfAbsent(author, key -> new ArrayList<>()).add(mention);
+            }
+        }
+        boolean isAuthorList = mentionsOfAuthor.size() * 2 > authors.size();
+        for (Person author : authors) {
+            List<Person> mentions = mentionsOfAuthor.get(author);
+            if (mentions == null || !areOnePerson(mentions)) {
                 continue;
             }
-            for (Person other : others) {
-                if (StringUtils.isNotBlank(other.getFirstName())
-                        && !hasOnlyInitials(other)
-                        && Person.isSamePerson(other, person)) {
-                    person.setFirstName(other.getFirstName());
-                    person.setMiddleName(other.getMiddleName());
-                    break;
+            for (Person mention : mentions) {
+                boolean orcidOfAnother = mention.getORCID() != null
+                        && authors.stream()
+                                .anyMatch(other -> other != author && mention.getORCID().equals(other.getORCID()));
+                if (orcidOfAnother) {
+                    mention.clearORCID();
+                }
+                author.completeWith(mention);
+                if (isAuthorList && !hasAffiliationMarker(author) && hasAffiliationMarker(mention)) {
+                    mention.getMarkers().forEach(author::addMarker);
                 }
             }
         }
     }
 
-    private static boolean hasOnlyInitials(Person person) {
-        String forenames = StringUtils.defaultString(person.getFirstName())
-                + " "
-                + StringUtils.defaultString(person.getMiddleName());
-        for (String token : forenames.split("[^\\p{L}\\p{M}]+")) {
-            if (token.length() > 1) {
-                return false;
-            }
+    private static boolean areOnePerson(List<Person> mentions) {
+        return mentions.stream()
+                .allMatch(
+                        a -> mentions.stream().allMatch(b -> Person.isSamePerson(a, b) || Person.isSamePerson(b, a)));
+    }
+
+    /** True when a marker has a letter or a digit: a symbol alone usually marks the corresponding author. */
+    private static boolean hasAffiliationMarker(Person person) {
+        return CollectionUtils.emptyIfNull(person.getMarkers())
+                .stream()
+                .anyMatch(marker -> marker.chars().anyMatch(Character::isLetterOrDigit));
+    }
+
+    /** The author with exactly the name of the mention, otherwise with a compatible one; null if not only one. */
+    private static Person onlyAuthorOf(Person mention, List<Person> authors) {
+        List<Person> candidates = authors.stream()
+                .filter(author -> Person.hasSameName(author, mention))
+                .collect(Collectors.toList());
+        if (candidates.isEmpty()) {
+            candidates = authors.stream()
+                    .filter(author -> Person.isSamePerson(author, mention))
+                    .collect(Collectors.toList());
         }
-        return StringUtils.isNotBlank(forenames);
+        return candidates.size() == 1 ? candidates.get(0) : null;
     }
 
     private static boolean hasNamedPerson(List<Person> persons) {
