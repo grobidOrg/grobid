@@ -16,6 +16,7 @@
 package org.grobid.core.data.util;
 
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
 
 import java.util.ArrayList;
@@ -77,14 +78,81 @@ public class AuthorBlockFilterTest {
         assertThat(surnames(result), contains("Jagers", "Roelink"));
     }
 
-    /** "First Last", "_" for no first name */
+    @Test
+    public void testRepeatedListWithMarkersReplacesTheListWithout() {
+        // repository cover page, with the first authors only, then the article itself
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Yining Huo", "Marcelo Goulart"),
+                        block("Yining Huo^1", "Marcelo Goulart^1", "Thomas Schlatholter^1,5")));
+
+        assertThat(surnames(result), contains("Huo", "Goulart", "Schlatholter"));
+        assertThat(result.get(2).getMarkers(), contains("1", "5"));
+    }
+
+    @Test
+    public void testRepeatedListWithMoreMarkersReplacesTheListWithFewer() {
+        // first page with the corresponding author sign only, then the list with the affiliation numbers
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Xiaoming Zhou", "Lily Sumrow", "Steven McKnight^*"),
+                        block("Xiaoming Zhou^1", "Lily Sumrow^1", "Steven McKnight^1,*")));
+
+        assertThat(surnames(result), contains("Zhou", "Sumrow", "McKnight"));
+        assertThat(result.get(0).getMarkers(), contains("1"));
+    }
+
+    @Test
+    public void testContactLineWithMarkersDoesNotReplaceTheList() {
+        List<Person> result = AuthorBlockFilter
+                .filter(blocks(block("Shaun Jackman", "Inanc Birol", "Rene Warren"), block("Inanc Birol^*")));
+
+        assertThat(surnames(result), contains("Jackman", "Birol", "Warren"));
+    }
+
+    @Test
+    public void testRepeatedListWithTheCorrespondingAuthorSignOnlyIsDropped() {
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Georges Repetto", "Caroline Heib", "Vojtech Soltesz"),
+                        block("G Repetto", "C Heib^*")));
+
+        assertThat(surnames(result), contains("Repetto", "Heib", "Soltesz"));
+    }
+
+    @Test
+    public void testRepeatedListWithoutMarkersIsDropped() {
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Yining Huo^1", "Marcelo Goulart^2"),
+                        block("Yining Huo", "Marcelo Goulart", "Thomas Schlatholter")));
+
+        assertThat(surnames(result), contains("Huo", "Goulart"));
+        assertThat(result.get(0).getMarkers(), contains("1"));
+    }
+
+    @Test
+    public void testReplacingListKeepsTheFullForenames() {
+        List<Person> result = AuthorBlockFilter
+                .filter(blocks(block("Juul Kusters", "Christian Zuidema"), block("J Kusters^a", "C Zuidema^a")));
+
+        assertThat(surnames(result), contains("Kusters", "Zuidema"));
+        assertThat(result.get(0).getFirstName(), is("Juul"));
+        assertThat(result.get(0).getMarkers(), contains("a"));
+    }
+
+    /** "First Last" or "First Last^1,2" with markers, "_" for no first name */
     private static Person person(String name) {
-        String[] parts = name.split(" ");
+        String[] nameAndMarkers = name.split("\\^");
+        String[] parts = nameAndMarkers[0].split(" ");
         Person person = new Person();
         if (!parts[0].equals("_")) {
             person.setFirstName(parts[0]);
         }
         person.setLastName(parts[parts.length - 1]);
+        if (nameAndMarkers.length > 1) {
+            person.setMarkers(new ArrayList<>(Arrays.asList(nameAndMarkers[1].split(","))));
+        }
         return person;
     }
 
