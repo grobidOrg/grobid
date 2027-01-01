@@ -22,7 +22,7 @@ junction conductances junction j ju jun junc BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZ
 Josephson current josephson J Jo Jos Jose BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 0 4 .. 2 9 0 0 0 0 1
 leading to leading l le lea lead BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 4 /−. 3 9 0 0 0 0 1
 gap magnitude, gap g ga gap gap BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 4 ,(), 4 10 0 0 0 0 1
-current vanish current c cu cur curr BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 4 ., 2 9 0 0 0 0 1
+current vanish current c cu cur curr BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 4 >., 3 9 0 0 0 0 1
 without any without w wi wit with BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 4 . 1 6 0 0 0 0 1
 High-temperature superconductors high-temperature H Hi Hig High BLOCKSTART PAGEIN NEWFONT HIGHERFONT 0 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 0 6 -() 3 8 0 0 0 0 1
 different from different d di dif diff BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 6 .- 2 9 0 0 0 0 1
@@ -281,7 +281,7 @@ directionality function directionality d di dir dire BLOCKIN PAGEIN SAMEFONT SAM
 d-wave lobes. d-wave d d- d-w d-wa BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 1 -., 3 9 0 0 0 0 1
 (α = (α ( (α (α (α BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 1 (.)[].(.()) 11 9 0 0 0 0 1
 with the with w wi wit with BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 7 1 . 1 8 0 0 0 0 1
-d-wave. However d-wave. d d- d-w d-wa BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 1 -.-, 4 9 0 0 0 0 1
+d-wave. However d-wave. d d- d-w d-wa BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 1 -.>-, 5 9 0 0 0 0 1
 peak widths peak p pe pea peak BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 1 1 0 0 0 0 0 7 1 ., 2 9 0 0 0 0 1
 conservation of conservation c co con cons BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 7 1 ;,.() 5 9 0 0 0 0 1
 which is which w wh whi whic BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 7 1 -. 2 9 0 0 0 0 1

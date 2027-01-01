@@ -247,7 +247,7 @@ balanced pattern balanced b ba bal bala BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 
 Performance. No performance. P Pe Per Perf BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 1 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 7 9 . 1 10 0 0 0 0 1
 conditions on conditions c co con cond BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 7 9 -((/).,). 9 9 0 0 0 0 1
 Subjective experience. subjective S Su Sub Subj BLOCKSTART PAGEIN SAMEFONT SAMEFONTSIZE 1 0 INITCAP NODIGIT 0 0 1 0 0 0 0 0 7 10 .(. 3 10 0 0 0 0 1
-control) on control) c co con cont BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 10 )((/).,)((/).,)- 16 9 0 0 0 0 1
+control) on control) c co con cont BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 7 10 )((/)<.,)((/).,)- 17 9 0 0 0 0 1
 map building. map m ma map map BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 7 10 ., 2 9 0 0 0 0 1
 (F(1/20) = (f(1/20) ( (F (F( (F(1 BLOCKEND PAGEEND SAMEFONT SAMEFONTSIZE 1 0 ALLCAP CONTAINSDIGITS 0 0 0 0 0 0 0 0 7 10 ((/).,.), 9 8 0 0 0 0 1
 participants (F(1/20) participants p pa par part BLOCKSTART PAGESTART NEWFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 7 0 ((/).,.),((/)., 15 10 0 0 0 0 1

@@ -31,8 +31,8 @@ phorylation of phorylation p ph pho phor BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 
 Results. VEGF results. R Re Res Resu BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 1 INITCAP NODIGIT 0 0 1 0 0 0 0 0 0 1 .- 2 8 0 0 0 0 1
 poration into poration p po por pora BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 1 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 1 -- 2 8 0 0 0 0 1
 dependent manner, dependent d de dep depe BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 1 , 1 10 0 0 0 0 1
-concentrations of concentrations c co con conc BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 1 (.),(.), 8 10 0 0 0 0 1
-ng/mL (P ng/ml n ng ng/ ng/m BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 1 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 1 /(.).- 6 8 0 0 0 0 1
+concentrations of concentrations c co con conc BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 1 (<.),(<.), 10 10 0 0 0 0 1
+ng/mL (P ng/ml n ng ng/ ng/m BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 1 1 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 1 /(<.).- 7 8 0 0 0 0 1
 blots revealed blots b bl blo blot BLOCKSTART PAGEIN NEWFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 0 5 - 1 8 0 0 0 0 1
 inoblastoma at inoblastoma i in ino inob BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 5 no 0 7 0 0 0 0 1
 ng/mL and ng/ml n ng ng/ ng/m BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 1 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 0 5 // 2 8 0 0 0 0 1

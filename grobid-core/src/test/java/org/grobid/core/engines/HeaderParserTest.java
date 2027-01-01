@@ -15,7 +15,9 @@
  */
 package org.grobid.core.engines;
 
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertNotNull;
@@ -433,6 +435,38 @@ public class HeaderParserTest {
                 is(Arrays.asList("1 Rush University", "Chicago", "2 Imperial College")));
     }
 
+    /**
+     * The only affiliation of the header is the one of the editor: it must not come out in the TEI as the
+     * affiliation of a nameless author.
+     */
+    @Test
+    public void testEditorAffiliationOnly_notGivenToAnAuthor() {
+        String[][] labelled = {
+                {"Paul", "I-<author>"}, {"Smith", "<author>"},
+                {"Editor", "I-<other>"}, {":", "<other>"},
+                {"Paul", "I-<editor>"}, {"Park", "<editor>"},
+                {",", "I-<other>"},
+                {"University", "I-<affiliation>"}, {"of", "<affiliation>"}, {"Michigan", "<affiliation>"}};
+        List<LayoutToken> tokens = new ArrayList<>();
+        String result = labelledSequence(labelled, tokens);
+
+        BiblioItem biblio = new BiblioItem();
+        biblio.generalResultMappingHeader(result, tokens);
+        biblio = target.resultExtraction(result, tokens, biblio);
+        Person author = new Person();
+        author.setFirstName("Paul");
+        author.setLastName("Smith");
+        biblio.addFullAuthor(author);
+        biblio.setFullAffiliations(
+                new AffiliationAddressParser(GrobidModels.DUMMY)
+                        .processingLayoutTokens(biblio.getAffiliationAddresslabeledTokens(), null));
+
+        assertThat(biblio.getAffiliation(), is("University of Michigan"));
+        String tei = biblio.toTEIAuthorBlock(0);
+        assertThat(tei, containsString("<surname>Smith</surname>"));
+        assertThat(tei, not(containsString("<affiliation")));
+    }
+
     // --- Helper methods ---
 
     /**
@@ -441,17 +475,10 @@ public class HeaderParserTest {
      */
     private List<String> collectedAffiliationBlocks(String[][] labelled) {
         List<LayoutToken> tokens = new ArrayList<>();
-        StringBuilder result = new StringBuilder();
-        for (String[] tokenLabel : labelled) {
-            if (!tokens.isEmpty()) {
-                tokens.add(new LayoutToken(" "));
-            }
-            tokens.add(new LayoutToken(tokenLabel[0]));
-            result.append(tokenLabel[0]).append("\t").append(tokenLabel[1]).append("\n");
-        }
+        String result = labelledSequence(labelled, tokens);
 
         BiblioItem biblio = new BiblioItem();
-        biblio.generalResultMappingHeader(result.toString(), tokens);
+        biblio.generalResultMappingHeader(result, tokens);
 
         List<String> blocks = new ArrayList<>();
         if (biblio.getAffiliationAddresslabeledTokens() != null) {
@@ -460,6 +487,19 @@ public class HeaderParserTest {
             }
         }
         return blocks;
+    }
+
+    /** Fills the tokens (one per entry, separated by a space) and returns the labelled sequence. */
+    private String labelledSequence(String[][] labelled, List<LayoutToken> tokens) {
+        StringBuilder result = new StringBuilder();
+        for (String[] tokenLabel : labelled) {
+            if (!tokens.isEmpty()) {
+                tokens.add(new LayoutToken(" "));
+            }
+            tokens.add(new LayoutToken(tokenLabel[0]));
+            result.append(tokenLabel[0]).append("\t").append(tokenLabel[1]).append("\n");
+        }
+        return result.toString();
     }
 
     private List<String> readResourceLines(String resourceName) throws Exception {

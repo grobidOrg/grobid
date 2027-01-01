@@ -250,8 +250,13 @@ public class EvaluationNormalizationTest {
     }
 
     @Test
+    public void removeFullPunct_angleBrackets_areRemoved() {
+        assertThat(EvaluationNormalization.removeFullPunct("a<b>c"), is("abc"));
+    }
+
+    @Test
     public void removeFullPunct_symbolsThatAreNotPunctuation_areKept() {
-        assertThat(EvaluationNormalization.removeFullPunct("a&b%c+d=e<f>g_h"), is("a&b%c+d=e<f>g_h"));
+        assertThat(EvaluationNormalization.removeFullPunct("a&b%c+d=e_f"), is("a&b%c+d=e_f"));
     }
 
     @Test

@@ -177,7 +177,7 @@ accounts for accounts a ac acc acco BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOC
 through the through t th thr thro BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 5 2 ,,, 3 9 0 0 0 0 1
 gastrointestinal or gastrointestinal g ga gas gast BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 0 0 0 0 0 0 5 2 [,]. 4 9 0 0 0 0 1
 isolated microorganisms isolated i is iso isol BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 5 2 [,]., 5 9 0 0 0 0 1
-Streptococcus canis, streptococcus S St Str Stre BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 2 ,[,],[]. 8 10 0 0 0 0 1
+Streptococcus canis, streptococcus S St Str Stre BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 0 INITCAP NODIGIT 0 0 0 0 0 0 0 0 5 2 ,[,],<[]. 9 10 0 0 0 0 1
 in the in i in in in BLOCKEND PAGEIN SAMEFONT SAMEFONTSIZE 0 0 NOCAPS NODIGIT 0 1 1 0 0 0 0 0 5 2 []. 3 2 0 0 0 0 1
 Streptococcus canis streptococcus S St Str Stre BLOCKSTART PAGEIN NEWFONT SAMEFONTSIZE 0 1 INITCAP NODIGIT 0 0 0 0 0 0 0 0 6 6 -. 2 9 0 0 0 0 1
 microorganism of microorganism m mi mic micr BLOCKIN PAGEIN SAMEFONT SAMEFONTSIZE 0 1 NOCAPS NODIGIT 0 0 1 0 0 0 0 0 6 6 ,, 2 9 0 0 0 0 1
