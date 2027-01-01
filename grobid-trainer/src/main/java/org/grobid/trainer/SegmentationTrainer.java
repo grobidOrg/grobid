@@ -44,7 +44,7 @@ public class SegmentationTrainer extends AbstractTrainer {
     }
 
     public SegmentationTrainer(GrobidModels.Flavor modelFlavor) {
-        super(GrobidModels.getModelFlavor(GrobidModels.SEGMENTATION, modelFlavor));
+        super(GrobidModels.getModelFlavorWithoutFallback(GrobidModels.SEGMENTATION, modelFlavor));
         flavor = modelFlavor;
     }
 

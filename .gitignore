@@ -2,6 +2,7 @@
 target
 bin
 grobid-home/tmp
+grobid-home/lib/**/libjep.*
 .DS_Store
 Thumbs.db
 .project
