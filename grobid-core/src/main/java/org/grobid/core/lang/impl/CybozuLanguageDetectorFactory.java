@@ -43,6 +43,7 @@ public class CybozuLanguageDetectorFactory implements LanguageDetectorFactory {
 
         try {
             DetectorFactory.loadProfile(profilePath);
+            DetectorFactory.setSeed(0L);
         } catch (LangDetectException e) {
             throw new IllegalStateException("Cannot read profiles for cybozu language detection from: " + profilePath,
                     e);

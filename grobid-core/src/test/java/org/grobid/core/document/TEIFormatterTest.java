@@ -16,11 +16,16 @@
 package org.grobid.core.document;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import nu.xom.Element;
@@ -29,10 +34,14 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.analyzers.GrobidAnalyzer;
+import org.grobid.core.data.Equation;
 import org.grobid.core.data.Figure;
+import org.grobid.core.data.Funder;
+import org.grobid.core.data.Funding;
 import org.grobid.core.data.Note;
 import org.grobid.core.data.Table;
 import org.grobid.core.document.TEIFormatter.SectionLevelInfo;
+import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.engines.label.TaggingLabels;
 import org.grobid.core.layout.LayoutToken;
 import org.grobid.core.tokenization.LabeledTokensContainer;
@@ -45,6 +54,44 @@ public class TEIFormatterTest {
     @BeforeClass
     public static void setInitialContext() throws Exception {
         GrobidProperties.getInstance();
+    }
+
+    @Test
+    public void testFundingIdsAreRepeatableAndMatchFunderReferences() {
+        List<String> firstIds = renderFundingIds(newFundings());
+        assertNotEquals(firstIds.get(0), firstIds.get(1));
+        assertEquals(firstIds, renderFundingIds(newFundings()));
+    }
+
+    private List<Funding> newFundings() {
+        Funder funder = new Funder();
+        funder.setFullName("Research Foundation");
+        List<Funding> fundings = List.of(new Funding(), new Funding());
+        for (Funding funding : fundings) {
+            funding.setFunder(funder);
+            funding.setGrantNumber("123");
+        }
+        return fundings;
+    }
+
+    private List<String> renderFundingIds(List<Funding> fundings) {
+        TEIFormatter formatter = new TEIFormatter(new Document(), null);
+        String header = formatter.toTEIHeader(
+                null,
+                null,
+                null,
+                null,
+                fundings,
+                GrobidAnalysisConfig.defaultInstance()).toString();
+        Pattern id = Pattern.compile("xml:id=\"([^\"]+)\"");
+        String organizations = fundings.stream().map(Funding::toTEI).collect(Collectors.joining());
+        List<String> ids = id.matcher(organizations)
+                .results()
+                .map(match -> match.group(1))
+                .toList();
+        assertEquals(fundings.size(), ids.size());
+        assertTrue(header.contains("<funder ref=\"#" + String.join(" #", ids) + "\">"));
+        return ids;
     }
 
     @Test
@@ -721,6 +768,45 @@ public class TEIFormatterTest {
 
         assertThat(info.active, is(true));
         assertThat(info.levels.containsKey(unknown), is(false));
+    }
+
+    private static Equation equation(String id, String content, String label) {
+        Equation equation = new Equation();
+        equation.setId(id);
+        equation.appendContent(content);
+        equation.appendLabel(label);
+        return equation;
+    }
+
+    private static Element equationRef(String text, Equation... equations) {
+        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text);
+        List<Node> nodes = new TEIFormatter(null, null)
+                .markReferencesEquationTEI(text, tokens, List.of(equations), false);
+        return (Element) nodes.get(0);
+    }
+
+    @Test
+    public void testMarkReferencesEquationTEI_shouldLinkToTheEquation() {
+        Element ref = equationRef("(2)", equation("0", "a = b", "(1)"), equation("1", "c = d", "(2)"));
+
+        assertThat(ref.getAttributeValue("target"), is("#formula_1"));
+    }
+
+    @Test
+    public void testMarkReferencesEquationTEI_equationWithoutContent_shouldNotLink() {
+        // the equation (2) is not written in the TEI, only its number was recognized
+        Element ref = equationRef("(2)", equation("0", "a = b", "(1)"), equation("1", "", "(2)"));
+
+        assertThat(ref.getAttributeValue("type"), is("formula"));
+        assertThat(ref.getValue(), is("2"));
+        assertThat(ref.getAttribute("target"), is(nullValue()));
+    }
+
+    @Test
+    public void testMarkReferencesEquationTEI_equationWithoutContent_shouldNotLinkToAnotherOne() {
+        Element ref = equationRef("(5.2.20)", equation("0", "", "(5.2.1)"), equation("1", "a = b", "(5.2.15)"));
+
+        assertThat(ref.getAttribute("target"), is(nullValue()));
     }
 
 }

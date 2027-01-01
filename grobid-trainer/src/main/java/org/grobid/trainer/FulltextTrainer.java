@@ -37,7 +37,7 @@ public class FulltextTrainer extends AbstractTrainer {
     }
 
     public FulltextTrainer(GrobidModels.Flavor modelFlavor) {
-        super(GrobidModels.getModelFlavor(GrobidModels.FULLTEXT, modelFlavor));
+        super(GrobidModels.getModelFlavorWithoutFallback(GrobidModels.FULLTEXT, modelFlavor));
         flavor = modelFlavor;
     }
 

@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Added
 - Parameter `flavor` for `/api/processReferences`, which selects the segmentation model as in `/api/processFulltextDocument` #1715
 - `GET /api/flavors` lists the flavors known to the service, each with the models that have a variant for it in `grobid-home` #1715
+- Skills for AI coding assistants, in the open Agent Skills format, under `.agents/skills/`, covering the recurring development tasks (build and tests, model training, end-to-end evaluation, training data, diagnosis of an extraction error, local Deep Learning set-up, measuring a change, adding a model or a flavor), see the [notes for developers](doc/Notes-grobid-developers.md#skills-for-coding-assistants)
 - BlingFire sentence segmentation rules customised for scientific and technical text, with one model per language (English, German and French) under `grobid-home/sentence-segmentation/blingfire/`: additional abbreviations ("Fig.", "Vol.", "Proc.", German and French abbreviations) and no break after a bullet or number starting a paragraph. With BlingFire selected, a missing model file is an error
 - Header `doi` field in the end-to-end evaluation of the full model. It is part of the header instance-level results, which are therefore not comparable with the benchmarks published before it was evaluated
 - arXiv corpus (`COMET_arxiv_1091`, authors and affiliations of arXiv preprints, test split of cometadata/arxiv-author-affiliations) in the end-to-end evaluation workflow, scored with the vendored author/affiliation scorer (`.github/scripts/evaluation/score_arxiv.py`) and selected with the label `corpus:arxiv`; the light flavors, which extract no affiliation, are scored on their authors only
@@ -33,6 +34,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 - A list of authors printed again in the header (article page after a repository cover page, ORCID list, contact lines) was dropped with all it contained. It now completes the authors already found with what they do not have: ORCID, full forenames, title, suffix and, when it names most of the authors, affiliation markers
+- Training a flavor that has no model on disk yet (its first training) read the corpus of the standard model and replaced the standard model, without a message: the flavor is now always trained on its own corpus, into its own model. A flavor without corpus, or an unknown flavor name, is an error
+- A Python 3.13 environment was rejected when starting GROBID with DeLFT models, although documented as supported. The versions accepted are now those of DeLFT 1.x, 3.10 to 3.13
+- `grobid-home/scripts/install_jep_lib.sh` built JEP 4.0.2 while GROBID uses 4.3.2, and reported a success when the library could not be copied: it installs the version of `build.gradle` and stops on error
+- `compare_reports.py` compares two local evaluation runs with different report suffixes (new options `--suffix` and `--baseline-suffix`), and warns when no report has a baseline
+- A callout to an equation of which only the number was recognized had a `target` that does not exist in the TEI, such an equation not being written: the callout has no `target` anymore
 - An affiliation printed twice in the header (under the authors and again in a first-page footnote, for instance) was attached twice to the same author, or written a second time under an author without name: it is now kept once (the same text under two different markers is kept twice)
 - A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored
 - BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence

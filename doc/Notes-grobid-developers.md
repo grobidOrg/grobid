@@ -323,3 +323,26 @@ This is useful for unit test of different part of the parser, for example if you
     }
 }
 ```
+
+### Skills for coding assistants
+
+The repository holds a set of skills for AI coding assistants under `.agents/skills/`. A skill is a short procedure that the assistant loads when the task at hand matches its description: the order of the steps, the exact commands, the decisions to take and the usual mistakes. They are plain Markdown files in the open [Agent Skills](https://agentskills.io) format, not tied to one assistant, and can also be read as checklists by a person.
+
+Assistants that support `.agents/skills/` find them when started in a checkout of the repository, without any installation. For one that reads another directory, link the skills there in your own checkout (`ln -s`) without committing the link.
+
+| Skill | Task |
+|---|---|
+| `build-and-test` | build, run and write tests, formatting and the other checks of the continuous integration |
+| `train-model` | train or retrain a model, with Wapiti or DeLFT, for the standard models and the flavors |
+| `e2e-evaluation` | run the end-to-end evaluation locally or on GitHub Actions, and read its reports |
+| `training-data` | create, correct and validate training data |
+| `diagnose-extraction` | find which stage of the cascade is responsible for a wrong result, and the kind of fix it needs |
+| `run-dl-models` | run the Deep Learning models locally, outside the Docker image |
+| `measure-change` | measure the effect of a rule, a model or a data change with a paired comparison |
+| `add-model-or-flavor` | add a flavor or a sequence labelling model |
+
+When changing or adding a skill:
+
+- a skill gives the procedure and points to the page of this documentation that holds the details, it does not repeat them: the documentation remains the reference, for people and for the assistant;
+- every command, path, task and label it quotes must exist in the repository at the same commit: when one of them is renamed, update the skills that name it (`grep -rn "<name>" .agents/skills`);
+- keep it independent of any machine and of any assistant: no local path, no private resource, no feature or tool name of one product.

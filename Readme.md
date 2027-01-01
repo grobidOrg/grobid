@@ -44,7 +44,7 @@ GROBID can be considered as production ready. Deployments in production includes
 
 - **OpenJDK 21** for building GROBID from source
 - Linux (64 bits) or macOS (Intel and ARM) for native builds
-- [Optional] Python 3.10-3.11 with JEP for Deep Learning models 
+- [Optional] Python 3.10-3.13 with JEP for Deep Learning models 
 - [Optional] NVIDIA GPU with CUDA support for faster Deep Learning models
 
 For detailed installation instructions, including JDK setup and platform-specific requirements, see the [Installation documentation](doc/Install-Grobid.md).

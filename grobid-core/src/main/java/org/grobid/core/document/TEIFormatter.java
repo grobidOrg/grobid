@@ -202,6 +202,7 @@ public class TEIFormatter {
         tei.append("</title>\n");
 
         if (CollectionUtils.isNotEmpty(fundings)) {
+            Funding.assignIdentifiers(fundings);
             Map<String, Funder> funderSignatures = new TreeMap<>();
             for (Funding funding : fundings) {
                 if (funding.getFunder() != null && funding.getFunder().getFullName() != null) {
@@ -213,7 +214,7 @@ public class TEIFormatter {
                 }
             }
 
-            Map<Funder, List<Funding>> fundingRelation = new HashMap<>();
+            Map<Funder, List<Funding>> fundingRelation = new LinkedHashMap<>();
             for (Funding funding : fundings) {
                 if (funding.getFunder() == null) {
                     List<Funding> localfundings = fundingRelation.get(Funder.EMPTY);
@@ -2953,7 +2954,7 @@ public class TEIFormatter {
         List<Node> nodes = new ArrayList<>();
 
         String textLow = text.toLowerCase();
-        String bestFormula = null;
+        Equation bestFormula = null;
         if (equations != null) {
             for (Equation equation : equations) {
                 if (StringUtils.isNotBlank(equation.getLabel())) {
@@ -2968,7 +2969,7 @@ public class TEIFormatter {
                     if ((labelNumber != null && textNumber != null && labelNumber.length() > 0 &&
                             labelNumber.equals(textNumber)) ||
                             ((label.length() > 0) && (textLow.equals(label.toLowerCase())))) {
-                        bestFormula = equation.getId();
+                        bestFormula = equation;
                         break;
                     }
                 }
@@ -2993,8 +2994,10 @@ public class TEIFormatter {
             ref.addAttribute(new Attribute("coords", coords));
         }
         ref.appendChild(text);
-        if (bestFormula != null) {
-            ref.addAttribute(new Attribute("target", "#formula_" + bestFormula));
+        // no fallback on another equation: the numbers are compared on their first part only, (5.2.20)
+        // would be linked to (5.2.15)
+        if (bestFormula != null && bestFormula.hasContent()) {
+            ref.addAttribute(new Attribute("target", "#" + bestFormula.getTeiId()));
         }
         nodes.add(ref);
         if (spaceEnd)
