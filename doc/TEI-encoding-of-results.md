@@ -39,7 +39,7 @@ With the parameter `includeTextStyles=1` of the services `processHeaderDocument`
 <p>The growth of <hi rend="italic">E. coli</hi> depends on Ca<hi rend="superscript">2+</hi>.</p>
 ```
 
-- The styles are written in the title, the abstract, the paragraphs, list items and notes, the captions of figures and tables, and the formulas (bold and italic only).
+- The styles are written in the title, the abstract, the paragraphs, list items and notes, the captions of figures and tables, and the formulas.
 - Bold is not written in the title.
 - No style is written in the section titles, where it belongs to the layout, in the reference markers (`<ref>`), in the content of tables and in the bibliographical references.
 - A title replaced by the consolidation has no style.

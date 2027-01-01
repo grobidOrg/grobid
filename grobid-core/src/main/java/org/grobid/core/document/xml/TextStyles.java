@@ -150,14 +150,7 @@ public class TextStyles {
      * Append a text to an element, with the styles of the tokens it is made from.
      */
     public static void append(Element parent, String text, List<LayoutToken> tokens) {
-        append(parent, text, tokens, ALL);
-    }
-
-    /**
-     * Same as {@link #append(Element, String, List)}, with only some of the styles.
-     */
-    public static void append(Element parent, String text, List<LayoutToken> tokens, List<String> styles) {
-        for (Node node : toNodes(text, 0, locate(text, tokens, styles))) {
+        for (Node node : toNodes(text, 0, locate(text, tokens))) {
             parent.appendChild(node);
         }
     }
