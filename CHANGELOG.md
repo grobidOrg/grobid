@@ -31,6 +31,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
 
 ### Fixed
+- Training a flavor that has no model on disk yet (its first training) read the corpus of the standard model and replaced the standard model, without a message: the flavor is now always trained on its own corpus, into its own model. A flavor without corpus, or an unknown flavor name, is an error
+- A Python 3.13 environment was rejected when starting GROBID with DeLFT models, although documented as supported. The versions accepted are now those of DeLFT 1.x, 3.10 to 3.13
+- `grobid-home/scripts/install_jep_lib.sh` built JEP 4.0.2 while GROBID uses 4.3.2, and reported a success when the library could not be copied: it installs the version of `build.gradle` and stops on error
+- `compare_reports.py` compares two local evaluation runs with different report suffixes (new options `--suffix` and `--baseline-suffix`), and warns when no report has a baseline
 - A callout to an equation of which only the number was recognized had a `target` that does not exist in the TEI, such an equation not being written: the callout has no `target` anymore
 - An affiliation printed twice in the header (under the authors and again in a first-page footnote, for instance) was attached twice to the same author, or written a second time under an author without name: it is now kept once (the same text under two different markers is kept twice)
 - A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored

@@ -10,10 +10,10 @@
 # anyway, or -k / --skip-checks (or SKIP_CHECKS=1) to skip the check entirely.
 #
 # Usage examples:
-#   sh run_evaluation.sh -d /abs/path/to/dataset_root -s master
-#   sh run_evaluation.sh -d /data/grobid-eval -s master -r 0 -f 0.1 -o /tmp/reports -n
-#   sh run_evaluation.sh -d /data/grobid-eval --warn          # report config issues but still run
-#   sh run_evaluation.sh -d /data/grobid-eval --skip-checks   # skip the config pre-flight check
+#   bash run_evaluation.sh -d /abs/path/to/dataset_root -s master
+#   bash run_evaluation.sh -d /data/grobid-eval -s master -r 0 -f 0.1 -o /tmp/reports -n
+#   bash run_evaluation.sh -d /data/grobid-eval --warn          # report config issues but still run
+#   bash run_evaluation.sh -d /data/grobid-eval --skip-checks   # skip the config pre-flight check
 
 set -o pipefail
 
