@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JPS0722453-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>59 Co-NMR Knight Shift of Superconducting Na x CoO 2 ⋅yH 2 O<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Yoshiaki Kobayashi, Mai Yokoi and Masatoshi Sato<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Physics, Division of Material Science, Nagoya University,</affiliation>
+	</byline>
+
+	<address>Furo-cho, Chikusa-ku<lb/> Nagoya, 464-8602 Japan<lb/></address>
+
+	(
+	<note type="submission">Received June 12, 2003</note>
+	)<lb/>
+
+	
+
+	corresponding author:
+	<byline>
+	<docAuthor>M. Sato</docAuthor>
+	</byline>
+	(e-mail:
+	<email>e43247@nucc.cc.nagoya-u.ac.jp</email>
+	)<lb/> 
+	
+	Keywords:
+	<keyword>Na x CoO 2 ⋅yH 2 O, superconductivity, NMR, Knight shift</keyword>
+
+		</front>
+	</text>
+</tei>

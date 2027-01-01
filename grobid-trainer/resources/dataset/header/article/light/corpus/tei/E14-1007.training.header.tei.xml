@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_E14-1007"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of the 14th Conference of the European Chapter of the Association for Computational Linguistics, pages 58-67,<lb/> Gothenburg, Sweden, April 26-30 2014.</reference>
+
+	<note type="copyright">c 2014 Association for Computational Linguistics<lb/></note>
+
+	<docTitle>
+	<titlePart>Inducing Example-based Semantic Frames<lb/> from a Massive Amount of Verb Uses<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Daisuke Kawahara † Daniel W. Peterson ‡ Octavian Popescu § Martha Palmer ‡<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>† Kyoto University,</affiliation>
+	</byline>
+
+	<address>Kyoto, Japan<lb/></address>
+
+	<byline>
+	<affiliation>‡ University of Colorado at Boulder,</affiliation>
+	</byline>
+
+	<address>Boulder, CO, USA<lb/></address>
+
+	<byline>
+	<affiliation>§ Fondazione Bruno Kessler,</affiliation>
+	</byline>
+
+	<address>Trento, Italy<lb/></address>
+
+	<email>dk@i.kyoto-u.ac.jp</email>, 
+	<email>{Daniel.W.Peterson, Martha.Palmer}@colorado.edu</email>,
+	<email>popescu@fbk.eu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

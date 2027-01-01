@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_ele0017-1464"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E V I E W A N D<lb/> S Y N T H E S I S<lb/></note>
+
+	<docTitle>
+	<titlePart>Hybridisation is associated with increased fecundity and size in<lb/> invasive taxa: meta-analytic support for the hybridisation-<lb/>invasion hypothesis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Stephen M. Hovick 1 * and Kenneth<lb/> D. Whitney 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Evolution, Ecology,<lb/> and Organismal Biology The Ohio<lb/> State University</affiliation>
+	</byline>
+
+	<address>Columbus,<lb/> OH,43210, USA<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Biology University<lb/> of New Mexico</affiliation>
+	</byline>
+
+	<address>Albuquerque,<lb/> NM,87131, USA<lb/></address>
+
+	*Correspondence:<lb/> E-mail:
+	<email>hovick.2@osu.edu<lb/></email>
+
+	
+
+	Keywords<lb/>
+	<keyword>Adaptive evolution, colonisation, hybridisation, introgression, invasion genetics, phylogenetic<lb/> meta-analysis, polyploidy, range expansion, weeds.<lb/></keyword>
+
+	<reference>Ecology Letters (2014) 17: 1464-1477<lb/></reference>
+
+	<note type="copyright">© 2014 The Authors. Ecology Letters published by John Wiley &amp; Sons Ltd and CNRS.<lb/> This is an open access article under the terms of the Creative Commons Attribution-NonCommercial-NoDerivs License, which permits use and<lb/> distribution in any medium, provided the original work is properly cited, the use is non-commercial and no modifications or adaptations are made.<lb/></note>
+
+	<reference>Ecology Letters, (2014) 17: 1464-1477<lb/></reference>
+
+	<idno>doi: 10.1111/ele.12355</idno>
+
+		</front>
+	</text>
+</tei>

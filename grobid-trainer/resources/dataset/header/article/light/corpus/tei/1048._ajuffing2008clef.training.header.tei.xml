@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1048._ajuffing2008clef"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Exploiting Cooccurrence on Corpus and<lb/> Document Level for Fair Crosslanguage Retrieval<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Andreas Juffinger, Roman Kern and Michael Granitzer<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Know-Center,</affiliation>
+	</byline>
+
+	<address>Graz<lb/></address>
+
+	<email>ajuffinger,rkern,mgranitzer@know-center.at</email>
+
+	
+
+	Categories and Subject Descriptors<lb/> 
+	<keyword>H.3 [Information Storage and Retrieval]: H.3.1 Content Analysis and Indexing; H.3.3 Infor-<lb/>mation Search and Retrieval; H.3.4 Systems and Software; H.3.7 Digital Libraries; H.2.3 [Database<lb/> Managment]: Languages<lb/></keyword>
+
+	General Terms<lb/> 
+	<keyword>Measurement, Performance, Experimentation</keyword>
+
+	Keywords<lb/>
+	<keyword>Information Retrieval, Associative Thesaurus, Word Sense Disambiguation, Crosslanguage Re-trieval</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_CL19870547-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<reference>CHEMISTRY<lb/> LETTERS,<lb/> pp. 547-550,<lb/> 1987.</reference>
+
+	<note type="copyright">(C)<lb/> 1987 The Chemical Society of Japan<lb/></note>
+
+	<docTitle>
+	<titlePart>Superconductivity<lb/> and Lattice<lb/> Parameters<lb/> in<lb/> (La1-xSrx)2CuO<lb/> Solid<lb/> Solution System<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Shinsaku<lb/> KANBE,<lb/> Kohjji<lb/> KISHIO,*<lb/> Koichi<lb/> KITAZAWA,*<lb/> Kazuo<lb/> FUEKI,<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department<lb/> of<lb/> Industrial<lb/> Chemistry,<lb/> Faculty<lb/> of<lb/> Engineering,<lb/> The<lb/> University<lb/> of<lb/> Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>Bunkyo-ku,<lb/> Tokyo 113<lb/></address>
+
+	<byline>
+	<affiliation>+ Department<lb/> of<lb/> Applied<lb/> Physics,<lb/> Faculty<lb/> of<lb/> Engineering,<lb/> The<lb/> University<lb/> of<lb/> Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>Bunkyo-ku,<lb/> Tokyo 113<lb/></address>
+
+	
+
+	(
+	<note type="submission">Received<lb/> January<lb/> 13, 1987</note>
+	)
+		</front>
+	</text>
+</tei>

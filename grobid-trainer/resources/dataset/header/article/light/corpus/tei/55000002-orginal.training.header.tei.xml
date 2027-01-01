@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000002-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Journal of Cellular Biochemistry 90:339-346 (2003)<lb/></reference>
+
+	<docTitle>
+	<titlePart>Human Cardiomyocytes Express High Level<lb/> of Na þ /Glucose Cotransporter 1 (SGLT1)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lubing Zhou, 1 * Ellen V. Cryan, 1 Michael R. D&apos;Andrea, 2 Stanley Belkowski, 2<lb/> Bruce R. Conway, 1 and Keith T. Demarest 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Endocrine Therapeutics and Metabolic Disorders Team, Drug Discovery,<lb/> Johnson &amp; Johnson Pharmaceutical Research and Development, LLC.,</affiliation>
+	</byline>
+
+	<address>Raritan, New Jersey 08869<lb/></address>
+
+	<byline>
+	<affiliation>2 MorphoMetrics Team, Drug Discovery, Johnson &amp; Johnson Pharmaceutical Research and Development,<lb/> LLC.,</affiliation>
+	</byline>
+
+	<address>Spring House, PA 19477<lb/></address>
+
+	
+
+	<reference>J. Cell. Biochem. 90: 339-346, 2003.<lb/></reference>
+
+	<note type="copyright">ß 2003 Wiley-Liss, Inc.<lb/></note>
+
+	Key words: 
+	<keyword>human Na þ /glucose cotransporter 1 and 2 (SGLT1 and SGLT2); gene quantification; in situ hybridization<lb/></keyword>
+
+	<note type="copyright">ß 2003 Wiley-Liss, Inc.<lb/></note>
+
+	*Correspondence to:
+	<byline>
+	<docAuthor>Lubing Zhou,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Endocrine Therapeutics<lb/> and Metabolic Disorders Team, Drug Discovery, Johnson &amp;<lb/> Johnson Pharmaceutical Research and Development,<lb/> LLC.,</affiliation>
+	</byline>
+
+	<address>1000 Route 202, Raritan, NJ 08869.<lb/></address>
+
+	E-mail:
+	<email>lzhou@prdus.jnj.com<lb/></email>
+
+	<note type="submission">Received 22 May 2003; Accepted 25 June 2003<lb/></note>
+
+	<idno>DOI 10.1002/jcb.10631</idno>
+
+		</front>
+	</text>
+</tei>

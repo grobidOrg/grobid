@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1040._E8Weyl"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Clifford group dipoles and the enactment of<lb/> Weyl/Coxeter group W (E 8 ) by entangling gates<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Michel Planat<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institut FEMTO-ST, CNRS, </affiliation>
+	</byline>
+
+	<address>32 Avenue de l&apos;Observatoire,<lb/> F-25044 Besançon, France</address>
+
+	(
+	<email>planat@femto-st.fr</email>
+	)<lb/> 
+
+	
+
+	<keyword>PACS numbers: 03.67.Pp, 03.67.Pp, 02.20.-a, 03.65.Ud<lb/></keyword>
+
+	<idno>hal-00378095, version 3</idno> -
+	<date>18 Sep 2009</date>
+
+		</front>
+	</text>
+</tei>

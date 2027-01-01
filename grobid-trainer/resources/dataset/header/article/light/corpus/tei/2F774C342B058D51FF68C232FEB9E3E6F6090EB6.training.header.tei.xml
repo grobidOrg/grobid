@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2F774C342B058D51FF68C232FEB9E3E6F6090EB6"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">© 2005 Nature Publishing Group<lb/></note>
+
+	<docTitle>
+	<titlePart>A putative stimulatory role for activator turnover in<lb/> gene expression<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>J. Russell Lipford 1 , Geoffrey T. Smith 1 , Yong Chi 1 † &amp; Raymond J. Deshaies 1<lb/></docAuthor>
+	</byline>
+
+	
+
+	<note type="doctype">LETTERS<lb/></note>
+
+	<byline>
+	<affiliation>1 Howard Hughes Medical Institute, Division of Biology, MC 156-29, California Institute of Technology,</affiliation>
+	</byline>
+
+	<address>1200 E. California Boulevard, Pasadena, California 91125, USA.<lb/></address>
+
+	<byline>
+	<affiliation>†Present address: Institute for Systems Biology,</affiliation>
+	</byline>
+
+	<address>1441 North 34th Street, Seattle, Washington 98103, USA.<lb/></address>
+
+	<reference>Vol 438|3 November 2005|</reference>
+
+	<idno>doi:10.1038/nature04098</idno>
+
+	<page>113<lb/></page>
+	
+	<note type="submission">Received 2 June; accepted 3 August 2005.</note>
+
+		</front>
+	</text>
+</tei>

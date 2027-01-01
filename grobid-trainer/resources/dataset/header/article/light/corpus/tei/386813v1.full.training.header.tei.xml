@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_386813v1.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Fndc3a (Fibronectin Domain Containing Protein 3A) influences median fin fold<lb/> development and caudal fin regeneration in zebrafish by ECM alteration.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Daniel Liedtke 1,* , Melanie Orth 1 , Michelle Meissler 1 , Sinje Geuer 2 , Sabine Knaup 1 , Isabell<lb/> Köblitz 1,3 , Eva Klopocki 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institute of Human Genetics, Biocenter, University of Würzburg,</affiliation>
+	</byline>
+
+	<address>97074 Würzburg, Germany<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Human Genetics, Donders Institute for Brain, Cognition and Behaviour,<lb/> Radboud University Medical Center,</affiliation>
+	</byline>
+
+	<address>6500 HB Nijmegen, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Cell and Developmental Biology, Biocenter, University of Würzburg,</affiliation>
+	</byline>
+
+	<address>97074<lb/> Würzburg, Germany<lb/></address>
+
+	* Corresponding author: 
+
+	<byline>
+	<docAuthor>Daniel Liedtke<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institut für Humangenetik,<lb/> Biozentrum, Am Hubland<lb/> Julius-Maximilians Universität Würzburg<lb/></affiliation>
+	</byline>
+
+	<address>D-97074 Würzburg<lb/></address>
+
+	Tel.: 
+	<phone>+49-931-31-81350<lb/></phone> 
+	Fax.: +49-931-31-81350-0<lb/> E-mail address:
+	<email>liedtke@biozentrum.uni-wuerzburg.de<lb/></email>
+
+	Keywords (max. 6)<lb/>
+	<keyword>median fin fold, caudal fin regeneration, epidermal cells, zebrafish, CRISPR/Cas9, ECM<lb/> </keyword>
+
+	
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1027._PhyRevD77-064013"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Power-law corrections to entanglement entropy of horizons<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Saurya Das, 1, * S. Shankaranarayanan, 2, † and Sourav Sur 1, ‡<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Physics, University of Lethbridge,</affiliation>
+	</byline>
+
+	<address>4401 University Drive, Lethbridge, Alberta, Canada T1K 3M4<lb/></address>
+
+	<byline>
+	<affiliation>2 Max-Planck-Institut für Gravitationphysik,</affiliation>
+	</byline>
+
+	<address>Am Mühlenberg 1, D-14476 Potsdam, Germany<lb/></address>
+
+	(
+	<note type="submission">Received 29 December 2007;</note>
+
+	published
+	<date>10 March 2008</date>
+	)<lb/>
+
+	
+
+	<idno>DOI: 10.1103/PhysRevD.77.064013<lb/></idno>
+
+	<keyword>PACS numbers: 04.60.ÿm, 04.70.ÿs, 04.70.Dy, 03.65.Ud<lb/></keyword>
+
+	*
+	<email>saurya.das@uleth.ca<lb/></email>
+
+	†
+	<email>shanki@aei.mpg.de<lb/></email>
+
+	‡
+	<email>sourav.sur@uleth.ca<lb/></email>
+
+	<reference>PHYSICAL REVIEW D 77, 064013 (2008)<lb/></reference> 
+
+	1550-7998= 2008=77(6)=064013(16)<lb/>
+
+	<page>064013-1<lb/></page>
+
+	<note type="copyright">© 2008 The American Physical Society<lb/></note>
+
+		</front>
+	</text>
+</tei>

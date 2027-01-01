@@ -1,0 +1,67 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1028._PhyRevD77-104027"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Influence of the hydrodynamic drag from an accretion torus on extreme mass-ratio inspirals<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Enrico Barausse *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>SISSA, International School for Advanced Studies and INFN,</affiliation>
+	</byline>
+
+	<address>Via Beirut 2, 34014 Trieste, Italy<lb/></address>
+
+	<byline>
+	<docAuthor>Luciano Rezzolla<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Max-Planck-Institut für Gravitationsphysik, Albert-Einstein-Institut,</affiliation>
+	</byline>
+
+	<address>14476 Potsdam, Germany<lb/></address>
+
+	and 
+	
+	<byline>
+	<affiliation>INFN, Sezione di Trieste,</affiliation>
+	</byline>
+
+	<address>Via A. Valerio 2, I-34127 Trieste, Italy<lb/></address>
+
+	(
+	<note type="submission">Received 29 November 2007;</note>
+
+	published
+	<date>23 May 2008</date>
+	)<lb/>
+
+	
+
+	<idno>DOI: 10.1103/PhysRevD.77.104027<lb/></idno>
+
+	<keywords>PACS numbers: 04.30.ÿw, 04.70.ÿs, 98.35.Jk, 98.62.Js<lb/></keywords>
+
+	*
+	<email>barausse@sissa.it<lb/></email>
+
+	<reference>PHYSICAL REVIEW D 77, 104027 (2008)<lb/></reference> 
+
+	1550-7998= 2008=77(10)=104027(22)<lb/> 
+
+	<page>104027-1<lb/></page>
+
+	<note type="copyright">© 2008 The American Physical Society<lb/></note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_181._jvm"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>De ning the Java Virtual Machine as Platform<lb/> for Provably Correct Java Compilation ?<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Egon B orger 1 and Wolfram Schulte 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Universit a di Pisa, Dipartimento di Informatica,</affiliation>
+	</byline>
+
+	<address>I-56125 Pisa, Italy<lb/></address>
+
+	<email>boerger@di.unipi.it<lb/></email>
+
+	<byline>
+	<affiliation>2 Universit at Ulm, Fakult at f ur Informatik,</affiliation>
+	</byline>
+
+	<address>D-89069 Ulm, Germany<lb/></address>
+
+	<email>wolfram@informatik.uni-ulm.de<lb/></email>
+
+	
+
+	? This paper is presented to the
+	<meeting>23rd International Symposium on Mathematical Foundations of<lb/> Computer Science, Brno, Czech Republic, August 24 28, 1998, </meeting>
+
+	<publisher>Springer LNCS</publisher>, to appear.
+
+		</front>
+	</text>
+</tei>

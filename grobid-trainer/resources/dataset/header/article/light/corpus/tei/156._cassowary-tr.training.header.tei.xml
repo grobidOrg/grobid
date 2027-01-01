@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_156._cassowary-tr"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Cassowary Linear Arithmetic Constraint Solving<lb/> Algorithm: Interface and Implementation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Greg J. Badros<lb/> Alan Borning<lb/></docAuthor>
+	</byline>
+
+	<note type="doctype">Technical Report</note>
+
+	UW-CSE-98-06-04<lb/>
+	
+	<byline>
+	<affiliation>Department of Computer Science and Engineering<lb/> University of Washington<lb/></affiliation>
+	</byline>
+
+	<address>Box 352350, Seattle, WA 98195-2350 USA<lb/></address>
+
+	<email>{gjb,borning}@cs.washington.edu<lb/></email>
+
+	<date>29 June 1998</date>
+
+	
+
+		</front>
+	</text>
+</tei>

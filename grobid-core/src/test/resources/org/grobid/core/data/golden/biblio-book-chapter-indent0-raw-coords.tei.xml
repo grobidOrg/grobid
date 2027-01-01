@@ -1,0 +1,54 @@
+<biblStruct coords="3,60.00,200.00,380.00,34.00" status="extracted" xml:id="b0">
+	<analytic>
+		<title level="a" type="main" coords="3,60.00,212.00,140.00,10.00">Conditional random fields for sequence labelling</title>
+		<author>
+			<persName coords="3,60.00,200.00,140.00,10.00"><forename type="first">John</forename><forename type="middle">D.</forename><surname>Lafferty</surname></persName>
+			<affiliation>
+				<orgName type="collaboration">The Sequence Labelling Consortium</orgName>
+			</affiliation>
+		</author>
+		<author>
+			<persName><forename type="first">Andrew</forename><surname>McCallum</surname></persName>
+			<affiliation>
+				<orgName type="collaboration">The Sequence Labelling Consortium</orgName>
+			</affiliation>
+		</author>
+		<author>
+			<affiliation>
+				<orgName>University of Somewhere</orgName>
+				<address><addrLine>Somewhere, Italy</addrLine></address>
+			</affiliation>
+		</author>
+		<author>
+			<affiliation>
+				<orgName> Institute of Elsewhere</orgName>
+				<address><addrLine> Elsewhere, Germany</addrLine></address>
+			</affiliation>
+		</author>
+		<idno type="DOI">10.1201/9781420085938-c5</idno>
+	</analytic>
+	<monogr>
+		<title level="m" coords="3,60.00,224.00,240.00,10.00">Handbook of Natural Language Processing</title>
+		<title level="s" coords="4,60.00,20.00,240.00,10.00">Lecture Notes in Computer Science</title>
+		<editor>
+			<persName><forename type="first">Nitin</forename><surname>Indurkhya</surname></persName>
+		</editor>
+		<editor>
+			<persName><forename type="first">Fred</forename><forename type="middle">J.</forename><surname>Damerau</surname><genName>Sr</genName></persName>
+		</editor>
+		<meeting><address><addrLine>Boca Raton, FL</addrLine></address></meeting>
+		<imprint>
+			<publisher>Chapman &amp; Hall</publisher>
+			<date type="published" when="2010" />
+			<biblScope unit="volume">2</biblScope>
+			<biblScope unit="page" from="45" to="67" />
+		</imprint>
+		<respStmt>
+			<orgName>Institute of Elsewhere</orgName>
+		</respStmt>
+	</monogr>
+	<note>Second edition</note>
+	<keywords>sequence labelling; graphical models</keywords>
+	<div type="abstract">This chapter introduces conditional random fields.</div>
+	<note type="raw_reference">J. D. Lafferty, A. McCallum. Conditional random fields for sequence labelling. In Handbook of Natural Language Processing, pp. 45-67, 2010.</note>
+</biblStruct>

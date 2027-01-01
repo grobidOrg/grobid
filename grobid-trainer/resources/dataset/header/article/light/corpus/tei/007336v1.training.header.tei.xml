@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_007336v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Non--respiratory functions of Saccharomyces cerevisiae<lb/> mitochondria are required for optimal attractiveness to<lb/> Drosophila melanogaster<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kelly M. Schiabor 1 , Allison S. Quan 1 and Michael B. Eisen 1,2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Molecular and Cell Biology, and 2 Howard Hughes Medical Institute,<lb/> University of California,</affiliation>
+	</byline>
+
+	<address>Berkeley, CA.</address>
+
+	
+
+		</front>
+	</text>
+</tei>

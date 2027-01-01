@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_51._10.1.1.45.12"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Quality Management of Information Systems Development<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Geoff Beckworth,<lb/></docAuthor>
+	</byline>
+
+	email:
+	<email>gbeck@deakin.edu.au<lb/></email>
+
+	<byline>
+	<docAuthor>Brian Garner<lb/></docAuthor>
+	</byline> 
+
+	email:
+	<email>brian@deakin.edu.au<lb/></email>
+
+	<byline>
+	<affiliation>School of Computing and Mathematics<lb/> Deakin University,</affiliation>
+	</byline>
+
+	<address>Geelong, Victoria, 3217, Australia.</address>
+
+	
+
+		</front>
+	</text>
+</tei>

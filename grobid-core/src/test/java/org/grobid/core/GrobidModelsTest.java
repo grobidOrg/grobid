@@ -1,11 +1,30 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core;
 
-import org.grobid.core.utilities.GrobidProperties;
+import static org.hamcrest.CoreMatchers.*;
+import static org.junit.Assert.assertThat;
+
+import java.util.Arrays;
+
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import org.grobid.core.utilities.GrobidConfig;
+import org.grobid.core.utilities.GrobidProperties;
 
 public class GrobidModelsTest {
 
@@ -14,10 +33,8 @@ public class GrobidModelsTest {
         GrobidProperties.getInstance();
     }
 
-
     @Test
     public void testGrobidModelsEnum_StandardModel_affiliation() throws Exception {
-
         GrobidModel model = GrobidModels.AFFILIATION_ADDRESS;
 
         assertThat(model.getFolderName(), is("affiliation-address"));
@@ -31,7 +48,6 @@ public class GrobidModelsTest {
 
     @Test
     public void testGrobidModelsEnum_StandardModel_name() throws Exception {
-
         GrobidModel model = GrobidModels.HEADER;
 
         assertThat(model.getFolderName(), is("header"));
@@ -43,8 +59,13 @@ public class GrobidModelsTest {
         assertThat(splittedPath[splittedPath.length - 4], is("grobid-home"));
     }
 
-    //@Test
-    public void testGrobidModelsEnum_CustomModel() throws Exception {
+    @Test
+    public void testGrobidModelsEnum_CustomModel_shouldBeConfiguredBeforeHand() throws Exception {
+        GrobidConfig.ModelParameters modelParameters = new GrobidConfig.ModelParameters();
+        modelParameters.name = "myDreamModel";
+        modelParameters.engine = "wapiti";
+        GrobidProperties.addModel(modelParameters);
+
         GrobidModel model = GrobidModels.modelFor("myDreamModel");
 
         assertThat(model.getFolderName(), is("myDreamModel"));
@@ -62,5 +83,50 @@ public class GrobidModelsTest {
 
         GrobidModel model3 = GrobidModels.modelFor("myDreamModel");
         assertThat(model3.equals(model), is(true));
+    }
+
+    @Test
+    public void testGrobidFlavor_getFlavorFromName() throws Exception {
+        assertThat(GrobidModels.Flavor.fromLabel("ietf"), is(nullValue()));
+        assertThat(GrobidModels.Flavor.fromLabel("sdo/ietf"), is(GrobidModels.Flavor.IETF));
+
+        assertThat(GrobidModels.Flavor.fromLabel("3gpp"), is(nullValue()));
+        assertThat(GrobidModels.Flavor.fromLabel("sdo/3gpp"), is(GrobidModels.Flavor._3GPP));
+    }
+
+    @Test
+    public void testGrobidFlavor_missing_shouldFallbackToStandardModel() throws Exception {
+        GrobidModel modelFlavor = GrobidModels.getModelFlavor(GrobidModels.DATE, GrobidModels.Flavor.IETF);
+        assertThat(modelFlavor.getFolderName(), is("date"));
+        assertThat(modelFlavor.getModelPath(), not(containsString("ietf")));
+        assertThat(modelFlavor.getModelPath(), endsWith("date/model.wapiti"));
+    }
+
+    @Test
+    public void testGrobidFlavor_missingWithoutFallback_shouldReturnTheFlavor() throws Exception {
+        GrobidModel modelFlavor = GrobidModels
+                .getModelFlavorWithoutFallback(GrobidModels.DATE, GrobidModels.Flavor.IETF);
+        assertThat(modelFlavor.getFolderName(), is("date/sdo/ietf"));
+        assertThat(modelFlavor.getModelPath(), endsWith("date/sdo/ietf/model.wapiti"));
+
+        assertThat(
+                GrobidModels.getModelFlavorWithoutFallback(GrobidModels.DATE, null),
+                is((GrobidModel) GrobidModels.DATE));
+    }
+
+    @Test
+    public void testGetFlavoredModels_flavorsWithTrainedModels_shouldReturnTheModelsOnDisk() throws Exception {
+        assertThat(
+                GrobidModels.getFlavoredModels(GrobidModels.Flavor.ARTICLE_LIGHT),
+                is(Arrays.<GrobidModel>asList(GrobidModels.SEGMENTATION, GrobidModels.HEADER, GrobidModels.FULLTEXT)));
+        assertThat(
+                GrobidModels.getFlavoredModels(GrobidModels.Flavor.IETF),
+                is(Arrays.<GrobidModel>asList(GrobidModels.SEGMENTATION, GrobidModels.HEADER)));
+    }
+
+    @Test
+    public void testGetFlavoredModels_flavorWithoutTrainedModel_shouldBeEmpty() throws Exception {
+        assertThat(GrobidModels.getFlavoredModels(GrobidModels.Flavor.BLANK).isEmpty(), is(true));
+        assertThat(GrobidModels.getFlavoredModels(GrobidModels.Flavor._3GPP).isEmpty(), is(true));
     }
 }

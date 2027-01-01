@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1._GIT-CC-92-28"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Protocols for Collecting Responses<lb/> in Multi-hop Radio Networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Chungki Lee<lb/> James E. Burns<lb/> Mostafa H. Ammar<lb/></docAuthor>
+	</byline>
+
+	GIT{CC{92/28<lb/> 
+
+	<date>June 1992</date> 
+
+	
+
+	<byline>
+	<affiliation>College of Computing<lb/> Georgia Institute of Technology<lb/></affiliation>
+	</byline>
+
+	<address>Atlanta, Georgia 30332{0280<lb/></address>
+
+	THIS PAGE INTENTIONALLY LEFT BLANK.
+		</front>
+	</text>
+</tei>

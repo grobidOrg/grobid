@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_EF60BF13C9D514EC5422310E40EB2C186E228D61"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Multiagent-Based Peer-to-Peer Network<lb/> in Java for Distributed Spam Filtering<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jörg Metzger, Michael Schillo, and Klaus Fischer<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>German Research Center for Artificial Intelligence<lb/></affiliation>
+	</byline>
+
+	<address>Stuhlsatzenhausweg 3, 66123 Saarbrücken, Germany<lb/></address>
+
+	<email>{jmetzger,schillo,kuf}@dfki.de<lb/></email>
+
+	<ptr type="web">http://www.dfki.de/<lb/></ptr>
+
+	
+
+	<reference>V. Mařík et al. (Eds): CEEMAS 2003, LNAI 2691, pp. 616-625, 2003.<lb/> </reference>
+
+	<note type="copyright">c Springer-Verlag Berlin Heidelberg 2003</note>
+
+		</front>
+	</text>
+</tei>

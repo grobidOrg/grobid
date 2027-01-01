@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_125._CS-TR-3632"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Exploiting the Temporal Structure of MPEG Video<lb/> for the Reduction of Bandwidth Requirements<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Marwan Krunz and Satish Tripathi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Advanced Computer Studies<lb/> Department of Computer Science<lb/> University of Maryland<lb/></affiliation>
+	</byline>
+
+	<address>College Park, MD 20742<lb/></address>
+
+	Email:
+	<email>krunz@cs.umd.edu</email>
+
+	
+
+	Keywords:
+	<keyword>bandwidth allocation, MPEG, statistical multiplexing, CAC.<lb/></keyword>
+
+	<note type="funding">This research was partially supported by the NSF grant # CCR 9318933.</note>
+		</front>
+	</text>
+</tei>

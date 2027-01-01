@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_exception-analysis-resilience-ist"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Exception Handling Analysis and Transformation Using Fault Injection:<lb/> Study of Resilience Against Unanticipated Exceptions<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Benoit Cornu, Lionel Seinturier, and Martin Monperrus<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Lille &amp; INRIA,</affiliation>
+	</byline>
+
+	<address>Lille, France<lb/></address>
+
+	<date>December 18, 2014</date>
+
+	
+
+		</front>
+	</text>
+</tei>

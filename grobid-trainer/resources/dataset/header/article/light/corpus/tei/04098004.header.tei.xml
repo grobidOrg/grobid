@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_04098004"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Silicon Nanotechnologies and Emerging Non-Silicon Nanoelectronics<lb/> </titlePart>
+	</docTitle>
+
+	(<note type="doctype">Plenary Talk</note>)<lb/>
+	
+	<byline>
+	<docAuthor>Robert Chau<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Components Research, Technology and Manufacturing Group, Intel Corporation<lb/></affiliation>
+	</byline>
+
+	Email: 
+	<email>robert.s.chau@intel.com<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

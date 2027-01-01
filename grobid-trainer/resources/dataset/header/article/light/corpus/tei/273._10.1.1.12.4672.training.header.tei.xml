@@ -1,0 +1,22 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_273._10.1.1.12.4672"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<docTitle>
+	<titlePart>Eventually-Serializable<lb/> Data Services<lb/> </titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Alan<lb/> Fekete*<lb/> David<lb/> Guptat<lb/> Victor<lb/> Luchangcot<lb/> Nancy<lb/> Lyncht<lb/> Alex Shvartsmant</docAuthor>
+	</byline>
+
+	
+
+		</front>
+	</text>
+</tei>

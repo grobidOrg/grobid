@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_200._10.1.1.47.2387"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>E cient PRAM Simulation on a<lb/> Distributed Memory Machine<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Richard M. Karp<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of California at Berkeley and<lb/> International Computer Science Institute,</affiliation>
+	</byline>
+
+	<address>Berkeley, CA<lb/></address>
+
+	<byline>
+	<docAuthor>Michael Luby y<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>International Computer Science Institute,</affiliation>
+	</byline>
+
+	<address>Berkeley, CA<lb/></address>
+
+	and
+	<byline>
+	<affiliation>UC Berkeley<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Friedhelm Meyer auf der Heide z<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Heinz Nixdorf Institute and Computer Science Department,<lb/> University of Paderborn,</affiliation>
+	</byline>
+
+	<address>Germany<lb/></address>
+
+	<date>August 8, 1994</date>
+
+	
+
+	<note type="funding">Research partially supported by NSF/DARPA Grant CCR-9005448<lb/> y Research partially supported by NSF operating grant CCR-9016468 and by grant No. 89-00312 from<lb/> the United States-Israel Binational Science Foundation (BSF), Jerusalem, Israel.<lb/>
+	z Part of work was done during a visit at the International Computer Science Institute at Berkeley;<lb/> supported in part by DFG-Forschergruppe \E ziente Nutzung massiv paralleler Systeme, Teilprojekt 4&quot;,<lb/> and by the Esprit Basic Research Action Nr. 7141 (ALCOM II).</note>
+		</front>
+	</text>
+</tei>

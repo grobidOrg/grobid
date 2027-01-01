@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_01351090"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+	
+	<meeting>IMTC 2004 - lnstrumenlvlion and Mcasuremenl<lb/> Technology Conference<lb/> Coma, Italy, 18-20 May 2004<lb/></meeting>
+
+	<docTitle>
+	<titlePart>The Effects of Fusion Structures on Image Fusion Performances*<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Qiang WANG, Yi SHEN<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. of Control Science and Engineering, Harbin Institute of Technology,</affiliation>
+	</byline>
+
+	<address>I5000 I , P. R. China<lb/></address>
+
+	Tel:
+	<phone>+86 451 641341 I</phone>
+	
+	, Fax: +86 451 86418378,
+
+	Email: 
+	<email>wangqiang@hit,edu.cn<lb/></email>
+
+	
+
+	Kqwords ~
+	<keywords>Performances evaluation, image ,frrsiirr, wavelet<lb/> /ransfinn. fusim smicIum<lb/></keywords>
+
+		</front>
+	</text>
+</tei>

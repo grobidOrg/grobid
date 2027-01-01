@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_682288226EE4FE80429A1266DBB0FC43F27D6D16"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Appl. Magn. Reson. 6, 521-528 (1994)<lb/></reference>
+
+	<title level="j">Applied<lb/> Magnetic Resonance<lb/></title>
+
+	<note type="copyright">9 Springer-Verlag 1994<lb/></note>
+
+	Printed in Austria<lb/>
+
+	<docTitle>
+	<titlePart>ESR Study of Cu(ll)-Indomethacin and Its Pyridine<lb/> and DMF Adducts<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>L. David, O. Cosar, V. Chi~, A. Negoescu, and I. Vla~in<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Physies, University of Cluj-Napoca, </affiliation>
+	</byline>
+
+	<address>Romania<lb/></address>
+
+	<note type="submission">Received December 17, 1993; revised February 22, 1994<lb/></note>
+
+	
+
+	Author&apos;s address:
+	<byline>
+	<docAuthor>Prof. Dr. Onue Cosar,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department. of Physics., University of Cluj-Napoca,</affiliation>
+	</byline>
+
+	<address>3400<lb/> Cluj-Napoca, Romania</address>
+
+		</front>
+	</text>
+</tei>

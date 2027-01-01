@@ -1,34 +1,62 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines;
-
-import org.chasen.crfpp.Tagger;
-import org.grobid.core.GrobidModels;
-import org.grobid.core.data.Affiliation;
-import org.grobid.core.exceptions.GrobidException;
-import org.grobid.core.features.FeaturesVectorAffiliationAddress;
-import org.grobid.core.layout.LayoutToken;
-import org.grobid.core.lexicon.Lexicon;
-import org.grobid.core.utilities.OffsetPosition;
-import org.grobid.core.utilities.TextUtilities;
-import org.grobid.core.utilities.UnicodeUtil;
-import org.grobid.core.utilities.LayoutTokensUtil;
-import org.grobid.core.engines.tagging.GenericTaggerUtils;
-import org.grobid.core.tokenization.TaggingTokenCluster;
-import org.grobid.core.tokenization.TaggingTokenClusteror;
-import org.grobid.core.engines.label.TaggingLabel;
-import org.grobid.core.engines.label.TaggingLabels;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.StringTokenizer;
 
+import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+
+import org.grobid.core.GrobidModel;
+import org.grobid.core.GrobidModels;
+import org.grobid.core.data.Affiliation;
+import org.grobid.core.engines.config.GrobidAnalysisConfig;
+import org.grobid.core.engines.label.TaggingLabel;
+import org.grobid.core.engines.label.TaggingLabels;
+import org.grobid.core.exceptions.GrobidException;
+import org.grobid.core.features.FeaturesVectorAffiliationAddress;
+import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.lexicon.Lexicon;
+import org.grobid.core.tokenization.TaggingTokenCluster;
+import org.grobid.core.tokenization.TaggingTokenClusteror;
+import org.grobid.core.utilities.DocumentWords;
+import org.grobid.core.utilities.LayoutTokensUtil;
+import org.grobid.core.utilities.OffsetPosition;
+import org.grobid.core.utilities.TextUtilities;
+import org.grobid.core.utilities.UnicodeUtil;
+
 public class AffiliationAddressParser extends AbstractParser {
     public Lexicon lexicon = Lexicon.getInstance();
 
+    protected AffiliationAddressParser(GrobidModel model) {
+        super(model);
+    }
+
     public AffiliationAddressParser() {
-        super(GrobidModels.AFFILIATION_ADDRESS);
+        this(GrobidModels.AFFILIATION_ADDRESS);
     }
 
     public List<Affiliation> processing(String input) {
+        warnIfDebugUncaptured("AffiliationAddressParser.processing(String)");
+        return processing(input, null);
+    }
+
+    public List<Affiliation> processing(String input, GrobidAnalysisConfig config) {
         List<Affiliation> results = null;
         try {
             if ((input == null) || (input.length() == 0)) {
@@ -40,8 +68,8 @@ public class AffiliationAddressParser extends AbstractParser {
 
             input = TextUtilities.dehyphenize(input);
 
-			// TBD: pass the language object to the tokenizer 
-			List<LayoutToken> tokenizations = analyzer.tokenizeWithLayoutToken(input);
+            // TBD: pass the language object to the tokenizer
+            List<LayoutToken> tokenizations = analyzer.tokenizeWithLayoutToken(input);
 
             List<String> affiliationBlocks = getAffiliationBlocks(tokenizations);
             List<List<OffsetPosition>> placesPositions = new ArrayList<List<OffsetPosition>>();
@@ -50,10 +78,10 @@ public class AffiliationAddressParser extends AbstractParser {
             countriesPositions.add(lexicon.tokenPositionsCountryNames(tokenizations));
             List<List<LayoutToken>> allTokens = new ArrayList<List<LayoutToken>>();
             allTokens.add(tokenizations);
-            String affiliationSequenceWithFeatures = 
-                FeaturesVectorAffiliationAddress.addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
+            String affiliationSequenceWithFeatures = FeaturesVectorAffiliationAddress
+                    .addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
 
-            String res = label(affiliationSequenceWithFeatures);
+            String res = labelAndCapture(affiliationSequenceWithFeatures, config);
 
             results = resultExtractionLayoutTokens(res, tokenizations);
         } catch (Exception e) {
@@ -64,8 +92,8 @@ public class AffiliationAddressParser extends AbstractParser {
 
     protected static List<String> getAffiliationBlocks(List<LayoutToken> tokenizations) {
         ArrayList<String> affiliationBlocks = new ArrayList<String>();
-        for(LayoutToken tok : tokenizations) {
-            if (tok.getText().length() == 0) 
+        for (LayoutToken tok : tokenizations) {
+            if (tok.getText().length() == 0)
                 continue;
 
             if (!tok.getText().equals(" ")) {
@@ -78,22 +106,26 @@ public class AffiliationAddressParser extends AbstractParser {
         return affiliationBlocks;
     }
 
+    /**
+     * Separate affiliation blocks, when they appears to be in separate set of offsets.
+     */
     protected static List<String> getAffiliationBlocksFromSegments(List<List<LayoutToken>> tokenizations) {
-        ArrayList<String> affiliationBlocks = new ArrayList<String>();
+        ArrayList<String> affiliationBlocks = new ArrayList<>();
         int end = 0;
-        for(List<LayoutToken> tokenizationSegment : tokenizations) {
-            if (tokenizationSegment == null || tokenizationSegment.size() == 0)
+        for (List<LayoutToken> tokenizationSegment : tokenizations) {
+            if (CollectionUtils.isEmpty(tokenizationSegment))
                 continue;
 
             // if we have an offset shit, we introduce a segmentation of the affiliation block
             LayoutToken startToken = tokenizationSegment.get(0);
             int start = startToken.getOffset();
-            if (start-end > 2)
+            if (start - end > 2 && end > 0)
                 affiliationBlocks.add("\n");
 
-            for(LayoutToken tok : tokenizationSegment) {
-                if (tok.getText().length() == 0) 
+            for (LayoutToken tok : tokenizationSegment) {
+                if (StringUtils.isEmpty(tok.getText())) {
                     continue;
+                }
 
                 if (!tok.getText().equals(" ")) {
                     if (tok.getText().equals("\n")) {
@@ -108,9 +140,27 @@ public class AffiliationAddressParser extends AbstractParser {
     }
 
     public List<Affiliation> processingLayoutTokens(List<List<LayoutToken>> tokenizations) {
+        warnIfDebugUncaptured("AffiliationAddressParser.processingLayoutTokens(List)");
+        return processingLayoutTokens(tokenizations, null);
+    }
+
+    public List<Affiliation> processingLayoutTokens(
+            List<List<LayoutToken>> tokenizations,
+            GrobidAnalysisConfig config) {
+        return processingLayoutTokens(tokenizations, config, null);
+    }
+
+    /**
+     * @param documentTokens the tokens of the whole document, used to recognise the words split at the end of a
+     *                       line. Can be null, only the lexicon and the word pieces are used then.
+     */
+    public List<Affiliation> processingLayoutTokens(
+            List<List<LayoutToken>> tokenizations,
+            GrobidAnalysisConfig config,
+            List<LayoutToken> documentTokens) {
         List<Affiliation> results = null;
         try {
-            if ((tokenizations == null) || (tokenizations.size() == 0)) {
+            if (CollectionUtils.isEmpty(tokenizations)) {
                 return null;
             }
 
@@ -121,25 +171,25 @@ public class AffiliationAddressParser extends AbstractParser {
 
             List<String> affiliationBlocks = getAffiliationBlocksFromSegments(tokenizations);
 
-//System.out.println(affiliationBlocks.toString());
-
-            List<List<OffsetPosition>> placesPositions = new ArrayList<List<OffsetPosition>>();
-            List<List<OffsetPosition>> countriesPositions = new ArrayList<List<OffsetPosition>>();
+            List<List<OffsetPosition>> placesPositions = new ArrayList<>();
+            List<List<OffsetPosition>> countriesPositions = new ArrayList<>();
             placesPositions.add(lexicon.tokenPositionsLocationNames(tokenizationsAffiliation));
             countriesPositions.add(lexicon.tokenPositionsCountryNames(tokenizationsAffiliation));
-            List<List<LayoutToken>> allTokens = new ArrayList<List<LayoutToken>>();
+            List<List<LayoutToken>> allTokens = new ArrayList<>();
             allTokens.add(tokenizationsAffiliation);
-            String affiliationSequenceWithFeatures = 
-                FeaturesVectorAffiliationAddress.addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
+            String affiliationSequenceWithFeatures = FeaturesVectorAffiliationAddress
+                    .addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
 
-            String res = label(affiliationSequenceWithFeatures);
-            results = resultExtractionLayoutTokens(res, tokenizationsAffiliation);
+            String res = labelAndCapture(affiliationSequenceWithFeatures, config);
+            results = resultExtractionLayoutTokens(
+                    res,
+                    tokenizationsAffiliation,
+                    new DocumentWords(documentTokens));
         } catch (Exception e) {
             throw new GrobidException("An exception occurred while running Grobid.", e);
         }
         return results;
     }
-
 
     /**
      * Extract results from a labeled sequence.
@@ -149,19 +199,51 @@ public class AffiliationAddressParser extends AbstractParser {
      * @return lis of Affiliation objects
      */
     protected List<Affiliation> resultExtractionLayoutTokens(String result, List<LayoutToken> tokenizations) {
+        return resultExtractionLayoutTokens(result, tokenizations, new DocumentWords(null));
+    }
+
+    /**
+     * Whether two parts separated by a hyphen at the end of a line are one word. The document decides if it
+     * prints the word elsewhere, with or without the hyphen, otherwise the lexicon, and for the words it does
+     * not have, the word pieces.
+     */
+    private boolean isSplitWord(String left, String right, DocumentWords documentWords) {
+        if (documentWords.hasHyphenated(left, right)) {
+            return false;
+        }
+        return documentWords.hasJoined(left, right)
+                || lexicon.isKnownNameWord(left + right)
+                || lexicon.isLikelyOneWord(left, right);
+    }
+
+    protected List<Affiliation> resultExtractionLayoutTokens(
+            String result,
+            List<LayoutToken> tokenizations,
+            DocumentWords documentWords) {
         List<Affiliation> affiliations = new ArrayList<>();
-        if (result == null) 
+        if (result == null)
             return affiliations;
 
         Affiliation affiliation = new Affiliation();
 
-//System.out.println(result);
+        //System.out.println(result);
 
         TaggingLabel lastClusterLabel = null;
-        TaggingTokenClusteror clusteror = new TaggingTokenClusteror(GrobidModels.AFFILIATION_ADDRESS, result, tokenizations);
+        TaggingTokenClusteror clusteror = new TaggingTokenClusteror(GrobidModels.AFFILIATION_ADDRESS, result,
+                tokenizations);
 
         String tokenLabel = null;
         boolean newline = true;
+        // Tracks whether a <marker> cluster was seen since the last <institution>
+        // cluster on the current affiliation. Used below to split when the
+        // pattern is institution → marker → institution (each institution
+        // belongs to a different author marker), without affecting the
+        // institution → institution (no marker between) case which legitimately
+        // collects multiple sub-institutions into one affiliation.
+        boolean markerSinceLastInstitution = false;
+        double lastY = -1;
+        int lastPage = -1;
+        int lastEnd = -1;
         List<TaggingTokenCluster> clusters = clusteror.cluster();
         for (TaggingTokenCluster cluster : clusters) {
             if (cluster == null) {
@@ -171,95 +253,142 @@ public class AffiliationAddressParser extends AbstractParser {
             TaggingLabel clusterLabel = cluster.getTaggingLabel();
             Engine.getCntManager().i(clusterLabel);
 
-            String clusterContent = LayoutTokensUtil.normalizeText(LayoutTokensUtil.toText(cluster.concatTokens()));
-            //String clusterContent = LayoutTokensUtil.toText(cluster.concatTokens());
-            //String clusterContent = LayoutTokensUtil.normalizeDehyphenizeText(cluster.concatTokens());
-            //String clusterNonDehypenizedContent = LayoutTokensUtil.toText(cluster.concatTokens());
-
             List<LayoutToken> tokens = cluster.concatTokens();
+            String clusterContent = LayoutTokensUtil
+                    .normalizeDehyphenizeText(tokens, (left, right) -> isSplitWord(left, right, documentWords));
+
+            // HEADER segment-boundary force-split: when callers (e.g. HeaderParser)
+            // pass several <affiliation> clusters as separate List<LayoutToken>
+            // segments, processingLayoutTokens flattens them and getAffiliationBlocksFromSegments
+            // marks the boundary by an offset gap > 2 (line 100). Without an
+            // explicit split here, a DEPARTMENT cluster from a new segment can
+            // attach to the previous segment's INSTITUTION because the per-label
+            // split logic below only fires on label repetition.
+            if (!tokens.isEmpty() && lastEnd >= 0) {
+                int currentStart = tokens.get(0).getOffset();
+                if (currentStart - lastEnd > 2 && affiliation.isNotNull()) {
+                    affiliations.add(affiliation);
+                    affiliation = new Affiliation();
+                    newline = true;
+                }
+            }
+
+            // Detect a line break across the previous cluster boundary by comparing
+            // page/Y of the first token here against the last token of the previous
+            // cluster. Header-model segment boundaries do not carry a \n LayoutToken
+            // in the flattened token stream, so the existing \n-text check below is
+            // not sufficient.
+            if (!tokens.isEmpty() && lastY >= 0) {
+                LayoutToken firstToken = tokens.get(0);
+                if (firstToken.getPage() != lastPage || Math.abs(firstToken.getY() - lastY) >= 1.0) {
+                    newline = true;
+                }
+            }
 
             if (clusterLabel.equals(TaggingLabels.AFFILIATION_MARKER)) {
-                // if an affiliation has already a merker, or if a marker start a line, 
-                // we introduce a new affiliation 
+                // if an affiliation has already a merker, or if a marker start a line,
+                // we introduce a new affiliation
                 if (affiliation.getMarker() != null || newline) {
+                    Affiliation closed = null;
                     if (affiliation.isNotNull()) {
                         affiliations.add(affiliation);
+                        closed = affiliation;
                     }
-                    affiliation = new Affiliation();
+                    // Consecutive markers attached to the same institution
+                    // (e.g. "X¹,²" — multiple author markers stacked on one
+                    // institution): clone the just-closed affiliation so each
+                    // marker resolves to the same institution content. We use
+                    // markerSinceLastInstitution rather than the previous
+                    // cluster's label so a <other> token between markers (a
+                    // comma in "²,³") doesn't defeat the detection.
+                    if (closed != null
+                            && markerSinceLastInstitution
+                            && CollectionUtils.isNotEmpty(closed.getInstitutions())) {
+                        affiliation = cloneAffiliationContent(closed);
+                        affiliation.setMarker(null);
+                    } else {
+                        affiliation = new Affiliation();
+                    }
                 }
-                
+
                 affiliation.setMarker(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_MARKER, tokens);
+                markerSinceLastInstitution = true;
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_INSTITUTION)) {
-                if (affiliation.getInstitutions() != null && affiliation.getInstitutions().size()>0) {
-                    if (affiliation.hasAddress()) {
+                if (affiliation.getInstitutions() != null && affiliation.getInstitutions().size() > 0) {
+                    // Split when a marker has appeared between this and the
+                    // previous institution: the model emitted institution → marker →
+                    // institution because each institution belongs to a different
+                    // author marker (e.g. "Concordia University¹ North South University²").
+                    if (affiliation.hasAddress() || newline || markerSinceLastInstitution) {
                         // new affiliation
                         if (affiliation.isNotNull()) {
                             affiliations.add(affiliation);
                         }
                         affiliation = new Affiliation();
-                    } 
+                    }
                 }
                 affiliation.addInstitution(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_INSTITUTION, tokens);
+                markerSinceLastInstitution = false;
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_DEPARTMENT)) {
-                if (affiliation.getDepartments() != null && affiliation.getDepartments().size()>0) {
-                    if (affiliation.hasAddress()) {
+                if (affiliation.getDepartments() != null && affiliation.getDepartments().size() > 0) {
+                    if (affiliation.hasAddress() || newline) {
                         // new affiliation
                         if (affiliation.isNotNull()) {
                             affiliations.add(affiliation);
                         }
                         affiliation = new Affiliation();
-                    } 
+                    }
                 }
                 affiliation.addDepartment(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_DEPARTMENT, tokens);
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_LABORATORY)) {
-                if (affiliation.getLaboratories() != null && affiliation.getLaboratories().size()>0) {
-                    if (affiliation.hasAddress()) {
+                if (affiliation.getLaboratories() != null && affiliation.getLaboratories().size() > 0) {
+                    if (affiliation.hasAddress() || newline) {
                         // new affiliation
                         if (affiliation.isNotNull()) {
                             affiliations.add(affiliation);
                         }
                         affiliation = new Affiliation();
-                    } 
+                    }
                 }
                 affiliation.addLaboratory(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_LABORATORY, tokens);
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_COUNTRY)) {
                 if (affiliation.getCountry() != null) {
-                    if(!affiliation.getCountry().equals(clusterContent))
+                    if (!affiliation.getCountry().equals(clusterContent))
                         affiliation.setCountry(affiliation.getCountry() + " " + clusterContent);
                 } else
                     affiliation.setCountry(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_COUNTRY, tokens);
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_POSTCODE)) {
-                if (affiliation.getPostCode() != null) 
+                if (affiliation.getPostCode() != null)
                     affiliation.setPostCode(affiliation.getPostCode() + " " + clusterContent);
                 else
                     affiliation.setPostCode(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_POSTCODE, tokens);
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_POSTBOX)) {
-                if (affiliation.getPostBox() != null) 
+                if (affiliation.getPostBox() != null)
                     affiliation.setPostBox(affiliation.getPostBox() + " " + clusterContent);
                 else
                     affiliation.setPostBox(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_POSTBOX, tokens);
-                
+
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_REGION)) {
-                if (affiliation.getRegion() != null) 
+                if (affiliation.getRegion() != null)
                     affiliation.setRegion(affiliation.getRegion() + " " + clusterContent);
                 else
                     affiliation.setRegion(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_REGION, tokens);
 
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_SETTLEMENT)) {
-                if (affiliation.getSettlement() != null) 
+                if (affiliation.getSettlement() != null)
                     affiliation.setSettlement(affiliation.getSettlement() + " " + clusterContent);
                 else
                     affiliation.setSettlement(clusterContent);
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_SETTLEMENT, tokens);
-                
+
             } else if (clusterLabel.equals(TaggingLabels.AFFILIATION_ADDRESSLINE)) {
                 if (affiliation.getAddrLine() != null) {
                     affiliation.setAddrLine(affiliation.getAddrLine() + " " + clusterContent);
@@ -267,7 +396,7 @@ public class AffiliationAddressParser extends AbstractParser {
                     affiliation.setAddrLine(clusterContent);
                 }
                 affiliation.addLabeledResult(TaggingLabels.AFFILIATION_ADDRESSLINE, tokens);
-            } 
+            }
 
             if (!clusterLabel.equals(TaggingLabels.OTHER) && affiliation.isNotNull()) {
                 affiliation.appendLayoutTokens(tokens);
@@ -283,9 +412,15 @@ public class AffiliationAddressParser extends AbstractParser {
 
             newline = false;
             if (tokens.size() > 0) {
-                LayoutToken lastToken = tokens.get(tokens.size()-1);
+                LayoutToken lastToken = tokens.get(tokens.size() - 1);
                 if (lastToken.getText() != null && lastToken.getText().equals("\n"))
-                    newline = true;                    
+                    newline = true;
+                if (lastToken.getY() >= 0) {
+                    lastY = lastToken.getY();
+                    lastPage = lastToken.getPage();
+                }
+                String lastText = lastToken.getText();
+                lastEnd = lastToken.getOffset() + (lastText == null ? 0 : lastText.length());
             }
         }
 
@@ -301,9 +436,10 @@ public class AffiliationAddressParser extends AbstractParser {
      * DEPRECATED
      **/
     @Deprecated
-    protected ArrayList<Affiliation> resultBuilder(String result,
-                                                 List<LayoutToken> tokenizations,
-                                                 boolean usePreLabel) {
+    protected ArrayList<Affiliation> resultBuilder(
+            String result,
+            List<LayoutToken> tokenizations,
+            boolean usePreLabel) {
         ArrayList<Affiliation> fullAffiliations = null;
 
         if (result == null) {
@@ -352,7 +488,7 @@ public class AffiliationAddressParser extends AbstractParser {
                 }
                 String delimiter = "\t";
                 if (line.indexOf(delimiter) == -1)
-                    delimiter = " "; 
+                    delimiter = " ";
                 StringTokenizer st3 = new StringTokenizer(line, delimiter);
                 int ll = st3.countTokens();
                 int i = 0;
@@ -422,8 +558,7 @@ public class AffiliationAddressParser extends AbstractParser {
                     newMarker = false;
                 } else if (s1.equals("<institution>") || s1.equals("I-<institution>")) {
                     if ((!usePreLabel) ||
-                            ((usePreLabel) && (s3.equals("<affiliation>") || s3.equals("I-<affiliation>")))
-                            ) {
+                            ((usePreLabel) && (s3.equals("<affiliation>") || s3.equals("I-<affiliation>")))) {
                         hasInstitution = true;
                         if (aff.getInstitutions() != null) {
                             if (s1.equals("I-<institution>") &&
@@ -462,7 +597,7 @@ public class AffiliationAddressParser extends AbstractParser {
                                 }
                             } else if (s1.equals("I-<institution>")) {
                                 // we have multiple institutions for this affiliation
-                                //aff.addInstitution(aff.institution);
+                                // aff.addInstitution(aff.institution);
                                 aff.addInstitution(s2);
                             } else if (addSpace) {
                                 aff.extendLastInstitution(" " + s2);
@@ -520,15 +655,13 @@ public class AffiliationAddressParser extends AbstractParser {
                     }
                 } else if (s1.equals("<department>") || s1.equals("I-<department>")) {
                     if ((!usePreLabel) ||
-                            ((usePreLabel) && (s3.equals("<affiliation>") || s3.equals("I-<affiliation>")))
-                            ) {
+                            ((usePreLabel) && (s3.equals("<affiliation>") || s3.equals("I-<affiliation>")))) {
                         if (aff.getDepartments() != null) {
                             /*if (localFeatures.contains("LINESTART"))
                                        aff.department += " " + s2;*/
 
                             if ((s1.equals("I-<department>")) &&
-                                    (localFeatures.contains("LINESTART"))
-                                    ) {
+                                    (localFeatures.contains("LINESTART"))) {
                                 if (aff.isNotNull()) {
                                     if (fullAffiliations == null)
                                         fullAffiliations = new ArrayList<Affiliation>();
@@ -563,12 +696,12 @@ public class AffiliationAddressParser extends AbstractParser {
                             } else if (s1.equals("I-<department>")) {
                                 // we have multiple departments for this affiliation
                                 aff.addDepartment(s2);
-                                //aff.department = s2;
+                                // aff.department = s2;
                             } else if (addSpace) {
-                                //aff.extendFirstDepartment(" " + s2);
+                                // aff.extendFirstDepartment(" " + s2);
                                 aff.extendLastDepartment(" " + s2);
                             } else {
-                                //aff.extendFirstDepartment(s2);
+                                // aff.extendFirstDepartment(s2);
                                 aff.extendLastDepartment(s2);
                             }
                         } else if (aff.getInstitutions() != null) {
@@ -576,8 +709,7 @@ public class AffiliationAddressParser extends AbstractParser {
                                        aff.department += " " + s2;*/
 
                             if ((s1.equals("I-<department>")) && hasAddress &&
-                                    (localFeatures.contains("LINESTART"))
-                                    ) {
+                                    (localFeatures.contains("LINESTART"))) {
                                 if (aff.isNotNull()) {
                                     if (fullAffiliations == null)
                                         fullAffiliations = new ArrayList<Affiliation>();
@@ -611,8 +743,7 @@ public class AffiliationAddressParser extends AbstractParser {
                     }
                 } else if (s1.equals("<laboratory>") || s1.equals("I-<laboratory>")) {
                     if ((!usePreLabel) ||
-                            ((usePreLabel) && (s3.equals("<affiliation>") || s3.equals("I-<affiliation>")))
-                            ) {
+                            ((usePreLabel) && (s3.equals("<affiliation>") || s3.equals("I-<affiliation>")))) {
                         hasLaboratory = true;
                         if (aff.getLaboratories() != null) {
                             if (s1.equals("I-<laboratory>") &&
@@ -847,7 +978,7 @@ public class AffiliationAddressParser extends AbstractParser {
             return null;
         }*/
 
-        if (tokenizationsAffiliation == null || tokenizationsAffiliation.size() == 0) 
+        if (tokenizationsAffiliation == null || tokenizationsAffiliation.size() == 0)
             return null;
 
         List<String> affiliationBlocks = getAffiliationBlocks(tokenizationsAffiliation);
@@ -860,9 +991,9 @@ public class AffiliationAddressParser extends AbstractParser {
 
         String affiliationSequenceWithFeatures = null;
         try {
-            affiliationSequenceWithFeatures = 
-                FeaturesVectorAffiliationAddress.addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
-        } catch(Exception e) {
+            affiliationSequenceWithFeatures = FeaturesVectorAffiliationAddress
+                    .addFeaturesAffiliationAddress(affiliationBlocks, allTokens, placesPositions, countriesPositions);
+        } catch (Exception e) {
             throw new GrobidException("An exception occurred while running Grobid.", e);
         }
 
@@ -871,6 +1002,13 @@ public class AffiliationAddressParser extends AbstractParser {
         }
 
         String resultAffiliation = label(affiliationSequenceWithFeatures);
+        return trainingExtraction(resultAffiliation, tokenizationsAffiliation);
+    }
+
+    /**
+     * Write a labelled affiliation sequence in the training format without any string modification.
+     */
+    protected StringBuilder trainingExtraction(String resultAffiliation, List<LayoutToken> tokenizationsAffiliation) {
         StringBuilder bufferAffiliation = new StringBuilder();
         if (resultAffiliation == null) {
             return bufferAffiliation;
@@ -933,7 +1071,6 @@ public class AffiliationAddressParser extends AbstractParser {
                 i++;
             }
 
-
             lastTag0 = null;
             if (lastTag != null) {
                 if (lastTag.startsWith("I-")) {
@@ -967,19 +1104,37 @@ public class AffiliationAddressParser extends AbstractParser {
 
             String output = writeField(s1, lastTag0, s2, "<marker>", "<marker>", addSpace, 7);
             if (output != null) {
-                if (hasAddressTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t\t</address>\n");
+                // output != null implies writeField matched on s1, so s1 is non-null here; the
+                // explicit guard keeps that obvious to static analysis (CodeQL) and at runtime.
+                if (s1 != null && s1.startsWith("I-")) {
+                    // start of a new marker: it begins a new affiliation block, so close the
+                    // previous affiliation/address before opening a fresh <affiliation><marker>.
+                    if ("<marker>".equals(lastTag0)) {
+                        // a marker right after another marker ("*" then "**"): testClosingTag only
+                        // closes on a label change and writeField treats it as a continuation, so
+                        // close the open marker here and open the new one with its own tag
+                        bufferAffiliation.append("</marker>\n");
+                        output = "\t\t\t\t\t\t\t<marker>" + s2;
+                    }
+                    if (hasAddressTag) {
+                        bufferAffiliation.append("\t\t\t\t\t\t\t</address>\n");
+                        hasAddressTag = false;
+                    }
+                    if (hasAffiliationTag) {
+                        bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
+                        hasAffiliationTag = false;
+                    }
+                    bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n" + output);
+                    hasAffiliationTag = true;
                     hasAddressTag = false;
+                    hasAddress = false;
+                    hasAffiliation = false;
+                } else {
+                    // continuation of the current marker: only append its text, so that a
+                    // multi-token marker stays inside the same <marker> element instead of
+                    // re-opening the affiliation and crossing the (still open) </marker>.
+                    bufferAffiliation.append(output);
                 }
-                if (hasAffiliationTag) {
-                    bufferAffiliation.append("\t\t\t\t\t\t</affiliation>\n");
-                    hasAffiliationTag = false;
-                }
-                bufferAffiliation.append("\t\t\t\t\t\t<affiliation>\n" + output);
-                hasAffiliationTag = true;
-                hasAddressTag = false;
-                hasAddress = false;
-                hasAffiliation = false;
                 lastTag = s1;
                 continue;
             } else {
@@ -1230,13 +1385,14 @@ public class AffiliationAddressParser extends AbstractParser {
         return bufferAffiliation;
     }
 
-    private String writeField(String s1,
-                              String lastTag0,
-                              String s2,
-                              String field,
-                              String outField,
-                              boolean addSpace,
-                              int nbIndent) {
+    private String writeField(
+            String s1,
+            String lastTag0,
+            String s2,
+            String field,
+            String outField,
+            boolean addSpace,
+            int nbIndent) {
         String result = null;
         if ((s1.equals(field)) || (s1.equals("I-" + field))) {
             if ((s1.equals("<other>") || s1.equals("I-<other>"))) {
@@ -1264,9 +1420,10 @@ public class AffiliationAddressParser extends AbstractParser {
         return result;
     }
 
-    private boolean testClosingTag(StringBuilder buffer,
-                                   String currentTag0,
-                                   String lastTag0) {
+    private boolean testClosingTag(
+            StringBuilder buffer,
+            String currentTag0,
+            String lastTag0) {
         boolean res = false;
         if (!currentTag0.equals(lastTag0)) {
             res = true;
@@ -1298,5 +1455,30 @@ public class AffiliationAddressParser extends AbstractParser {
             }
         }
         return res;
+    }
+
+    /**
+     * Clone an Affiliation's content so the clone can be mutated without
+     * corrupting the original. The default Affiliation copy constructor
+     * shares list references (institutions, departments, laboratories,
+     * layoutTokens); subsequent additions to either side would mutate the
+     * other. Used when consecutive markers attach to one institution and
+     * each marker needs its own Affiliation pointing to the same content.
+     */
+    private static Affiliation cloneAffiliationContent(Affiliation src) {
+        Affiliation copy = new Affiliation(src);
+        if (copy.getInstitutions() != null) {
+            copy.setInstitutions(new ArrayList<>(copy.getInstitutions()));
+        }
+        if (copy.getDepartments() != null) {
+            copy.setDepartments(new ArrayList<>(copy.getDepartments()));
+        }
+        if (copy.getLaboratories() != null) {
+            copy.setLaboratories(new ArrayList<>(copy.getLaboratories()));
+        }
+        if (copy.getLayoutTokens() != null) {
+            copy.setLayoutTokens(new ArrayList<>(copy.getLayoutTokens()));
+        }
+        return copy;
     }
 }

@@ -1,0 +1,186 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1020._cqg8_11_114037"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>IOP PUBLISHING<lb/></publisher> 
+
+	<title level="j">CLASSICAL AND QUANTUM GRAVITY<lb/></title>
+	<reference>Class. Quantum Grav. 25 (2008) 114037 (8pp)<lb/></reference>
+
+	<idno>doi:10.1088/0264-9381/25/11/114037<lb/></idno>
+
+	<docTitle>
+	<titlePart>Report on the second Mock LISA data challenge<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Stanislav Babak 1 , John G Baker 2 , Matthew J Benacquista 3 ,<lb/> Neil J Cornish 4 , Jeff Crowder 5 , Curt Cutler 5,6 , Shane L Larson 7 ,<lb/> Tyson B Littenberg 4 , Edward K Porter 1 , Michele Vallisneri 5,6 ,<lb/> Alberto Vecchio 8,9</docAuthor>
+	</byline>
+
+	(the <note type="group">Mock LISA data challenge task force</note>),<lb/>
+
+	<byline>
+	<docAuthor>Gerard Auger 10 , Leor Barack 11 , Arkadiusz Błaut 12 , Ed Bloomer 13 ,<lb/> Duncan A Brown 6,14,15 , Nelson Christensen 16 , James Clark 13 ,<lb/> Stephen Fairhurst 6,15,17 , Jonathan R Gair 18 , Hubert Halloin 10 ,<lb/> Martin Hendry 13 , Arturo Jimenez 3 , Andrzej Królak 19 , Ilya Mandel 6,9 ,<lb/> Chris Messenger 13 , Renate Meyer 20 , Soumya Mohanty 3 , Rajesh Nayak 3 ,<lb/> Antoine Petiteau 10 , Matt Pitkin 13 , Eric Plagnol 10 , Reinhard Prix 1 ,<lb/> Emma L Robinson 8 , Christian Roever 20 , Pavlin Savov 6 , Alexander<lb/> Stroeer 8,9 , Jennifer Toher 13 , John Veitch 8 , Jean-Yves Vinet 21 ,<lb/> Linqing Wen 1 , John T Whelan 1 and Graham Woan 13</docAuthor>
+	</byline>
+
+	(the <note type="group">Challenge-2<lb/> participants</note>)<lb/>
+
+	<byline>
+	<affiliation>1 Max-Planck-Institut für Gravitationsphysik (Albert-Einstein-Institut),</affiliation>
+	</byline>
+
+	<address>Am Mühlenberg 1,<lb/> D-14476 Golm bei Potsdam, Germany<lb/></address>
+
+	<byline>
+	<affiliation>2 Gravitational Astrophysics Laboratory, NASA Goddard Space Flight Center,</affiliation>
+	</byline>
+
+	<address>8800 Greenbelt<lb/> Rd., Greenbelt, MD 20771, USA<lb/></address>
+
+	<byline>
+	<affiliation>3 Center for Gravitational Wave Astronomy, University of Texas at Brownsville,</affiliation>
+	</byline>
+
+	<address>Brownsville,<lb/> TX 78520, USA<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Physics, Montana State University,</affiliation>
+	</byline>
+
+	<address>Bozeman, MT 59717, USA<lb/></address>
+
+	<byline>
+	<affiliation>5 Jet Propulsion Laboratory, California Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Pasadena, CA 91109, USA<lb/></address>
+
+	<byline>
+	<affiliation>6 Theoretical Astrophysics, California Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Pasadena, CA 91125, USA<lb/></address>
+
+	<byline>
+	<affiliation>7 Department of Physics, Weber State University,</affiliation>
+	</byline>
+
+	<address>2508 University Circle, Ogden, UT 84408, USA<lb/></address>
+
+	<byline>
+	<affiliation>8 School of Physics and Astronomy, University of Birmingham,</affiliation>
+	</byline>
+
+	<address>Edgbaston, Birmingham<lb/> B152TT, UK<lb/></address>
+
+	<byline>
+	<affiliation>9 Department of Physics and Astronomy, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Evanston, IL, USA<lb/></address>
+
+	<byline>
+	<affiliation>10 APC, UMR 7164, University Paris 7 Denis Diderot,</affiliation>
+	</byline>
+
+	<address>10, rue Alice Domon et Leonie Duquet,<lb/> 75025 Paris Cedex 13, France<lb/></address>
+
+	<byline>
+	<affiliation>11 School of Mathematics, University of Southampton,</affiliation>
+	</byline>
+
+	<address>Southampton SO171BJ, UK<lb/></address>
+
+	<byline>
+	<affiliation>12 Institute of Theoretical Physics, University of Wrocław,</affiliation>
+	</byline>
+
+	<address>Wrocław, Poland<lb/></address>
+
+	<byline>
+	<affiliation>13 Department of Physics and Astronomy, University of Glasgow,</affiliation>
+	</byline>
+
+	<address>Glasgow, UK<lb/></address>
+
+	<byline>
+	<affiliation>14 Department of Physics, Syracuse University,</affiliation>
+	</byline>
+
+	<address>Syracuse NY13244, USA<lb/></address>
+
+	<byline>
+	<affiliation>15 LIGO Laboratory, California Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Pasadena, CA 91125, USA<lb/></address>
+
+	<byline>
+	<affiliation>16 Physics and Astronomy, Carleton College,</affiliation>
+	</byline>
+
+	<address>Northfield, MN, USA<lb/></address>
+
+	<byline>
+	<affiliation>17 School of Physics and Astronomy, Cardiff University,</affiliation>
+	</byline>
+
+	<address>5, TheParade, Cardiff CF243YB, UK<lb/></address>
+
+	<byline>
+	<affiliation>18 Institute of Astronomy, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Cambridge CB30HA, UK<lb/></address>
+
+	<byline>
+	<affiliation>19 Institute of Mathematics, Polish Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Warsaw, Poland<lb/></address>
+
+	<byline>
+	<affiliation>20 Department of Statistics, The University of Auckland,</affiliation>
+	</byline>
+
+	<address>Auckland, New Zealand<lb/></address>
+
+	<byline>
+	<affiliation>21 ARTEMIS, Observatoire de la Cote d&apos;Azur-C.N.R.S.,</affiliation>
+	</byline>
+
+	<address>06304 Nice, France<lb/></address>
+
+	E-mail:
+	<email>Michele.Vallisneri@jpl.nasa.gov<lb/></email>
+
+	<note type="submission">Received 11 November 2007<lb/></note>
+
+	Published
+	<date>15 May 2008<lb/></date>
+
+	Online at
+	<ptr type="web">stacks.iop.org/CQG/25/114037<lb/></ptr>
+
+	0264-9381/08/114037+08$30.00
+	<note type="copyright">© 2008 IOP Publishing Ltd</note>
+
+	Printed in the UK
+	<page>1<lb/></page>
+
+	<reference>Class. Quantum Grav. 25 (2008) 114037<lb/></reference>
+
+	S Babak et al<lb/>
+
+	
+
+	<keyword>PACS numbers: 04.80.Nn, 95.55.Ym<lb/></keyword>
+
+	(Some figures in this article are in colour only in the electronic version)
+		</front>
+	</text>
+</tei>

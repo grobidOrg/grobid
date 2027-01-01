@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1036._0908.2615v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Modeling scientific-citation patterns and other triangle-rich acyclic networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Zhi-Xi Wu * and Petter Holme †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Physics, Umeå University,</affiliation>
+	</byline>
+
+	<address>901 87 Umeå, Sweden<lb/></address>
+
+	
+
+	<keyword>PACS numbers: 89.65.-s, 89.75.-k<lb/></keyword>
+
+	<idno>arXiv:0908.2615v1 [physics.soc-ph]</idno>
+
+	<date>18 Aug 2009</date>
+
+		</front>
+	</text>
+</tei>

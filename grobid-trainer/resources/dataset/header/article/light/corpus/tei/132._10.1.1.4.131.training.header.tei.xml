@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_132._10.1.1.4.131"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Persistence is Hard, Then You Die!<lb/> or<lb/> Compiler and Runtime Support for a Persistent<lb/> Common Lisp<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. H. Jacobs<lb/> M. R. Swanson<lb/> R. R. Kessler<lb/> </docAuthor>
+	</byline>
+
+	UUCS-94-003<lb/>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Utah<lb/></affiliation>
+	</byline>
+
+	<address>Salt Lake C i t y, UT 84112 USA<lb/></address>
+
+	<date>January 26, 1994</date>
+
+	
+
+	<note type="funding">1 This research w as sponsored by the Advanced Research Projects Agency (DOD), monitored by the<lb/> Department of the Navy, O ce of the Chief of Naval Research, under Grant n umber N00014-91-J-4046. The<lb/> views and conclusions contained in this document are those of the authors and should not be interpreted as<lb/> representing o cial policies, either expressed or implied, of the Defense Advanced Research Projects Agency<lb/> or the US Government.</note>
+		</front>
+	</text>
+</tei>

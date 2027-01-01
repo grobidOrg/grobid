@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000122-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Comparison of Metal Ion Dissolutions from Lithium Ion<lb/> Battery Cathodes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>W. Choi * and A. Manthiram ** ,z<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Materials Science and Engineering Program, The University of Texas at Austin,</affiliation>
+	</byline>
+
+	<address>Austin, Texas 78712, USA<lb/></address>
+
+	
+
+	<note type="copyright">© 2006 The Electrochemical Society. ͓</note>
+
+	<idno>DOI: 10.1149/1.2219710͔</idno> 
+
+	<note type="copyright">All rights reserved.<lb/></note>
+
+	<note type="submission">Manuscript submitted February 24, 2006; revised manuscript received May 16, 2006.</note> 
+
+	Available electronically 
+
+	<date>July 20, 2006</date>.<lb/> 
+
+	* Electrochemical Society Student Member.<lb/> 
+
+	** Electrochemical Society Active Member.<lb/>
+
+	z E-mail:
+	<email>rmanth@mail.utexas.edu<lb/></email>
+
+	<reference>Journal of The Electrochemical Society, 153 ͑9͒ A1760-A1764 ͑2006͒<lb/></reference>
+
+	0013-4651/2006/153͑9͒/A1760/5/$20.00
+	
+	<note type="copyright">© The Electrochemical Society </note>
+
+	<page>A1760<lb/></page>
+
+	Downloaded 26 May 2011 to 145.64.134.242. 
+
+	<note type="copyright">Redistribution subject to ECS license or copyright; see http://www.ecsdl.org/terms_use.jsp</note>
+
+		</front>
+	</text>
+</tei>

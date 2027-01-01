@@ -1,0 +1,247 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title level="a">A comparison of the physiochemical features of three tertiary hybrid pigs with and without spent coffee ground supplementation</title>
+      <author>
+        <persName>
+          <forename>Habeeb</forename>
+          <surname>Tajudeen</surname>
+        </persName>
+      </author>
+      <author>
+        <persName>
+          <forename>Sang Hun</forename>
+          <surname>Ha</surname>
+        </persName>
+      </author>
+      <author>
+        <persName>
+          <forename>Jun Young</forename>
+          <surname>Mun</surname>
+        </persName>
+      </author>
+      <author>
+        <persName>
+          <forename>JinSoo</forename>
+          <surname>Kim</surname>
+        </persName>
+      </author>
+      <respStmt>
+        <persName xml:id="lfoppiano">Luca</persName>
+        <resp>Annotator</resp>
+      </respStmt>
+    </titleStmt>
+    <editionStmt>
+      <edition>
+        <date when="2025-11-12T17:31:12.748441Z">12.11.2025 17:31:12</date>
+        <title>grobid.training.header [default]</title>
+        <idno type="fileref">10.5187$1$jast.2023.e106</idno>
+      </edition>
+    </editionStmt>
+    <publicationStmt>
+      <publisher>Korean Society of Animal Science and Technology</publisher>
+      <availability>
+        <licence target="https://creativecommons.org/licenses/by/4.0/"/>
+      </availability>
+      <date type="publication">2024</date>
+      <idno type="DOI">10.5187/jast.2023.e106</idno>
+    </publicationStmt>
+    <sourceDesc>
+      <bibl>Habeeb Tajudeen, Sang Hun Ha, Jun Young Mun, JinSoo Kim. (2024). A comparison of the physiochemical features of three tertiary hybrid pigs with and without spent coffee ground supplementation. Journal of Animal Science and Technology, 66(6), 1149-1161. DOI: 10.5187/jast.2023.e106</bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <appInfo>
+      <application version="1.0" ident="pdf-tei-editor" type="editor">
+        <ref target="https://github.com/mpilhlt/pdf-tei-editor"/>
+      </application>
+      <application version="0.8.3-SNAPSHOT" ident="GROBID" when="2025-11-12T17:31:12.748441Z" type="extractor">
+        <desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+        <label type="revision">4ae14a7</label>
+        <label type="flavor">default</label>
+        <label type="variant-id">grobid.training.header</label>
+        <ref target="https://github.com/kermitt2/grobid"/>
+      </application>
+    </appInfo>
+  </encodingDesc>
+  <revisionDesc>
+    <change when="2025-11-12T17:31:12.748441Z" status="draft">
+      <desc>Generated with createTraining API</desc>
+    </change>
+    <change when="2025-11-12T17:39:00.889Z" status="draft" who="#lfoppiano">
+      <desc>Corrections</desc>
+    </change>
+  </revisionDesc>
+</teiHeader>
+  <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+          
+    <title level="j">JAST (Journal of Animal Science and Technology)</title>
+          
+    TITLE PAGE<lb/> Upload this completed form to website with submission<lb/> ARTICLE INFORMATION<lb/> Fill in information in each box below<lb/> Article Type<lb/> 
+          
+            <note type="doctype">Research article<lb/></note>
+          
+          Article Title (within 20 words without abbreviations) 
+          
+    <docTitle>
+        <titlePart>Effects of Italian ryegrass with multi-enzymes supplementation on<lb/> growth performance, gut microbial, and manure odor emission in<lb/> finisher pig<lb/></titlePart>
+    </docTitle>
+          
+          Running Title (within 10 words)<lb/>
+	Italian rye grass and multi-enzyme effect on finisher pig<lb/>
+
+	Author<lb/>
+	<byline>
+	    <docAuthor>Jun-Seon Hong*, Yong-Dae Jeong*, Hyun-Ju Park, Yo-Han Choi,<lb/> Ye-Jin Min, Chaehyun Kim, Soo-Hyun Back, Doo-Wan Kim, Yong-<lb/>Min Kim, Jo-Eun Kim<lb/></docAuthor>
+	</byline>
+
+	* These authors contributed equally to this work as co-first authors.<lb/>
+	Affiliation<lb/> 
+
+    <byline>
+	<affiliation>Swine Science Division, National Institute of Animal Science, Rural<lb/> Development Administration,</affiliation>
+          </byline>
+          
+          <address>Cheonan 31000, Republic of Korea<lb/></address>
+          
+          ORCID (for more information, please visit<lb/> https://orcid.org)<lb/> 
+          
+          <byline>
+	<docAuthor>Jun-Seon Hong</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0003-2142-9888</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Yong-Dae Jeong</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0002-1985-583X</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Hyun-Ju Park</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0001-5143-355X</idno>
+          
+          )<lb/> 
+      
+      
+      <byline>
+	<docAuthor>Yo-Han Choi</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0003-4710-4731</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Ye-Jin Min</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0002-3083-1513</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Chaehyun Kim</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0009-0009-5260-7764</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Soo-Hyun Back</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0009-0001-2064-4298</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Doo-Wan Kim</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0003-2392-5535</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Yong-Min Kim</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org/0000-0003-3163-8077</idno>
+          
+          )<lb/> 
+      
+      <byline>
+	<docAuthor>Jo-Eun Kim</docAuthor>
+    </byline>
+           (
+          
+          <idno type="orcid">https://orcid.org//0000-0002-1935-2132</idno>
+          
+          )<lb/> 
+          
+      Competing interests<lb/>
+      <note type="conflict">No potential conflict of interest relevant to this article was reported.<lb/></note>
+          
+      Funding sources<lb/> State funding sources (grants, funding sources,<lb/> equipment, and supplies). Include name and number of<lb/> grant if available.<lb/>
+      <note type="funding">This work was carried out with the support of &quot;Cooperative Research<lb/> Program for Agriculture Science and Technology Development<lb/> (Project No. PJ014968)&quot; Rural Development Administration,<lb/> Republic of Korea and this study was supported by 2023 the RDA<lb/> Fellowship Program of Agriculture Science and Technology<lb/> Development, Rural Development Administration, Republic of Korea.<lb/> Acknowledgements<lb/> This study was supported by 2024 the RDA Fellowship Program of<lb/> National Institute of Animal Science, Rural Development<lb/> Administration, Republic of Korea.<lb/></note>
+
+         Availability of data and material<lb/>
+      <note type="availability">Upon reasonable request, the datasets of this study can be available<lb/> from the corresponding author.<lb/></note>
+          
+      Authors&apos; contributions<lb/> Please specify the authors&apos; role using this form.<lb/>
+      <note type="contribution">Conceptualization: Choi YH, Jeong YD<lb/> Data curation: Hong JS, Park HJ<lb/> Formal analysis: Kim C, Back SH<lb/> Methodology: Min YJ<lb/> Software: Kim DW<lb/> Validation: Kim YM, Kim JE<lb/> Investigation: Hong JS, Park HJ<lb/> Writing -original draft: Hong JS, Jeong YD<lb/> Writing -review &amp; editing: Kim JE<lb/></note>
+
+	Ethics approval and consent to participate<lb/> This study was approved by IACUC of Rural Development<lb/> Administration (No. NIAS-2020-0471).<lb/>
+
+	A C<lb/> C<lb/> E P T E D<lb/>
+    CORRESPONDING AUTHOR CONTACT INFORMATION<lb/> For the corresponding author (responsible for<lb/> correspondence, proofreading, and reprints)<lb/> Fill in information in each box below<lb/> First name, middle initial, last name<lb/>
+          
+	<byline>
+	<docAuthor>Jo-Eun, Kim<lb/></docAuthor>
+	</byline>
+
+	Email address -this is where your proofs will be sent<lb/>
+	<email>kjektw@korea.kr<lb/></email>
+
+	Secondary Email address<lb/> Address<lb/>
+	<address>114, Sinbang 1-gil, Seonghwan-eup, Seobuk-gu, Cheonan-si,<lb/> Chungcheongnam-do, Republic of Korea<lb/></address>
+
+	Cell phone number<lb/>
+
+	<phone>+8201-8536-1782<lb/></phone>
+          
+          Office phone number<lb/> 
+          
+          <phone>+82-41-580-3454<lb/></phone>
+          
+          Fax number<lb/> +82-41-580-3459<lb/> 
+
+	Keywords:
+	<keyword>growth performance, Italian ryegrass, manure odor, microbiome, NSP enzyme</keyword>
+
+		</front>
+	</text>
+
+</TEI>

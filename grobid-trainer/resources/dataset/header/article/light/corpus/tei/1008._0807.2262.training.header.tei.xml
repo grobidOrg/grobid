@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1008._0807.2262"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0807.2262v1 [astro-ph]</idno>
+
+	<date>14 Jul 2008<lb/></date>
+
+	<title level="j">Astronomy &amp; Astrophysics </title>
+
+	manuscript no. paper<lb/>
+	<note type="copyright">c ESO 2008<lb/></note>
+
+	<date>July 14, 2008<lb/></date>
+
+	<docTitle>
+	<titlePart>Simulating polarized Galactic synchrotron emission at all frequencies<lb/> the Hammurabi code<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. Waelkens 1 ,⋆ , T. Jaffe 2 , M. Reinecke 1 , F. S. Kitaura 1 , T. A. Enßlin 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Max Planck Institut für Astrophysik (MPA),</affiliation>
+	</byline>
+
+	<address>Karl-Schwarzschildstr. 1, 85741 Garching, Germany<lb/></address>
+
+	e-mail:
+	<email>waelkens@mpa-garching.mpg.de<lb/></email>
+
+	<byline>
+	<affiliation>2 Jodrell Bank Centre for Astrophysics, University of Manchester,</affiliation>
+	</byline>
+
+	<address>Alan Turing Building, Oxford Road, Manchester, M13 9PL, UK<lb/></address>
+
+	<note type="submission">Received Month ??, ????; accepted Month ??, ????</note>
+
+	
+
+	Key words.
+	<keyword>Radio continuum: ISM -ISM: mangetic fields -ISM: cosmic rays</keyword>
+
+		</front>
+	</text>
+</tei>

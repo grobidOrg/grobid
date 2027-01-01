@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_158._multiint"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>On multivariate polynomial interpolation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Carl de Boor 1 &amp; Amos Ron</docAuthor>
+	</byline>
+
+	
+
+	<keyword>AMS (MOS) Subject Classifications: primary 41A05, 41A63, 41A10; secondary 65D05, 41A30<lb/></keyword>
+
+	Key Words:
+	<keyword>exponentials, polynomials, multivariate, interpolation, Newton form, Birkhoff inter-polation<lb/></keyword>
+
+	Authors&apos; affiliation and address:<lb/>
+	<byline>
+	<affiliation>Center for Mathematical Sciences<lb/> University of Wisconsin-Madison<lb/></affiliation>
+	</byline>
+
+	<address>610 Walnut St.<lb/> Madison WI 53705<lb/></address>
+
+	On multivariate polynomial interpolation<lb/> Carl de Boor &amp; Amos Ron
+
+		</front>
+	</text>
+</tei>

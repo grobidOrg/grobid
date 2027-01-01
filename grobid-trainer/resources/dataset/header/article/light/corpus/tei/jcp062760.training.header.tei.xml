@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_jcp062760"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Out of the darkness and into the light: bright field in<lb/> situ hybridisation for delineation of ERBB2 (HER2)<lb/> status in breast carcinoma<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Aaron M Gruver, Ziad Peerwani, Raymond R Tubbs<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>Department of Molecular<lb/> Pathology, Pathology and<lb/> Laboratory Medicine Institute,<lb/> Cleveland Clinic, Lerner College<lb/> of Medicine,</affiliation>
+	</byline>
+
+	<address>Cleveland, Ohio, USA<lb/></address>
+
+	Correspondence to<lb/>
+	<byline>
+	<docAuthor>Raymond R Tubbs,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department<lb/> of Molecular Pathology,<lb/> Pathology and Laboratory<lb/> Medicine Institute, Cleveland<lb/> Clinic, Lerner College of<lb/> Medicine,</affiliation>
+	</byline>
+
+	<address>Cleveland, OH 44195,<lb/> USA;</address>
+
+	<email>tubbsr@ccf.org<lb/></email>
+
+	<note type="submission">Accepted 23 November 2009<lb/></note>
+
+	<note type="copyright">This paper is freely available<lb/> online under the BMJ Journals<lb/> unlocked scheme, see http://jcp.<lb/> bmj.com/site/about/unlocked. xhtml<lb/></note>
+	
+	<reference>J Clin Pathol 2010;63:210e219.</reference>
+
+	<idno>doi:10.1136/jcp.2009.062760</idno>
+
+		</front>
+	</text>
+</tei>

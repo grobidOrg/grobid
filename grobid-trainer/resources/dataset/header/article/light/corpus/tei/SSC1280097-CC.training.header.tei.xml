@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SSC1280097-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="submission">Submitted for publication in Solid State Communications, 2003<lb/></note>
+
+	<docTitle>
+	<titlePart>Studies on La 2-x Pr x Ca y Ba 2 Cu 4+y O z (x = 0.1 -0.5, y = 2x) type mixed<lb/> oxide superconductors<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S. Rayaprol a, * , K. R. Mavani a , D. S. Rana a , C. M. Thaker a , Manglesh Dixit b ,<lb/> Shovit Bhattacharya b and D. G. Kuberkar a<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Department of Physics, Saurashtra University,</affiliation>
+	</byline>
+
+	<address>Rajkot -360 005 (INDIA)<lb/></address>
+
+	<byline>
+	<affiliation>b Department of Physics, Barkatullah University,</affiliation>
+	</byline>
+
+	<address>Bhopal (INDIA)<lb/></address>
+
+	
+
+	Keywords:<lb/>
+	<keyword>La-2125, Pr-substitution, Rietveld analysis, hole concentration, oxygen content<lb/></keyword>
+
+	<keyword>PACS:<lb/> 74.62.Dh, 74.72.Dn<lb/></keyword>
+
+	<byline>
+	<affiliation>* Corresponding Author, Present Address: DCMP &amp; MS, TIFR,</affiliation>
+	</byline>
+
+	<address>Mumbai, India</address>
+
+	(
+	<email>sudhindra@rayaprol.com</email>
+	)
+		</front>
+	</text>
+</tei>

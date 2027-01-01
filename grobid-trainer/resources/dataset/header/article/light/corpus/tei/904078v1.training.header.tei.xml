@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_904078v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Providing new insights on the byphasic lifestyle of the predatory bacterium Bdellovibrio<lb/> bacteriovorus through genome-scale metabolic modeling.<lb/> </titlePart>
+	</docTitle>
+
+	Short title: Genome-scale metabolic modeling of B. bacteriovorus<lb/>
+
+	<byline>
+	<docAuthor>Herencias C 1⸸ , Prieto MA 1, 2 and Nogales J 2,3 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Microbial and Plant Biotechnology Department, Biological Research Center, CSIC,</affiliation>
+	</byline>
+
+	<address>Madrid,<lb/> Spain.<lb/></address>
+
+	<byline>
+	<affiliation>2 Interdisciplinary Platform for Sustainable Plastics towards a Circular Economy-Spanish<lb/> National Research Council (SusPlast-CSIC),</affiliation>
+	</byline>
+
+	<address>Madrid, Spain.<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Systems Biology, Centro Nacional de Biotecnología, CSIC,</affiliation>
+	</byline>
+
+	<address>Madrid, Spain<lb/></address>
+
+	<byline>
+	<affiliation>⸸ Present address: Department of Microbiology, Hospital Universitario Ramon y Cajal, Instituto<lb/> Ramon y Cajal de Investigacion Sanitaria (IRYCIS),</affiliation>
+	</byline>
+
+	<address>Madrid, Spain.<lb/></address>
+
+	*Corresponding author.<lb/> Mailing address:<lb/> E-mail:
+	<email>j.nogales@csic.es</email>
+
+	2 
+
+	
+
+		</front>
+	</text>
+</tei>

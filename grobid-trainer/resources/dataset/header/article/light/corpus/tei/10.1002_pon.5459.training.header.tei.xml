@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1002_pon.5459"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">C L I N I C A L C O R R E S P O N D E N C E<lb/></note>
+
+	<docTitle>
+	<titlePart>Loneliness and belonging: Exploring experiences with the<lb/> COVID-19 pandemic in psycho-oncology<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Melanie P. J. Schellekens 1<lb/> | Marije L. van der Lee 1,2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Scientific Research Department, Helen Dowling Institute, Centre for Psycho-Oncology,</affiliation>
+	</byline>
+
+	<address>Bilthoven, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Medical and Clinical Psychology, Tilburg University,</affiliation>
+	</byline>
+
+	<address>Tilburg, The Netherlands<lb/></address>
+
+	Correspondence<lb/>
+	<byline>
+	<docAuthor>Marije L. van der Lee,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Medical and Clinical Psychology, Tilburg University,</affiliation>
+	</byline>
+
+	<address>Tilburg, The Netherlands.<lb/></address>
+
+	Email:
+	<email>mvanderlee@hdi.nl<lb/></email>
+
+	K E Y W O R D S :
+	<keyword>anxiety, belonging, COVID-19, cancer, loneliness, oncology, Psycho-Oncology, qualitative research, survey</keyword>
+
+	
+
+	<note type="submission">Received: 26 May 2020<lb/> Revised: 17 June 2020<lb/> Accepted: 18 June 2020<lb/></note>
+
+	<idno>DOI: 10.1002/pon.5459<lb/></idno>
+
+	<note type="copyright">This is an open access article under the terms of the Creative Commons Attribution-NonCommercial-NoDerivs License, which permits use and distribution in any<lb/> medium, provided the original work is properly cited, the use is non-commercial and no modifications or adaptations are made.<lb/> © 2020 The Authors. Psycho-Oncology published by John Wiley &amp; Sons Ltd.<lb/></note>
+
+	<reference>Psycho-Oncology. 2020;29:1399-1401.<lb/></reference>
+
+	<ptr type="web">wileyonlinelibrary.com/journal/pon</ptr>
+
+	<page>1399</page>
+
+	ORCID<lb/>
+
+	<byline>
+	<docAuthor>Melanie P. J. Schellekens<lb/></docAuthor>
+	</byline>
+
+	<idno type="orcid">https://orcid.org/0000-0001-8397-7674<lb/></idno>
+
+	<byline>
+	<docAuthor>Melanie P. J. Schellekens<lb/></docAuthor>
+	</byline>
+
+	<idno type="orcid">https://orcid.org/0000-0001-8397-7674<lb/></idno>
+
+	How to cite this article:
+	<reference>Schellekens MPJ, van der Lee ML.<lb/> Loneliness and belonging: Exploring experiences with the<lb/> COVID-19 pandemic in psycho-oncology. Psycho-Oncology.<lb/> 2020;29:1399-1401.</reference>
+
+	<idno>https://doi.org/10.1002/pon.5459</idno>
+
+		</front>
+	</text>
+</tei>

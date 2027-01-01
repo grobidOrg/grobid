@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_149._10.1.1.57.2059"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>User-Level Threads and Interprocess Communication<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Michael J. Feeley, Je rey S. Chase, and Edward D. Lazowska<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science and Engineering, FR-35<lb/> University of Washington<lb/></affiliation>
+	</byline>
+
+	<address>Seattle, WA 98195<lb/></address>
+
+	<note type="doctype">Technical Report</note>
+	93-02-03 
+
+	
+
+	<note type="funding">This work was supported in part by the National Science Foundation under Grants No. CCR-8619663 and<lb/> CCR-8907666, by the Washington Technology Center, and by the Digital Equipment Corporation Systems Research<lb/> Center and External Research Program.</note>
+
+		</front>
+	</text>
+</tei>

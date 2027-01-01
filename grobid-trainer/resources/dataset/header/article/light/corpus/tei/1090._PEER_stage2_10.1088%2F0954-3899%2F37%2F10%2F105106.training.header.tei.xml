@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1090._PEER_stage2_10.10880954-38993710105106"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Curvature Correction in the Strutinsky&apos;s Method<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>P Salamon 1,2 and A T Kruppa 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institute of Nuclear Research of the Hungarian Academy of Sciences, </affiliation>
+	</byline>
+
+	<address>Debrecen,<lb/> Bem tér 18/c, Hungary H-4026,<lb/></address>
+
+	<byline>
+	<affiliation>2 University of Debrecen<lb/> Faculty of Informatics,</affiliation>
+	</byline>
+
+	<address>Debrecen, P.O.Box 12, Hungary H-4010<lb/></address>
+
+	E-mail:
+	<email>salamon@atomki.hu<lb/></email>
+
+	E-mail:
+	<email>atk@atomki.hu<lb/></email>
+
+	
+
+	<keyword>PACS numbers: 21.10.Dr, 21.10Ma, 21.10.Pc<lb/></keyword>
+
+	<note type="submission">Submitted to: J. Phys. G: Nucl. Phys.<lb/></note>
+
+	Confidential: not for distribution. 
+
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	
+	<date>13 July 2010</date>
+
+		</front>
+	</text>
+</tei>

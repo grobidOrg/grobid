@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1471-2148-8-1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>BioMed Central<lb/> </publisher>
+	
+	<page>Page 1 of 8<lb/> </page>
+
+	(page number not for citation purposes)<lb/>
+	
+	<title level="j">BMC Evolutionary Biology<lb/></title>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<note type="doctype">Research article<lb/></note>
+
+	<docTitle>
+	<titlePart>Prezygotic reproductive isolation between Saccharomyces cerevisiae<lb/> and Saccharomyces paradoxus<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Calum J Maclean* and Duncan Greig<lb/></docAuthor>
+	</byline>
+
+	Address: 
+	<byline>
+	<affiliation>The Galton Laboratory, University College London,</affiliation>
+	</byline>
+
+	<address>4 Stephenson Way, London, NW1 2HE, UK<lb/></address>
+
+	Email:
+	<byline>
+	<docAuthor>Calum J Maclean*</docAuthor>
+	</byline>
+	-
+	<email>calum.maclean@ucl.ac.uk</email>; 
+
+
+	<byline>
+	<docAuthor>Duncan Greig</docAuthor>
+	</byline>
+	-
+	<email>d.greig@ucl.ac.uk<lb/></email>
+
+	* Corresponding author 
+
+	
+
+	Published:
+	<date>7 January 2008<lb/></date>
+
+	<reference>BMC Evolutionary Biology 2008, 8:1</reference>
+	<idno>doi:10.1186/1471-2148-8-1<lb/></idno>
+
+	<note type="submission">Received: 15 June 2007<lb/> Accepted: 7 January 2008<lb/></note>
+
+	This article is available from:
+	<ptr type="web">http://www.biomedcentral.com/1471-2148/8/1<lb/></ptr>
+
+	<note type="copyright">© 2008 Maclean and Greig; licensee BioMed Central Ltd.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0),<lb/> which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>BMC Evolutionary Biology 2008, 8:1<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1471-2148/8/1</ptr>
+
+		</front>
+	</text>
+</tei>

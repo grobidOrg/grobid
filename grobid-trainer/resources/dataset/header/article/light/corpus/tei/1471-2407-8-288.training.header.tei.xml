@@ -1,0 +1,114 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1471-2407-8-288"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>BioMed Central<lb/></publisher>
+
+	<page>Page 1 of 15<lb/></page>
+
+	(page number not for citation purposes)<lb/> 
+
+	<title level="j">BMC Cancer<lb/> </title>
+
+	<note type="doctype">Open Access<lb/></note> 
+
+	<note type="doctype">Research article<lb/></note>
+
+	<docTitle>
+	<titlePart>High-resolution array CGH clarifies events occurring on 8p in carcinogenesis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Susanna L Cooke 1,2 , Jessica CM Pole 1 , Suet-Feung Chin 2 , Ian O Ellis 3 ,<lb/> Carlos Caldas 2 and Paul AW Edwards* 1<lb/></docAuthor>
+	</byline>
+
+	Address:
+	<byline>
+	<affiliation>1 Department of Pathology and Hutchison/MRC Research Centre, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Cambridge, UK,</address>
+
+	<byline>
+	<affiliation>2 CRUK Cambridge Research<lb/> Institute and Department of Oncology, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Cambridge, UK and</address>
+
+	<byline>
+	<affiliation>3 Department of Histopathology, Nottingham City Hospital<lb/> NHS Trust and University of Nottingham,</affiliation>
+	</byline>
+
+	<address>Nottingham, UK<lb/></address>
+
+	Email:
+	<byline>
+	<docAuthor>Susanna L Cooke</docAuthor>
+	</byline>
+	-
+	<email>susanna.cooke@cancer.org.uk</email>; 
+
+
+	<byline>
+	<docAuthor>Jessica CM Pole</docAuthor>
+	</byline>
+	-
+	<email>jp339@mole.bio.cam.ac.uk</email>; 
+
+
+	<byline>
+	<docAuthor>Suet-Feung Chin</docAuthor>
+	</byline>
+	-
+	<email>Suet-<lb/>Feung.Chin@cancer.org.uk</email>; 
+
+
+	<byline>
+	<docAuthor>Ian O Ellis</docAuthor>
+	</byline>
+	-
+	<email>ian.ellis@nottingham.ac.uk</email>; 
+
+
+	<byline>
+	<docAuthor>Carlos Caldas</docAuthor>
+	</byline>
+	-
+	<email>Carlos.Caldas@cancer.org.uk</email>;<lb/> 
+
+
+	<byline>
+	<docAuthor>Paul AW Edwards*</docAuthor>
+	</byline>
+	-
+	<email>pawe1@cam.ac.uk<lb/></email>
+
+	* Corresponding author 
+
+	
+
+	Published:
+	<date>7 October 2008<lb/></date>
+
+	<reference>BMC Cancer 2008, 8:288</reference>
+
+	<idno>doi:10.1186/1471-2407-8-288<lb/></idno>
+
+	<note type="submission">Received: 4 June 2008<lb/> Accepted: 7 October 2008<lb/></note>
+
+	This article is available from:
+	<ptr type="web">http://www.biomedcentral.com/1471-2407/8/288<lb/></ptr>
+
+	<note type="copyright">© 2008 Cooke et al; licensee BioMed Central Ltd.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0),<lb/> which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>BMC Cancer 2008, 8:288<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1471-2407/8/288</ptr>
+
+		</front>
+	</text>
+</tei>

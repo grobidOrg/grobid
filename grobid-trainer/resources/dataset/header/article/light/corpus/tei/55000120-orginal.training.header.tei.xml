@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000120-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Ultrasensitive Surface Plasmon Resonance Detection of<lb/> Trinitrotoluene by a Bis-aniline-Cross-Linked Au<lb/> Nanoparticles Composite<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Michael Riskin, Ran Tel-Vered, Oleg Lioubashevski, and Itamar Willner*<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute of Chemistry, The Hebrew UniVersity of Jerusalem,</affiliation>
+	</byline>
+
+	<address>Jerusalem 91904, Israel<lb/></address>
+
+	<note type="submission">Received January 11, 2009</note>
+
+	; E-mail:
+	<email>willnea@vms.huji.ac.il<lb/></email>
+
+	
+
+	Published on Web 
+	<date>05/08/2009</date><lb/> 
+
+	<idno>10.1021/ja9001212</idno> 
+
+	CCC: $40.75
+
+	<note type="copyright"> 2009 American Chemical Society</note>
+
+		</front>
+	</text>
+</tei>

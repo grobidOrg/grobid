@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_568477v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+	
+	Title: 
+	<docTitle>
+	<titlePart>Global assessment of Mycobacterium avium subspecies hominissuis genetic<lb/> requirement for growth and virulence.<lb/></titlePart>
+	</docTitle>
+
+	Short title: MAH genetic requirement for growth and virulence.<lb/>
+	
+	<byline>
+	<docAuthor>Marte S. Dragset 1,2,3 ¶* , Thomas R. Ioerger 4 ¶ , Maja Loevenich 1 , Markus Haug 1,5 ,<lb/> Niruja Sivakumar 1 , Anne Marstad 1 , Pere Joan Cardona 2 , Geir Klinkenberg 6 , Eric J.<lb/> Rubin 3 , Magnus Steigedal 1,3 , Trude H. Flo 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Centre of Molecular Inflammation Research and Department of Clinical and<lb/> Molecular Medicine, Norwegian University of Science and Technology,</affiliation>
+	</byline>
+
+	<address>Trondheim,<lb/> Norway.<lb/></address>
+
+	<byline>
+	<affiliation>2 Tuberculosis Research Unit, Germans Trias i Pujol Research Institute,</affiliation>
+	</byline>
+
+	<address>Badalona,<lb/> Barcelona, Spain.<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Immunology and Infectious Diseases, Harvard T.H. Chan School of<lb/> Public Health,</affiliation>
+	</byline>
+
+	<address>Boston, Massachusetts, USA.<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Computer Science and Engineering, Texas A&amp;M University,</affiliation>
+	</byline>
+
+	<address>College<lb/> Station, Texas, USA.<lb/></address>
+
+	<byline>
+	<affiliation>5 Department of Infection, St. Olavs University Hospital,</affiliation>
+	</byline>
+
+	<address>Trondheim, Norway.<lb/></address>
+
+	<byline>
+	<affiliation>6 Department of Biotechnology and Nanomedicine, SINTEF Materials and Chemistry,<lb/></affiliation>
+	</byline>
+
+	<address>Trondheim, Norway.<lb/></address>
+
+	* Corresponding author<lb/> E-mail:
+	<email>marte.dragset@ntnu.no</email>
+
+	(MSD)<lb/> ¶ These authors contributed equally to this work. 
+
+		</front>
+	</text>
+</tei>

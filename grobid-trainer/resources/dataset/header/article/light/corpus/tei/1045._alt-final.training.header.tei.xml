@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1045._alt-final"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Generating Referring Expressions in Multimodal Contexts<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Susanne Salmon-Alt<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Loria -UMR 7503<lb/> </affiliation>
+	</byline>
+
+	<address>Campus Scientifique, B.P.239<lb/> 54506 Vandoeuvre-lès-Nancy, France<lb/></address>
+
+	<email>Susanne.Alt@loria.fr<lb/></email>
+
+	<byline>
+	<docAuthor>Laurent Romary<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Loria -UMR 7503<lb/> </affiliation>
+	</byline>
+
+	<address>Campus Scientifique, B.P.239<lb/> 54506 Vandoeuvre-lès-Nancy, France<lb/></address>
+
+	<email>Laurent.Romary@loria.fr</email>
+
+	
+
+	<idno>hal-00323339, version 1</idno> -
+	<date>20 Sep 2008<lb/></date>
+
+	<note type="doctype">Author manuscript</note>
+
+	, published in &quot;<meeting>International Natural Language Generation Conference, Mitzpe Ramon : Israel (2000)</meeting>&quot;
+
+		</front>
+	</text>
+</tei>

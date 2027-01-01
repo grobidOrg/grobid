@@ -1,0 +1,67 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_904136v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Comparison of de-duplication methods used by WHO Global<lb/> Antimicrobial Resistance Surveillance System (GLASS) and<lb/> Japan Nosocomial Infections Surveillance (JANIS) in the<lb/> surveillance of antimicrobial resistance<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Toshiki Kajihara 1*# , Koji Yahara 1*# , John Stelling 2 , Sergey Romualdovich Eremin 3 ,<lb/> Barbara Tornimbene 3 , Visanu Thamlikitkul 4 , Aki Hirabayashi 1 , Eiko Anzai 1 , Satoyo<lb/> Wakai 1 , Nobuaki Matsunaga 5 , Kayoko Hayakawa 6 , Norio Ohmagari 5 , Motoyuki Sugai 1 ,<lb/> and Keigo Shibayama 1,7<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Antimicrobial Resistance Research Center, National Institute of Infectious Diseases,<lb/></affiliation>
+	</byline>
+
+	<address>Higashimurayama, Tokyo 189-0002, Japan<lb/></address>
+
+	<byline>
+	<affiliation>2 Brigham and Women&apos;s Hospital and Harvard Medical School,</affiliation>
+	</byline>
+
+	<address>Boston, MA, USA<lb/></address>
+
+	<byline>
+	<affiliation>3 WHO Headquarters,</affiliation>
+	</byline>
+
+	<address>Geneva<lb/></address>
+
+	<byline>
+	<affiliation>4 Division of Infectious Diseases and Tropical Medicine, Department of Medicine,<lb/> Faculty of Medicine Siriraj Hospital, Mahidol University,</affiliation>
+	</byline>
+
+	<address>Bangkok, Thailand<lb/></address>
+
+	<byline>
+	<affiliation>5 AMR Clinical Reference Center, National Center for Global Health and Medicine<lb/> Hospital,</affiliation>
+	</byline>
+
+	<address>Toyama, Tokyo 162-8655, Japan</address> 2<lb/>
+
+	<byline>
+	<affiliation>6 Disease Control and Prevention Center, National Center for Global Health and<lb/> Medicine Hospital,</affiliation>
+	</byline>
+
+	<address>Toyama, Tokyo 162-8655, Japan<lb/></address>
+
+	<byline>
+	<affiliation>7 Department of Bacteriology II, National Institute of Infectious Diseases,<lb/></affiliation>
+	</byline>
+
+	<address>Musashimurayama, Tokyo 280-0011, Japan<lb/></address>
+
+	* contributed equally to this article<lb/> #Corresponding authors<lb/> 
+	Short title: Comparison of de-duplication methods in the surveillance of AMR<lb/> 
+
+	
+
+	(294/300 words)
+		</front>
+	</text>
+</tei>

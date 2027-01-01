@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_003061v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Maurano et al., pg. 1<lb/>
+
+	<docTitle>
+	<titlePart>DNA methylation modulates transcription factor occupancy<lb/> chiefly at sites of high intrinsic cell--type variability<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Matthew T. Maurano 1,* , Hao Wang 1,* , Sam John 1 , Anthony Shafer 1 , Theresa Canfield 1 , Kristen Lee 1 ,<lb/> John A. Stamatoyannopoulos 1,2<lb/></docAuthor>
+	</byline>
+
+	Affiliations:<lb/>
+	<byline>
+	<affiliation>1. Dept. of Genome Sciences, University of Washington School of Medicine,</affiliation>
+	</byline>
+
+	<address>Seattle WA, 98195 USA<lb/></address>
+
+	<byline>
+	<affiliation>2. Dept. of Medicine, Division of Oncology, University of Washington,</affiliation>
+	</byline>
+
+	<address>Seattle, WA, 98195 USA<lb/></address>
+
+	* These authors contributed equally to this work<lb/> Keywords:
+	<keyword>DNA methylation, transcription factor, gene regulation, chromatin accessibility,<lb/> epigenetic stability<lb/></keyword>
+
+	Maurano et al., pg. 2
+
+	
+
+		</front>
+	</text>
+</tei>

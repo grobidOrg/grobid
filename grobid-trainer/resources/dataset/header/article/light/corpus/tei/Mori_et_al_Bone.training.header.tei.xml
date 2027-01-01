@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Mori_et_al_Bone"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>DU145 human prostate cancer cells express functional Receptor Activator of NF-κ κ κ<lb/> κB:<lb/> New insights in the prostate cancer bone metastasis process.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mori K. 1, 2, * , Le Goff B. 1, 2 , Charrier C. 1, 2 , Battaglia S. 1, 2 , Heymann D. 1, 2,* , Rédini F. 1, 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1. INSERM, ERI 7, </affiliation>
+	</byline>
+
+	<address>Nantes, F-44035 France<lb/></address>
+
+	<byline>
+	<affiliation>2. Université de Nantes, Nantes atlantique universités, Laboratoire de Physiopathologie de la<lb/> Résorption Osseuse et Thérapie des Tumeurs Osseuses Primitives, EA3822, </affiliation>
+	</byline>
+
+	<address>Nantes, F-44035 France<lb/></address>
+
+	Correspondence and reprint request to:<lb/>
+	<byline>
+	<docAuthor>Dr. D. HEYMANN or Dr K. MORI</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Université de Nantes EA 3822 ; INSERM ERI 7,<lb/> Physiopathologie de la Résorption Osseuse et Thérapie des Tumeurs Osseuses Primitives.<lb/> Faculté de Médecine,</affiliation>
+	</byline>
+
+	<address>1 rue Gaston Veil, 44035, Nantes cedex 1, France<lb/></address>
+
+	Tel: <phone>+33 2 40 41 28 45</phone><lb/> 
+	Fax: +33 2 40 41 28 60<lb/> 
+	e-mail:
+	<email>dominique.heymann@univ-nantes.fr</email> or <email>kanchi@belle.shiga-med.ac.jp</email>
+
+	
+
+	Key words:
+	<keyword>RANK, RANKL, prostate cancer, migration, bone metastasis</keyword>
+
+		</front>
+	</text>
+</tei>

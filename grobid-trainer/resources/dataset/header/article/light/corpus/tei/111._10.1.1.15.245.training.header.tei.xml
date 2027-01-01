@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_111._10.1.1.15.245"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Humans Plus Agents<lb/> Maintain Schedules Better<lb/> than Either Alone<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Tim Oates and Paul R. Cohen<lb/></docAuthor>
+	</byline>
+
+	<note type="doctype">Computer Science Technical Report</note>
+	 94-03<lb/>
+	
+	<byline>
+	<affiliation>Experimental Knowledge Systems Laboratory<lb/> Department of Computer Science, Box 34610<lb/> Lederle Graduate Research Center<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003-4610</address>
+
+	
+
+	<note type="funding">This research is supported by ARPA-AFOSR contract F30602-91-C-0076.</note>
+
+		</front>
+	</text>
+</tei>

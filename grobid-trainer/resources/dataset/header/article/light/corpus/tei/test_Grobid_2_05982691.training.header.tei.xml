@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_test_Grobid_2_05982691"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Energy Efficient Routing Protocol for Zone Based<lb/> Mobile Sensor Networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Usama Ahmed<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Information Security Department, College of Signals<lb/> National University of Sciences and Technology (NUST)<lb/></affiliation>
+	</byline>
+
+	<address>Islamabad, Pakistan<lb/></address>
+
+	<email>usamaahmed@mcs.edu.pk<lb/></email>
+
+	<byline>
+	<docAuthor>Faisal Bashir Hussain<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Sciences Department, College of Signals<lb/> National University of Sciences and Technology (NUST)<lb/></affiliation>
+	</byline>
+
+	<address>Islamabad, Pakistan<lb/></address>
+
+	<email>faisalbashir@mcs.edu.pk<lb/></email>
+
+	
+
+	Keywords-
+	<keyword>mobile;sensor;routing;zone;aodv;mobility;<lb/> </keyword>
+
+	I..<lb/>
+
+	978-1-4577-9538-2/11/$26.00
+
+	<note type="copyright">©2011IEEE</note>
+
+		</front>
+	</text>
+</tei>

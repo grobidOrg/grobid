@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Chirouze_HESS2014gilles"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Hydrol. Earth Syst. Sci., 18, 1165-1188, 2014<lb/> www.hydrol-earth-syst-sci.net/18/1165/2014/<lb/></reference>
+
+	<idno>doi:10.5194/hess-18-1165-2014<lb/></idno>
+
+	<note type="copyright">© Author(s) 2014. CC Attribution 3.0 License.<lb/></note>
+
+	<title level="j">Hydrology and<lb/> Earth System Sciences<lb/></title>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>Intercomparison of four remote-sensing-based energy balance<lb/> methods to retrieve surface evapotranspiration and water stress<lb/> of irrigated fields in semi-arid climate<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. Chirouze 1 , G. Boulet 1 , L. Jarlan 1 , R. Fieuzal 1 , J. C. Rodriguez 2 , J. Ezzahar 3 , S. Er-Raki 4 , G. Bigeard 1 , O. Merlin 1 ,<lb/> J. Garatuza-Payan 5 , C. Watts 2 , and G. Chehbouni 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Centre d&apos;Etudes Spatiales de la Biosphère, UPS, CNRS, CNES, IRD -UMR5126,</affiliation>
+	</byline>
+
+	<address>Toulouse, France<lb/></address>
+
+	<byline>
+	<affiliation>2 Universidad de Sonora,</affiliation>
+	</byline>
+
+	<address>Hermosillo, Sonora, México<lb/></address>
+
+	<byline>
+	<affiliation>3 Centre National de l&apos;Energie, des Sciences et des Techniques Nucléaires,</affiliation>
+	</byline>
+
+	<address>Kénitra, Morocco<lb/></address>
+
+	<byline>
+	<affiliation>4 LP2M2E, Département de physique, Faculté des Sciences et Techniques, Université Cadi Ayyad,</affiliation>
+	</byline>
+
+	<address>Marrakech, Morocco<lb/></address>
+
+	<byline>
+	<affiliation>5 Instituto Tecnológico de Sonora,</affiliation>
+	</byline>
+
+	<address>Ciudad Obregón, Sonora, México<lb/></address>
+
+	Correspondence to:
+	<byline>
+	<docAuthor>G. Boulet</docAuthor>
+	</byline>
+
+	(
+	<email>gilles.boulet@cesbio.cnes.fr</email>
+	)<lb/>
+
+	<note type="submission">Received: 18 December 2012 -</note>
+
+	<note type="submission">Published in Hydrol. Earth Syst. Sci. Discuss.: 21 January 2013<lb/></note>
+
+	<note type="submission">Revised: 11 February 2014 -Accepted: 15 February 2014</note>
+
+	 -Published:
+	<date>27 March 2014<lb/></date>
+
+	
+
+	Published by <publisher>Copernicus Publications on behalf of the European Geosciences Union.</publisher>
+		</front>
+	</text>
+</tei>

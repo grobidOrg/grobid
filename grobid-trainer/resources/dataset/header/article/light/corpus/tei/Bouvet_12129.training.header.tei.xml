@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Bouvet_12129"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Influence of internally dropped-off plies on the impact damage<lb/> of asymmetrically tapered laminated CFRP<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hakim Abdulhamid a,b,⇑ , Christophe Bouvet a , Laurent Michel a , Jacky Aboissière b , Clément Minot b<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Université de Toulouse; INSA, UPS, Mines ALBI, ISAE; ICA (Institut Clément Ader), ISAE (Institut Supérieur de l&apos;Aéronautique et de l&apos;Espace),</affiliation>
+	</byline>
+
+	<address>10, avenue Edouard Belin,<lb/> BP 54032-31055 Toulouse Cedex 4, France<lb/></address>
+
+	<byline>
+	<affiliation>b Sogeti High Tech, </affiliation>
+	</byline>
+
+	<address>Avenue Escadrille Normandie Niemen, Parc du Millénaire, 31703 Blagnac, France<lb/></address>
+
+	a r t i c l e i n f o<lb/> 
+
+	Keywords:<lb/> 
+	<keywords>A. Carbon fibre<lb/> B. Impact behaviour<lb/> C. Damage mechanics<lb/> Ply drop-off<lb/> </keywords>
+
+	
+
+	<byline>
+	<affiliation>⇑ Corresponding author at: Université de Toulouse; INSA, UPS, Mines ALBI, ISAE;<lb/> ICA (Institut Clément Ader), ISAE (Institut Supérieur de l&apos;Aéronautique et de<lb/> l&apos;Espace),</affiliation>
+	</byline>
+
+	<address>10, Avenue Edouard Belin, BP 54032-31055 Toulouse Cedex 4, France.<lb/></address>
+
+	E-mail address:
+	<email>hakim.abdulhamid@isae.fr</email>
+
+	(
+	<byline>
+	<docAuthor>H. Abdulhamid</docAuthor>
+	</byline>
+	).
+		</front>
+	</text>
+</tei>

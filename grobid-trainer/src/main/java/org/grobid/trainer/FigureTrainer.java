@@ -1,16 +1,31 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.trainer;
 
-import org.grobid.core.GrobidModels;
-import org.grobid.core.exceptions.GrobidException;
-import org.grobid.core.utilities.GrobidProperties;
-import org.grobid.core.utilities.UnicodeUtil;
-import org.grobid.trainer.sax.TEIFigureSaxParser;
-
-import javax.xml.parsers.SAXParser;
-import javax.xml.parsers.SAXParserFactory;
 import java.io.*;
 import java.util.List;
 import java.util.StringTokenizer;
+
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
+
+import org.grobid.core.GrobidModels;
+import org.grobid.core.exceptions.GrobidException;
+import org.grobid.core.utilities.UnicodeUtil;
+import org.grobid.trainer.sax.TEIFigureSaxParser;
 
 public class FigureTrainer extends AbstractTrainer {
 
@@ -20,9 +35,12 @@ public class FigureTrainer extends AbstractTrainer {
 
     @Override
     public int createCRFPPData(File corpusPath, File outputFile) {
-        return addFeaturesFigure(corpusPath.getAbsolutePath() + "/tei",
+        return addFeaturesFigure(
+                corpusPath.getAbsolutePath() + "/tei",
                 corpusPath.getAbsolutePath() + "/raw",
-                outputFile, null, 1.0);
+                outputFile,
+                null,
+                1.0);
     }
 
     /**
@@ -35,11 +53,13 @@ public class FigureTrainer extends AbstractTrainer {
      * @return the total number of used corpus items
      */
     @Override
-    public int createCRFPPData(final File corpusDir,
-                               final File trainingOutputPath,
-                               final File evalOutputPath,
-                               double splitRatio) {
-        return addFeaturesFigure(corpusDir.getAbsolutePath() + "/tei",
+    public int createCRFPPData(
+            final File corpusDir,
+            final File trainingOutputPath,
+            final File evalOutputPath,
+            double splitRatio) {
+        return addFeaturesFigure(
+                corpusDir.getAbsolutePath() + "/tei",
                 corpusDir.getAbsolutePath() + "/raw",
                 trainingOutputPath,
                 evalOutputPath,
@@ -56,11 +76,12 @@ public class FigureTrainer extends AbstractTrainer {
      * @param splitRatio         ratio to consider for separating training and evaluation data, e.g. 0.8 for 80%
      * @return number of examples
      */
-    public int addFeaturesFigure(String sourceTEIPathLabel,
-                                 String sourceRawPathLabel,
-                                 final File trainingOutputPath,
-                                 final File evalOutputPath,
-                                 double splitRatio) {
+    public int addFeaturesFigure(
+            String sourceTEIPathLabel,
+            String sourceRawPathLabel,
+            final File trainingOutputPath,
+            final File evalOutputPath,
+            double splitRatio) {
         int totalExamples = 0;
         try {
             System.out.println("sourceTEIPathLabel: " + sourceTEIPathLabel);
@@ -71,7 +92,7 @@ public class FigureTrainer extends AbstractTrainer {
             // we need first to generate the labeled files from the TEI annotated files
             File input = new File(sourceTEIPathLabel);
             // we process all tei files in the output directory
-            File[] refFiles = input.listFiles(new FilenameFilter() {
+            File[] refFiles = listCorpusFiles(input, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".tei.xml") || name.endsWith(".tei");
                 }
@@ -121,8 +142,11 @@ public class FigureTrainer extends AbstractTrainer {
                 // we open the featured file
                 File theRawFile = new File(sourceRawPathLabel + File.separator + name.replace(".tei.xml", ""));
                 if (!theRawFile.exists()) {
-                    System.out.println("Raw file " + theRawFile +
-                            " does not exist. Please have a look!");
+                    System.out.println(
+                            "Raw file "
+                                    + theRawFile
+                                    +
+                                    " does not exist. Please have a look!");
                     continue;
                 }
                 int q = 0;
@@ -154,7 +178,7 @@ public class FigureTrainer extends AbstractTrainer {
                         if (st.hasMoreTokens()) {
                             String localToken = st.nextToken();
                             // unicode normalisation of the token - it should not be necessary if the training data
-                            // has been gnerated by a recent version of grobid
+                            // has been generated by a recent version of grobid
                             localToken = UnicodeUtil.normaliseTextAndRemoveSpaces(localToken);
                             if (localToken.equals(token)) {
                                 String tag = st.nextToken();
@@ -193,7 +217,7 @@ public class FigureTrainer extends AbstractTrainer {
                 os3.close();
             }
         } catch (Exception e) {
-            throw new GrobidException("An exception occured while running training for the figure model.", e);
+            throw new GrobidException("An exception occurred while running training for the figure model.", e);
         }
         return totalExamples;
     }
@@ -205,9 +229,6 @@ public class FigureTrainer extends AbstractTrainer {
      * @throws Exception
      */
     public static void main(String[] args) throws Exception {
-        GrobidProperties.getInstance();
-        AbstractTrainer.runTraining(new FigureTrainer());
-        System.out.println(AbstractTrainer.runEvaluation(new FigureTrainer()));
-        System.exit(0);
+        AbstractTrainer.trainAndEvaluate(FigureTrainer::new);
     }
 }

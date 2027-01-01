@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1751-0473-5-9"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<note type="doctype">S O F T W A R E R E V I E W<lb/> </note>
+
+	<note type="doctype">Open Access<lb/></note>
+	
+	<docTitle>
+	<titlePart>IHE cross-enterprise document sharing for<lb/> imaging: interoperability testing software<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Rita Noumeir * † , Bérubé Renaud †</docAuthor>
+	</byline>
+
+	
+
+	* Correspondence:
+	<email>rita.noumeir@etsmtl.ca<lb/></email>
+
+	† Contributed equally<lb/>
+
+	<byline>
+	<affiliation>Department of Electrical Engineering, École de Technologie Supérieure,<lb/> University of Quebec,</affiliation>
+	</byline>
+
+	<address>1100 Notre-Dame West, Montreal, Quebec, H3C 1K3, Canada<lb/></address>
+
+	<reference>Noumeir and Renaud Source Code for Biology and Medicine 2010, 5:9<lb/></reference>
+
+	<ptr type="web">http://www.scfbm.org/content/5/1/9<lb/></ptr>
+
+	<note type="copyright">© 2010 Noumeir and Renaud; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the Creative<lb/> Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>Noumeir and Renaud Source Code for Biology and Medicine 2010, 5:9<lb/></reference>
+
+	<ptr type="web">http://www.scfbm.org/content/5/1/9<lb/></ptr>
+
+		</front>
+	</text>
+</tei>

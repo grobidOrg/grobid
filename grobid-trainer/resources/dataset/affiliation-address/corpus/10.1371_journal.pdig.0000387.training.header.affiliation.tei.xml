@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tei xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+	<teiHeader>
+		<fileDesc>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author>
+
+						<affiliation>
+							<marker>1</marker>
+							<orgName type="department">School of Life and Environmental Sciences</orgName>,
+							<orgName type="institution">University of Sydney</orgName>,
+							<address>
+								<settlement>Sydney</settlement>,
+								<region>New South Wales</region>,
+								<country>Australia</country>,
+							<lb/>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>2</marker>
+							<orgName type="department">School of Chemistry</orgName>,
+							<orgName type="institution">University of Sydney</orgName>,
+							<address>
+								<settlement>Sydney</settlement>,
+								<region>New South Wales</region>,
+								<country>Australia</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>3</marker>
+							<orgName type="department">School of Science,<lb/> Technology and Engineering</orgName>,
+							<orgName type="institution">University of the Sunshine Coast</orgName>,
+							<address>
+								<settlement>Maroochydore</settlement>,
+								<region>Queensland</region>,
+								<country>Australia</country>,
+							<lb/>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>4</marker>
+							<orgName type="department">Sydney Institute for Infectious Diseases</orgName>,
+							<orgName type="institution">University of Sydney</orgName>,
+							<address>
+								<settlement>Sydney</settlement>,
+								<region>New South Wales</region>,
+								<country>Australia</country>
+							<lb/>
+                            </address>
+                        </affiliation>
+                        <affiliation>
+							<orgName type="department">Institute for Biological<lb/> Research</orgName>,
+							<orgName type="institution">University of Belgrade</orgName>,
+							<address>
+								<country>SERBIA</country>
+							</address>
+						</affiliation>
+
+						</author>
+					</analytic>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+	</teiHeader>
+</tei>

@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="origin7333053271908831570"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">This work is licensed under a Creative Commons Attribution 4.0 International License,<lb/> which permits unrestricted use, distribution, and reproduction in any medium, provided the<lb/> original work is properly cited.<lb/></note>
+
+	ech<lb/> T<lb/> Press Science<lb/>
+
+	<idno>DOI: 10.32604/cmc.2024.048003</idno>
+
+	<note type="doctype">ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>A Machine Learning Approach to Cyberbullying Detection in Arabic Tweets<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dhiaa Musleh 1 , Atta Rahman 1,* , Mohammed Abbas Alkherallah 1 , Menhal Kamel Al-Bohassan 1 ,<lb/> Mustafa Mohammed Alawami 1 , Hayder Ali Alsebaa 1 , Jawad Ali Alnemer 1 , Ghazi Fayez Al-Mutairi 1 ,<lb/> May Issa Aldossary 2 , Dalal A. Aldowaihi 1 and Fahd Alhaidari 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Computer Science, College of Computer Science and Information Technology, Imam Abdulrahman Bin Faisal<lb/> University,</affiliation>
+	</byline>
+
+	<address>P.O. Box 1982, Dammam, 31441, Saudi Arabia<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Computer Information Systems, College of Computer Science and Information Technology, Imam Abdulrahman<lb/> Bin Faisal University,</affiliation>
+	</byline>
+
+	<address>P.O. Box 1982, Dammam, 31441, Saudi Arabia<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Networks and Communications, College of Computer Science and Information Technology, Imam Abdulrahman<lb/> Bin Faisal University,</affiliation>
+	</byline>
+
+	<address>P.O. Box 1982, Dammam, 31441, Saudi Arabia<lb/></address>
+
+	*Corresponding Author:
+	<byline>
+	<docAuthor>Atta Rahman</docAuthor>.
+	</byline>
+
+	Email:
+	<email>aaurrahman@iau.edu.sa<lb/></email>
+
+	<note type="submission">Received: 24 November 2023 Accepted: 28 May 2024</note>
+
+	Published:
+	<date>18 July 2024</date>
+
+	
+
+	KEYWORDS<lb/>
+	<keyword>Supervised machine learning; ensemble learning; cyberbullying; Arabic tweets; NLP</keyword>
+
+		</front>
+	</text>
+</tei>

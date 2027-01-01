@@ -2,52 +2,82 @@
 
 ## See https://grobid.readthedocs.io/en/latest/Grobid-docker/
 
-## usage example with version 0.8.0:
-## docker build -t grobid/grobid:0.8.0 --build-arg GROBID_VERSION=0.8.0 --file Dockerfile.delft .
+## The PyTorch build installed with DeLFT is chosen with TORCH_BUILD, one image per value:
+##   cu128 (default)  CUDA 12.8; amd64: Turing and newer GPUs (T4, RTX 20xx+, A100, L40S, H100...),
+##                    arm64: Ampere and newer (A100, L4, L40S, GH200, GB200, DGX Spark...)  -> {version}-full-gpu
+##   cu126            CUDA 12.6, pre-Turing GPUs too (V100, P100); amd64 only           -> {version}-full-gpu-cu126
+##   cpu              no CUDA libraries, the smallest image                              -> {version}-full-cpu
+
+## usage example with version 0.9.1:
+## docker build -t grobid/grobid:0.9.1-full-gpu --build-arg GROBID_VERSION=0.9.1 --file Dockerfile.delft .
+## docker build -t grobid/grobid:0.9.1-full-gpu-cu126 --build-arg GROBID_VERSION=0.9.1 --build-arg TORCH_BUILD=cu126 --file Dockerfile.delft .
+## docker build -t grobid/grobid:0.9.1-full-cpu --build-arg GROBID_VERSION=0.9.1 --build-arg TORCH_BUILD=cpu --file Dockerfile.delft .
 
 ## no GPU:
-## docker run -t --rm --init -p 8070:8070 -p 8071:8071 -v /home/lopez/grobid/grobid-home/config/grobid.properties:/opt/grobid/grobid-home/config/grobid.properties:ro  grobid/grobid:0.8.0
+## docker run -t --rm --init -p 8070:8070 -p 8071:8071 grobid/grobid:0.9.1-full-cpu
 
 ## allocate all available GPUs (only Linux with proper nvidia driver installed on host machine):
-## docker run --rm --gpus all --init -p 8070:8070 -p 8071:8071 -v /home/lopez/grobid/grobid-home/config/grobid.properties:/opt/grobid/grobid-home/config/grobid.properties:ro  grobid/grobid:0.8.0
+## docker run --rm --gpus all --init -p 8070:8070 -p 8071:8071 grobid/grobid:0.9.1-full-gpu
 
 # -------------------
 # build builder image
 # -------------------
 
-FROM openjdk:17-jdk-slim as builder
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS builder
 
 USER root
 
 RUN apt-get update && \
-    apt-get -y --no-install-recommends install unzip
+    apt-get -y upgrade && \
+    apt-get -y --no-install-recommends install unzip git
 
 WORKDIR /opt/grobid-source
 
-# gradle
+# Layer 1: Gradle wrapper + build config (rarely changes -> long-lived cache)
 COPY gradle/ ./gradle/
 COPY gradlew ./
 COPY gradle.properties ./
 COPY build.gradle ./
 COPY settings.gradle ./
 
-# source
+# Layer 2: Local libs needed for dependency resolution
+COPY grobid-core/localLibs/ ./grobid-core/localLibs/
+
+# Layer 3: Create subproject dirs so Gradle can configure without source
+RUN mkdir -p grobid-home grobid-service grobid-trainer
+
+# Layer 4: Download all dependencies (cached until build.gradle changes)
+RUN ./gradlew dependencies --no-daemon -q
+
+# Layer 5: Source code (changes every commit -> cache bust from here)
 COPY grobid-home/ ./grobid-home/
 COPY grobid-core/ ./grobid-core/
 COPY grobid-service/ ./grobid-service/
 COPY grobid-trainer/ ./grobid-trainer/
 
+ARG TARGETARCH
+# Layer 6: .git for revision embedding (as late as possible, just before build)
+COPY .git/ ./.git
+
 # cleaning unused native libraries before packaging
 RUN rm -rf grobid-home/pdf2xml
-RUN rm -rf grobid-home/pdfalto/lin-32
-RUN rm -rf grobid-home/pdfalto/mac-64
-RUN rm -rf grobid-home/pdfalto/mac_arm-64
-RUN rm -rf grobid-home/pdfalto/win-*
-RUN rm -rf grobid-home/lib/lin-32
-RUN rm -rf grobid-home/lib/win-*
-RUN rm -rf grobid-home/lib/mac-64
+RUN rm -rf grobid-home/pdfalto/win-* grobid-home/pdfalto/mac-64 grobid-home/pdfalto/mac_arm-64 grobid-home/pdfalto/lin-32
+RUN rm -rf grobid-home/lib/win-* grobid-home/lib/mac-64 grobid-home/lib/mac_arm-64 grobid-home/lib/lin-32
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+    rm -rf grobid-home/pdfalto/lin-64 grobid-home/lib/lin-64; \
+    else \
+    rm -rf grobid-home/pdfalto/lin_arm-64 grobid-home/lib/lin_arm-64; \
+    fi
 
-RUN ./gradlew clean assemble --no-daemon  --info --stacktrace
+# Setting DL-powered configuration
+RUN rm grobid-home/config/grobid.yaml && \
+    mv grobid-home/config/grobid-full.yaml grobid-home/config/grobid.yaml
+
+# the Wapiti models are kept uncompacted in the repository: compact them for the image
+# (same labels, the observations that no non-zero weight refers to are dropped)
+RUN ./gradlew :grobid-trainer:compactModels --no-daemon --stacktrace
+
+RUN ./gradlew clean assemble --no-daemon --info --stacktrace
 
 WORKDIR /opt/grobid
 RUN unzip -o /opt/grobid-source/grobid-service/build/distributions/grobid-service-*.zip && \
@@ -56,86 +86,170 @@ RUN unzip -o /opt/grobid-source/grobid-home/build/distributions/grobid-home-*.zi
     chmod -R 755 /opt/grobid/grobid-home/pdfalto
 RUN rm -rf grobid-source
 
+# -----------------------------------------------
+# JDK, as a bind-mount source for the JEP build
+# -----------------------------------------------
+
+# Same image the builder starts from, so it costs no extra pull, but -- unlike `builder` --
+# its content does not move with the grobid source, which keeps the JEP layer cacheable.
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS jdk
+
 # -------------------
 # build runtime image
 # -------------------
 
-# use NVIDIA Container Toolkit to automatically recognize possible GPU drivers on the host machine
-FROM tensorflow/tensorflow:2.7.0-gpu
+FROM eclipse-temurin:21.0.13.1_2-jre-noble
 
 # setting locale is likely useless but to be sure
-ENV LANG C.UTF-8
+ENV LANG=C.UTF-8
 
-# update NVIDIA Cuda key (following a key rotation in April 2022)
-RUN apt-get install -y wget && \
-    apt-key del 7fa2af80 && \
-    rm /etc/apt/sources.list.d/cuda.list && \
-    rm /etc/apt/sources.list.d/nvidia-ml.list && \
-    wget https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2004/x86_64/cuda-keyring_1.0-1_all.deb && \
-    dpkg -i cuda-keyring_1.0-1_all.deb
-
-# Add Tini
-ENV TINI_VERSION v0.19.0
-ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini /tini
-RUN chmod +x /tini
-ENTRYPOINT ["/tini", "-s", "--"]
-
-# install JRE, python and other dependencies
+# install system dependencies and Python 3.11 via deadsnakes PPA
 RUN apt-get update && \
-    apt-get -y --no-install-recommends install apt-utils build-essential gcc libxml2 libfontconfig unzip curl \
-    openjdk-17-jre-headless ca-certificates-java \
-    musl gfortran \
-    python3 python3-pip python3-setuptools python3-dev \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    apt-get -y --no-install-recommends install \
+    bash build-essential gcc libxml2 libfontconfig unzip curl git \
+    musl gfortran software-properties-common && \
+    add-apt-repository ppa:deadsnakes/ppa && \
+    apt-get update && \
+    apt-get -y --no-install-recommends install \
+    python3.11 python3.11-dev python3.11-venv python3.11-distutils && \
+    update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1 && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# bootstrap pip for Python 3.11
+RUN curl -sS https://bootstrap.pypa.io/get-pip.py | python3.11
+
+ARG TARGETARCH
 
 WORKDIR /opt/grobid
 
-COPY --from=builder /opt/grobid .
+# Everything from here to the "COPY --from=builder /opt/grobid ." below is ordered
+# stable-first, on purpose. The Java distribution changes with every grobid commit, so it
+# goes last: the delft install (~5GB with the CUDA wheels), the JEP build and the glove
+# preload (~2GB downloaded, then loaded into lmdb) all sit above it and stay cached across
+# ordinary source changes. Only a DELFT_VERSION bump, a base-image change or a resources-registry
+# edit rebuilds them.
 
-RUN python3 -m pip install pip --upgrade
-
-# install DeLFT via pypi
-RUN pip3 install requests delft==0.3.3
 # link the data directory to /data
 # the current working directory will most likely be /opt/grobid
+# (must precede the embeddings preload: the registry writes the lmdb under ./data)
 RUN mkdir -p /data \
     && ln -s /data /opt/grobid/data \
     && ln -s /data ./data
 
-# disable python warnings (and fix logging)
-ENV PYTHONWARNINGS="ignore"
+# install DeLFT (PyTorch backend) + torch, from PyPI.
+# The [tensorflow-models] extra (h5py) lets DeLFT load the models trained with DeLFT 0.4.x
+# (TensorFlow/Keras, model_weights.hdf5), which are the ones shipped in grobid-home/models:
+# their weights are mapped onto the PyTorch modules at load time, no TensorFlow needed.
+#
+# The version is also what busts this layer. The install sits above the grobid COPY, so it
+# is cached across ordinary source changes; bumping DELFT_VERSION forces the reinstall.
+#
+# TORCH_BUILD picks the PyTorch build, and with it the image variant:
+#   cu128: CUDA 12.8 build, via the [gpu] extra and the PyTorch cu128 index. Its kernels
+#          start at sm_75 (Turing) on amd64: on a V100 the first CUDA op crashes. The
+#          aarch64 wheel has fewer: sm_80, sm_90, sm_100, sm_120 (Ampere and newer, so
+#          GH200/GB200, DGX Spark, A100/L4/L40S on arm64 servers; not the T4G of AWS g5g).
+#   cu126: CUDA 12.6 build, via the [gpu-pre-turing] extra and the cu126 index, which still
+#          ships sm_60/sm_70 kernels (P100, V100). DeLFT turns cuDNN off by itself on those
+#          cards (cuDNN 9 stops at sm_75), the newer ones run it as well.
+#   cpu:   CPU build from the PyTorch index. The default torch wheel on PyPI is a CUDA build
+#          on all of Linux, aarch64 included, and would pull several GB of cuda-toolkit /
+#          cudnn / nccl / triton wheels that no CPU host can use. 2.11.0+cpu still satisfies
+#          delft's torch==2.11.0 and sorts above 2.11.0, so pip picks it.
+# cu126 is amd64 only: the pre-Turing cards it exists for are not found on arm64 hosts, and
+# there cu126 stops the build rather than producing an image that does not serve them. The
+# check at the end fails the build if pip resolved another torch build than the one asked for.
+# torch / transformers / pytorch-crf come in transitively; no tensorflow / tf_keras.
+ARG DELFT_VERSION=1.3.0
+ARG TORCH_BUILD=cu128
+RUN case "$TORCH_BUILD" in \
+      cpu)   extras="tensorflow-models";                expected_cuda="None" ;; \
+      cu128) extras="gpu,tensorflow-models";            expected_cuda="12.8" ;; \
+      cu126) extras="gpu-pre-turing,tensorflow-models"; expected_cuda="12.6" ;; \
+      *) echo "Unknown TORCH_BUILD '$TORCH_BUILD': use cpu, cu128 or cu126" >&2; exit 1 ;; \
+    esac && \
+    if [ "$TARGETARCH" != "amd64" ] && [ "$TORCH_BUILD" = "cu126" ]; then \
+      echo "TORCH_BUILD=cu126 (pre-Turing GPUs) is only built for amd64: use --build-arg TORCH_BUILD=cu128 or cpu on $TARGETARCH" >&2; exit 1; \
+    fi && \
+    pip3 install --no-cache-dir "delft[${extras}]==${DELFT_VERSION}" \
+      --extra-index-url "https://download.pytorch.org/whl/${TORCH_BUILD}" && \
+    python3 -c "import sys, torch; cuda = str(torch.version.cuda); print('torch', torch.__version__, 'cuda', cuda); sys.exit(0 if cuda == '$expected_cuda' or cuda.startswith('$expected_cuda.') else 'torch ' + torch.__version__ + ' is not the $TORCH_BUILD build')"
 
-WORKDIR /opt/grobid
+# Build JEP with temporary access to full JDK (needs javac + JNI headers).
+# The bind mount is only visible during this RUN step — zero overhead in the final image.
+# Mounted from the `jdk` stage rather than from `builder`, so this layer does not depend on
+# a stage that is rebuilt on every commit.
+RUN --mount=from=jdk,source=/opt/java/openjdk,target=/opt/java/openjdk-jdk \
+    JAVA_HOME=/opt/java/openjdk-jdk pip3 install --no-cache-dir jep==4.3.2
 
-ENV JAVA_OPTS=-Xmx4g
-
-# install jep (and temporarily the matching JDK)
-ENV JDK_URL=https://download.java.net/java/GA/jdk17.0.2/dfd4a8d0985749f896bed50d7138ee7f/8/GPL/openjdk-17.0.2_linux-x64_bin.tar.gz
-RUN curl --fail --show-error --location -q ${JDK_URL} -o /tmp/openjdk.tar.gz &&  \
-    mkdir /tmp/jdk-17 &&  \
-    tar xvfz /tmp/openjdk.tar.gz --directory /tmp/jdk-17 --strip-components 1 --no-same-owner && \
-    /tmp/jdk-17/bin/javac -version && \
-    JAVA_HOME=/tmp/jdk-17 pip3 install jep==4.0.2 &&  \
-    rm -f /tmp/openjdk.tar.gz && \
-    rm -rf /tmp/jdk-17
-
-ENV LD_LIBRARY_PATH=/usr/local/lib/python3.8/dist-packages/jep:grobid-home/lib/lin-64:grobid-home/lib/lin-64/jep:${LD_LIBRARY_PATH}
-# remove libjep.so because we are providing our own version in the virtual env above
-RUN rm /opt/grobid/grobid-home/lib/lin-64/jep/libjep.so
-
-# preload embeddings, for GROBID all the RNN models use glove-840B (default for the script), ELMo is currently not loaded 
+# preload embeddings, for GROBID all the RNN models use glove-840B (default for the script), ELMo is currently not loaded
 # to be done: mechanism to download GROBID fine-tuned models based on SciBERT if selected (but not good enough for the moment)
-
+# Only these two files are taken from the builder, and BuildKit keys the layer on their
+# content, so the preload is rebuilt when the registry changes -- not on every commit.
 COPY --from=builder /opt/grobid-source/grobid-home/scripts/preload_embeddings.py .
 COPY --from=builder /opt/grobid-source/grobid-home/config/resources-registry.json .
+# The lmdb permissions are set here rather than in the chgrp/chmod step at the end of the
+# file: a recursive chmod in a later layer copies up every file it touches, which would put
+# a second copy of the multi-GB embeddings database in the image.
 RUN python3 preload_embeddings.py --registry ./resources-registry.json &&  \
-    ln -s /opt/grobid /opt/delft
+    ln -s /opt/grobid /opt/delft && \
+    chgrp -R 0 /data && chmod -R g=u /data
 
 RUN mkdir delft && \
     cp ./resources-registry.json delft/
 
-ENV GROBID_SERVICE_OPTS "--add-opens java.base/java.lang=ALL-UNNAMED"
+# disable python warnings (and fix logging)
+ENV PYTHONWARNINGS="ignore"
+ENV JAVA_OPTS=-Xmx4g
+
+# Intra-op threads: 4, the measured plateau.
+#
+# The history of this knob, all measured:
+#   - pinned to 1 (earliest): with ten documents in flight, one thread tags 43% slower
+#     than torch's default (3.47s vs 1.99s, header model). Too narrow.
+#   - unset (previous revision): delft's configure_threads() sizes the pool from what
+#     the container was given -- the whole cpuset. Correct for one document at a time,
+#     but under concurrent load a pool as wide as the container makes every document's
+#     threads fight every other document's. Too wide.
+#   - 4 (this revision): the 2026-08 grid5000 sweeps (cpus x concurrency x threads,
+#     10/20-core containers, 1000- and 10000-PDF corpora) put the plateau at 4 on
+#     every container width: vs 1 thread, 4 is ~35% faster at the throughput optimum
+#     (conc = cores/2); vs 8, equal wall time for ~23% more CPU burnt. delft agrees --
+#     its MIN_INTRA_OP_THREADS is 4 for the same reason.
+#
+# Setting the variables here (rather than calling torch.set_num_threads) is deliberate:
+# OpenMP reads them when the native libraries load, at "import torch", and
+# configure_threads() sees them and defers, so the pool is 4 however delft evolves.
+# TensorFlow images are unaffected -- Eigen's intra-op pool does not read
+# OMP_NUM_THREADS (9.91s vs 9.89s). Pass -e OMP_NUM_THREADS=N at "docker run" to
+# override per-run without a rebuild. (There is no run-time way back to
+# configure_threads() sizing: "-e OMP_NUM_THREADS=" leaves an empty variable in the
+# environment, which configure_threads() still defers to and OpenMP misparses.)
+ENV OMP_NUM_THREADS=4 \
+    MKL_NUM_THREADS=4
+
+# set python version and library paths (both arch paths included; only one will exist at runtime)
+ENV PYTHON_VERSION=3.11
+ENV LD_LIBRARY_PATH=/usr/local/lib/python3.11/dist-packages/jep:grobid-home/lib/lin-64:grobid-home/lib/lin_arm-64
+ENV GROBID_SERVICE_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
+
+# Add Tini
+ENV TINI_VERSION=v0.19.0
+ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-${TARGETARCH} /tini
+RUN chmod +x /tini
+ENTRYPOINT ["/tini", "-s", "--"]
+
+WORKDIR /opt/grobid
+
+# The Java distribution, last: it changes with every grobid commit, so nothing cacheable
+# should sit below it.
+COPY --from=builder /opt/grobid .
+
+# Set the group to avoid running the docker image in a rootless environment
+# (/data is handled above, in the layer that fills it)
+RUN chgrp -R 0 /opt/grobid /tmp && \
+    chmod -R g=u /opt/grobid /tmp
 
 CMD ["./grobid-service/bin/grobid-service"]
 
@@ -143,6 +257,7 @@ ARG GROBID_VERSION
 
 LABEL \
     authors="The contributors" \
+    org.grobid.torch-build=${TORCH_BUILD} \
     org.label-schema.name="GROBID" \
     org.label-schema.description="Image with GROBID service" \
     org.label-schema.url="https://github.com/kermitt2/grobid" \

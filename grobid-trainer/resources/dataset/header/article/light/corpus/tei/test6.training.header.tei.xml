@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_test6"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<note type="doctype">ARTICLE OPEN<lb/></note>
+	<docTitle>
+	<titlePart>Mutant P53 induces MELK expression by release of wild-type<lb/> P53-dependent suppression of FOXM1<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lakshmi Reddy Bollu 1 , Jonathan Shepherd 1 , Dekuang Zhao 1 , Yanxia Ma 1 , William Tahaney 1,2 , Corey Speers 3 , Abhijit Mazumdar 1 ,<lb/> Gordon B. Mills 4,5 and Powel H. Brown 1,2 *<lb/></docAuthor>
+	</byline>
+
+	
+
+	<reference>npj Breast Cancer (2020) 6:2 ; </reference>
+	<idno>https://doi.org/10.1038/s41523-019-0143-5</idno>
+
+	<byline>
+	<affiliation>1<lb/> Department of Clinical Cancer Prevention, The University of Texas MD Anderson Cancer Center,</affiliation>
+	</byline>
+
+	<address>Houston, Texas, USA.</address>
+
+	<byline>
+	<affiliation>2 Department of Molecular and Cellular Biology, Baylor<lb/> College of Medicine,</affiliation>
+	</byline>
+
+	<address>Houston, Texas, USA.</address>
+
+	<byline>
+	<affiliation>3 Department of Radiation Oncology, University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, Michigan, USA.</address>
+
+	<byline>
+	<affiliation>4 Department of Systems Biology, The<lb/> University of Texas MD Anderson Cancer Center,</affiliation>
+	</byline>
+
+	<address>Houston, Texas, USA;</address>
+
+	<byline>
+	<affiliation>5 Present address: Precision Oncology, OHSU Knight Cancer Institute, Oregon Health and Science University,<lb/></affiliation>
+	</byline>
+
+	<address>2720 Southwest Moody Avenue, Knight Cancer Research Building, Level 2, Portland, Oregon 97201, USA.</address>
+
+	*email:
+	<email>phbrown@mdanderson.org<lb/></email>
+
+	www.nature.com/npjbcancer<lb/> Published in partnership with the Breast Cancer Research Foundation<lb/> 1234567890():,;<lb/>
+	<note type="submission">Received: 28 March 2019; Accepted: 3 December 2019;<lb/></note>
+
+	<note type="copyright">Open Access This article is licensed under a Creative Commons<lb/> Attribution 4.0 International License, which permits use, sharing,<lb/> adaptation, distribution and reproduction in any medium or format, as long as you give<lb/> appropriate credit to the original author(s) and the source, provide a link to the Creative<lb/> Commons license, and indicate if changes were made. The images or other third party<lb/> material in this article are included in the article&apos;s Creative Commons license, unless<lb/> indicated otherwise in a credit line to the material. If material is not included in the<lb/> article&apos;s Creative Commons license and your intended use is not permitted by statutory<lb/> regulation or exceeds the permitted use, you will need to obtain permission directly<lb/> from the copyright holder. To view a copy of this license, visit http://creativecommons.<lb/> org/licenses/by/4.0/.<lb/> © The Author(s) 2020</note>
+
+		</front>
+	</text>
+</tei>

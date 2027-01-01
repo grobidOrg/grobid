@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_test5"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<note type="doctype">ARTICLE OPEN<lb/></note>
+	<docTitle>
+	<titlePart>Androgen receptor gene expression in primary breast cancer<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Neelima Vidula 1 * , Christina Yau 2 , Denise Wolf 2 and Hope S. Rugo 3 *<lb/></docAuthor>
+	</byline>
+
+	
+
+	<reference>npj Breast Cancer (2019) 5:47 ; </reference>
+
+	<idno>https://doi.org/10.1038/s41523-019-0142-6</idno>
+
+	<byline>
+	<affiliation>1<lb/> Massachusetts General Hospital,</affiliation>
+	</byline>
+
+	<address>55 Fruit Street, Boston, MA 02114, USA.</address>
+
+	<byline>
+	<affiliation>2 University of California San Francisco,</affiliation>
+	</byline>
+
+	<address>1600 Divisadero Street, San Francisco, CA 94115, USA.</address>
+
+	<byline>
+	<affiliation>3 University<lb/> of California San Francisco,</affiliation>
+	</byline>
+
+	<address>1600 Divisadero Street, San Francisco, CA 94115, USA.</address>
+
+	*email:
+	<email>nvidula@mgh.harvard.edu</email>
+
+	;
+	<email>hope.rugo@ucsf.edu<lb/></email>
+
+	www.nature.com/npjbcancer<lb/> Published in partnership with the Breast Cancer Research Foundation<lb/> 1234567890():,;<lb/>
+	<note type="submission">Received: 27 June 2019; Accepted: 22 November 2019;<lb/></note>
+
+	<note type="copyright">Open Access This article is licensed under a Creative Commons<lb/> Attribution 4.0 International License, which permits use, sharing,<lb/> adaptation, distribution and reproduction in any medium or format, as long as you give<lb/> appropriate credit to the original author(s) and the source, provide a link to the Creative<lb/> Commons license, and indicate if changes were made. The images or other third party<lb/> material in this article are included in the article&apos;s Creative Commons license, unless<lb/> indicated otherwise in a credit line to the material. If material is not included in the<lb/> article&apos;s Creative Commons license and your intended use is not permitted by statutory<lb/> regulation or exceeds the permitted use, you will need to obtain permission directly<lb/> from the copyright holder. To view a copy of this license, visit http://creativecommons.<lb/> org/licenses/by/4.0/.<lb/>© The Author(s) 2019</note>
+
+		</front>
+	</text>
+</tei>

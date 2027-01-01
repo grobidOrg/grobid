@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1015._Tomokiyo"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Language Model Approach to Keyphrase Extraction<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Takashi Tomokiyo and Matthew Hurst<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Applied Research Center<lb/> Intelliseek, Inc.<lb/></affiliation>
+	</byline>
+
+	<address>Pittsburgh, PA 15213<lb/></address>
+
+	<email>ttomokiyo,mhurst¡ @intelliseek.com</email>
+
+	
+
+	. The prob-ability<lb/> © T<lb/> can be decomposed as<lb/> ©<lb/> T<lb/> ! 9 ¡<lb/> ©<lb/> T f Ff ¡<lb/> E f ¥<lb/> ¢<lb/> p<lb/> p<lb/> f A ¡ Assuming<lb/> f 8<lb/> only depends on the previous<lb/> words, N-gram language models are commonly<lb/> used. The following is the trigram language model<lb/> case.<lb/> ©<lb/> T<lb/> ! 9 ¡<lb/> ©<lb/> T f<lb/> Ff A
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_410506v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>The controlled direct effect of temperament at 2-3 years on cognitive and academic outcomes<lb/> at 6-7 years<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Shiau Y. Chong 1 , Catherine R. Chittleborough 1 , Tess Gregory 1,2 , John Lynch 1,3 , Murthy N.<lb/> Mittinty 1 , Lisa G. Smithers 1*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 School of Public Health, University of Adelaide,</affiliation>
+	</byline>
+
+	<address>Adelaide, Australia<lb/></address>
+
+	<byline>
+	<affiliation>2 Telethon Kids Institute, The University of Western Australia,</affiliation>
+	</byline>
+
+	<address>Perth, Australia<lb/></address>
+
+	<byline>
+	<affiliation>3 Population Health Sciences, University of Bristol,</affiliation>
+	</byline>
+
+	<address>Bristol, England, United Kingdom<lb/></address>
+
+	* Corresponding Author<lb/> Email:
+	<email>lisa.smithers@adelaide.edu.au</email>
+
+	(LGS)<lb/> Short title: Temperament, cognition and academic outcomes in childhood 
+
+		</front>
+	</text>
+</tei>

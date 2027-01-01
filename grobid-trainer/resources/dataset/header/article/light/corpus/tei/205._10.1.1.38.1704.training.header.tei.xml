@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_205._10.1.1.38.1704"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<byline>
+	<affiliation>INTERNATIONAL COMPUTER SCIENCE INSTITUTE I<lb/></affiliation>
+	</byline> 
+
+	<address>1947 Center St. Suite 600 Berkeley, California 94704-1198</address>
+	<phone>(510) 643-9153</phone>
+	FAX (510) 643-7684<lb/>
+
+	<docTitle>
+	<titlePart>Managing ABR Capacity in<lb/> Reservation-based Slotted Networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Roya Ulrich and Pieter Kritzinger<lb/></docAuthor>
+	</byline>
+
+	<email>fulrich@icsi.berkeley.edu</email>
+	,
+	<email>psk@cs.uct.ac.zag<lb/></email>
+
+	<byline>
+	<affiliation>The Networks Group<lb/> International Computer Science Institute, and<lb/></affiliation> <affiliation>The Computer Science Depatrment<lb/> University of Cape Town<lb/></affiliation>
+	</byline>
+
+	TR-96-006<lb/>
+
+	<date>January 1996</date>
+
+	
+
+	<byline>
+	<docAuthor>Pieter Kritzinger</docAuthor>
+	</byline>
+
+	is in the 
+
+	<byline>
+	<affiliation>Computer Science Depatrment, University of Cape Town,</affiliation>
+	</byline>
+
+	<address>private<lb/> Bag, Rondbosch 7700</address> 
+
+	<page>ii</page>
+		</front>
+	</text>
+</tei>

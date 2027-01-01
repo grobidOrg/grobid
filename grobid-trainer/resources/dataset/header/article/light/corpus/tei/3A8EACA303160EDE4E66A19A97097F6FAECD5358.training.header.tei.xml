@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_3A8EACA303160EDE4E66A19A97097F6FAECD5358"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Fast neurotransmitter release triggered by Ca influx<lb/> through AMPA-type glutamate receptors<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Andrés E. Chávez 1 , Joshua H. Singer 1 † &amp; Jeffrey S. Diamond 1<lb/></docAuthor>
+	</byline>
+
+	
+
+	<note type="doctype">LETTERS<lb/></note>
+
+	<byline>
+	<affiliation>1 Synaptic Physiology Unit, National Institute of Neurological Disorders and Stroke, National Institutes of Health,</affiliation>
+	</byline>
+
+	<address>Bethesda, Maryland 20892-3701, USA.</address>
+
+	<byline>
+	<affiliation>†Present address:<lb/> Northwestern University, Departments of Ophthalmology and Physiology,</affiliation>
+	</byline>
+
+	<address>303 E. Chicago Avenue, Tarry Building, 5-727, Chicago, Illinois 60611, USA.<lb/></address>
+
+	<reference>Vol 443|12 October 2006|</reference>
+
+	<idno>doi:10.1038/nature05123</idno>
+
+	<page>705<lb/></page>
+
+	<note type="copyright">© 2006 Nature Publishing Group<lb/></note>
+
+	<note type="submission">Received 10 May; accepted 31 July 2006.<lb/></note>
+
+	Published online
+	<date>1 October 2006</date>.
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1026._PhyRevD77-024030"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>LISA observations of supermassive black holes: Parameter estimation<lb/> using full post-Newtonian inspiral waveforms<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Miquel Trias 1 and Alicia M. Sintes 1,2</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1<lb/> Departament de Física, Universitat de les Illes Balears,</affiliation>
+	</byline>
+
+	<address>Cra. Valldemossa Km. 7.5, E-07122 Palma de Mallorca, Spain<lb/></address>
+
+	<byline>
+	<affiliation>2 Max-Planck-Institut für Gravitationsphysik (Albert-Einstein-Institut),</affiliation>
+	</byline>
+
+	<address>Am Mühlenberg 1, 14476 Golm, Germany<lb/></address>
+
+	(
+	<note type="submission">Received 31 July 2007;</note>
+
+	published
+	<date>17 January 2008</date>
+	)<lb/>
+
+	
+
+	<idno>DOI: 10.1103/PhysRevD.77.024030<lb/></idno>
+	
+	<keywords>PACS numbers: 04.25.Nx, 04.80.Nn, 95.55.Ym, 97.60.Lf<lb/></keywords>
+
+	<reference>PHYSICAL REVIEW D 77, 024030 (2008)<lb/></reference> 
+
+	1550-7998= 2008=77(2)=024030(19)<lb/> 
+
+	<page>024030-1<lb/></page>
+
+	<note type="copyright">© 2008 The American Physical Society<lb/></note>
+
+	LISA OBSERVATIONS OF SUPERMASSIVE BLACK . . .<lb/>
+	<reference>PHYSICAL REVIEW D 77, 024030 (2008)<lb/></reference>
+
+	<page>024030-3</page>
+		</front>
+	</text>
+</tei>

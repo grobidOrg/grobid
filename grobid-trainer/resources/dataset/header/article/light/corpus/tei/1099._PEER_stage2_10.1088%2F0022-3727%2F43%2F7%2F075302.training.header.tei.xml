@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1099._PEER_stage2_10.10880022-3727437075302"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Determination and simulation of the angular distribution of the metal flux 
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>Experimental determination and simulation of the angular<lb/> distribution of the metal flux during magnetron sputter deposition<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>M Horkel 1 , K Van Aeken 2 , C Eisenmenger-Sittner 1 , D Depla 2 , S Mahieu 2 and W P Leroy 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institute of Solid State Physics, E-138, Vienna University of Technology,</affiliation>
+	</byline>
+
+	<address>Wiedner<lb/> Hauptstrasse 8-10, Vienna A-1040, Austria<lb/></address>
+
+	<byline>
+	<affiliation>2 Department for Solid State Sciences, Ghent University,</affiliation>
+	</byline>
+
+	<address>Krijgslaan 281 (S1) 9000, Ghent<lb/> 9000, Belgium<lb/></address>
+
+	e-mail:
+	<email>m.horkel@gmx.at<lb/></email>
+
+	
+
+	Confidential: not for distribution. 
+
+	<note type="submission">Submitted to IOP Publishing for peer review</note> 
+
+	<date>11 January 2010<lb/></date>
+
+	Determination and simulation of the angular distribution of the metal flux 
+
+	<page>2<lb/> </page>
+
+	
+
+	<keyword>PACS: 81.15.Cd Deposition by sputtering<lb/></keyword>
+
+	Keywords:
+	<keyword>angular distribution, sputter deposition, magnetron deposition, pinhole camera, thermalization<lb/></keyword>
+
+	<note type="submission">Submitted to: Journal of Physics D: Applied Physics</note>
+
+		</front>
+	</text>
+</tei>

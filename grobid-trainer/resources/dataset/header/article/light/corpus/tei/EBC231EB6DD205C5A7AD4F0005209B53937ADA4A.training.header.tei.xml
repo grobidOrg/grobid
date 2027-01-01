@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_EBC231EB6DD205C5A7AD4F0005209B53937ADA4A"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Appl. Magn. Reson. 7, 95-105 (1994)<lb/></reference>
+
+	<title level="j">Applied<lb/> Magnetic Resonance<lb/></title>
+
+	<note type="copyright">9 Springer-Verlag 1994<lb/></note>
+
+	Printed in Austria<lb/>
+	
+	<docTitle>
+	<titlePart>Conformational Analysis by NMR Spectroscopy of<lb/> 2&apos;-Deoxy-2&apos;-C-Alkylnucleosides:<lb/> Building Blocks of New Antisense Fragments<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>D. O. Cicero, A. M. Iribarren, and R. Bazzo<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Istituto di Ricerche di Biologia Molecolare P. Angeletti,</affiliation>
+	</byline>
+
+	<address>Rome, Italy<lb/></address>
+
+	<note type="submission">Received October 4, 1993<lb/></note>
+
+	
+
+	Authors&apos;s address:
+	<byline>
+	<docAuthor>Prof. Retazo Bazzo,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Istituto di Ricerche di Biologia Molecolare P. Angeletti,</affiliation>
+	</byline>
+
+	<address>Via<lb/> Pontina km 30.600 00040 Pomezia, Rome, Italy</address>
+
+		</front>
+	</text>
+</tei>

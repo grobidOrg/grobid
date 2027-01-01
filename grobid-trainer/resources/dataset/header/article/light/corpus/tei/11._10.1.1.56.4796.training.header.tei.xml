@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_11._10.1.1.56.4796"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Classes as Assertions<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Neelam Soundarajan<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer and Information Science<lb/> The Ohio State University<lb/></affiliation>
+	</byline>
+
+	<address>Columbus, OH 43210<lb/></address>
+
+	e-mail:
+	<email>neelam@cis.ohio-state.edu<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

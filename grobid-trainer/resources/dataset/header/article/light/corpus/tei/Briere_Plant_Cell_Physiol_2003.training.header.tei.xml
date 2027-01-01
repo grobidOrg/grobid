@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Briere_Plant_Cell_Physiol_2003"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Is the LIM-domain Protein HaWLIM1 Associated with Cortical<lb/> Microtubules in Sunflower Protoplasts ?<lb/></titlePart>
+	</docTitle>
+
+	Authors : 
+	<byline>
+	<docAuthor>Christian Brière 1 , Anne-Claire Bordel 1 , Henri Barthou 1 , Alain Jauneau 2 , André<lb/> Steinmetz 3 , Gilbert Alibert 1 and Michel Petitprez 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Laboratoire &quot;Biotechnologie et Amélioration des Plantes&quot;, INP-ENSAT,</affiliation>
+	</byline>
+
+	<address>BP 107 Auzeville<lb/> F-31326 Castanet-tolosan, France<lb/></address> 
+
+	<byline>
+	<affiliation>2 IFR FR40, </affiliation>
+	</byline>
+
+	<address>18 chemin de Borderouge, BP 17 Auzeville, F-31326 Castanet-tolosan, France<lb/></address>
+
+	<byline>
+	<affiliation>3 Institut de Biologie Moléculaire des Plantes du CNRS,</affiliation>
+	</byline>
+
+	<address>12 rue du Général Zimmer, 67084<lb/> Strasbourg, France</address>
+
+	
+
+	Key words:
+	<keyword>LIM-domain protein, microtubule, protoplast, sunflower, Helianthus annuus</keyword>
+
+		</front>
+	</text>
+</tei>

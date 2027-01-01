@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_11606_2011_Article_1868"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Reasons Why Patients Remain Uninsured after Massachusetts&apos;<lb/> Health Care Reform: A Survey of Patients at a Safety-Net Hospital<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Rachel Nardin, MD 1,3 , Assaad Sayah, MD 2,3 , Hermione Lokko, BSc 3 ,<lb/> Steffie Woolhandler, MD, MPH 4 , and Danny McCormick, MD, MPH 1,3</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1<lb/> Department of Medicine, Cambridge Health Alliance, </affiliation>
+	</byline>
+
+	<address>Cambridge, MA, USA;</address>
+
+	<byline>
+	<affiliation>2 Department of Emergency Medicine, Cambridge<lb/> Health Alliance, </affiliation>
+	</byline>
+
+	<address>Cambridge, MA, USA;</address>
+
+	<byline>
+	<affiliation>3 Harvard Medical School,</affiliation>
+	</byline>
+
+	<address>Boston, MA, USA;</address>
+
+	<byline>
+	<affiliation>4 City University of New York School of Public<lb/> Health,</affiliation>
+	</byline>
+
+	<address>New York, NY, USA.<lb/></address>
+
+	
+
+	KEY WORDS: 
+	<keywords>uninsured; health reform; health policy; safety-net<lb/> institutions; health insurance.<lb/></keywords>
+
+	<reference>J Gen Intern Med 27(2):250-6<lb/></reference>
+
+	<idno>DOI: 10.1007/s11606-011-1868-5<lb/></idno>
+
+	<note type="copyright">© Society of General Internal Medicine 2011<lb/></note>
+
+	<note type="submission">Received April 7, 2011<lb/> Revised July 24, 2011<lb/> Accepted August 25, 2011<lb/></note> 
+
+	Published online 
+	<date>September 16, 2011</date>
+
+		</front>
+	</text>
+</tei>

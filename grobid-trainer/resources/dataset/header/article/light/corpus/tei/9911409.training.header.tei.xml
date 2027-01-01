@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_9911409"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:astro-ph/9911409v1</idno>
+
+	<date>22 Nov 1999<lb/></date>
+
+	A&amp;A manuscript no.<lb/> (will be inserted by hand later)<lb/> Your thesaurus codes are:<lb/>
+	<keyword>11.06.2; 11.16.1; 13.09.1<lb/></keyword>
+
+	<title level="j">ASTRONOMY<lb/> AND<lb/> ASTROPHYSICS<lb/></title>
+
+	25.7.2013<lb/>
+
+	<docTitle>
+	<titlePart>1.65 µm (H-band) surface photometry of galaxies. III:<lb/> observations of 558 galaxies with the TIRGO 1.5m<lb/> telescope. ⋆<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>G. Gavazzi 1 , P. Franzetti 1 , M. Scodeggio 2 , A. Boselli 3 , D. Pierini 4 , C. Baffa 5 , F. Lisi 5 , and L.K. Hunt 6<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Università degli Studi di Milano -Bicocca,</affiliation>
+	</byline>
+
+	<address>P.zza dell&apos;Ateneo Nuovo 1, 20126 Milano, Italy<lb/></address>
+
+	<byline>
+	<affiliation>2 European Southern Observatory,</affiliation>
+	</byline>
+
+	<address>Karl-Schwarzschild-Str. 2, D-85748 Garching bei München, Germany<lb/></address>
+
+	<byline>
+	<affiliation>3 Laboratoire d&apos;Astronomie Spatiale,</affiliation>
+	</byline>
+
+	<address>Traverse du Siphon, F-13376 Marseille Cedex 12, France<lb/></address>
+
+	<byline>
+	<affiliation>4 MPI für Kernphysik,</affiliation>
+	</byline>
+
+	<address>postfach 103980, D-69117 Heidelberg, Germany<lb/></address>
+
+	<byline>
+	<affiliation>5 Osservatorio Astrofisico di Arcetri,</affiliation>
+	</byline>
+
+	<address>L.go E.Fermi 5, 50125 Firenze, Italy<lb/></address>
+
+	<byline>
+	<affiliation>6 C.A.I.S.M.I.,</affiliation>
+	</byline>
+
+	<address>L.go E. Fermi 5, 50125 Firenze, Italy<lb/></address> 
+
+	<note type="submission">Received..........; accepted..........<lb/></note>
+
+	 
+
+	Send offprint requests to: 
+
+	<byline>
+	<docAuthor>G. Gavazzi ⋆<lb/> </docAuthor>
+	</byline>
+
+	Based on observations taken at TIRGO (Gornergrat,<lb/> Switzerland). TIRGO is operated by CAISMI-CNR, Arcetri,<lb/> Firenze, Italy. 
+
+	1<lb/> Tables 1 and 2 are only available in electronic form at the<lb/> CDS via anonymous ftp to cdsarc.u-strasbg.fr (130.79.128.5)<lb/> or via http://cdsweb.u-strasbg.fr/Abstract.html<lb/>
+
+	Key words:
+	<keyword>Galaxies: fundamental parameters; Galaxies:<lb/> photometry; Infrared: Galaxies</keyword>
+
+		</front>
+	</text>
+</tei>

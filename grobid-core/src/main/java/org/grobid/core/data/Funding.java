@@ -1,16 +1,33 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.data;
 
-import org.grobid.core.utilities.TextUtilities;
-import org.grobid.core.utilities.OffsetPosition;
-import org.grobid.core.layout.LayoutToken;
-import org.grobid.core.utilities.LayoutTokensUtil;
-import org.grobid.core.utilities.KeyGen;
-
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
+
+import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.utilities.KeyGen;
+import org.grobid.core.utilities.LayoutTokensUtil;
+import org.grobid.core.utilities.OffsetPosition;
+import org.grobid.core.utilities.TextUtilities;
 
 /**
  * Class for representing a funding/grant.
@@ -20,7 +37,8 @@ public class Funding {
 
     // this is an identifier for identifying and referencing the funding inside the full document
     private String identifier = null;
-    
+    private String generatedIdentifier = null;
+
     // program or call
     private String programFullName = null;
     private List<LayoutToken> programFullNameLayoutTokens = new ArrayList<>();
@@ -28,7 +46,7 @@ public class Funding {
     private String programAbbreviatedName = null;
     private List<LayoutToken> programAbbreviatedNameLayoutTokens = new ArrayList<>();
 
-    private String grantNumber  = null;
+    private String grantNumber = null;
     private List<LayoutToken> grantNumberLayoutTokens = new ArrayList<>();
 
     private String grantName = null;
@@ -163,16 +181,43 @@ public class Funding {
     }
 
     public String getIdentifier() {
-        if (this.identifier == null) {
-            String localId = KeyGen.getKey().substring(0, 7);
-            this.identifier = "_" + localId;
+        if (identifier != null) {
+            return identifier;
         }
-
-        return this.identifier;
+        if (generatedIdentifier == null) {
+            generatedIdentifier = "_" + KeyGen.getKey().substring(0, 7);
+        }
+        return generatedIdentifier;
     }
 
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
+        this.generatedIdentifier = null;
+    }
+
+    /** Assigns IDs for the current TEI document while retaining explicitly set IDs. */
+    public static void assignIdentifiers(List<Funding> fundings) {
+        if (fundings == null) {
+            return;
+        }
+
+        Set<String> usedIdentifiers = new HashSet<>();
+        for (Funding funding : fundings) {
+            if (funding.isNonEmptyFunding() && funding.identifier != null) {
+                usedIdentifiers.add(funding.identifier);
+            }
+        }
+
+        int nextId = 1;
+        for (Funding funding : fundings) {
+            if (funding.isNonEmptyFunding() && funding.identifier == null) {
+                String identifier;
+                do {
+                    identifier = "_funding_" + nextId++;
+                } while (!usedIdentifiers.add(identifier));
+                funding.generatedIdentifier = identifier;
+            }
+        }
     }
 
     public void appendUrlLayoutTokens(List<LayoutToken> layoutTokens) {
@@ -196,36 +241,35 @@ public class Funding {
     }
 
     public boolean isValid() {
-        if (funder != null || 
-            grantNumber != null || 
-            grantName != null || 
-            projectFullName != null || 
-            projectAbbreviatedName != null || 
-            programFullName != null || 
-            programAbbreviatedName != null ||
-            url != null)
+        if (funder != null ||
+                grantNumber != null ||
+                grantName != null ||
+                projectFullName != null ||
+                projectAbbreviatedName != null ||
+                programFullName != null ||
+                programAbbreviatedName != null ||
+                url != null)
             return true;
         else
             return false;
     }
 
     public boolean isNonEmptyFunding() {
-        if (grantNumber != null || 
-            grantName != null || 
-            projectFullName != null || 
-            projectAbbreviatedName != null || 
-            programFullName != null || 
-            programAbbreviatedName != null ||
-            url != null)
+        if (grantNumber != null ||
+                grantName != null ||
+                projectFullName != null ||
+                projectAbbreviatedName != null ||
+                programFullName != null ||
+                programAbbreviatedName != null ||
+                url != null)
             return true;
         else
             return false;
     }
 
-
     /**
-     * For the given funder instance, try to define the acronym, either as part of the current 
-     * full name, or as prefix in the grant number for some well-known funders. 
+     * For the given funder instance, try to define the acronym, either as part of the current
+     * full name, or as prefix in the grant number for some well-known funders.
      **/
     public void inferAcronyms() {
         if (this.funder == null || funder.getFullNameLayoutTokens() == null)
@@ -233,7 +277,8 @@ public class Funding {
         //System.out.println(LayoutTokensUtil.toText(funder.getFullNameLayoutTokens()));
 
         // check if full name contains acronym
-        Pair<OffsetPosition, OffsetPosition> acronymCandidate = TextUtilities.fieldAcronymCandidate(funder.getFullNameLayoutTokens()); 
+        Pair<OffsetPosition, OffsetPosition> acronymCandidate = TextUtilities
+                .fieldAcronymCandidate(funder.getFullNameLayoutTokens());
         if (acronymCandidate != null) {
             OffsetPosition acronymPosition = acronymCandidate.getLeft();
             OffsetPosition basePosition = acronymCandidate.getRight();
@@ -244,18 +289,19 @@ public class Funding {
             // post validate acronym candidate: we need matching with base component
             // get first letter profile for the tokens
             StringBuilder profileBase = new StringBuilder();
-            for(LayoutToken token : funder.getFullNameLayoutTokens()) {
-                if (token.getText() == null || token.getText().length() ==0)
+            for (LayoutToken token : funder.getFullNameLayoutTokens()) {
+                if (token.getText() == null || token.getText().length() == 0)
                     continue;
                 profileBase.append(token.getText().charAt(0));
             }
-            String acronymString = LayoutTokensUtil.toText(funder.getFullNameLayoutTokens().subList(acronymPosition.start, acronymPosition.end));
+            String acronymString = LayoutTokensUtil
+                    .toText(funder.getFullNameLayoutTokens().subList(acronymPosition.start, acronymPosition.end));
             String profileBaseString = profileBase.toString();
             boolean validAcronym = true;
             int profilePosIndex = 0;
-            for (int i=0; i<acronymString.length(); i++) {
+            for (int i = 0; i < acronymString.length(); i++) {
                 char theChar = acronymString.charAt(i);
-                int posMatch = profileBaseString.indexOf(""+theChar, profilePosIndex);
+                int posMatch = profileBaseString.indexOf("" + theChar, profilePosIndex);
                 if (posMatch == -1) {
                     validAcronym = false;
                     break;
@@ -265,18 +311,22 @@ public class Funding {
             }
 
             if (validAcronym) {
-                this.funder.setAbbreviatedName(acronymString); 
-                this.funder.setAbbreviatedNameLayoutTokens(funder.getFullNameLayoutTokens().subList(acronymPosition.start, acronymPosition.end));
+                this.funder.setAbbreviatedName(acronymString);
+                this.funder.setAbbreviatedNameLayoutTokens(
+                        funder.getFullNameLayoutTokens().subList(acronymPosition.start, acronymPosition.end));
 
-                this.funder.setFullName(LayoutTokensUtil.toText(funder.getFullNameLayoutTokens().subList(basePosition.start, basePosition.end))); 
-                this.funder.setFullNameLayoutTokens(funder.getFullNameLayoutTokens().subList(basePosition.start, basePosition.end));
+                this.funder.setFullName(
+                        LayoutTokensUtil.toText(
+                                funder.getFullNameLayoutTokens().subList(basePosition.start, basePosition.end)));
+                this.funder.setFullNameLayoutTokens(
+                        funder.getFullNameLayoutTokens().subList(basePosition.start, basePosition.end));
             }
         }
 
         // check the grant number prefix
         if (funder.getAbbreviatedName() == null && grantNumber != null) {
-            for (Map.Entry<String,String> entry : Funder.prefixFounders.entrySet()) {
-                if (grantNumber.startsWith(entry.getKey()+"-")) {
+            for (Map.Entry<String, String> entry : Funder.prefixFounders.entrySet()) {
+                if (grantNumber.startsWith(entry.getKey() + "-")) {
                     this.funder.setAbbreviatedName(entry.getKey());
                     this.funder.setAbbreviatedNameLayoutTokens(null);
                     this.funder.setFullName(entry.getValue());
@@ -288,7 +338,7 @@ public class Funding {
 
         // check if full name is an acronym
         if (funder.getAbbreviatedName() == null && funder.getFullName() != null) {
-            for (Map.Entry<String,String> entry : Funder.prefixFounders.entrySet()) {
+            for (Map.Entry<String, String> entry : Funder.prefixFounders.entrySet()) {
                 if (funder.getFullName().equals(entry.getKey())) {
                     this.funder.setAbbreviatedName(entry.getKey());
                     this.funder.setAbbreviatedNameLayoutTokens(this.funder.getFullNameLayoutTokens());
@@ -301,24 +351,32 @@ public class Funding {
     }
 
     public String toString() {
-        StringBuilder builder = new StringBuilder();
-        if (funder != null)
-            builder.append("funder: " + funder.toString() + "\n");
-        if (grantName != null)
-            builder.append("grant name: " + grantName.toString() + "\n");
-        if (grantNumber != null)
-            builder.append("grant number: " + grantNumber.toString() + "\n");
-        if (projectFullName != null)
-            builder.append("project name: " + projectFullName.toString() + "\n");
-        if (projectAbbreviatedName != null)
-            builder.append("project abbreviated name: " + projectAbbreviatedName.toString() + "\n");
-        if (programFullName != null)
-            builder.append("program name: " + programFullName.toString() + "\n");
-        if (programAbbreviatedName != null)
-            builder.append("program abbreviated name: " + programAbbreviatedName.toString() + "\n");
-        if (url != null)
-            builder.append("url: " + url.toString() + "\n");
-        return builder.toString();
+        StringBuilder sb = new StringBuilder();
+        if (funder != null) {
+            sb.append("funder: ").append(funder.toString()).append("\n");
+        }
+        if (grantName != null) {
+            sb.append("grant name: ").append(grantName).append("\n");
+        }
+        if (grantNumber != null) {
+            sb.append("grant number: ").append(grantNumber).append("\n");
+        }
+        if (projectFullName != null) {
+            sb.append("project name: ").append(projectFullName).append("\n");
+        }
+        if (projectAbbreviatedName != null) {
+            sb.append("project abbreviated name: ").append(projectAbbreviatedName).append("\n");
+        }
+        if (programFullName != null) {
+            sb.append("program name: ").append(programFullName).append("\n");
+        }
+        if (programAbbreviatedName != null) {
+            sb.append("program abbreviated name: ").append(programAbbreviatedName).append("\n");
+        }
+        if (url != null) {
+            sb.append("url: ").append(url).append("\n");
+        }
+        return sb.toString();
     }
 
     public String toJson() {
@@ -330,14 +388,14 @@ public class Funding {
             start = true;
         }
         if (grantNumber != null) {
-            if (start) 
+            if (start)
                 json.append(",\n");
             json.append("\"grantNumber\": \"");
-            json.append(grantNumber+ "\"");
+            json.append(grantNumber + "\"");
             start = true;
         }
         // to be completed...
-        
+
         json.append("\n}");
         return json.toString();
     }
@@ -353,68 +411,75 @@ public class Funding {
         if (projectFullName != null || projectAbbreviatedName != null)
             localType = "funded-project";
 
-        if (this.identifier == null) {
-            String localId = KeyGen.getKey().substring(0, 7);
-            this.identifier = "_" + localId;
-        }
-
-        for(int i=0; i<nbIndent; i++) 
+        for (int i = 0; i < nbIndent; i++)
             tei.append("\t");
-        tei.append("<org type=\""+localType+"\" xml:id=\""+this.identifier+"\">\n"); 
+        tei.append("<org type=\"" + localType + "\" xml:id=\"" + getIdentifier() + "\">\n");
 
         if (grantNumber != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
-            tei.append("<idno type=\"grant-number\">"+TextUtilities.HTMLEncode(grantNumber)+"</idno>\n");
+            tei.append("<idno type=\"grant-number\">" + TextUtilities.HTMLEncode(grantNumber) + "</idno>\n");
         }
 
         if (grantName != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
-            tei.append("<orgName type=\"grant-name\">"+TextUtilities.HTMLEncode(grantName)+"</orgName>\n");
+            tei.append("<orgName type=\"grant-name\">" + TextUtilities.HTMLEncode(grantName) + "</orgName>\n");
         }
 
         if (projectFullName != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
-            tei.append("<orgName type=\"project\" subtype=\"full\">"+TextUtilities.HTMLEncode(projectFullName)+"</orgName>\n");
+            tei.append(
+                    "<orgName type=\"project\" subtype=\"full\">"
+                            + TextUtilities.HTMLEncode(projectFullName)
+                            + "</orgName>\n");
         }
         if (projectAbbreviatedName != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
-            tei.append("<orgName type=\"project\" subtype=\"abbreviated\">"+TextUtilities.HTMLEncode(projectAbbreviatedName)+"</orgName>\n");
+            tei.append(
+                    "<orgName type=\"project\" subtype=\"abbreviated\">"
+                            + TextUtilities.HTMLEncode(projectAbbreviatedName)
+                            + "</orgName>\n");
         }
         if (programFullName != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
-            tei.append("<orgName type=\"program\" subtype=\"full\">"+TextUtilities.HTMLEncode(programFullName)+"</orgName>\n");
+            tei.append(
+                    "<orgName type=\"program\" subtype=\"full\">"
+                            + TextUtilities.HTMLEncode(programFullName)
+                            + "</orgName>\n");
         }
         if (programAbbreviatedName != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
-            tei.append("<orgName type=\"program\" subtype=\"abbreviated\">"+TextUtilities.HTMLEncode(programAbbreviatedName)+"</orgName>\n");
+            tei.append(
+                    "<orgName type=\"program\" subtype=\"abbreviated\">"
+                            + TextUtilities.HTMLEncode(programAbbreviatedName)
+                            + "</orgName>\n");
         }
         if (url != null) {
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
             tei.append("<ptr target=\"").append(TextUtilities.HTMLEncode(url)).append("\" />\n");
         }
         if (start != null) {
             String dateString = start.toTEI();
             dateString = dateString.replace("<date ", "<date type=\"start\" ");
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
             tei.append(dateString);
         }
         if (end != null) {
             String dateString = end.toTEI();
             dateString = dateString.replace("<date ", "<date type=\"end\" ");
-            for(int i=0; i<nbIndent+1; i++) 
+            for (int i = 0; i < nbIndent + 1; i++)
                 tei.append("\t");
             tei.append(dateString);
         }
 
-        for(int i=0; i<nbIndent; i++) 
+        for (int i = 0; i < nbIndent; i++)
             tei.append("\t");
         tei.append("</org>\n");
 

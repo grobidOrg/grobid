@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC3441574"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>FSH Modulates PKAI and GPR3 Activities in Mouse<lb/> Oocyte of COC in a Gap Junctional Communication (GJC)-<lb/>Dependent Manner to Initiate Meiotic Resumption<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Junxia Li . , Guankun Mao . , Guoliang Xia*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>State Key Laboratory for Agro-Biotechnology, College of Biological Science, China Agricultural University,</affiliation>
+	</byline>
+
+	<address>Beijing, China</address>
+
+	
+
+	Citation:
+	<reference>Li J, Mao G, Xia G (2012) FSH Modulates PKAI and GPR3 Activities in Mouse Oocyte of COC in a Gap Junctional Communication (GJC)-Dependent<lb/> Manner to Initiate Meiotic Resumption. PLoS ONE 7(9): e37835.</reference>
+
+	<idno>doi:10.1371/journal.pone.0037835<lb/></idno>
+
+	Editor:
+	<editor>Hongmei Wang,</editor>
+
+	<byline>
+	<affiliation>Institute of Zoology, Chinese Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>China<lb/></address>
+
+	<note type="submission">Received December 28, 2011; Accepted April 24, 2012;</note>
+
+	Published
+	<date>September 13, 2012<lb/></date>
+
+	Copyright:
+	<note type="copyright">ß 2012 Li et al. This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted<lb/> use, distribution, and reproduction in any medium, provided the original author and source are credited.<lb/></note>
+
+	Funding: 
+	<note type="funding">This work was supported by National Basic Research Program of China (No. 2012CB944401 and No. 2012CB944701). The funders had no role in study<lb/> design, data collection and analysis, decision to publish, or preparation of the manuscript.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared that no competing interests exist.<lb/></note>
+
+    * E-mail:
+	<email>glxiachina@sohu.com<lb/></email>
+
+	. These authors contributed equally to this work.<lb/>
+	<reference>September 2012 | Volume 7 | Issue 9 | e37835</reference>
+
+		</front>
+	</text>
+</tei>

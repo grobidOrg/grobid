@@ -1,0 +1,39 @@
+name: Codespell
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Automatic check on every push/PR: documentation only (fast, low false-positive surface).
+  codespell-docs:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: codespell-project/actions-codespell@v2.4.3
+        with:
+          path: doc Readme.md CHANGELOG.md
+          check_filenames: true
+          check_hidden: true
+
+  # Full-repository check: run manually only (Actions tab → Run workflow).
+  codespell-full:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: codespell-project/actions-codespell@v2.4.3
+        with:
+          check_filenames: true
+          check_hidden: true

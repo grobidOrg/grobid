@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1014._2008_41"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Statistical Machine Translation Models for Personalized Search<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Rohini U *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>AOL India R&amp; D<lb/></affiliation>
+	</byline>
+
+	<address>Bangalore, India<lb/></address>
+
+	<email>Rohini.uppuluri@corp.aol.com<lb/></email>
+
+	<byline>
+	<docAuthor>Vamshi Ambati<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Language Technologies Institute<lb/> Carnegie Mellon University<lb/></affiliation>
+	</byline>
+
+	<address>Pittsburgh, USA<lb/></address>
+
+	<email>vamshi@cs.cmu.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Vasudeva Varma<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>LTRC, IIIT Hyd<lb/></affiliation>
+	</byline>
+
+	<address>Hyderabad, India<lb/></address>
+
+	<email>vv@iiit.ac.in</email>
+
+	
+
+		</front>
+	</text>
+</tei>

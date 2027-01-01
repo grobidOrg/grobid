@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55005111"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>InfoStick: an interaction device for<lb/> Inter-Appliance Computing<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Naohiko Kohtake 1 , Jun Rekimoto 2 , and Yuichiro Anzai 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Computer Science, Keio University,<lb/></affiliation>
+	</byline>
+
+	<address>3-14-1 Hiyoshi, Kohoku-ku, Yokohama 223-0061 Japan<lb/></address>
+
+	<email>kohtake@naohiko.com</email>, 
+	<email>anzai@aa.cs.keio.ac.jp<lb/></email>
+
+	<ptr type="web">http://www.naohiko.com/<lb/></ptr>
+
+	<byline>
+	<affiliation>2 Interaction Laboratory, Sony Computer Science Laboratories,<lb/></affiliation>
+	</byline>
+
+	<address>3-14-3 Higashigotanda, Shinagawa-ku, Tokyo 141-0022 Japan<lb/></address>
+
+	<email>rekimoto@csl.sony.co.jp</email><lb/>
+
+	<ptr type="web">http://www.csl.sony.co.jp/person/rekimoto.html/<lb/></ptr>
+
+	
+
+		</front>
+	</text>
+</tei>

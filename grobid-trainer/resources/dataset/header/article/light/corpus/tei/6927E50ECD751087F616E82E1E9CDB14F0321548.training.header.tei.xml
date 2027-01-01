@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_6927E50ECD751087F616E82E1E9CDB14F0321548"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>HYDROBIOLOGICAL BULLETIN 18(2): 109-118<lb/> </reference>
+
+	<docTitle>
+	<titlePart>A COMPARISON OF ALGAL PERIPHYTON COMPOSITION<lb/> ON ELEVEN SPECIES OF SUBMERGED MACROPHYTES<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>EVA PIP and G.G.C. ROBINSON</docAuthor>
+	</byline>
+
+	<page>109 </page>
+
+	
+
+	Address of the authors:<lb/>
+	<byline>
+	<docAuthor>Eva PIP,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Biology, University of Winnipeg,</affiliation>
+	</byline>
+
+	<address>Winnipeg, Manitoba, Canada<lb/> R3B 2E9.<lb/></address> 
+
+	<byline>
+	<docAuthor>G,G.C. ROBINSON,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Botany, University of Manitoba,</affiliation>
+	</byline>
+
+	<address>Winnipeg, Manitoba,<lb/> Canada R3T 2N2.</address>
+
+		</front>
+	</text>
+</tei>

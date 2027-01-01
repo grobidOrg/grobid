@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_925180v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Minimal Biophysical Model of Neocortical Pyramidal Cells:<lb/> Implications for Frontal Cortex Microcircuitry and Field Potential Generation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Beatriz Herrera 1 , Amirsaman Sajad 2 , Geoffrey F. Woodman 2 , Jeffrey D. Schall 2 , Jorge J.<lb/> Riera 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Biomedical Engineering, Florida International University,</affiliation>
+	</byline>
+
+	<address>Miami, Florida<lb/> 33174, USA;</address>
+
+	<byline>
+	<affiliation>2 Department of Psychology, Vanderbilt Vision Research Center, Center for<lb/> Integrative &amp; Cognitive Neuroscience, Vanderbilt University,</affiliation>
+	</byline>
+
+	<address>Nashville, Tennessee 37203, USA<lb/></address>
+
+	*Corresponding author<lb/> E-mail:
+	<email>jrieradi@fiu.edu</email>
+
+	(JR)<lb/> Number of pages: 38<lb/> Number of figures: 6<lb/> Number of tables: 3<lb/> Number of words for abstract, introduction, and discussion: 234, 641, and 1444.<lb/> Conflicts of interest: <note type="conflict">None</note> 
+
+	Key words<lb/>
+	<keyword>pyramidal cells; LFP sources; cortical microcircuitry; biophysical modeling; cognitive control </keyword>
+
+	3<lb/>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1B00C2BE6372F0640A8BA8B0147ECB3572011641"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<title level="j">EUROPHYSICS LETTERS<lb/></title>
+
+	<date>15 November 1997<lb/></date>
+
+	<reference>Europhys. Lett., 40 (4), pp. 393-398 (1997)<lb/></reference>
+
+	<docTitle>
+	<titlePart>Spectral statistics of global avalanches along granular piles<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>W. Hager, S. J. Linz and P. Hänggi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Theoretische Physik I, Institut für Physik, Universität Augsburg<lb/> </affiliation>
+	</byline>
+
+	<address>D-86135 Augsburg, Germany<lb/></address>
+
+	(
+	<note type="submission">received 10 April 1997; accepted in final form 6 October 1997</note>
+	)<lb/>
+
+	<keywords>PACS. 46.10+z -Mechanics of discrete systems.<lb/> PACS. 83.20Bg -Macroscopic (phenomenological) theories.<lb/> PACS. 02.50Ey -Stochastic processes.<lb/></keywords> 
+
+	
+
+	<note type="copyright">c Les Editions de Physique</note>
+		</front>
+	</text>
+</tei>

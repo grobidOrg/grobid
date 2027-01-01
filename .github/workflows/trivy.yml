@@ -1,0 +1,65 @@
+# This workflow uses actions that are not certified by GitHub.
+# They are provided by a third-party and are governed by
+# separate terms of service, privacy policy, and support
+# documentation.
+
+name: trivy
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    # The branches below must be a subset of the branches above
+    branches: [ "master" ]
+  schedule:
+    - cron: '21 0 * * 6'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    permissions:
+      contents: read 
+      security-events: write 
+      actions: read 
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+
+      - name: Build CRF image from Dockerfile.crf
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: .
+          file: Dockerfile.crf
+          push: false
+          load: true
+          tags: docker.io/lfoppiano/grobid:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # - name: Build DeepLearning image from Dockerfile.delft
+      #   run: |
+      #     docker build -t docker.io/lfoppiano/grobid:${{ github.sha }} -f Dockerfile.delft
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: 'v0.77.0' # the default of v0.36.0 is v0.70.0
+          image-ref: 'docker.io/lfoppiano/grobid:${{ github.sha }}'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'CRITICAL,HIGH'
+          scanners: 'vuln'
+
+      - name: Upload Trivy scan results to GitHub Security tab
+        uses: github/codeql-action/upload-sarif@v4.39.7
+        with:
+          sarif_file: 'trivy-results.sarif'

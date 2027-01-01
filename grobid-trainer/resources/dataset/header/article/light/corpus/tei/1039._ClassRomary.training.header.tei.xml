@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1039._ClassRomary"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">Chapter</note> 1<lb/>
+
+	<docTitle>
+	<titlePart>MIAMM -A MULTIMODAL DIALOGUE<lb/> SYSTEM USING HAPTICS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Norbert Reithinger, Dirk Fedeler<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>DFKI -German Research Center for Artificial Intelligence<lb/></affiliation>
+	</byline>
+
+	<address>Saarbrücken, Germany<lb/></address>
+
+	<email>{Norbert.Reithinger, Dirk.Fedeler}@dfki.de<lb/></email>
+
+	<byline>
+	<docAuthor>Ashwani Kumar<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>LORIA,</affiliation>
+	</byline>
+
+	<address>Nancy, France<lb/></address>
+
+	<email>Ashwani.Kumar@loria.fr<lb/></email>
+
+	<byline>
+	<docAuthor>Christoph Lauer, Elsa Pecourt<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>DFKI -German Research Center for Artificial Intelligence<lb/></affiliation>
+	</byline>
+
+	<address>Saarbrücken, Germany<lb/></address>
+
+	<email>{Christoph.Lauer, Elsa.Pecourt}@dfki.de<lb/></email>
+
+	<byline>
+	<docAuthor>Laurent Romary<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>LORIA,</affiliation>
+	</byline>
+
+	<address>Nancy, France<lb/></address>
+
+	<email>Laurent.Romary@loria.fr<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>Multimodal dialogue system, haptics, information visualization.</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_C12-1051"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of COLING 2012: Technical Papers, pages 833-848,<lb/> COLING 2012, Mumbai, December 2012.<lb/></reference>
+
+	<docTitle>
+	<titlePart>Flexible Structural Analysis of Near-Meet-Semilattices for<lb/> Typed Unification-based Grammar Design<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Rouz beh FARAH M AN D Ger al d P EN N<lb/></docAuthor>
+	</byline> 
+
+	<byline>
+	<affiliation>University of Toronto<lb/> </affiliation>
+	</byline>
+
+	<email>{rouzbeh,gpenn}@cs.toronto.edu</email>
+
+	
+
+	Keywords:
+	<keyword>HPSG, typed feature structures, unification-based grammar.</keyword>
+
+		</front>
+	</text>
+</tei>

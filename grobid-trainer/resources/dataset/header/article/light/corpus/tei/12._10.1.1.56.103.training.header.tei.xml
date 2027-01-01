@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_12._10.1.1.56.103"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Certi cate Path Generation Algorithm for<lb/> Authenticated Signaling in ATM Networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jun Xu<lb/> Mukesh Singhal<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer and Information Science<lb/> The Ohio State University<lb/></affiliation>
+	</byline>
+
+	<address>Columbus, OH 43210<lb/></address>
+
+	<email>fjun,singhalg@cis.ohio-state.edu</email>
+
+	
+
+	Keywords:
+	<keyword>ATM, P-NNI, authenticated signaling, certi cate path.<lb/></keyword>
+
+	<note type="funding">This work was partially supported by NSA Grant MDA904-96-1-0111. 1</note>
+		</front>
+	</text>
+</tei>

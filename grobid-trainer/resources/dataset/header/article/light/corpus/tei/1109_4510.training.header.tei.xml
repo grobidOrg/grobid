@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1109_4510"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:1109.4510v1 [hep-ex]</idno>
+
+	<date>21 Sep 2011<lb/></date>
+
+	<docTitle>
+	<titlePart>Diffraction dissociation in proton-proton collisions<lb/> at<lb/> √ s = 0.9 TeV, 2.76 TeV and 7 TeV with ALICE<lb/> at the LHC<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>M.G. Poghosyan</docAuthor>
+	</byline>
+
+	for the
+	<note type="group">ALICE collaboration<lb/></note>
+
+	<byline>
+	<affiliation>Universitá di Torino/INFN,</affiliation>
+	</byline>
+
+	<address>10125 Torino, Italy<lb/></address>
+
+	E-mail:
+	<email>martin.poghosyan@cern.ch<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

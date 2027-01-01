@@ -1,0 +1,39 @@
+<biblStruct coords="9,70.00,500.00,360.00,22.00" status="extracted" xml:id="b0">
+	<monogr>
+		<title level="m" type="main" coords="9,70.00,512.00,140.00,10.00">GROBID: combining automatic bibliographic data recognition and term extraction</title>
+		<author>
+			<orgName type="collaboration" coords="9,70.00,500.00,140.00,10.00">The GROBID Collaboration</orgName>
+		</author>
+		<idno type="HALid">inria-00493437</idno>
+		<idno>RR-7214</idno>
+		<editor>J. Doe</editor>
+		<editor>R. Roe</editor>
+		<imprint>
+			<date>September 2009</date>
+			<publisher>INRIA</publisher>
+			<biblScope unit="volume">RR-7214</biblScope>
+			<biblScope unit="page" from="1" to="42" />
+			<pubPlace>Nancy, France</pubPlace>
+		</imprint>
+		<respStmt>
+			<orgName>Institut National de Recherche en Informatique &amp; en Automatique</orgName>
+		</respStmt>
+	</monogr>
+	<note type="submission">Submitted to the European Conference on Digital Libraries</note>
+	<date type="submission">1 April 2009</date>
+	<date type="download">2 May 2010</date>
+	<note type="dedication">To all the PDF files</note>
+	<note type="report_type">Technical Report</note>
+	<note>Research report</note>
+	<keywords scheme="hal"><list>
+		<item>Computer Science [cs]/Digital Libraries [cs.DL]</item>
+		<item>Computer Science [cs]/Document &amp; Text Processing</item>
+</list></keywords>
+	<keywords type="subject-headers">Categories and Subject Descriptors H.3.7 [Digital Libraries]</keywords>
+	<keywords>metadata extraction, CRF</keywords>
+<keywords>Categories and Subject Descriptors H.3.7 [Digital Libraries] Keywords metadata extraction, CRF</keywords>
+	<idno>https://hal.inria.fr/inria-00493437</idno>
+	<idno type="HALFile">https://hal.inria.fr/inria-00493437/document</idno>
+	<div type="abstract">GROBID extracts bibliographical data from the PDF of scholarly articles.</div>
+	<note type="raw_reference">The GROBID Collaboration. GROBID: combining automatic bibliographic data recognition and term extraction. Technical Report RR-7214, INRIA, Nancy, France, September 2009.</note>
+</biblStruct>

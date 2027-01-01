@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1121._fulltext18"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>DOI: 10.1002/zaac.200700517<lb/></idno>
+
+	<docTitle>
+	<titlePart>Synthesis and Crystal Structure of (CH 3 NH 3 ) 2 [Cu(NO 3 ) 4 ]: a Rare Example of<lb/> a Tetranitratocuprate(II) with a Light Cation of the Type M 2 [Cu(NO 3 ) 4 ]<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Georg Steinhauser a,b, *, Konstantin Karaghiosoff b , and Thomas M. Klapötke b, *<lb/></docAuthor>
+	</byline>
+
+    <!-- how to handle affiliations broken by the address? -->
+	<byline>
+	<affiliation>a Vienna/Austria, Vienna University of Technology, Atominstitut der Österreichischen Universitäten<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>b Munich/Germany, Department of Chemistry and Biochemistry, Ludwig-Maximilian University<lb/></affiliation>
+	</byline>
+
+	<note type="submission">Received November 14 th , 2007.<lb/></note>
+
+	
+
+	<byline>
+	<docAuthor>* Prof. Dr. Thomas M. Klapötke<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Chemistry and Biochemistry<lb/> Ludwig-Maximilian University Munich<lb/></affiliation>
+	</byline>
+
+	<address>Butenandtstr. 5Ϫ13 (D)<lb/> D-81377 Munich, Germany<lb/></address>
+
+	E-mail:
+	<email>tmk@cup.uni-muenchen.de<lb/></email>
+
+	<byline>
+	<docAuthor>* Dr. Georg Steinhauser<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Vienna University of Technology<lb/> Atominstitut der Österreichischen Universitäten<lb/></affiliation>
+	</byline>
+
+	<address>Stadionallee 2<lb/> A-1020 Vienna, Austria<lb/></address>
+
+	E-mail:
+	<email>georg.steinhauser@ati.ac.at</email>
+
+	<page>892<lb/></page>
+	<note type="copyright">© 2008 WILEY-VCH Verlag GmbH &amp; Co. KGaA, Weinheim<lb/></note>
+
+	<reference>Z. Anorg. Allg. Chem. 2008, 634, 892Ϫ894<lb/></reference>
+
+	
+
+	Keywords:
+	<keyword>Coordination chemistry; Cuprates; Jahn-Teller distor-<lb/>tion; Nitratocuprates(II); Crystal structures<lb/></keyword>
+
+		</front>
+	</text>
+</tei>

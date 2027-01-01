@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.03469v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Presented as a 
+
+	<meeting>RobustML workshop paper at ICLR 2021<lb/> </meeting>
+	
+	<docTitle>
+	<titlePart>GI AND PAL SCORES: DEEP NEURAL NETWORK<lb/> GENERALIZATION STATISTICS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Yair Schiff, Brian Quanz, Payel Das, Pin-Yu Chen<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>IBM Research,</affiliation>
+	</byline>
+
+	<address>Yorktown Heights, NY 10598<lb/></address>
+
+	<email>{yair.schiff,pin-yu.chen}@ibm.com</email>
+
+	,
+	<email>{blquanz,daspa}@us.ibm.com</email>
+
+	
+
+		</front>
+	</text>
+</tei>

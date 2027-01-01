@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_0741-3335_53_8_085003"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+			<lb/>
+
+			<publisher>IOP PUBLISHING</publisher>
+
+			<title level="j">PLASMA PHYSICS AND CONTROLLED FUSION<lb/></title>
+	
+			<reference>Plasma Phys. Control. Fusion 53 (2011) 085003 (12pp)<lb/></reference>
+			
+			<idno>doi:10.1088/0741-3335/53/8/085003<lb/></idno>
+			
+			<docTitle>
+			<titlePart>Resistive wall mode stabilization by differential<lb/> rotation in an analytic tokamak<lb/></titlePart>
+			</docTitle>
+
+			<byline>
+			<docAuthor>C J Ham, C G Gimblett and S E Penington<lb/></docAuthor>
+			</byline>
+
+			<byline>
+			<affiliation>EURATOM/CCFE Fusion Association, Culham Science Centre,</affiliation>
+			</byline>
+
+			<address>Abingdon, Oxon,<lb/> OX14 3DB, UK<lb/></address>
+
+			E-mail: 
+			<email>christopher.ham@ccfe.ac.uk<lb/></email>
+
+			<note type="submission">Received 18 February 2011, in final form 8 April 2011<lb/></note>
+
+			Published 
+			<date>12 May 2011<lb/></date>
+
+			Online at 
+			<ptr type="web">stacks.iop.org/PPCF/53/085003<lb/></ptr>
+
+			
+
+			0741-3335/11/085003+12$33.00
+
+			<note type="copyright">© 2011 IOP Publishing Ltd</note>
+
+			Printed in the UK &amp; the USA
+
+		</front>
+	</text>
+</tei>

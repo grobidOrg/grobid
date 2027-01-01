@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1021._E99-1036"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<meeting>Proceedings of EACL &apos;99<lb/></meeting>
+
+	<docTitle>
+	<titlePart>Repair Strategies for Lexicalized Tree Grammars<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Patrice Lopez<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>LORIA,<lb/></affiliation>
+	</byline>
+
+	<address>BP239, 54500 Vandoeuvre, FRANCE<lb/></address>
+
+	<email>lopez@loria.fr</email>
+
+	
+
+		</front>
+	</text>
+</tei>

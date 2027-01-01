@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_175._10.1.1.48.3960"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Learning stable concepts in domains with hidden changes in context<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Michael Harries<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Arti cial Intelligence<lb/> School of Computer Science and Engineering<lb/> University of NSW,</affiliation>
+	</byline>
+
+	<address>Sydney 2052, Australia<lb/></address>
+
+	<email>mbh@cse.unsw.edu.au<lb/></email>
+
+	<byline>
+	<docAuthor>Kim Horn<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Predictive Strategies Unit<lb/> Australian Gilt Securities Limited<lb/></affiliation>
+	</byline>
+
+	<address>Sydney, Australia<lb/></address>
+
+	<email>kim@ags.com.au</email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,82 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PatternV12014"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Accurate 3D Action Recognition using Learning on the<lb/> Grassmann Manifold<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Rim Slama a,b , Hazem Wannous a,b , Mohamed Daoudi b,c , Anuj Srivastava d</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a<lb/> University Lille 1,</affiliation>
+	</byline>
+
+	<address>Villeneuve d&apos;Ascq, France</address>
+
+	<byline>
+	<affiliation>b<lb/> LIFL Laboratory / UMR CNRS 8022,</affiliation>
+	</byline>
+
+	<address>Villeneuve d&apos;Ascq, France</address>
+
+	<byline>
+	<affiliation>c<lb/> Institut Mines-Telecom / Telecom Lille,</affiliation>
+	</byline>
+
+	<address>Villeneuve d&apos;Ascq, France</address>
+
+	<byline>
+	<affiliation>d<lb/> Florida State University, Departement of Statistics,</affiliation>
+	</byline>
+
+	<address>Tallahassee, USA</address>
+
+	
+
+	Email addresses:
+
+	<email>rim.slama@telecom-lille.fr</email>
+	(
+	<byline>
+	<docAuthor>Rim Slama</docAuthor>
+	</byline>
+	),<lb/>
+
+	<email>hazem.wannous@telecom-lille.fr</email>
+	(
+	<byline>
+	<docAuthor>Hazem Wannous</docAuthor>
+	</byline>
+	),<lb/>
+
+	<email>mohamed.daoudi@telecom-lille.fr</email>
+	(
+	<byline>
+	<docAuthor>Mohamed Daoudi</docAuthor>
+	</byline>
+	),
+
+	<email>anuj@stat.fsu.edu</email>
+	(
+	<byline>
+	<docAuthor>Anuj<lb/> Srivastava</docAuthor>
+	</byline>
+	)<lb/>
+
+	<note type="submission">Preprint submitted to Pattern Recognition<lb/> August 14, 2014<lb/></note>
+
+	
+
+	Keywords:
+	<keyword>Human action recognition, Grassmann manifold, observational<lb/> latency, depth images, skeleton, classification.</keyword>
+
+		</front>
+	</text>
+</tei>

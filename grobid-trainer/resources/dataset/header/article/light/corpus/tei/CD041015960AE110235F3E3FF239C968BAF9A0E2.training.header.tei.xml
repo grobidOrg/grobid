@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_CD041015960AE110235F3E3FF239C968BAF9A0E2"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Appl. Magn. Reson. 6, 373-378 (1994)</reference>
+
+	<title level="j">Applied<lb/> Magnetic Resonance<lb/></title>
+	
+	<note type="copyright">© Springer-Verlag 1994<lb/></note>
+
+	Printed in Austria<lb/>
+	<docTitle>
+	<titlePart>Effect of Molecular Motion on Electron Spin Phase Memory<lb/> Times for Copperfll) Complexes in Doped Solids<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J.-L. Du, G.R. Eaton, and S.S. Eaton<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Chemistry, University of Denver,</affiliation>
+	</byline>
+
+	<address>Denver, USA<lb/></address>
+
+	<note type="submission">Received July 17, 1993<lb/></note>
+
+	
+
+	Author&apos;s address:
+	<byline>
+	<docAuthor>Prof. Dr. Gareth R Eaton,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Chemistry, University of Denver,<lb/></affiliation>
+	</byline>
+
+	<address>Denver, Colorado 80208, USA</address>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_AnalysisCornea"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>On the error of computing ab + cd using<lb/> Cornea, Harrison and Tang&apos;s method<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jean-Michel Muller<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>CNRS, Laboratoire LIP<lb/> (CNRS, ENS Lyon, Inria, Univ. Claude Bernard Lyon 1)<lb/></affiliation>
+	</byline>
+
+	<email>jean-michel.muller@ens-lyon.fr</email><lb/>
+
+	<date>September 2013</date>
+
+	
+
+		</front>
+	</text>
+</tei>

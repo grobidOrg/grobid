@@ -1,4 +1,7 @@
-The [RESTful API](Grobid-service.md) provides a simple and efficient way to use and deploy GROBID. For this, the Docker image is the simplest way to use and deploy Grobid. 
+!!! warning "Deprecated method for running grobid"
+    Considering the global trend to move toward Python, we decided to stop maintaining this library, as part of the open source Grobid application. The library is, nevertheless, open source and can be updated by the community. The use of the REST client and the docker image remain the recommended way to use Grobid. For any custom development you can contact [us](https://github.com/lfoppiano) via email.   
+
+The [REST API](Grobid-service.md) provides a simple and efficient way to use and deploy GROBID. For this, the Docker image is the simplest way to use and deploy Grobid. 
 
 As an alternative, the present page explains how to embed Grobid directly in your Java application. The user will need a local `grobid-home` which contains all the models, resources, etc. in addition to the Grobid Java libraries. The `grobid-home` must be downloaded from the Github release of Grobid matching the version of the used Grobid Java library. 
 
@@ -9,7 +12,7 @@ The second option is of course to build yourself Grobid and to use the generated
 
 ## Using maven
 
-The Java artefacts of the latest GROBID release (0.8.0) are uploaded on a DIY repository. 
+The Java artefacts of the latest GROBID release (0.9.0) are uploaded on a DIY repository. 
 
 You need to add the following snippet in your `pom.xml` in order to configure it:
 
@@ -29,19 +32,19 @@ Here an example of `grobid-core` dependency:
 	<dependency>
         <groupId>org.grobid</groupId>
         <artifactId>grobid-core</artifactId>
-        <version>0.8.0</version>
+        <version>0.9.0</version>
     </dependency>
 ```
 
-If you want to work on a SNAPSHOT development version, you need to download and build the current master yourself, and include in your pom file the path to the local snapshot Grobid jar file, for instance as follow (if necessary replace `0.8.1-SNAPSHOT` by the valid `<current version>`):
+If you want to work on a SNAPSHOT development version, you need to download and build the current master yourself, and include in your pom file the path to the local snapshot Grobid jar file, for instance as follow (if necessary replace `0.9.2-SNAPSHOT` by the valid `<current version>`):
 
 ```xml
 	<dependency>
 	    <groupId>org.grobid</groupId>
 	    <artifactId>grobid-core</artifactId>
-	    <version>0.8.1-SNAPSHOT</version>
+	    <version>0.9.2-SNAPSHOT</version>
 	    <scope>system</scope>
-	    <systemPath>${project.basedir}/lib/grobid-core-0.8.1-SNAPSHOT.jar</systemPath>
+	    <systemPath>${project.basedir}/lib/grobid-core-0.9.2-SNAPSHOT.jar</systemPath>
 	</dependency>
 ```
 
@@ -59,8 +62,8 @@ Add the following snippet in your gradle.build file:
 
 and add the Grobid dependency as well: 
 ```
-    implement 'org.grobid:grobid-core:0.8.0'
-    implement 'org.grobid:grobid-trainer:0.8.0'
+    implement 'org.grobid:grobid-core:0.9.0'
+    implement 'org.grobid:grobid-trainer:0.9.0'
 ```
 
 ## API call

@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_107._10.1.1.42.5938"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Gap-De nable Counting Classes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Stephen A. Fenner<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Science Department<lb/> University of Southern Maine<lb/></affiliation>
+	</byline>
+
+	<address>96 Falmouth Street<lb/> Portland, Maine 04103<lb/></address>
+
+	<byline>
+	<docAuthor>Lance J. Fortnow y<lb/> Stuart A. Kurtz<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Science Department<lb/> University of Chicago<lb/></affiliation>
+	</byline>
+
+	<address>1100 East Fifty-eighth Street<lb/> Chicago, Illinois 60637<lb/> </address>
+
+	<date>July 12, 1992<lb/></date>
+
+	<note type="funding">Work done while the rst author was a graduate student at the University of Chicago Computer Science Depart-<lb/>ment, supported in part by a University of Chicago Fellowship.<lb/> y Supported by NSF Grant CCR-9009936 1<lb/></note>
+
+	Running Head: Gap-De nable Counting Classes<lb/> 
+	Send proofs to:<lb/>
+	<byline>
+	<docAuthor>Stephen Fenner<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Science Department<lb/> University of Southern Maine<lb/></affiliation>
+	</byline>
+
+	<address>96 Falmouth Street<lb/> Portland, Maine 04103</address> 2
+
+	
+
+		</front>
+	</text>
+</tei>

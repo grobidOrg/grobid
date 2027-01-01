@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_EPL0410207-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0103183v1 [cond-mat.supr-con]</idno>
+
+	<date>8 Mar 2001<lb/></date>
+
+	<docTitle>
+	<titlePart>Upper critical field in Ba 1−x K x BiO 3 : magnetotransport versus magnetotunneling<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>P. Samuely, 1 P. Szabó, 1,2 T. Klein, 3 A.G.M.Jansen, 2 J. Marcus, 3 C.Escribe-Filippini, 3 and P. Wyder 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institute of Experimental Physics, Slovak Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>SK-04353 Košice, Slovakia.<lb/></address>
+
+	<byline>
+	<affiliation>2 Grenoble High Magnetic Field Laboratory, Max-Planck-Institut für Festkörperforschung and Centre National de la Recherche<lb/> Scientifique,</affiliation>
+	</byline>
+
+	<address>B.P. 166, F-38042 Grenoble Cedex 9, France.<lb/></address>
+
+	<byline>
+	<affiliation>3 Laboratoire d&apos;Etudes des Propriétés Electroniques des Solides, Centre National de la Recherche Scientifique,</affiliation>
+	</byline>
+
+	<address>B.P. 166,<lb/> F-38042 Grenoble Cedex 9, France.<lb/></address>
+
+	<note type="submission">(November 5, 2018)</note><lb/>
+	
+
+	<keyword>PACS numbers: 74.60.Ec, 74.25.Dw, 74.50.+r.</keyword>
+
+		</front>
+	</text>
+</tei>

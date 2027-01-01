@@ -44,8 +44,10 @@
 	<editor>Andrew D. Chisholm,</editor>
 
 	<byline>
-	<affiliation>University of California San Diego, United States of America<lb/></affiliation>
+	<affiliation>University of California San Diego,</affiliation>
 	</byline>
+
+	<address>United States of America<lb/></address>
 
 	<note type="submission">Received December 8, 2010; Accepted March 21, 2011;</note>
 
@@ -58,7 +60,8 @@
 	Funding: 
 	<note type="funding">This work was supported by the Stowers Institute for Medical Research. The funder had no role in study design, data collection and analysis, decision to<lb/> publish, or preparation of the manuscript.<lb/> </note>
 
-	Competing Interests: The authors have declared that no competing interests exist.<lb/>
+	Competing interests:
+    <note type="conflict">The authors have declared that no competing interests exist.<lb/></note>
 
 	* E-mail:
 	<email>hym@stowers.org<lb/></email>

@@ -1,0 +1,76 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210163"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Did relaxing clinical trial regulation enhance<lb/> the stock of scientific knowledge in India? Not necessarily<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Bastian Rake ID 1<lb/> *, Carolin Haeussler ID 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 School of Business, Maynooth University,</affiliation>
+	</byline>
+
+	<address>Maynooth, Co Kildare, Ireland,</address>
+
+	<byline>
+	<affiliation>2 Chair of Organisation,<lb/> Technology Management and Entrepreneurship, University of Passau,</affiliation>
+	</byline>
+
+	<address>Passau, Germany<lb/></address>
+
+	*
+	<email>bastian.rake@mu.ie</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210163 January 3, 2019<lb/></reference>
+
+	<page>1 / 15<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Rake B, Haeussler C (2019) Did relaxing<lb/> clinical trial regulation enhance the stock of<lb/> scientific knowledge in India? Not necessarily.<lb/> PLoS ONE 14(1): e0210163.</reference>
+
+	<idno>https://doi.org/<lb/> 10.1371/journal.pone.0210163<lb/></idno>
+
+	Editor:
+	<editor>Joel Lexchin,</editor>
+
+	<byline>
+	<affiliation>York University,</affiliation>
+	</byline>
+
+	<address>CANADA<lb/></address>
+
+	<note type="submission">Received: April 13, 2018<lb/> Accepted: December 18, 2018<lb/></note>
+
+	Published:
+	<date>January 3, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Rake, Haeussler. This is an<lb/> open access article distributed under the terms of<lb/> the Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">Data on clinical trials<lb/> conducted in India obtained from ClinicalTrials.gov<lb/> is made available in the corresponding Supporting<lb/> Information file. Other authors can also access this<lb/> information through ClinicalTrials.gov. We obtained<lb/> publication data from the Scopus database which<lb/> is a proprietary database (www.scopus.com).<lb/> Researchers interested in replicating our study can<lb/> access data on trial-related publications following<lb/> the search procedure described in the paper.<lb/> Researchers do not need special privileges to<lb/> access the Scopus database, however, a<lb/> subscription may be required. The authors did not<lb/> have special access privileges to the data.<lb/></note>
+
+	Funding:
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

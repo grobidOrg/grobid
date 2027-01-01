@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_7AE0729F1D5B06A0EA4840672F7C9C0D19165630"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>FUNDAMENTAL AND APPLIED TOXICOLOGY 9, 595-597 (1987)<lb/></reference>
+
+	<note type="doctype">SHORT COMMUNICATION<lb/></note>
+
+	<docTitle>
+	<titlePart>Effect of Fusarochromanone and T-2 Toxin on Articular<lb/> Chondrocytes in Monolayer Culture<lb/></titlePart>
+	</docTitle>
+
+	<reference>Effect of Fusarochromanone and T-2 Toxin on Articular Chondrocytes in Monolayer Cul-<lb/>ture. WRIGHT, G. C, JR., MARASAS. W. F. O., AND SOKOLOFF, L. (1987). Fundam. Appl. Toxi-<lb/>col. 9, 595-597.</reference>
+
+	
+
+	<note type="copyright">© 1987 Society of Toxicology<lb/></note>
+
+	0272-0590/87 $3.00<lb/>
+	<note type="copyright">Copyright © 1987 by the Society of Toxicology.<lb/> AU rights of reproduction in any form reserved.<lb/></note>
+
+	<byline>
+	<docAuthor>GEORGE C. WRIGHT, JR.<lb/> WALTER F. O. MARASAS<lb/> LEON SOKOLOFF<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Pathology<lb/> State University of New York<lb/></affiliation>
+	</byline>
+
+	<address>Stony Brook, New York 11794<lb/> </address>
+
+	<byline>
+	<affiliation>Research Institute for Nutritional Diseases<lb/> South African Medical Research Council<lb/></affiliation>
+	</byline>
+
+	<address>P.O. Box 70<lb/> Tygerberg 7505, RSA<lb/></address>
+
+	<byline>
+	<affiliation>Department of Pathology<lb/> State University of New York<lb/></affiliation>
+	</byline>
+
+	<address>Stony Brook, New York 11794</address>
+
+		</front>
+	</text>
+</tei>

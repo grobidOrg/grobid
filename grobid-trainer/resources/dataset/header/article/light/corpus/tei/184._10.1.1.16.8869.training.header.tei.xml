@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_184._10.1.1.16.8869"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Observational Uncertainty in Plan Recognition Among Interacting Robots<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Marcus J. Huber<lb/> Edmund H. Durfee<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Distributed Intelligent Agents Group (DIAG)<lb/> Arti cial Intelligence Laboratory<lb/> The University of Michigan<lb/></affiliation>
+	</byline>
+
+	<address>Ann Arbor, Michigan 48109-2110<lb/></address>
+
+	<email>marcush@engin.umich.edu</email>
+
+	,
+	<email>durfee@engin.umich.edu<lb/></email>
+
+	<date>May 16, 1994</date>
+
+	
+
+	<note type="funding">This research was sponsored in part by the NSF under grants IRI-9015423, IRI-9010645, and IRI-9158473, and by DARPA<lb/> under contract DAAE-07-92-C-R012.</note>
+		</front>
+	</text>
+</tei>

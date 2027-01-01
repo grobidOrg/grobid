@@ -1,0 +1,88 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_75E64DC1152F1C53894B27B14C76E9F0BAFAD509"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<note type="doctype">Papers<lb/></note>
+
+	<docTitle>
+	<titlePart>Acute treatment of moderate to severe depression with hypericum<lb/> extract WS 5570 (St John&apos;s wort): randomised controlled double<lb/> blind non-inferiority trial versus paroxetine<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A Szegedi, R Kohnen, A Dienel, M Kieser</docAuthor>
+	</byline>
+
+	
+
+	Cite this article as: 
+	<title level="j">BMJ</title>, 
+
+	<idno>doi:10.1136/bmj.38356.655266.82</idno>
+
+	(published
+	<date>11 February 2005</date>
+	)<lb/> 
+	BMJ Online First bmj.com<lb/> 
+
+	<page>page 1 of 5<lb/></page> 
+
+	<note type="submission">(Accepted 17 December 2004)<lb/></note>
+
+	<idno>doi 10.1136/bmj.38356.655266.82<lb/></idno>
+
+	<byline>
+	<affiliation>Charité-Universitätsmedizin Berlin, Campus Benjamin Franklin, Department of<lb/> Psychiatry and Psychotherapy,</affiliation>
+	</byline>
+
+	<address>Eschenallee 3, 14050 Berlin, Germany<lb/></address>
+
+	<byline>
+	<docAuthor>A Szegedi</docAuthor>
+	</byline> 
+
+	managing senior physician<lb/> 
+
+	<byline>
+	<affiliation>Institute for Medical Research Management and Biometrics GmbH,</affiliation>
+	</byline>
+
+	<address>Scheurlstraße<lb/> 21, 90478 Nürnberg, Germany<lb/></address>
+
+	<byline>
+	<docAuthor>R Kohnen</docAuthor>
+	</byline> 
+
+	head of scientific affairs<lb/> 
+
+	<byline>
+	<affiliation>Dr Willmar Schwabe Pharmaceuticals,</affiliation>
+	</byline>
+
+	<address>PO Box 410925, 76209 Karlsruhe,<lb/> Germany<lb/></address>
+
+	<byline>
+	<docAuthor>A Dienel</docAuthor>
+	</byline> 
+
+	head of clinical trials department<lb/> 
+
+	<byline>
+	<docAuthor>M Kieser</docAuthor>
+	</byline>
+	 
+	head of biometry department<lb/> 
+
+	Correspondence to:
+	<byline>
+	<docAuthor>M Kieser</docAuthor>
+	</byline>
+	
+	<email>meinhard.kieser@schwabe.de</email>
+
+		</front>
+	</text>
+</tei>

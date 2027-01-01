@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_242._IJ.19-COA97"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>TO APPEAR IN COMPUTATIONAL OPTIMIZATION AND APPLICATIONS JOURNAL, 1997<lb/></reference>
+
+	<docTitle>
+	<titlePart>METAHEURISTICS FOR HIGH-SCHOOL TIMETABLING<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Alberto Colorni<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Centro di Teoria dei Sistemi del CNR<lb/> Dipartimento di Elettronica e Informazione<lb/> Politecnico di Milano<lb/> </affiliation>
+	</byline>
+
+	<address>Piazza Leonardo da Vinci 32<lb/> 20133 Milano, Italy<lb/></address>
+
+	tel.<lb/>
+	<phone>+39-2-2399-3567</phone><lb/> fax<lb/> +39-2-2399-3587<lb/> e-mail:
+	<email>colorni@elet.polimi.it<lb/></email>
+
+	<byline>
+	<docAuthor>Marco Dorigo<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>IRIDIA<lb/> Université Libre de Bruxelles,</affiliation>
+	</byline>
+
+	<address>CP 194/6<lb/> Avenue Franklin Roosevelt 50<lb/> 1050 Bruxelles, Belgium, European Union<lb/></address>
+
+	tel.<lb/>
+	<phone>+32-2-6503169</phone><lb/> fax<lb/> +32-2-6502715<lb/> e-mail:
+	<email>mdorigo@ulb.ac.be<lb/></email>
+
+	<ptr type="web">http://iridia.ulb.ac.be/dorigo/dorigo.html<lb/></ptr>
+
+	<byline>
+	<docAuthor>Vittorio Maniezzo<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Scienze dell&apos;Informazione<lb/> Università di Bologna<lb/></affiliation>
+	</byline>
+
+	<address>Contrada Sacchi, 3<lb/> 47023 Cesena, Italy<lb/></address>
+
+	tel.<lb/>
+	<phone>+39-547-642830</phone><lb/> fax<lb/> +39-547-610100<lb/> e-mail:
+	<email>maniezzo@csr.unibo.it<lb/></email>
+
+	<ptr type="web">http://www.csr.unibo.it/~maniezzo<lb/></ptr>
+
+	Subject categories:<lb/>
+	<keyword>Programming: heuristic, stochastic;<lb/> Mathematics: combinatorics.<lb/></keyword>
+
+	
+
+	Other keywords:
+	<keyword>timetable problem, tabu search, simulated annealing, genetic algorithms</keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

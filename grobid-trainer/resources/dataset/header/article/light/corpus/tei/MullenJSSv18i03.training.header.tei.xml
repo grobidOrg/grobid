@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_MullenJSSv18i03"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>JSS<lb/> Journal of Statistical Software<lb/> January 2007, Volume 18, Issue 3.<lb/></reference>  <ptr type="web">http://www.jstatsoft.org/</ptr><lb/>
+	
+	<docTitle>
+	<titlePart>TIMP: An R Package for Modeling Multi-way<lb/> Spectroscopic Measurements<lb/> </titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Katharine M. Mullen<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Vrije Universiteit Amsterdam<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Ivo H. M. van Stokkum<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Vrije Universiteit Amsterdam<lb/></affiliation>
+	</byline>
+
+	
+
+	Keywords: 
+	<keyword>spectroscopy, separable nonlinear least squares, superposition model, compartmen-<lb/>tal model, global analysis, target analysis. .<lb/></keyword>
+	
+		</front>
+	</text>
+</tei>

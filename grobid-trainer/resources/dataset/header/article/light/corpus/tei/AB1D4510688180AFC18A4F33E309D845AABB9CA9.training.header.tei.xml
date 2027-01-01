@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_AB1D4510688180AFC18A4F33E309D845AABB9CA9"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>240<lb/></page>
+
+	<reference>J. CHEM. SOC., CHEM. COMMUN., 1989<lb/></reference>
+	
+	<docTitle>
+	<titlePart>Quadrupole Nutation N.M.R. Reveals the Presence of a New Aluminium Species<lb/> in Hydrothermally Treated Zeolites<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Halimaton Hamdan and Jacek Klinowski<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Chemistry, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Lensfield Road, Cambridge CB2 lEW, U. K.<lb/></address>
+
+	
+
+	<note type="submission">Received, 31st August 1988;</note>
+
+	Corn. 8/03495H
+		</front>
+	</text>
+</tei>

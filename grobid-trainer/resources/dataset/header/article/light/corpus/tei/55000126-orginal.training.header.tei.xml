@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000126-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Equilibrium Constants between Boron<lb/> Trifluoride Etherate and Carbonyl<lb/> Compounds in Chloroform Solution<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. J. Gajewski* and P. Ngernmeesri<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Chemistry, Indiana UniVersity,</affiliation>
+	</byline>
+
+	<address>Bloomington, Indiana 47401<lb/></address>
+
+	<email>gajewski@indiana.edu<lb/></email>
+
+	<note type="submission">Received June 20, 2000</note>
+
+	
+
+	<reference>ORGANIC LETTERS<lb/> 2000<lb/> Vol. 2, No. 18<lb/> 2813-2815<lb/></reference> 
+
+	<idno>10.1021/ol000164k</idno> 
+
+	CCC: $19.00
+	
+	<note type="copyright">© 2000 American Chemical Society<lb/></note>
+
+	Published on Web 
+	<date>08/09/2000</date>
+
+		</front>
+	</text>
+</tei>

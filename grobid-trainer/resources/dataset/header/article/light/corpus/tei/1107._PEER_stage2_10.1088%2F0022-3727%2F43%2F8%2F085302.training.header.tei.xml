@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1107._PEER_stage2_10.10880022-3727438085302"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Sputtering-induced modification of the electronic properties<lb/> of Ag/Cu(111)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. Politano 1,2,3 and G. Chiarello 1,4<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Università degli Studi della Calabria, Dipartimento di Fisica </affiliation>
+	</byline>
+
+	<address>87036 Rende (Cs),<lb/>Italy<lb/></address>
+
+	<byline>
+	<affiliation>2 Departamento de Fisica de la Materia Condensada, Universidad Autónoma de<lb/> Madrid</affiliation>
+	</byline>
+
+	<address>28049 Madrid, Spain.<lb/></address>
+
+	<byline>
+	<affiliation>3 Instituto Madrileño de Estudios Avanzados (IMDEA) en Nanociencia</affiliation>
+	</byline>
+
+	<address>28049<lb/> Madrid, Spain<lb/></address>
+
+	<byline>
+	<affiliation>4 CNISM, Consorzio Nazionale Interuniversitario per le Scienze Fisiche della<lb/> Materia,</affiliation>
+	</byline>
+
+	<address>via della Vasca Navale 84, 00146 Roma, Italy</address>
+
+	
+
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	<date>10 December 2009</date>
+
+		</front>
+	</text>
+</tei>

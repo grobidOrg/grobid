@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_ei2015_cotret"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Embedded wavelet-based face recognition under variable position<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Pascal Cotret a , Stéphane Chevobbe a and Mehdi Darouich a<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a CEA, LIST, Laboratoire Adéquation Algorithme Architecture,</affiliation>
+	</byline>
+
+	<address>Gif-sur-Yvette, F-91191 France</address>
+
+	
+
+	Keywords:
+	<keyword>wavelet, face recognition, eigenfaces, embedded systems, high-constrained systems<lb/></keyword>
+
+	<byline>
+	<docAuthor>Pascal Cotret.</docAuthor>
+	</byline>
+
+	E-mail:
+	<email>pascal.cotret@gmail.com</email>
+
+	, Telephone: 
+	<phone>+33 (0)2 99 84 45 77<lb/></phone>
+
+	* <ptr type="web">http://vision.ucsd.edu/~leekc/ExtYaleDatabase/ExtYaleB.html</ptr>
+
+		</front>
+	</text>
+</tei>

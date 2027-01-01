@@ -1,0 +1,71 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC5238813"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">© 2017 Khalid et al. This work is published and licensed by Dove Medical Press Limited. The full terms of this license are available at https://www.dovepress.com/terms.php<lb/> and incorporate the Creative Commons Attribution -Non Commercial (unported, v3.0) License (http://creativecommons.org/licenses/by-nc/3.0/). By accessing the work you<lb/> hereby accept the Terms. Non-commercial uses of the work are permitted without any further permission from Dove Medical Press Limited, provided the work is properly attributed. For permission<lb/> for commercial use of this work, please see paragraphs 4.2 and 5 of our Terms (https://www.dovepress.com/terms.php).<lb/></note>
+
+	<reference>Drug Design, Development and Therapy 2017:11 193-202<lb/></reference>
+
+	<title level="j">Drug Design, Development and Therapy</title>
+
+	<publisher>Dovepress<lb/></publisher>
+
+	submit your manuscript | www.dovepress.com Dovepress 193<lb/> <note type="doctype">O r i g i n a l r e s e a r c h</note><lb/> open access to scientific and medical research<lb/> 
+
+	<note type="doctype">Open access</note>
+
+	<note type="doctype">Full Text article<lb/></note>
+
+	<idno>http://dx.doi.org/10.2147/DDDT.S119432<lb/></idno>
+
+	<docTitle>
+	<titlePart>computational intelligence models to predict<lb/> porosity of tablets using minimum features<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mohammad hassan Khalid 1<lb/> Pezhman Kazemi 1<lb/> lucia Perez-gandarillas 2<lb/> abderrahim Michrafy 2<lb/> Jakub Szlęk 1<lb/> renata Jachowicz 1<lb/> aleksander Mendyk 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Pharmaceutical<lb/> Technology and Biopharmaceutics,<lb/> Faculty of Pharmacy, Jagiellonian<lb/> University Medical college,</affiliation>
+	</byline>
+
+	<address>Krakow,<lb/> Poland;</address>
+
+	<byline>
+	<affiliation>2 centre national de la<lb/> recherche scientifique, centre<lb/> raPsODee, Mines albi, Université<lb/> de Toulouse,</affiliation>
+	</byline>
+
+	<address>albi, France<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>computational intelligence, artificial neural network, symbolic regression, feature<lb/> selection, die compaction, porosity<lb/></keyword>
+
+	correspondence:
+	<byline>
+	<docAuthor>Mohammad<lb/> hassan Khalid<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Pharmaceutical<lb/> Technology and Biopharmaceutics,<lb/> Faculty of Pharmacy, Jagiellonian<lb/> University-Medical college,<lb/></affiliation>
+	</byline>
+
+	<address>Medyczna 9, Krakow 30-688, Poland<lb/></address>
+
+	Tel <phone>+48 73 306 5594</phone><lb/> email
+	<email>hassankhalid101@gmail.com<lb/></email>
+
+	This article was published in the following Dove Press journal:<lb/> 
+	<title level="j">Drug Design, Development and Therapy<lb/></title>
+	<date>12 January 2017<lb/></date>
+
+	Number of times this article has been viewed
+		</front>
+	</text>
+</tei>

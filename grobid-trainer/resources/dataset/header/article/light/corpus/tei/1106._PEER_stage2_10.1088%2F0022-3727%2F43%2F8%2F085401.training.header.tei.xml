@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1106._PEER_stage2_10.10880022-3727438085401"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Structure and luminescence of Eu-doped (Ca,Sr) 2 SiS 4 phosphors<lb/>
+
+	<docTitle>
+	<titlePart>Structure and luminescence of (Ca,Sr) 2 SiS 4 :Eu 2+ phosphors<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Anthony B. Parmentier 1 , Philippe F. Smet 1 , Frank Bertram 2 , Jürgen Christen 2 and Dirk Poelman 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 LumiLab, Department of Solid State Sciences, Ghent University,</affiliation>
+	</byline>
+
+	<address>Gent (Belgium)<lb/></address>
+
+	<byline>
+	<affiliation>2 Institute of Experimental Physics, Otto-von-Guericke-University</affiliation>
+	</byline>
+
+	<address>Magdeburg (Germany)<lb/></address>
+
+	Email:
+	<email>philippe.smet@ugent.be<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>thiosilicates, europium, light-emitting diodes</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2FE1BB70A77D356A22B946D72169DC6938FEB254"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	Pain<lb/>
+
+	<docTitle>
+	<titlePart>Epidural Spinal Cord Stimulation<lb/> for Treatment of Chronic Pain-<lb/>Some Predictors of Success.<lb/> A 15-Year Experience<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Krishna Kumar, M.B., F.R.C.S.(C),* Cory Toth, M.D. BSc,* Rahul K. Nath, M.D., † and<lb/> Patricia Laing, R.N.*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>*Department of Surgery, Section of Neurosurgery, The Plains Health Centre, University of<lb/> Saskatchewan,</affiliation>
+	</byline>
+
+	<address>Regina, Saskatchewan, Canada;</address>
+
+	and 
+
+	<byline>
+	<affiliation>†Department of Surgery, Division of<lb/> Plastic Surgery, Baylor College of Medicine,</affiliation>
+	</byline>
+
+	<address>Houston, Texas<lb/></address>
+
+	<reference>Kumar K, Toth C, Nath RK, Laing P. Epidural spinal cord stimu-<lb/>lation for treatment of chronic pain-some predictors of suc-<lb/>cess. A 15-year experience. Surg Neurol 1998;50:110 -21.</reference>
+
+	
+
+	<note type="copyright">© 1998 by Elsevier Science<lb/> Inc.<lb/></note>
+
+	KEY WORDS<lb/>
+	<keyword>Electrical stimulation, spinal cord, chronic pain.<lb/></keyword>
+
+	Address reprint requests to:
+	<byline>
+	<docAuthor>Dr. K. Kumar, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Plains Health Centre, </affiliation>
+	</byline>
+
+	<address>Suite<lb/> 442, 4500 Wascana Parkway, Regina, Saskatchewan S4S 5W9 Canada<lb/></address>
+
+	<note type="submission">Received August 27, 1996; accepted October 30, 1997.<lb/></note>
+
+	0090-3019/98/$19.00<lb/>
+	<note type="copyright">© 1998 by Elsevier Science Inc.<lb/></note>
+
+	<idno>PII S0090-3019(98)00012-3<lb/></idno>
+
+	655 Avenue of the Americas, New York, NY 10010
+		</front>
+	</text>
+</tei>

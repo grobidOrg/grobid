@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_021626v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	Title<lb/>
+	<docTitle>
+	<titlePart>TransRate: reference free quality assessment of de-novo transcriptome assemblies</titlePart>
+	</docTitle>
+
+    Authors<lb/>
+
+	<byline>
+	<docAuthor>Richard Smith-Unna 1 , Chris Boursnell 1 , Rob Patro 2 , Julian M Hibberd 1 , and Steven Kelly 3*</docAuthor>
+	</byline>
+
+    Affiliations<lb/>
+	<byline>
+	<affiliation>1) Department of Plant Sciences, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Downing Street, CB2 3EA, UK<lb/></address>
+
+	<byline>
+	<affiliation>2) Department of Computer Science, Stony Brook University,</affiliation>
+	</byline>
+
+	<address>Stony Brook, NY 11794-4400, USA<lb/></address>
+
+	<byline>
+	<affiliation>3) Department of Plant Sciences, University of Oxford,</affiliation>
+	</byline>
+
+	<address>South Parks Road, OX1 3RB, UK<lb/></address>
+
+	Corresponding Author<lb/> * email:
+	<email>steven.kelly@plants.ox.ac.uk</email>
+
+	, phone:
+    <phone>0044 (0) 1865 275123</phone>
+
+    
+
+		</front>
+	</text>
+</tei>

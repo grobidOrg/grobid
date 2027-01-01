@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_018861v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Running head: Species interactions in Markov networks<lb/>
+
+	Title:
+	<docTitle>
+	<titlePart>Estimating species interactions from observational data with Markov networks<lb/></titlePart>
+	</docTitle>
+
+	Author:
+	<byline>
+	<docAuthor>David J. Harris</docAuthor>
+	</byline>
+	: 
+	<byline>
+	<affiliation>Population Biology;</affiliation>
+	</byline>
+
+	<address>1 Shields Avenue, Davis CA, 95616</address>
+
+	
+
+	Key words:
+	<keyword>Ecological interactions; Occurrence data; Species associations; Markov network;<lb/> Markov random field; Ising model; Biogeography; Presence-absence matrix; Null model</keyword>
+
+		</front>
+	</text>
+</tei>

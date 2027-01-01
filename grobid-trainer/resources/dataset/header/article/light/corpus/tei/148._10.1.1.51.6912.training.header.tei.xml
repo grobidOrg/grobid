@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_148._10.1.1.51.6912"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Timing Analysis of Concurrent Systems 1<lb/></titlePart>
+	</docTitle>
+
+	<docTitle>
+	<titlePart>An Algorithm for Determining Time Separation of Events<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Tod Amon, Henrik Hulgaard, Gaetano Borriello, Steve Burns<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science and Engineering, FR{35<lb/> University of Washington<lb/></affiliation>
+	</byline>
+
+	<address>Seattle, WA 98195 USA</address>
+
+	
+
+	<note type="submission">1 Slightly revised from a version submitted to DAC &apos;93.</note>
+		</front>
+	</text>
+</tei>

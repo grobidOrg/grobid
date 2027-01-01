@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1471-2296-11-40"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Byrne et al. BMC Family Practice 2010, 11:40<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1471-2296/11/40<lb/></ptr>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<publisher>BioMed Central<lb/></publisher>
+
+	<note type="copyright">© 2010 Byrne et al; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the Creative Commons<lb/> Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in<lb/> any medium, provided the original work is properly cited.<lb/></note>
+
+	<note type="doctype">Research article<lb/></note>
+
+	<docTitle>
+	<titlePart>General practitioner views about discussing sexual<lb/> issues with patients with coronary heart disease: a<lb/> national survey in Ireland<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Molly Byrne* 1 , Sally Doherty 1 , Hannah M McGee 2 and Andrew W Murphy 3<lb/></docAuthor>
+	</byline>
+
+	
+
+	* Correspondence:
+	<email>molly.byrne@nuigalway.ie<lb/></email>
+
+	<note type="submission">Received: 10 September 2009 Accepted: 25 May 2010<lb/></note>
+
+	Published:
+	<date>25 May 2010<lb/></date>
+
+	This article is available from: 
+	<ptr type="web">http://www.biomedcentral.com/1471-2296/11/40<lb/> </ptr>
+
+	<note type="copyright">© 2010 Byrne et al; licensee BioMed Central Ltd.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>BMC Family Practice 2010, 11:40</reference>
+
+		</front>
+	</text>
+</tei>

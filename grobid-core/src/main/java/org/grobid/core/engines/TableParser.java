@@ -1,4 +1,30 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines;
+
+import static org.grobid.core.engines.label.TaggingLabels.*;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Pair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.grobid.core.GrobidModels;
 import org.grobid.core.data.Table;
@@ -11,17 +37,6 @@ import org.grobid.core.tokenization.TaggingTokenClusteror;
 import org.grobid.core.utilities.BoundingBoxCalculator;
 import org.grobid.core.utilities.LayoutTokensUtil;
 import org.grobid.core.utilities.TextUtilities;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import org.apache.commons.lang3.tuple.Pair;
-import org.apache.commons.lang3.StringUtils;
-
-import java.util.Collections;
-import java.util.List;
-import java.util.ArrayList;
-
-import static org.grobid.core.engines.label.TaggingLabels.*;
 
 public class TableParser extends AbstractParser {
     private static final Logger LOGGER = LoggerFactory.getLogger(TableParser.class);
@@ -32,14 +47,22 @@ public class TableParser extends AbstractParser {
 
     /**
      * The processing here is called from the full text parser in cascade.
-     * Normally we should find only one table in the sequence to be labelled. 
+     * Normally we should find only one table in the sequence to be labelled.
      * But for robustness and recovering error from the higher level, we allow
-     * sub-segmenting several tables that appears one after the other.   
+     * sub-segmenting several tables that appears one after the other.
      */
     public List<Table> processing(List<LayoutToken> tokenizationTable, String featureVector) {
+        warnIfDebugUncaptured("TableParser.processing(List, String)");
+        return processing(tokenizationTable, featureVector, null);
+    }
+
+    public List<Table> processing(
+            List<LayoutToken> tokenizationTable,
+            String featureVector,
+            org.grobid.core.engines.config.GrobidAnalysisConfig config) {
         String res;
         try {
-            res = label(featureVector);
+            res = labelAndCapture(featureVector, config);
         } catch (Exception e) {
             throw new GrobidException("Sequence labeling with table model fails.", e);
         }
@@ -47,16 +70,34 @@ public class TableParser extends AbstractParser {
         if (res == null) {
             return null;
         }
-//        List<Pair<String, String>> labeled = GenericTaggerUtils.getTokensAndLabels(res);
-        return getExtractionResult(tokenizationTable, res);
+        //        List<Pair<String, String>> labeled = GenericTaggerUtils.getTokensAndLabels(res);
+        return getExtractionResult(tokenizationTable, res, false);
     }
 
-    private List<Table> getExtractionResult(List<LayoutToken> tokenizations, String result) {
+    /**
+     * Labels a sequence the caller already knows to be exactly one table, such as a table area
+     * supplied by a layout detector. The model is not allowed to split it: a head or label met
+     * after the table content is a row of the table read as a caption, so it is kept as content.
+     */
+    public Table processingSingleTable(List<LayoutToken> tokenizationTable, String featureVector) {
+        String res;
+        try {
+            res = labelAndCapture(featureVector, null);
+        } catch (Exception e) {
+            throw new GrobidException("Sequence labeling with table model fails.", e);
+        }
+        if (res == null) {
+            return null;
+        }
+        return getExtractionResult(tokenizationTable, res, true).get(0);
+    }
+
+    static List<Table> getExtractionResult(List<LayoutToken> tokenizations, String result, boolean singleTable) {
         List<Table> tables = new ArrayList<>();
-      
+
         // first table
         Table table = new Table();
-        
+
         TaggingTokenClusteror clusteror = new TaggingTokenClusteror(GrobidModels.TABLE, result, tokenizations);
         List<TaggingTokenCluster> clusters = clusteror.cluster();
         TaggingLabel previousLabel = null;
@@ -71,6 +112,17 @@ public class TableParser extends AbstractParser {
 
             List<LayoutToken> tokens = cluster.concatTokens();
             String clusterContent = LayoutTokensUtil.normalizeText(LayoutTokensUtil.toText(tokens));
+            // with a table already headed, a head after the body starts a new table, unless the
+            // caller guarantees a single table: then it is a row of this one
+            boolean headAfterBody = !StringUtils.isEmpty(table.getHeader()) &&
+                    previousLabel != null &&
+                    (previousLabel.equals(TBL_CONTENT) || previousLabel.equals(TBL_NOTE)
+                            || previousLabel.equals(TBL_DESC));
+            if (singleTable && headAfterBody
+                    && (clusterLabel.equals(TBL_HEAD) || clusterLabel.equals(TBL_LABEL))) {
+                clusterLabel = TBL_CONTENT;
+            }
+
             if (clusterLabel.equals(TBL_DESC)) {
                 table.appendCaption(clusterContent);
                 table.appendCaptionLayoutTokens(tokens);
@@ -80,12 +132,12 @@ public class TableParser extends AbstractParser {
                 // if we already have a header (it could be via label) and we are not continuing some header/label
                 // we consider the non-connected header field as the introduction of a new table
                 // TBD: this work fine for header located before the table content, but not sure otherwise
-                if (!StringUtils.isEmpty(table.getHeader()) &&
-                    previousLabel != null && 
-                    (previousLabel.equals(TBL_CONTENT) || previousLabel.equals(TBL_NOTE) || previousLabel.equals(TBL_DESC) )) {
+                if (headAfterBody) {
                     // we already have a table header, this means that we have a distinct table starting now
                     tables.add(table);
-                    table.setTextArea(Collections.singletonList(BoundingBoxCalculator.calculateOneBox(table.getLayoutTokens(), true)));
+                    table.setTextArea(
+                            Collections.singletonList(
+                                    BoundingBoxCalculator.calculateOneBox(table.getLayoutTokens(), true)));
                     table = new Table();
                 }
                 table.appendHeader(clusterContent);
@@ -103,6 +155,7 @@ public class TableParser extends AbstractParser {
                 table.addAllNoteLayoutTokens(tokens);
                 table.addLayoutTokens(tokens);
             } else if (clusterLabel.equals(TBL_OTHER)) {
+                table.addDiscardedPieceTokens(cluster.concatTokens());
                 table.addLayoutTokens(tokens);
             } else if (clusterLabel.equals(TBL_CONTENT)) {
                 table.appendContent(clusterContent);
@@ -113,10 +166,11 @@ public class TableParser extends AbstractParser {
             }
 
             previousLabel = clusterLabel;
-        }     
+        }
 
         // last table
-        table.setTextArea(Collections.singletonList(BoundingBoxCalculator.calculateOneBox(table.getLayoutTokens(), true)));
+        table.setTextArea(
+                Collections.singletonList(BoundingBoxCalculator.calculateOneBox(table.getLayoutTokens(), true)));
         tables.add(table);
 
         return tables;
@@ -125,8 +179,10 @@ public class TableParser extends AbstractParser {
     /**
      * The training data creation is called from the full text training creation in cascade.
      */
-    public Pair<String, String> createTrainingData(List<LayoutToken> tokenizations,
-                                                                             String featureVector, String id) {
+    public Pair<String, String> createTrainingData(
+            List<LayoutToken> tokenizations,
+            String featureVector,
+            String id) {
         String res = null;
         try {
             res = label(featureVector);
@@ -190,8 +246,14 @@ public class TableParser extends AbstractParser {
                                     // we return to the initial position
                                     tokPtr = tokPtr - 3;
                                     tokenizationToken = tokenizations.get(tokPtr).getText();
-                                    LOGGER.error("Implementation error, tokens out of sync: " +
-                                            tokenizationToken + " != " + tok + ", at position " + tokPtr);
+                                    LOGGER.error(
+                                            "Implementation error, tokens out of sync: "
+                                                    +
+                                                    tokenizationToken
+                                                    + " != "
+                                                    + tok
+                                                    + ", at position "
+                                                    + tokPtr);
                                 }
                             }
                         }
@@ -205,7 +267,12 @@ public class TableParser extends AbstractParser {
 
             String output = null;
             if (lastTag != null) {
-                testClosingTag(sb, plainLabel, lastTag, addSpace, addEOL);
+                // A label starting with "I-" marks the beginning of a NEW segment. Force the
+                // previous element to close even when the base label is unchanged (e.g. two
+                // consecutive <note> or <head> regions), otherwise the previous element is never
+                // closed while writeField opens a new one, producing unbalanced training XML.
+                String closingTrigger = label.startsWith("I-") ? "" : plainLabel;
+                testClosingTag(sb, closingTrigger, lastTag, addSpace, addEOL);
             }
 
             output = writeField(label, lastTag, tok, "<figure_head>", "<head>", addSpace, addEOL, 3);
@@ -250,7 +317,7 @@ public class TableParser extends AbstractParser {
                 }
                 sb.append(output);
             }
-            output = writeField(label, lastTag, tok, "<other>", "<other>", addSpace, addEOL, 2);
+            output = writeField(label, lastTag, tok, "<other>", "", addSpace, addEOL, 2);
             if (output != null) {
                 sb.append(output);
             }
@@ -271,19 +338,27 @@ public class TableParser extends AbstractParser {
 
     public String getTEIHeader(String id) {
         StringBuilder sb = new StringBuilder();
-        sb.append("<tei>\n" +
-                "    <teiHeader>\n" +
-                "        <fileDesc xml:id=\"_" + id + "\"/>\n" +
-                "    </teiHeader>\n" +
-                "    <text xml:lang=\"en\">\n");
+        sb.append(
+                "<tei>\n"
+                        +
+                        "    <teiHeader>\n"
+                        +
+                        "        <fileDesc xml:id=\""
+                        + TextUtilities.sanitizeXmlId(id)
+                        + "\"/>\n"
+                        +
+                        "    </teiHeader>\n"
+                        +
+                        "    <text xml:lang=\"en\">\n");
         return sb.toString();
     }
 
-    private boolean testClosingTag(StringBuilder buffer,
-                                   String currentTag,
-                                   String lastTag,
-                                   boolean addSpace,
-                                   boolean addEOL) {
+    private boolean testClosingTag(
+            StringBuilder buffer,
+            String currentTag,
+            String lastTag,
+            boolean addSpace,
+            boolean addEOL) {
         boolean res = false;
         if (!currentTag.equals(lastTag)) {
             res = true;
@@ -293,7 +368,10 @@ public class TableParser extends AbstractParser {
                     buffer.append("<lb/>");
                 if (addSpace)
                     buffer.append(" ");
-                buffer.append("<other>\n");
+                // <other> content is emitted as bare text (no wrapping element), so we must
+                // not append an opening "<other>" tag here — doing so left a stray, never-closed
+                // tag in the generated table training data (unbalanced XML). Mirror FigureParser.
+                buffer.append("\n");
             } else if (lastTag.equals("<figure_head>")) {
                 if (addEOL)
                     buffer.append("<lb/>");
@@ -324,38 +402,39 @@ public class TableParser extends AbstractParser {
                 if (addSpace)
                     buffer.append(" ");
                 buffer.append("</note>\n");
-            }else {
+            } else {
                 res = false;
             }
         }
         return res;
     }
 
-    private String writeField(String currentTag,
-                              String lastTag,
-                              String token,
-                              String field,
-                              String outField,
-                              boolean addSpace,
-                              boolean addEOL,
-                              int nbIndent) {
+    private String writeField(
+            String currentTag,
+            String lastTag,
+            String token,
+            String field,
+            String outField,
+            boolean addSpace,
+            boolean addEOL,
+            int nbIndent) {
         String result = null;
         if (currentTag.endsWith(field)) {
             /*if (currentTag.endsWith("<other>") || currentTag.endsWith("<content>")) {
                 result = "";
-				if (currentTag.startsWith("I-") || (lastTag == null)) {
-					result += "\n";
-					for (int i = 0; i < nbIndent; i++) {
-	                    result += "    ";
-	                }
-				}
-				if (addEOL)
+            	if (currentTag.startsWith("I-") || (lastTag == null)) {
+            		result += "\n";
+            		for (int i = 0; i < nbIndent; i++) {
+                        result += "    ";
+                    }
+            	}
+            	if (addEOL)
                     result += "<lb/>";
-				if (addSpace)
+            	if (addSpace)
                     result += " ";
                 result += TextUtilities.HTMLEncode(token);
             }
-			else*/
+            else*/
             if ((lastTag != null) && currentTag.endsWith(lastTag)) {
                 result = "";
                 if (addEOL)

@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_8CA0639FC8894FDA7E12E43E625C3B4E0036D4FA"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>HYDROBIOL. BULL. 25(2), 105-109 (1991)<lb/></reference>
+
+	<docTitle>
+	<titlePart>LIMNOLOGICAL PERSPECTIVE OF LAKE XOLOTL.~N (MANAGUA):<lb/> THE PLALM<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>SALVADOR MONTENE(3RO-GUILLEN<lb/></docAuthor>
+	</byline>
+
+	KEYWORDS:
+	<keyword>Nicaragua; Xolotl~n; tropical lake; scientific cooperation</keyword>
+
+	
+
+	Fig. 1. Geographic localization of lake XolotlAn.
+
+	<page>105<lb/></page> 
+
+	Address of the author:<lb/>
+	<byline>
+	<affiliation>CENTRO PARA LA INVESTIGACION EN RECURSOS ACUATICOS DE NICARAGUA,</affiliation>
+	</byline> 
+
+	<address>Apartado Postal 4598, Managua, Nicaragua.</address>
+
+		</front>
+	</text>
+</tei>

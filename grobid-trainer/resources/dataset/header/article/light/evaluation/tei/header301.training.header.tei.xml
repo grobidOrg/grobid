@@ -1,0 +1,24 @@
+<tei>
+	<teiHeader>
+	<fileDesc xml:id="header301"/>
+	</teiHeader>
+<text xml:lang="en">
+		<front>
+
+		<docTitle>
+			<titlePart type="main">Tolerating Latency with Dagger <lb/></titlePart>
+		</docTitle>
+
+		<byline><docAuthor>Attila G ursoy and L.V.Kale <lb/></docAuthor></byline>
+
+		<byline><affiliation>Department of Computer Science <lb/>University of Illinois at Urbana-Champaign <lb/></affiliation></byline>
+		
+		<address>Urbana IL 61801, USA<lb/></address>
+
+		<email>fgursoy,kaleg@cs.uiuc.edu<lb/></email>
+
+		
+
+		</front>
+</text>
+</tei>

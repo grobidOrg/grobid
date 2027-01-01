@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210094"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Identification of transthyretin as a novel<lb/> interacting partner for the δ subunit of GABA A receptors<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Li Zhou ID 1<lb/> *, Xin Tang 1 , Xinyi Li 2 , Yuting Bai 1 , Joel N. Buxbaum 2 , Gong Chen 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+		<affiliation>1 Department of Biology, Huck Institutes of Life Sciences, The Pennsylvania State University,</affiliation>
+	</byline>
+
+	<address>University<lb/> Park, PA, United States of America,</address>
+
+	<byline>
+		<affiliation>2 Department of Molecular and Experimental Medicine, The Scripps<lb/> Research Institute,</affiliation>
+	</byline>
+
+	<address>La Jolla, CA, United States of America<lb/></address>
+
+	*
+	<email>li.zhou.sci@gmail.com</email>
+
+	(LZ);
+	<email>gongchen@psu.edu</email>
+
+	(GC) 
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210094 January 7, 2019<lb/></reference>
+
+	<page>1 / 17<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Zhou L, Tang X, Li X, Bai Y, Buxbaum JN,<lb/> Chen G (2019) Identification of transthyretin as a<lb/> novel interacting partner for the δ subunit of GABA A<lb/> receptors. PLoS ONE 14(1): e0210094.</reference>
+
+	<idno>https://doi.<lb/> org/10.1371/journal.pone.0210094<lb/></idno>
+
+	Editor:
+	<editor>Alexander G. Obukhov,</editor>
+
+	<byline>
+	<affiliation>Indiana University<lb/> School of Medicine,</affiliation>
+	</byline>
+
+	<address>UNITED STATES<lb/></address>
+
+	<note type="submission">Received: June 14, 2018<lb/> Accepted: December 17, 2018<lb/></note>
+
+	Published:
+	<date>January 7, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Zhou et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All relevant data are <lb/>included in our paper. <lb/></note>
+
+	Funding:
+	<note type="funding">This work was supported by grants from<lb/> National Institutes of Health (MH083911 and<lb/> AG045656) and an Endowment Fund from<lb/> Pennsylvania State University to G.C.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

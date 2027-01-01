@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JPS0731297-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Impurity Effects on the Superconducting Transition Temperature of<lb/> Na z CoO 2 ⋅yH 2 O<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>M. Yokoi, H. Watanabe, Y. Mori, T. Moyoshi, Y. Kobayashi and M. Sato<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Physics, Division of Material Science, Nagoya University,</affiliation>
+	</byline>
+
+	<address>Furo-cho,<lb/> Chikusa-ku Nagoya, 464-8602 Japan<lb/></address>
+
+	(Received )<lb/>
+	
+
+	corresponding author:
+	<byline>
+	<docAuthor>M. Sato</docAuthor>
+	</byline>
+	(e-mail:
+	<email>e43247a@nucc.cc.nagoya-u.ac.jp</email>
+	)<lb/> 
+
+	Keywords:
+	<keyword>Na z CoO 2 ⋅yH 2 O, superconductivity, impurity effects</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_204._10.1.1.55.5101"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<byline>
+	<affiliation>INTERNATIONAL COMPUTER SCIENCE INSTITUTE I<lb/></affiliation>
+	</byline>
+
+	<address>1947 Center St. Suite 600 Berkeley, California 94704-1198</address>
+	<phone>(510) 643-9153</phone> 
+	FAX (510) 643-7684<lb/>
+
+	<docTitle>
+	<titlePart>Elementary Proofs of some<lb/> Results on Representations of<lb/> p-groups<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>M.A. Shokrollahi<lb/></docAuthor>
+	</byline>
+
+	TR-95-054<lb/> 
+	<date>September 1995</date>
+
+	
+
+	<page>ii</page>
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_432._10.1.1.50.4351"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>REWRITING METHODS<lb/> FOR WORD PROBLEMS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>NACHUM DERSHOWITZ<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science, University of Illinois at Urbana-Champaign,<lb/></affiliation>
+	</byline>
+
+	<address>1304 West Spring eld Ave., Urbana, IL 61801{2987, U.S.A.</address>
+
+	
+
+	<note type="funding">This research was supported in part by the U. S. National Science Foundation under Grant<lb/> CCR-90-07195.</note>
+		</front>
+	</text>
+</tei>

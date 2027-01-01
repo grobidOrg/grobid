@@ -1,0 +1,112 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC6502451"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Characterisation of white and yellow eye<lb/> colour mutant strains of house cricket, Acheta domesticus<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jacek Francikowski ID 1<lb/> *, Michał Krzyżowski 1 , Barbara Kochańska 2 , Marta Potrzebska 1 ,<lb/> Bartosz Baran 1 , Łukasz Chajec 3 , Anna Urbisz 3 , Karol Małota 3 , Bartosz Łozowski 1 ,<lb/> Malgorzata Kloc 4,5,6 , Jacek Kubiak 7,8<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Animal Physiology and Ecotoxicology, Faculty of Biology and Environmental Protection,<lb/> University of Silesia in Katowice,</affiliation>
+	</byline>
+
+	<address>Katowice, Poland,</address>
+
+	<byline>
+	<affiliation>2 The Faculty of Veterinary Medicine, Wroclaw University<lb/> of Environmental and Life Sciences,</affiliation>
+	</byline>
+
+	<address>Wroclaw, Poland,</address>
+
+	<byline>
+	<affiliation>3 Department of Embryology and Histology, Faculty of<lb/> Biology and Environmental Protection, University of Silesia in Katowice,</affiliation>
+	</byline>
+
+	<address>Katowice, Poland,</address>
+
+	<byline>
+	<affiliation>4 The Houston<lb/> Methodist Research Institute,</affiliation>
+	</byline>
+
+	<address>Houston,Texas, United States of America,</address>
+
+	<byline>
+	<affiliation>5 The Houston Methodist Hospital,<lb/> Department of Surgery,</affiliation>
+	</byline>
+
+	<address>Houston, Texas, United States of America,</address>
+
+	<byline>
+	<affiliation>6 The University of Texas, M.D.<lb/> Anderson Cancer Center, Department of Genetics,</affiliation>
+	</byline>
+
+	<address>Houston Texas, United States of America,</address>
+
+	<byline>
+	<affiliation>7 Department<lb/> of Regenerative Medicine and Cell Biology, Military Institute of Hygiene and Epidemiology (WIHE),</affiliation>
+	</byline>
+
+	<address>Warsaw,<lb/> Poland,</address>
+
+	<byline>
+	<affiliation>8 UnivRennes, CNRS, IGDR (Institute of Genetics and Development of Rennes), UMR 6290, Cell<lb/> Cycle Group, Faculty of Medicine,</affiliation>
+	</byline>
+
+	<address>Rennes, France<lb/></address>
+
+	*
+	<email>jacek.francikowski@us.edu.pl</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0216281 May 6, 2019<lb/></reference>
+
+	<page>1 / 20<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Francikowski J, Krzyżowski M, Kochańska<lb/> B, Potrzebska M, Baran B, Chajec Ł, et al. (2019)<lb/> Characterisation of white and yellow eye colour<lb/> mutant strains of house cricket, Acheta<lb/> domesticus. PLoS ONE 14(5): e0216281.</reference>
+
+	<idno>https://<lb/> doi.org/10.1371/journal.pone.0216281<lb/></idno>
+
+	Editor:
+	<editor>Mathias Wernet,</editor>
+
+	<byline>
+	<affiliation>Freie Universitat Berlin<lb/> Fachbereich Biologie Chemie Pharmazie,</affiliation>
+	</byline>
+
+	<address>GERMANY<lb/></address>
+
+	<note type="submission">Received: July 29, 2018<lb/> Accepted: April 17, 2019<lb/></note>
+
+	Published:
+	<date>May 6, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Francikowski et al. This is an<lb/> open access article distributed under the terms of<lb/> the Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement: 
+    <note type="availability">All relevant data are<lb/> within the paper and its Supporting Information<lb/> files.<lb/></note>
+
+	Funding: 
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+    Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

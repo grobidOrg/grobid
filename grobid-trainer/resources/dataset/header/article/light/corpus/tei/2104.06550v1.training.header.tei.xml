@@ -1,0 +1,82 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.06550v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+
+	Title: 
+
+	<docTitle>
+	<titlePart>PMIPv6 Integrated with MIH for Flow Mobility Management: a Real Testbed with<lb/> Simultaneous Multi-Access in Heterogeneous Mobile Networks<lb/></titlePart>
+	</docTitle>
+
+	Affiliation:<lb/>
+
+	• 
+	<byline>
+	<docAuthor>Hugo Alves</docAuthor>
+	</byline>
+
+	,
+
+	<byline>
+	<affiliation>Instituto Universitário de Lisboa (ISCTE-IUL), Instituto de<lb/> Telecomunicações,</affiliation>
+	</byline>
+
+	<address>Av. Forças Armadas, 1649-026 Lisboa, Portugal;<lb/></address>
+
+	• 
+	<byline>
+	<docAuthor>Luis Silva</docAuthor>
+	</byline>
+	
+	, 
+
+	<byline>
+	<affiliation>Instituto Universitário de Lisboa (ISCTE-IUL), Instituto de<lb/> Telecomunicações,</affiliation>
+	</byline>
+
+	<address>Av. Forças Armadas, 1649-026 Lisboa, Portugal;<lb/></address>
+
+	• 
+	<byline>
+	<docAuthor>Rui Neto Marinheiro</docAuthor>
+	</byline>
+	,
+
+	<email>rui.marinheiro@iscte.pt</email>, 
+
+	<byline>
+	<affiliation>Instituto Universitário de Lisboa (ISCTE-<lb/>IUL), Instituto de Telecomunicações,</affiliation>
+	</byline>
+
+	<address>Av. Forças Armadas, 1649-026 Lisboa, Portugal;<lb/></address>
+
+	• 
+	<byline>
+	<docAuthor>Jose Moura</docAuthor>
+	</byline>
+
+	,
+
+	<email>jose.moura@iscte.pt</email>, 
+
+	<byline>
+	<affiliation>Instituto Universitário de Lisboa (ISCTE-IUL),<lb/> Instituto de Telecomunicações,</affiliation>
+	</byline>
+
+	<address>Av. Forças Armadas, 1649-026 Lisboa, Portugal.<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>PMIPv6, IEEE 802.21, Flow Mobility, Multi-Access, Heterogeneous Networks,<lb/> Real Testbed<lb/> </keyword>
+
+	I.
+
+		</front>
+	</text>
+</tei>

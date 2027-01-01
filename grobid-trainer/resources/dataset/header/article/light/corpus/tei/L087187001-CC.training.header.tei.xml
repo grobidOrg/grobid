@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_L087187001-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0106521v1 [cond-mat.str-el]</idno>
+
+	<date>26 Jun 2001<lb/></date>
+
+	<docTitle>
+	<titlePart>Superconductivity in a pyrochlore oxide Cd 2 Re 2 O 7<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hironori Sakai 1,2 , Kazuyoshi Yoshimura 1 , Hiroyuki Ohno 1 ,<lb/> Harukazu Kato 2 , Shinsaku Kambe 2 , Russell E. Walstedt 2 ,<lb/> Tatsuma D. Matsuda 2 , Yoshinori Haga 2 ,<lb/> and YoshichikaŌnuki 2,3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Chemistry, Graduate School of Science, Kyoto University,</affiliation>
+	</byline>
+
+	<address>Kyoto<lb/> 606-8502, JAPAN<lb/></address>
+
+	<byline>
+	<affiliation>2 Advanced Science Research Center, Japan Atomic Energy Research Institute,<lb/></affiliation>
+	</byline>
+
+	<address>Tokai, Ibaraki 319-1195, JAPAN<lb/></address>
+
+	<byline>
+	<affiliation>3 Graduate School of Science, Osaka University,</affiliation>
+	</byline>
+
+	<address>Toyonaka, Osaka 560-0043, JAPAN<lb/></address>
+
+	
+
+	<keyword>PACS numbers: 74.10, 74.60, 74.70</keyword>
+
+		</front>
+	</text>
+</tei>

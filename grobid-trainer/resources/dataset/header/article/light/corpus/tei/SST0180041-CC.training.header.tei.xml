@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SST0180041-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0409250v1 [cond-mat.supr-con]</idno>
+
+	<date>10 Sep 2004<lb/></date> 
+
+	<!-- check: PDF production date of a 2004 paper, left untagged -->
+	11 November 2018<lb/>
+
+	<docTitle>
+	<titlePart>Growth and superconducting transition of<lb/> Pr 1−x Ca x Ba 2 Cu 3 O 7−δ (x ≈0.5) epitaxial thin films<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. Y. Xiang, Z. Y. Liu, J. Li, P. Wang, R. L. Wang, H. P.<lb/> Yang, Y. Z. Zhang, D. N. Zheng §, H. H. Wen, and Z. X. Zhao<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Laboratory for Superconductivity, Institute of Physics and Center for<lb/> Condensed Matter Physics, Chinese Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Beijing 100080, People&apos;s<lb/> Republic of China.<lb/></address>
+
+	
+
+	<keyword>PACS numbers: 81.15.Gh, 68.55.-a, 74.78.Bz, 74.72.-h<lb/></keyword>
+
+	<note type="submission">Submitted to: Supercond. Sci. Technol.<lb/></note>
+
+	§ To whom correspondence should be addressed (e-mail:
+	<email>Dzheng@ssc.iphy.ac.cn</email>
+	)
+		</front>
+	</text>
+</tei>

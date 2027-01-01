@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_L092157004-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0306659v2 [cond-mat.str-el]</idno>
+
+	<date>17 Oct 2003<lb/></date>
+
+	<docTitle>
+	<titlePart>Thermodynamic and Transport Measurements on Superconducting Na x CoO 2 • yH 2 O<lb/> Single Crystals Prepared by Electrochemical De-intercalation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>F.C. Chou, 1 J.H. Cho, 2 † P.A. Lee, 1,2 E.T. Abel, 1,2 , K. Matan, 1,2 and Y.S. Lee 1,2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Center for Materials Science and Engineering, Massachusetts Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Cambridge, Massachusetts 02139,<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Physics, Massachusetts Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Cambridge, Massachusetts 02139<lb/></address>
+
+	<note type="submission">(Dated: November 3, 2018 )<lb/></note>
+
+	
+
+	<keyword>PACS numbers: PACS numbers: 74.70.-b, 74.62.Bf, 74.25.Bt, 74.25.Fy<lb/></keyword>
+
+	<byline>
+	<affiliation>† Permanent address: RCDAMP and Department of<lb/> Physics, Pusan National University,</affiliation>
+	</byline>
+
+	<address>Pusan 609-735, Ko-rea</address>
+
+		</front>
+	</text>
+</tei>

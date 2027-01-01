@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1005._0811.3654"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0811.3654v2 [astro-ph]</idno>
+
+	<date>16 Dec 2008<lb/></date>
+
+	<note type="submission">submitted to ApJ<lb/></note>
+
+	Preprint typeset using L A T E X style emulateapj v. 2/19/04<lb/>
+	
+	<docTitle>
+	<titlePart>CHANDRA OBSERVATIONS OF THE GALAXY GROUP AWM 5: COOL CORE RE-HEATING AND<lb/> THERMAL CONDUCTION SUPPRESSION<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. Baldi, W. Forman, C. Jones, P. Nulsen, L. David, R. Kraft<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Harvard-Smithsonian Center for Astrophysics<lb/></affiliation>
+	</byline>
+
+	and<lb/> 
+
+	<byline>
+	<docAuthor>A. Simionescu<lb/></docAuthor>
+	</byline>
+	
+	<byline>
+	<affiliation>Max Planck Institute for Extraterrestrial Physics<lb/> </affiliation>
+	</byline>
+
+	<note type="submission">submitted to ApJ<lb/> </note>
+
+	
+
+	Subject headings: 
+	<keyword>conduction -galaxies: clusters: individual (AWM 5) -galaxies: individual<lb/> (NGC 6269, NGC 6265) -(galaxies:) intergalactic medium -radio continuum:<lb/> galaxies -X-rays: galaxies: clusters</keyword>
+
+		</front>
+	</text>
+</tei>

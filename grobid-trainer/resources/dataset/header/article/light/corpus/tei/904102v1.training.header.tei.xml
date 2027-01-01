@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_904102v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Running Title: Retrospective survival evaluation study in dogs affected by DMVD<lb/> 
+
+	<docTitle>
+	<titlePart>MULTIPLE RETROSPECTIVE ANALYSIS OF SURVIVAL AND EVALUATION OF<lb/> CARDIAC DEATH PREDICTORS IN A POPULATION OF DOGS AFFECTED BY<lb/> DEGENERATIVE MITRAL VALVE DISEASE IN ACVIM CLASS C TREATED<lb/> WITH DIFFERENT THERAPEUTIC PROTOCOLS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mara Bagardi 1 ¶* , Chiara Locatelli 1 ¶ , Annamaria Zanaboni 2 , Alberto Galizzi 1 , Dario<lb/> Malchiodi 2 , Paola G. Brambilla 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 University of Milan, University Veterinary Teaching Hospital,</affiliation>
+	</byline>
+
+	<address>Via dell&apos;Università n. 6,<lb/> 26900 Lodi (LO) -Italy<lb/></address>
+
+	<byline>
+	<affiliation>2 University of Milan, Informatic Department,</affiliation>
+	</byline>
+
+	<address>Via Giovanni Celoria n. 18, 20133 Milan (MI)<lb/> -Italy<lb/></address>
+
+	¶ These authors contributed equally to this work<lb/> * Corresponding author<lb/> E-mail:
+	<email>mara.bagardi@unimi.it</email>
+
+	(MB)<lb/> Conflict of interest<lb/>
+
+    <note type="conflict">The authors declare no conflict of interests.</note>
+
+    2<lb/>
+
+	
+
+	Keywords:
+	<keyword>DMVD, dog, MST, therapeutic protocols, prognosis.</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210079"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Revisiting aneuploidy profile of surgically<lb/> retrieved spermatozoa by whole exome<lb/> sequencing molecular karyotype<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Stephanie Cheung 1 , Peter N. Schlegel 2 , Zev Rosenwaks 1 , Gianpiero D. Palermo ID 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 The Ronald O. Perelman and Claudia Cohen Center for Reproductive Medicine, Weill Cornell Medicine,<lb/></affiliation>
+	</byline>
+
+	<address>New York, New York, United States of America,</address>
+
+	<byline>
+	<affiliation>2 Department of Urology, Weill Cornell Medicine,</affiliation>
+	</byline>
+
+	<address>New York,<lb/> New York, United States of America<lb/></address>
+
+	*
+	<email>gdpalerm@med.cornell.edu</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210079 January 4, 2019<lb/></reference>
+
+	<page>1 / 15<lb/> </page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Cheung S, Schlegel PN, Rosenwaks Z,<lb/> Palermo GD (2019) Revisiting aneuploidy profile of<lb/> surgically retrieved spermatozoa by whole exome<lb/> sequencing molecular karyotype. PLoS ONE 14(1):<lb/> e0210079.</reference>
+
+	<idno>https://doi.org/10.1371/journal.<lb/> pone.0210079<lb/></idno>
+
+	Editor:
+	<editor>Stefan Schlatt,</editor>
+
+	<byline>
+	<affiliation>University Hospital of<lb/>Mu ¨nster,</affiliation>
+	</byline>
+
+	<address>GERMANY<lb/></address>
+
+	<note type="submission">Received: June 27, 2018<lb/> Accepted: December 17, 2018<lb/></note>
+
+	Published:
+	<date>January 4, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Cheung et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement: 
+	<note type="availability">Data are available on<lb/> the NCBI sequence read archive (https://www.ncbi.<lb/> nlm.nih.gov/sra) under study accession number<lb/> PRJNA489299.<lb/></note>
+
+	Funding: 
+	<note type="funding">The author(s) received no specific<lb/> funding for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.<lb/></note>
+
+	
+
+		</front>
+	</text>
+</tei>

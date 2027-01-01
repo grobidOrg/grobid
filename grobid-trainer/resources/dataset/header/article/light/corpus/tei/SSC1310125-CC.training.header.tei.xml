@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SSC1310125-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0402638v1 [cond-mat.supr-con]</idno>
+
+	<date>26 Feb 2004<lb/></date>
+
+	<docTitle>
+	<titlePart>Proton incorporations and superconductivity<lb/> in a cobalt oxyhydrate<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Guanghan Cao a, * , Xiaoming Tang b , Yi Xu a , Ming Zhong a ,<lb/> Xuezhi Chen a , Chunmu Feng b , and Zhu&apos;an Xu a<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Department of Physics, Zhejiang University,</affiliation>
+	</byline>
+
+	<address>Hangzhou, Zhejiang 310027,<lb/> People&apos;s Republic of China<lb/></address>
+
+	<byline>
+	<affiliation>b Test and Analysis Center, Zhejiang University,</affiliation>
+	</byline>
+
+	<address>Hangzhou, Zhejiang 310027,<lb/> People&apos;s Republic of China</address>
+
+	
+
+	Key words:<lb/>
+	<keyword>PACS: 74.62.Bf; 74.70.-b;74.10.+v<lb/> A. Superconductors, C. Thermogravimetric analysis; C. X-ray diffraction<lb/></keyword>
+
+	* Corresponding author<lb/> Email address:
+	<email>ghcao@zju.edu.cn</email>
+
+	(
+	<byline>
+	<docAuthor>Guanghan Cao</docAuthor>
+	</byline>
+	).<lb/>
+	<note type="submission">Preprint submitted to Elsevier Science<lb/> 24 August 2018</note>
+
+		</front>
+	</text>
+</tei>

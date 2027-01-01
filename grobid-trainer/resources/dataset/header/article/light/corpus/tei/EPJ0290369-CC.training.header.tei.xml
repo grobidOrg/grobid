@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_EPJ0290369-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>High field magnetoresistivity of epitaxial La 2-x Sr x CuO 4 thin films<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. Vanacken 1,2 , L. Weckhuysen 1 , T. Wambecq 1 , P. Wagner 3 , and V.V. Moshchalkov 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Laboratorium voor Vaste-Stoffysica en Magnetisme, Katholieke Universiteit Leuven,<lb/></affiliation>
+	</byline>
+
+	<address>Celestijnenlaan 200 D, B-3001 Leuven, Belgium<lb/></address>
+
+	<byline>
+	<affiliation>2 Laboratoire National de Champs Magnétiques Pulsés,<lb/></affiliation>
+	</byline>
+
+	<address>143, Avenue de Rangueil BP 4245, F31432 Toulouse, France<lb/></address>
+
+	<byline>
+	<affiliation>3 Instituut voor Materiaalonderzoek, Limburgs Universitair Centrum,<lb/></affiliation>
+	</byline>
+
+	<address>Wetenschapspark 1, B-3590 Diepenbeek, Belgium</address>
+
+	
+
+	<keyword>PACS numbers: 74.25.-q, 74.25.Dw, 74.25.Fy, 74.40.+k</keyword>
+
+		</front>
+	</text>
+</tei>

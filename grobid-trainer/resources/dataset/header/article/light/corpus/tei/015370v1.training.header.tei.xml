@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_015370v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Collado-Torres et al.<lb/> 
+
+	<docTitle>
+	<titlePart>derfinder: Software for annotation-agnostic RNA-seq differential expression analysis<lb/></titlePart>
+	</docTitle>
+	
+	Authors:
+	<byline>
+	<docAuthor>Leonardo Collado-Torres 1,2 , Alyssa C. Frazee 1 , Michael I. Love 3 ,<lb/> Rafael A. Irizarry 3 , Andrew E. Jaffe 1,2,4* , Jeffrey T. Leek 1,4*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1. Department of Biostatistics, Johns Hopkins Bloomberg School of Public Health,</affiliation>
+	</byline>
+
+	<address>Baltimore,<lb/> MD 21205 USA<lb/></address>
+
+	<byline>
+	<affiliation>2. Lieber Institute for Brain Development, Johns Hopkins Medical Campus,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD<lb/> 21205, USA<lb/></address>
+
+	<byline>
+	<affiliation>3. Department of Biostatistics, Dana-Farber Cancer Institute and Harvard School of Public<lb/> Health,</affiliation>
+	</byline>
+
+	<address>Boston, MA 02115 USA<lb/></address>
+
+	<byline>
+	<affiliation>4. Center for Computational Biology, McKusick-Nathans Institute of Genetic Medicine, Johns<lb/> Hopkins University School of Medicine,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD 21025, USA<lb/></address>
+
+	* Corresponding authors: AEJ:
+	<email>andrew.jaffe@libd.org</email>
+
+	; JTL:
+	<email>jtleek@gmail.com</email>
+
+	 
+
+	<page>1<lb/></page>
+
+	<date>2015/02/17<lb/></date> 
+
+	Collado-Torres et al.<lb/> 
+
+	
+
+	Key words:
+	<keyword>RNA sequencing, differential expression analysis, coverage, gene annotation, gene expression</keyword>
+
+		</front>
+	</text>
+</tei>

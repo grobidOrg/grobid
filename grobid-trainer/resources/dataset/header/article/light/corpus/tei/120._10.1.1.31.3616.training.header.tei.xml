@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_120._10.1.1.31.3616"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Hierarchical Inter-Domain Routing Protocol<lb/> with On-Demand ToS and Policy Resolution<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Cengiz Alaettino glu, A. Udaya Shankar<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Advanced Computer Studies<lb/> Department of Computer Science<lb/> University of Maryland<lb/></affiliation>
+	</byline>
+
+	<address>College Park, Maryland 20742<lb/></address>
+
+	CS-TR-3299<lb/>
+	<date>June 20, 1994</date>
+
+	
+
+	Categories and Subject Descriptors: 
+	<keyword>C.2.1 Computer-Communication Networks]: Network Archi-<lb/>tecture and Design|packet networks; store and forward networks; C.2.2 Computer-Communication Net-<lb/>works]: Network Protocols|protocol architecture; C.2.m Routing Protocols]; F.2.m Computer Network<lb/> Routing Protocols].<lb/></keyword>
+
+	<note type="funding">This work is supported in part by ARPA and Philips Labs under contract DASG60-92-0055 to Department<lb/> of Computer Science, University of Maryland, and by National Science Foundation Grant No. NCR 89-04590. The<lb/> views, opinions, and/or ndings contained in this report are those of the author(s) and should not be interpreted as<lb/> representing the o cial policies, either expressed or implied, of the Advanced Research Projects Agency, PL, NSF,<lb/> or the U.S. Government. Computer facilities were provided in part by NSF grant CCR-8811954.</note>
+
+		</front>
+	</text>
+</tei>

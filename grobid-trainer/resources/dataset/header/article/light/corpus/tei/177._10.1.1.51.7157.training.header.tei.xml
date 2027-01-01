@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_177._10.1.1.51.7157"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Space of Presentation Emphasis Techniques for Visualizing Graphs<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Emanuel G. Noik<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Systems Research Institute<lb/> University of Toronto<lb/></affiliation>
+	</byline>
+
+	<address>6 King&apos;s College Road<lb/> Toronto, Ontario, Canada m4s 1a1<lb/></address>
+
+	e-mail:
+	<email>noik@db.toronto.edu<lb/></email>
+
+	Telephone:
+	<phone>(416) 978 8609</phone>
+
+	
+
+	Keywords:
+	<keyword>presentation emphasis techniques, fisheye<lb/> views, relational data visualization, graphs, nested<lb/> graphs.</keyword>
+
+		</front>
+	</text>
+</tei>

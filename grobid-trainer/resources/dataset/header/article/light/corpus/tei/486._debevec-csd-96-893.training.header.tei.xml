@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_486._debevec-csd-96-893"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Modeling and Rendering Architecture from Photographs:<lb/> A h ybrid geometry-and image-based approach<lb/></titlePart>
+	</docTitle>
+
+	<note type="doctype">Technical Report</note>
+
+	UCB//CSD-96-893<lb/>
+	<date>January 19, 1996<lb/></date>
+
+	<byline>
+	<docAuthor>Paul E. Debevec<lb/> Camillo J. Taylor<lb/> Jitendra Malik<lb/></docAuthor>
+	</byline>
+
+	<email>debevec@cs.berkeley.edu</email> 
+	<email>camillo@cs.berkeley.edu</email>
+	<email>malik@cs.berkeley.edu<lb/></email>
+
+	<address>545 Soda Hall<lb/> 485 Soda Hall<lb/> 725 Soda Hall<lb/></address>
+
+	<phone>(510) 642 9940<lb/></phone> 
+	<phone>(510) 642 5029<lb/></phone> 
+	<phone>(510) 642 7597<lb/></phone>
+
+	<byline>
+	<affiliation>Computer Science Division, University of California at Berkeley<lb/></affiliation>
+	</byline>
+
+	<address>Berkeley, CA 94720-1776<lb/></address>
+
+	(510) 642 5775 (fax) 
+	
+
+	Keywords:
+	<keyword>Image-based modeling, image-based rendering, interactive modeling systems,<lb/> photogrammetry, reconstruction, view-dependent texture mapping, view interpolation, model-<lb/>based stereo<lb/></keyword>
+
+	See also:
+	<ptr type="web">http://www.cs.berkeley.edu/~debevec/Research/</ptr>
+
+		</front>
+	</text>
+</tei>

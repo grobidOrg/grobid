@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_D08-1073"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of the 2008 Conference on Empirical Methods in Natural Language Processing, pages 698-706,<lb/> Honolulu, October 2008.</reference>
+
+	<note type="copyright">c 2008 Association for Computational Linguistics<lb/></note>
+
+	<docTitle>
+	<titlePart>Jointly Combining Implicit Constraints Improves Temporal Ordering<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Nathanael Chambers and Dan Jurafsky<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> Stanford University<lb/></affiliation>
+	</byline>
+
+	<address>Stanford, CA 94305<lb/></address>
+
+	<email>{natec,jurafsky}@stanford.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

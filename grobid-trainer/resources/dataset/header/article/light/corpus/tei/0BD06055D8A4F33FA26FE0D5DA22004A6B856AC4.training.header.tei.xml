@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0BD06055D8A4F33FA26FE0D5DA22004A6B856AC4"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>HYDROBIOL. BULL. 25(1), 93-100 (1991)<lb/> </reference>
+
+	<docTitle>
+	<titlePart>SELECTIVE INGESTION OF PHYTOPLANKTON BY THE BIVALVES<lb/> MYTILUS EDULIS L. AND CERASTODERMA EDULE (L.)*<lb/> </titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>T.C. PRINS 1, A.C. SMAAL 2 and A.J. POUWER 2<lb/> </docAuthor>
+	</byline>
+
+	KEYWORDS:
+	<keyword>bivalves; Phaeodactylum tricornutum; silt; selective ingestion; (pseudo)faeces; Oosterschelde<lb/> estuary. </keyword>
+
+	
+
+	<page>93<lb/></page>
+
+	Addresses of the authors<lb/>
+	
+	<byline>
+	<affiliation>1. Delta Institute for Hydrobiological Research,</affiliation>
+	</byline>  
+
+	<address>Vierstraat 28, 4401 EA Yerseke, The Netherlands.<lb/> </address>
+	
+	<byline>
+	<affiliation>2. Tidal Waters Division, Ministry of Transport and Public Works,</affiliation>
+	</byline> 
+
+	<address>P.O. Box 8039, 4330 EA Middelburg, The Netherlands.</address>
+
+		</front>
+	</text>
+</tei>

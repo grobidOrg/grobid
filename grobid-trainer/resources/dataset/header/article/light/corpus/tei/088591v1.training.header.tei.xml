@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_088591v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Title:
+	<docTitle>
+	<titlePart>A mapping tool to identify causal mutations from forward genetic screens<lb/></titlePart>
+	</docTitle>
+
+    running title: Point mutations mapping pipeline<lb/>
+
+	<byline>
+	<docAuthor>Guy Wachsman<lb/> 1 , Jennifer L. Modliszewski<lb/> 2 , Manuel Valdes<lb/> 1 and Philip N. Benfey<lb/> 1,3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Biology, Duke University,</affiliation>
+	</byline>
+
+	<address>Durham, NC 27708, USA;<lb/></address>
+
+	<byline>
+	<affiliation>2 UNC,</affiliation>
+	</byline>
+
+	<address>Genome Sciences Building 4144, 250 Bell<lb/> Tower Drive, Chapel Hill, NC, USA;<lb/></address>
+
+	<byline>
+	<affiliation>3 Howard Hughes Medical Institute, Duke University,</affiliation>
+	</byline>
+
+	<address>Durham, NC 27708, USA<lb/></address>
+
+	Corresponding author:
+	<email>philip.benfey@duke.edu<lb/></email>
+
+	Keywords:
+	<keyword>SNP, mapping</keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

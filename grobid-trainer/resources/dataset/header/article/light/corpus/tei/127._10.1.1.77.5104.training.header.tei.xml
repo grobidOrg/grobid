@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_127._10.1.1.77.5104"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	In: 
+	<reference>Multimedia Systems, Volume 2, Number 6, (January 1995) pages 267-279.<lb/></reference>
+
+	<docTitle>
+	<titlePart>An Empirical Study of Delay Jitter Management Policies *<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Donald L. Stone Kevin Jeffay<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of North Carolina at Chapel Hill<lb/> Department of Computer Science<lb/></affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC 27599-3175 USA<lb/></address>
+
+	<email>{stone, jeffay}@cs.unc.edu<lb/></email>
+
+	<date>July 1994<lb/></date>
+
+	
+
+	<note type="funding">* This work supported by the National Science Foundation (grant numbers CCR-9110938 and ICI-9015443),<lb/> and by the IBM and Intel Corporations.<lb/> </note>
+
+		</front>
+	</text>
+</tei>

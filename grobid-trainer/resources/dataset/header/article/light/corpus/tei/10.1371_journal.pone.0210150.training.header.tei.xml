@@ -1,0 +1,94 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210150"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Poor quality male latex condoms found in<lb/> Dominican Republic: Quality assurance<lb/> evaluation and public health impact<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jeff Tremelling ID 1<lb/> , Allen All 1 , Luis Lleras 1¤a , Aida Cancel 1 , David Jenkins ID 1<lb/> *,<lb/> Carolina Pina 2 , Damani GoldsteinID 2¤b , Clancy Broxton 3 , Steve Hamel 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+		<affiliation>1 Product Quality and Compliance, FHI 360,</affiliation>
+	</byline>
+
+	<address>Durham, NC, United States of America,</address>
+
+	<byline>
+		<affiliation>2 United States Agency<lb/> for International Development,</affiliation>
+	</byline>
+
+	<address>Santo Domingo, Dominican Republic,</address>
+
+	<byline>
+		<affiliation>3 United States Agency for International<lb/> Development,</affiliation>
+	</byline>
+
+	<address>Washington, DC, United States of America<lb/></address>
+	<byline>
+	<affiliation>¤a Current address: Eurofins Lancaster Laboratories PSS,</affiliation>
+	</byline>
+
+	<address>Winston Salem, NC, United States of America<lb/></address>
+
+	<byline>
+	<affiliation>¤b Current address: Public Health Team, London Borough of Hackney,</affiliation>
+	</byline>
+
+	<address>London, United Kingdom<lb/></address>
+
+	*
+	<email>djenkins@fhi360.org</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210150 January 7, 2019<lb/></reference>
+
+	<page>1 / 11<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Tremelling J, All A, Lleras L, Cancel A,<lb/> Jenkins D, Pina C, et al. (2019) Poor quality male<lb/> latex condoms found in Dominican Republic:<lb/> Quality assurance evaluation and public health<lb/> impact. PLoS ONE 14(1): e0210150.</reference>
+
+	<idno>https://doi.<lb/> org/10.1371/journal.pone.0210150<lb/></idno>
+
+	Editor:
+	<editor>Gabriela Paz-Bailey,</editor>
+
+	<byline>
+	<affiliation>US Centers for Disease<lb/> Control and Prevention, Dengue Branch,</affiliation>
+	</byline>
+
+	<address>PUERTO RICO<lb/></address>
+
+	<note type="submission">Received: February 4, 2018<lb/> Accepted: December 18, 2018<lb/></note>
+
+	Published:
+	<date>January 7, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">This is an open access article, free of all<lb/> copyright, and may be freely reproduced,<lb/> distributed, transmitted, modified, built upon, or<lb/> otherwise used by anyone for any lawful purpose.<lb/> The work is made available under the Creative<lb/> Commons CC0 public domain dedication.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All relevant data are<lb/> within the paper.<lb/></note>
+	
+	Funding:
+	<note type="funding">This work was supported through USAID<lb/> funding Advancing Partners &amp; Communities (APC)<lb/> cooperative agreement number AID-OAA-A-12-<lb/>00047 (implemented by JSI Research &amp; Training<lb/> Institute, Inc., in partnership with FHI 360) and<lb/> Contract No. AID-OAA-C-15-00001, USAID Global<lb/> Health Supply Chain Quality Assurance Program<lb/> (implemented by FHI 360). USAID staff (indicated co-authors) contributed to study design, project <lb/>management, and manuscript preparation. <lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared <lb/>that no competing interests exist. Through APC <lb/>funding indicated in the financial disclosure, JSI <lb/>operated as a procurement agent for USAID&apos;s <lb/>program for providing public health commodities <lb/>and FHI 360 operated independently of JSI as <lb/>USAID&apos;s quality assurance provider. For this <lb/>research study, the samples obtained from the <lb/>Domincan Republic market and the quality <lb/>assurance testing were implemented for all <lb/>samples without influence from JSI. This <lb/>acknowledgement of JSI as the procurement agent <lb/>for USAID through APC funding does not alter our <lb/>adherence to PLOS ONE policies on sharing data <lb/>and materials. <lb/></note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_004747v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Exogenous theta flicker and cognitive control 
+
+	<page>1<lb/> </page>
+
+	<docTitle>
+	<titlePart>Pre-trial exogenous visual flicker does not affect behavioral or EEG<lb/> signatures of conflict processing<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Michael X Cohen, Fraser William Steel<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Amsterdam, psychology department<lb/></affiliation>
+	</byline>
+
+	Correspondence:
+	<email>mikexcohen@gmail.com<lb/></email>
+
+	Exogenous theta flicker and cognitive control <page>2</page>
+
+	
+
+		</front>
+	</text>
+</tei>

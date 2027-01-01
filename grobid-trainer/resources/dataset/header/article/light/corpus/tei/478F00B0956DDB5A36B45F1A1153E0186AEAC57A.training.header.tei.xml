@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_478F00B0956DDB5A36B45F1A1153E0186AEAC57A"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<title level="j">EUROPHYSICS LETTERS<lb/></title>
+
+	<date>15 October 1997<lb/></date>
+
+	<reference>Europhys. Lett., 40 (2), pp. 141-146 (1997)<lb/></reference>
+
+	<docTitle>
+	<titlePart>Dissipative particle dynamics with energy conservation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. Bonet Avalos and A. D. Mackie<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Departament d&apos;Enginyeria Química, ETSEQ, Universitat Rovira i Virgili<lb/></affiliation>
+	</byline>
+
+	<address>Carretera de Salou s/n, 43006 Tarragona, Spain<lb/></address>
+
+	(
+	<note type="submission">received 23 April 1997; accepted in final form 4 September 1997</note>
+
+	)<lb/>
+	
+	<keyword>PACS. 47.11+j -Computational methods in fluid dynamics.<lb/> PACS. 05.70Ln -Nonequilibrium thermodynamics, irreversible processes.<lb/> PACS. 02.70Ns -Molecular dynamics and particle methods.<lb/></keyword>
+
+	
+
+	<note type="copyright">c Les Editions de Physique</note>
+
+		</front>
+	</text>
+</tei>

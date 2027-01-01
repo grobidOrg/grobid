@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_217._10.1.1.23.5878"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>ACM Sigplan Notices 27,3 (March 1992),66-70.<lb/></reference>
+
+	<note type="copyright">Copyright © 1991 by Nimble Computer Corporation </note>
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>The Treadmill:<lb/> Real-Time Garbage Collection Without Motion Sickness<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Henry G. Baker<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Nimble Computer Corporation,</affiliation>
+	</byline> 
+
+	<address>16231 Meadow Ridge Way, Encino, CA 91436<lb/></address>
+
+	<phone>(818) 501-4956</phone>
+	(818) 986-1360 FAX<lb/>
+
+	
+
+		</front>
+	</text>
+</tei>

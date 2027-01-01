@@ -1,19 +1,29 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.trainer;
 
-import org.grobid.core.GrobidModels;
-import org.grobid.core.exceptions.GrobidException;
-import org.grobid.core.utilities.GrobidProperties;
-import org.grobid.core.utilities.UnicodeUtil;
-import org.grobid.trainer.sax.TEIMonographSaxParser;
+import java.io.*;
+import java.util.List;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
-import java.io.*;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.StringTokenizer;
 
-import org.apache.commons.io.FileUtils;
+import org.grobid.core.GrobidModels;
+import org.grobid.core.exceptions.GrobidException;
+import org.grobid.trainer.sax.TEIMonographSaxParser;
 
 public class MonographTrainer extends AbstractTrainer {
 
@@ -23,26 +33,31 @@ public class MonographTrainer extends AbstractTrainer {
 
     @Override
     public int createCRFPPData(File corpusPath, File outputFile) {
-        return addFeaturesSegmentation(corpusPath.getAbsolutePath() + "/tei",
+        return addFeaturesSegmentation(
+                corpusPath.getAbsolutePath() + "/tei",
                 corpusPath.getAbsolutePath() + "/raw",
-                outputFile, null, 1.0);
+                outputFile,
+                null,
+                1.0);
     }
 
-       /**
-     * Add the selected features for the monograph model
-     *
-     * @param corpusDir          path where corpus files are located
-     * @param trainingOutputPath path where to store the temporary training data
-     * @param evalOutputPath     path where to store the temporary evaluation data
-     * @param splitRatio         ratio to consider for separating training and evaluation data, e.g. 0.8 for 80%
-     * @return the total number of used corpus items
-     */
+    /**
+    * Add the selected features for the monograph model
+    *
+    * @param corpusDir          path where corpus files are located
+    * @param trainingOutputPath path where to store the temporary training data
+    * @param evalOutputPath     path where to store the temporary evaluation data
+    * @param splitRatio         ratio to consider for separating training and evaluation data, e.g. 0.8 for 80%
+    * @return the total number of used corpus items
+    */
     @Override
-    public int createCRFPPData(final File corpusDir,
-                               final File trainingOutputPath,
-                               final File evalOutputPath,
-                               double splitRatio) {
-        return addFeaturesSegmentation(corpusDir.getAbsolutePath() + "/tei",
+    public int createCRFPPData(
+            final File corpusDir,
+            final File trainingOutputPath,
+            final File evalOutputPath,
+            double splitRatio) {
+        return addFeaturesSegmentation(
+                corpusDir.getAbsolutePath() + "/tei",
                 corpusDir.getAbsolutePath() + "/raw",
                 trainingOutputPath,
                 evalOutputPath,
@@ -59,11 +74,12 @@ public class MonographTrainer extends AbstractTrainer {
      * @param splitRatio         ratio to consider for separating training and evaluation data, e.g. 0.8 for 80%
      * @return number of examples
      */
-    public int addFeaturesSegmentation(String sourceTEIPathLabel,
-                                       String sourceRawPathLabel,
-                                       final File trainingOutputPath,
-                                       final File evalOutputPath,
-                                       double splitRatio) {
+    public int addFeaturesSegmentation(
+            String sourceTEIPathLabel,
+            String sourceRawPathLabel,
+            final File trainingOutputPath,
+            final File evalOutputPath,
+            double splitRatio) {
         int totalExamples = 0;
         try {
             System.out.println("sourceTEIPathLabel: " + sourceTEIPathLabel);
@@ -74,7 +90,7 @@ public class MonographTrainer extends AbstractTrainer {
             // we need first to generate the labeled files from the TEI annotated files
             File input = new File(sourceTEIPathLabel);
             // we process all tei files in the output directory
-            File[] refFiles = input.listFiles(new FilenameFilter() {
+            File[] refFiles = listCorpusFiles(input, new FilenameFilter() {
                 public boolean accept(File dir, String name) {
                     return name.endsWith(".tei.xml") || name.endsWith(".tei");
                 }
@@ -127,7 +143,7 @@ public class MonographTrainer extends AbstractTrainer {
                     }
 
                 } catch (Exception e) {
-                   LOGGER.error("Fail to open or process raw file", e);
+                    LOGGER.error("Fail to open or process raw file", e);
                 }
             }
 
@@ -141,7 +157,7 @@ public class MonographTrainer extends AbstractTrainer {
                 os3.close();
             }
         } catch (Exception e) {
-            throw new GrobidException("An exception occured while running Grobid.", e);
+            throw new GrobidException("An exception occurred while running Grobid.", e);
         }
         return totalExamples;
     }
@@ -153,10 +169,7 @@ public class MonographTrainer extends AbstractTrainer {
      * @throws Exception
      */
     public static void main(String[] args) throws Exception {
-        GrobidProperties.getInstance();
-        AbstractTrainer.runTraining(new MonographTrainer());
-        System.out.println(AbstractTrainer.runEvaluation(new MonographTrainer()));
-        System.exit(0);
+        AbstractTrainer.trainAndEvaluate(MonographTrainer::new);
     }
 
 }

@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_453._10.1.1.38.4978"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Load, Capacity and Availability of Quorum Systems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Moni Naor y<lb/> Avishai Wool z<lb/></docAuthor>
+	</byline>
+
+	<date>January 22, 1995</date>
+
+	
+
+	Keywords:
+	<keyword>quorum systems, load, fault tolerance, distributed computing, percolation<lb/> theory, linear programming.<lb/></keyword>
+
+	<keyword>AMS subject classi cations: 60K35, 62N05, 68M10, 68Q22, 68R05, 90A28, 90C05.<lb/></keyword>
+
+	A preliminary version of this paper appeared in the
+	<meeting>35&apos;th IEEE Symp. Found. of Comp. Science, 1994.<lb/></meeting>
+
+	<byline>
+	<affiliation>y Department of Applied Mathematics and Computer Science, The Weizmann Institute,</affiliation>
+	</byline>
+
+	<address>Rehovot 76100,<lb/> Israel.</address>
+
+	E-mail:
+	<email>naor@wisdom.weizmann.ac.il</email>
+
+	<note type="funding">. Incumbent of the Morris and Rose Goldman Career Develop-<lb/>ment Chair, supported by an Alon fellowship and by a grant from the Israel Science Foundation administered<lb/> by the Israeli Academy of Sciences and Humanities.<lb/></note>
+
+	<byline>
+	<affiliation>z Department of Applied Mathematics and Computer Science, The Weizmann Institute,</affiliation>
+	</byline>
+
+	<address>Rehovot 76100,<lb/> Israel.</address>
+
+	E-mail:
+	<email>yash@wisdom.weizmann.ac.il</email>.
+
+		</front>
+	</text>
+</tei>

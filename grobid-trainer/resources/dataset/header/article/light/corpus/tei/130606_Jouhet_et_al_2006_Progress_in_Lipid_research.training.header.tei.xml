@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_130606_Jouhet_et_al_2006_Progress_in_Lipid_research"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Glycerolipid transfer for the building of membranes in plant cells<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Juliette JOUHET (1), Eric MARECHAL, and Maryse A. BLOCK<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire de Physiologie Cellulaire Végétale, UMR 5168 (CNRS/CEA/Université Joseph<lb/> Fourier/INRA), DRDC/PCV, CEA-Grenoble, </affiliation>
+	</byline>
+
+	<address>17 rue des Martyrs, F-38054, Grenoble-cedex 9,<lb/> France.<lb/> </address>
+
+	Corresponding author: 
+
+	<byline>
+	<docAuthor>Maryse A. Block<lb/></docAuthor>
+	</byline> 
+
+	Tel: 
+	<phone>33 (0) 438 78 49 85</phone> 
+	FAX: 33 (0) 438 78 50 91 
+
+	E-mail: 
+	<email>maryse.blockatcea.fr<lb/></email>
+
+	<byline>
+	<affiliation>(1) Present address: Department of Plant Sciences, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Downing Street,<lb/> Cambridge CB2 3EA, UK<lb/></address>
+
+	Running title: Lipid transfer in plant cell<lb/> 
+
+	Keywords: 
+	<keyword>lipid transfer, membrane, plant cell, vesicle, membrane contact, glycerolipid<lb/></keyword>
+	
+	Type of article: 
+	<note type="doctype">Review</note>
+
+	
+
+		</front>
+	</text>
+</tei>

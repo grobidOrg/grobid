@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_0070234"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+
+	<note type="doctype">Analysis of a Case</note>
+
+	Ⅲ<lb/>
+
+	<docTitle>
+	<titlePart>From Paper to Electron:<lb/> How an STM Journal Can Survive the<lb/> Disruptive Technology of the Internet<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>KENT R. ANDERSON<lb/></docAuthor>
+	</byline>
+
+	
+
+	Ⅲ
+	<reference>J Am Med Inform Assoc. 2000;7:234–245. .<lb/></reference>
+
+	Affiliation of the author:
+	<byline>
+	<affiliation>American Academy of Pediatrics,</affiliation>
+	</byline>
+
+	<address>Elk<lb/> Grove Village, Illinois.<lb/></address>
+
+	Correspondence and reprints:
+	<byline>
+	<docAuthor>Kent R. Anderson</docAuthor>, Director,
+	</byline>
+
+	<byline>
+	<affiliation>Di-<lb/>vision of Medical Journals and Professional Periodicals, Amer-<lb/>ican Academy of Pediatrics,</affiliation>
+	</byline>
+
+	<address>141 Northwest Point Boulevard,<lb/> Elk Grove Village, IL 60007;</address>
+
+	e-mail:
+	<email>͗kanderson@aap.org͘.<lb/></email>
+
+	<note type="submission">Received for publication: 9/24/99; accepted for publication:<lb/> 1/4/00..<lb/></note>
+
+	<reference>Journal of the American Medical Informatics Association Volume 7 Number 3 May / Jun 2000</reference>
+
+		</front>
+	</text>
+</tei>

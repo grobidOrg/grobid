@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000123-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">© 2003 The Royal Microscopical Society<lb/></note>
+
+	<reference>Journal of Microscopy, Vol. 209, Pt 3 March 2003, pp. 267 -271<lb/></reference>
+
+	<note type="submission">Received 10 August 2002; accepted 25 October 2002<lb/></note>
+
+	<publisher>Blackwell Publishing Ltd.<lb/></publisher>
+
+	<docTitle>
+	<titlePart>Photoplastic near-field optical probe with sub-100 nm aperture<lb/> made by replication from a nanomould<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>G . M . K I M *, B . J. K I M † ‡, E . S. TE N H AVE †, F. S E GE R I N K †,<lb/> N. F. VA N H U L S T † &amp; J. B R U GGE R *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>* Microsystems Laboratory, Ecole Polytechnique Fédérale de Lausanne (EPFL),</affiliation>
+	</byline>
+
+	<address>1015 Lausanne, Switzerland<lb/></address>
+
+	<byline>
+	<affiliation>† MESA Research Institute, University of Twente,</affiliation>
+	</byline>
+
+	<address>The Netherlands<lb/></address>
+
+	Key words. 
+	<keywords>Microfabrication, nanomould, NSOM, self-assembled monolayer, SU-8.</keywords>
+
+	
+
+	<note type="submission">Received 10 August 2002; accepted 25 October 2002<lb/></note>
+
+	Correspondence: 
+
+	<byline>
+	<docAuthor>G. M. Kim.</docAuthor>
+	</byline> 
+
+	Tel.: <phone>+41 21 693 6724</phone>; fax: +41 21 693 6670;<lb/>
+
+	e-mail:
+	<email>gyuman.kim@epfl.ch<lb/></email>
+
+	<byline>
+	<affiliation>‡Present address: School of Mechanical Engineering, Kyungpook National<lb/> University,</affiliation>
+	</byline>
+
+	<address>702-701 Daegu, Korea.<lb/></address>
+
+	268 G. M. KIM ET AL.<lb/>
+	<note type="copyright">© 2003 The Royal Microscopical Society,</note>
+
+	<reference>Journal of Microscopy , 209 , 267 -271</reference>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_192._10.1.1.48.1322"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+
+	<docTitle>
+	<titlePart>Eaton&apos;s Markov Chain, its Conjugate Partner<lb/> and P-admissibility<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>James P. Hobert<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Statistics<lb/> University of Florida<lb/></affiliation>
+	</byline>
+
+	<address>Gainesville, FL 32611<lb/></address>
+
+	<email>jhobert@stat.ufl.edu<lb/></email>
+
+	<byline>
+	<docAuthor>C. P. Robert<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire de Statistique<lb/> CREST, INSEE<lb/></affiliation>
+	</byline>
+
+	<address>75675 Paris cedex 14, France<lb/></address>
+
+	<email>robert@ensae.fr<lb/></email>
+
+	<date>August 1997<lb/></date>
+
+	<note type="funding">The rst author acknowledges partial support from the Center for Research in Economics and<lb/> Statistics (CREST) at the French National Institute of Statistics and Economic Studies (INSEE),<lb/> Paris, France.<lb/></note>
+
+	<keyword>AMS 1991 subject classi cations. Primary 62C15; secondary 60J05<lb/></keyword>
+
+	Key words and phrases.
+	<keyword>Bilinear model, Branching process with immigration, Exponential<lb/> family, Improper prior, Null recurrence, Random walk, Stochastic di erence equation, Transience<lb/></keyword>
+
+	Abbreviated title. Markov Chains and P-admissibility  
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_FB5D4C15DEAB23FC35E2BE7045788E925EC896C1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Measuring Bilingual Children&apos;s Receptive Vocabularies<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Vivian M. Umbel, Barbara Z. Pearson,<lb/> Maria C. Fernandez, and D, K. Oiler<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Miami<lb/></affiliation>
+	</byline>
+
+	<reference>UMBEL, VIVIAN M.; PEARSON, BARBABA Z.; FEBNANDEZ, MARIA C; and OLLER, D. K. Measuring<lb/> Bilingual Children&apos;s Receptive Vocabularies. CHILD DEVELOPMENT, 1992, 63, 1012-1020.</reference>
+
+	
+
+	[<reference>Child Development, 1992, 63, 1012-1020.</reference>
+	<note type="copyright">© 1992 by the Society for Research in Child Development, Inc.<lb/> All rights reserved,</note>
+
+	0009-3920/92/6304-0018$01.00]
+		</front>
+	</text>
+</tei>

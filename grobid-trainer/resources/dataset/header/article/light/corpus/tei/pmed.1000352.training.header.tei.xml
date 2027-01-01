@@ -1,0 +1,107 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_pmed.1000352"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Information from Pharmaceutical Companies and the<lb/> Quality, Quantity, and Cost of Physicians&apos; Prescribing: A<lb/> Systematic Review<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Geoffrey K. Spurling 1 *, Peter R. Mansfield 2,3 , Brett D. Montgomery 4 , Joel Lexchin 5 , Jenny Doust 6 ,<lb/> Noordin Othman 7 , Agnes I. Vitry 8<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 University of Queensland,</affiliation>
+	</byline>
+
+	<address>Brisbane, Queensland, Australia, </address>
+
+	<byline>
+	<affiliation>2 Healthy Skepticism,</affiliation>
+	</byline>
+
+	<address>Willunga, South Australia,</address>
+
+	<byline>
+	<affiliation>3 University of Adelaide,</affiliation>
+	</byline>
+
+	<address>Adelaide, South Australia, Australia,<lb/></address>
+
+	<byline>
+	<affiliation>4 School of Primary, Aboriginal and Rural Health Care, University of Western Australia,</affiliation>
+	</byline>
+
+	<address>Perth, Western Australia, Australia,</address>
+
+	<byline>
+	<affiliation>5 School of Health Policy and Management, York<lb/> University,</affiliation>
+	</byline>
+
+	<address>Toronto, Ontario, Canada,</address>
+
+	<byline>
+	<affiliation>6 Faculty of Health Sciences and Medicine, Bond University,</affiliation>
+	</byline>
+
+	<address>Gold Coast, Queensland, Australia,</address>
+
+	<byline>
+	<affiliation>7 Kulliyyah of Pharmacy, International<lb/> Islamic University Malaysia,</affiliation>
+	</byline>
+
+	<address>Kuantan, Pahang, Malaysia,</address>
+
+	<byline>
+	<affiliation>8 Quality Use of Medicines and Pharmacy Research Centre, Sansom Institute, School of Pharmacy and Medical<lb/> Sciences, University of South Australia,</affiliation>
+	</byline>
+
+	<address>Adelaide, South Australia, Australia</address>
+
+	 
+
+	Please see later in the article for the Editors&apos; Summary.<lb/>
+
+	Citation:
+	<reference>Spurling GK, Mansfield PR, Montgomery BD, Lexchin J, Doust J, et al. (2010) Information from Pharmaceutical Companies and the Quality, Quantity, and<lb/> Cost of Physicians&apos; Prescribing: A Systematic Review. PLoS Med 7(10): e1000352.</reference>
+
+	<idno>doi:10.1371/journal.pmed.1000352<lb/></idno>
+
+	Academic Editor:
+
+	<editor>David Henry,</editor>
+
+	<byline>
+	<affiliation>Institute for Clinical Evaluative Sciences,</affiliation>
+	</byline>
+
+	<address>Canada<lb/></address>
+
+	<note type="submission">Received February 5, 2010; Accepted September 2, 2010;</note>
+
+	Published
+	<date>October 19, 2010<lb/></date>
+
+	Copyright: 
+	<note type="copyright">ß 2010 Spurling et al. This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits<lb/> unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.<lb/></note>
+
+	Funding: 
+	<note type="funding">No direct funding was received for this study. The authors were personally salaried by their institutions during the period of writing (although no<lb/> specific salary was set aside or given for the writing of this paper). No funding bodies had any role in the study design, data collection, analysis, decision to<lb/> publish, or preparation of the manuscript.<lb/></note> 
+
+	Competing Interests:
+    <note type="conflict">JL was paid for work with a Canadian generic company, Apotex Inc., in 2007. GS, PRM, BM, JL, NO, and AV are members of Healthy<lb/> Skepticism Inc. Healthy Skepticism is an international nonprofit research, education, and advocacy association with the main aim of reducing harm from<lb/> misleading health information. PRM is the director of Healthy Skepticism Inc., and is mostly unpaid. PRM&apos;s wife and two of his daughters are part-time employees<lb/> of Healthy Skepticism Inc. JL is a member of the management committee of Healthy Skepticism.<lb/></note>
+
+	Abbreviations: CI, confidence interval; OR, odds ratio; PSR, pharmaceutical sales representative.<lb/>
+
+	* E-mail:
+	<email>g.spurling@uq.edu.au<lb/></email>
+
+	<reference>PLoS Medicine | www.plosmedicine.org<lb/> 1<lb/> October 2010 | Volume 7 | Issue 10 | e1000352</reference>
+
+		</front>
+	</text>
+</tei>

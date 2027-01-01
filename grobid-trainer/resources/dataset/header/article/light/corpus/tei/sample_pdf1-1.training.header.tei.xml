@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="sample_pdf1-1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>EXPLORATION BY RANDOM NETWORK DISTILLATION<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Yuri Burda *</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>OpenAI<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Harrison Edwards *</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>OpenAI<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Amos Storkey<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Univ. of Edinburgh<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Oleg Klimov</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>OpenAI</affiliation>
+	</byline>
+
+	
+
+	* Alphabetical ordering; the first two authors contributed equally.<lb/>
+
+	<idno>arXiv:1810.12894v1 [cs.LG]</idno>
+
+	<date>30 Oct 2018<lb/></date>
+
+		</front>
+	</text>
+</tei>

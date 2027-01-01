@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_160._10.1.1.53.3233"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	Appears in 
+	<meeting>Proceedings, Integrating Multiple Learned Models for Improving and Scaling Machine Learning Algorithms<lb/> Workshop, Thirteenth National Conference on Arti cial Intelligence, Portland, OR: AAAI Press (1996).<lb/></meeting>
+
+	<docTitle>
+	<titlePart>Human Expert-Level Performance on a Scienti c Image Analysis Task<lb/> by a System Using Combined Arti cial Neural Networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kevin J. Cherkauer<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Sciences<lb/> University of Wisconsin-Madison<lb/></affiliation>
+	</byline>
+
+	<address>1210 West Dayton Street<lb/> Madison, WI 53706, USA<lb/></address>
+
+	<email>cherkauer@cs.wisc.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

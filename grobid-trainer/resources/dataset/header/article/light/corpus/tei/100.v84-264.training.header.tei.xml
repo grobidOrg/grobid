@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_100.v84-264"/>
+	</teiHeader>
+	<text xml:lang="fr">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Synthèses de dioxolannes a-iodés<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>CHRISTOPHE DAUBIÉ, CATHY BACQUET-EINHORN ET DANIEL LELANDAIS&apos;<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire<lb/> de Chimie Organique Structurale,<lb/> Bâtiment F 7ème étage, E.R.A. 557,</affiliation>
+	</byline>
+
+	<address>4 Place<lb/> Jussieu,<lb/> 75230 Paris Cedex 05, France<lb/> </address>
+
+	<note type="submission">Reçu le 3 octobre 1983<lb/></note>
+
+	<reference>CHRISTOPHE DAUBIÉ, CATHY BACQUET-EINHORN et DANIEL LELANDAIS. Can. J. Chem. 62, 1548 (1984).<lb/></reference>
+
+	
+
+	<reference>CHRISTOPHE DAUBIE, CATHY BACQUET-EINHORN, and DANIEL LELANDAIS. Can. J. Chem. 62, 1548 (1984).<lb/></reference> 
+
+	
+
+	1 Auteur à qui envoyer toute correspondance.
+
+		</front>
+	</text>
+</tei>

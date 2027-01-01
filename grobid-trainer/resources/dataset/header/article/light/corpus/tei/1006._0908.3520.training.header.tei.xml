@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1006._0908.3520"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0908.3520v1 [astro-ph.CO]</idno>
+
+	<date>25 Aug 2009<lb/></date>
+
+	<reference>Astron. Nachr. / AN 999, No. 88, 789 -791 (2006)</reference>
+
+	 / DOI please set DOI!<lb/>
+
+	<docTitle>
+	<titlePart>A composite K-band Luminosity Function for Cluster Galaxies<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>R. De Propris 1,⋆ and D. Christlein 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Cerro Tololo Inter-American Observatory,</affiliation>
+	</byline>
+
+	<address>La Serena, Chile<lb/></address>
+
+	<byline>
+	<affiliation>2 Max Planck Institute for Astrophysics,</affiliation>
+	</byline>
+
+	<address>Garching, Germany<lb/></address>
+
+	The dates of receipt and acceptance should be inserted later<lb/>
+
+	Key words 
+	<keyword>Galaxies: luminosity function, mass function<lb/> </keyword>
+
+	
+
+	<note type="copyright">c 2006 WILEY-VCH Verlag GmbH &amp; Co. KGaA, Weinheim</note>
+
+		</front>
+	</text>
+</tei>

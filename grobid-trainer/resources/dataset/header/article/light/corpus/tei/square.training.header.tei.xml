@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_square"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Optimal boundary conditions at the staircase-shaped<lb/> coastlines.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Eugene Kazantsev<lb/></docAuthor>
+	</byline>
+
+	the date of receipt and acceptance should be inserted later<lb/> 
+
+	Keywords:
+	<keyword>Variational Data Assimilation; Bound-<lb/>ary conditions; NEMO model.<lb/></keyword>
+
+	<byline>
+	<affiliation>INRIA, projet MOISE, Laboratoire Jean Kuntzmann, </affiliation>
+	</byline>
+
+	<address>BP 53,<lb/> 38041 Grenoble Cedex 9, France.</address>
+
+	E-mail:
+	<email>kazan@imag.fr</email>
+
+		</front>
+	</text>
+</tei>

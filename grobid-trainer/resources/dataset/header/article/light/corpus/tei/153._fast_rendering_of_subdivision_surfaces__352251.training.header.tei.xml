@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_153._fast_rendering_of_subdivision_surfaces__352251"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Fast Rendering of Subdivision Surfaces<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kari Pulli<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Washington<lb/></affiliation>
+	</byline>
+
+	<address>Seattle, WA<lb/></address>
+
+	<byline>
+	<docAuthor>Mark Segal<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Silicon Graphics Inc.</affiliation>
+	</byline>
+
+	
+
+	CR Categories and Subject Descriptors: 
+	<keyword>I.3.6 [Computer Graphics]: Methodology and Techniques.<lb/></keyword>
+
+	Additional Key Words:
+	<keyword>subdivision surfaces, surface rendering.</keyword>
+
+		</front>
+	</text>
+</tei>

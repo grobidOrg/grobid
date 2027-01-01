@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1104._PEER_stage2_10.10880022-3727435055406"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Depth-resolved analysis of spontaneous phase separation in<lb/> the growth of lattice-matched AlInN<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. Redondo-Cubero 1,2,* , K. Lorenz 3 , R. Gago 4 , N. Franco 3 , M.-A. di Forte Poisson 5 , E.<lb/> Alves 3 and E. Muñoz 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 ISOM and Dpt. de Ingeniería Electrónica, ETSI Telecomunicación, Universidad Politécnica de<lb/> Madrid,</affiliation>
+	</byline>
+
+	<address>E-28040 Madrid, Spain.<lb/></address>
+
+	<byline>
+	<affiliation>2 Centro de Micro-Análisis de Materiales, Universidad Autónoma de Madrid,</affiliation>
+	</byline>
+
+	<address>E-28049 Madrid, Spain.<lb/></address>
+
+	<byline>
+	<affiliation>3 Instituto Tecnológico e Nuclear,</affiliation>
+	</byline>
+
+	<address>Estrada nacional 10, 2686-953 Sacavém, Portugal.<lb/></address>
+
+	<byline>
+	<affiliation>4 Instituto de Ciencia de Materiales de Madrid (CSIC),</affiliation>
+	</byline>
+
+	<address>E-28049 Madrid, Spain.<lb/></address>
+
+	<byline>
+	<affiliation>5 Thales Research &amp; Technology/TIGER,</affiliation>
+	</byline>
+
+	<address>91461 Marcoussis Cedex, France.<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>RBS, channeling, AlInN, strain, XRD<lb/></keyword>
+
+	* Corresponding author:
+	<email>andres.redondo@uam.es</email>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,102 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC4990296"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Online Discussion on #KidneyStones: A<lb/> Longitudinal Assessment of Activity, Users<lb/> and Content<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Johannes Salem 1☯ *, Hendrik Borgmann 2☯ , Matthew Bultitude 3 , Hans-Martin Fritsche 4 ,<lb/> Axel Haferkamp 2 , Axel Heidenreich 1 , Arkadiusz Miernik 5 , Andreas Neisius 2 ,<lb/> Thomas Knoll 6 , Christian Thomas 2 , Igor Tsaur 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Urology, University Hospital,</affiliation>
+	</byline>
+
+	<address>Cologne, Germany,</address>
+
+	<byline>
+	<affiliation>2 Department of Urology, University of<lb/> Medicine,</affiliation>
+	</byline>
+
+	<address>Mainz, Germany,</address>
+
+	<byline>
+	<affiliation>3 Stone Unit, Guy&apos;s and St. Thomas&apos; NHS Foundation Trust,</affiliation>
+	</byline>
+
+	<address>London, United<lb/> Kingdom,</address> 
+
+	<byline>
+	<affiliation>4 Department of Urology, Caritas St Josef Hospital, University of Regensburg,</affiliation>
+	</byline>
+
+	<address>Regensburg,<lb/> Germany,</address>
+
+	<byline>
+	<affiliation>5 Department of Urology, University Medical Center,</affiliation>
+	</byline>
+
+	<address>Freiburg, Germany,</address>
+
+	<byline>
+	<affiliation>6 Department of<lb/> Urology, Klinikum Sindelfingen-Böblingen,</affiliation>
+	</byline>
+
+	<address>Sindelfingen, Germany<lb/></address>
+
+	☯ These authors contributed equally to this work.<lb/> *
+	<email>j.salem@gesru.de</email>
+
+	
+
+	PLOS ONE |
+	<idno>DOI:10.1371/journal.pone.0160863</idno>
+
+	<date>August 18, 2016<lb/></date>
+
+	<page>1 / 11</page> a11111<lb/>
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Salem J, Borgmann H, Bultitude M, Fritsche<lb/> H-M, Haferkamp A, Heidenreich A, et al. (2016)<lb/> Online Discussion on #KidneyStones: A Longitudinal<lb/> Assessment of Activity, Users and Content. PLoS<lb/> ONE 11(8): e0160863.</reference>
+
+	<idno>doi:10.1371/journal.<lb/> pone.0160863<lb/></idno>
+
+	Editor:
+	<editor>Jeff M Sands,</editor>
+
+	<byline>
+	<affiliation>Emory University Department<lb/> of Medicine,</affiliation>
+	</byline>
+
+	<address>UNITED STATES<lb/></address>
+
+	<note type="submission">Received: April 10, 2016<lb/> Accepted: July 26, 2016<lb/></note>
+
+	Published:
+	<date>August 18, 2016<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2016 Salem et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which permits<lb/> unrestricted use, distribution, and reproduction in any<lb/> medium, provided the original author and source are<lb/> credited.<lb/></note>
+
+	Data Availability Statement: 
+    <note type="availability">The information<lb/> underlying this study is available from the Symplur<lb/> Signals database, and can be accessed under www.<lb/> symplur.com/signals with a fee-based account<lb/> subscribed for the hashtag #KidneyStones. The time<lb/> period was set from 1st October 2014 to 1st October<lb/> 2015. We paid US$1,099 for a one month explorative<lb/> analysis.<lb/></note>
+
+    Funding: 
+	<note type="funding">The authors have no support or funding to<lb/> report.</note>
+
+	
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

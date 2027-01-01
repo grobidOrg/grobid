@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000003-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Molecular Genetics and Metabolism 82 (2004) 56-58<lb/></reference>
+
+	www.elsevier.com/locate/ymgme<lb/> 1096-7192/$ -see front matter. Published by 
+	
+	<publisher>Elsevier Inc.<lb/></publisher>
+	
+	<idno>doi:10.1016/j.ymgme.2004.01.018<lb/></idno>
+
+	<docTitle>
+	<titlePart>Renal glucosuria due to SGLT2 mutations<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Robert Kleta, a,b,¤ Caroline Stuart, a Fred A. Gill, c and William A. Gahl a,b<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Section on Human Biochemical Genetics, Medical Genetics Branch, National Human Genome Research Institute, National Institutes of Health,<lb/></affiliation>
+	</byline>
+
+	<address>Building 10, Room 10C-107, MSC 1851, 10 Center Drive, Bethesda, MD 20892-1851, USA<lb/></address>
+
+	<byline>
+	<affiliation>b OYce of Rare Diseases, Intramural Program, OYce of the Director, National Institutes of Health,</affiliation>
+	</byline>
+
+	<address>Bethesda, MD, USA<lb/></address>
+
+	<byline>
+	<affiliation>c Internal Medicine Consult Service, Warren Grant Magnuson Clinical Center, National Institutes of Health,</affiliation>
+	</byline>
+
+	<address>Bethesda, MD, USA<lb/></address>
+
+	<note type="submission">Received 8 December 2003; received in revised form 28 January 2004; accepted 29 January 2004</note>
+
+	
+
+	Published by
+	<publisher>Elsevier Inc.<lb/></publisher>
+
+	Keywords:
+	<keyword>D-Glucose; SGLT1; SGLT2; SGLT3; GLUT1; GLUT2; Renal Fanconi syndrome; Glucosuria<lb/></keyword>
+
+	¤ Corresponding author. Fax: 1-301-402-7290.<lb/> E-mail address:
+	<email>kletar@mail.nih.gov</email>
+
+	(
+	<byline>
+	<docAuthor>R. Kleta</docAuthor>
+	</byline>
+	).
+		</front>
+	</text>
+</tei>

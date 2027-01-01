@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_140._10.1.1.16.7567"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Loop Optimizations for Acyclic Object-Oriented Queries<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Vasilis Samoladas<lb/> Daniel P. Miranker<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>The University of Texas at Austin<lb/> Department of Computer Sciences<lb/></affiliation>
+	</byline>
+
+	<address>Taylor Hall 2.124<lb/> Austin, TX 78712-1188<lb/></address>
+
+	<email>fvsam,mirankerg@cs.utexas.edu<lb/></email>
+
+	Tel: <phone>(512){471{9541</phone>
+
+	
+
+		</front>
+	</text>
+</tei>

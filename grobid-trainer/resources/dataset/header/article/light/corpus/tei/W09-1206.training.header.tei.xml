@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_W09-1206"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of the Thirteenth Conference on Computational Natural Language Learning (CoNLL): Shared Task, pages 43-48,<lb/> Boulder, Colorado, June 2009.</reference>
+
+	<note type="copyright">c 2009 Association for Computational Linguistics<lb/></note>
+
+	<docTitle>
+	<titlePart>Multilingual Semantic Role Labeling<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Anders Björkelund<lb/> Love Hafdell<lb/> Pierre Nugues<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science, Lund University<lb/> </affiliation>
+	</byline>
+
+	<address>S-221 00 Lund, Sweden<lb/></address>
+
+	<email>fte04abj@student.lth.se<lb/></email>
+
+	<email>love hafdell@hotmail.com</email><lb/> 
+	<email>Pierre.Nugues@cs.lth.se</email>
+
+	
+
+		</front>
+	</text>
+</tei>

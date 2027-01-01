@@ -1,0 +1,135 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_13142_2011_Article_25"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<title level="j">TBM<lb/></title>
+
+	<docTitle>
+	<titlePart>Stakeholder perspectives on implementing the National<lb/> Cancer Institute&apos;s patient-reported outcomes version<lb/> of the Common Terminology Criteria for Adverse Events<lb/> (PRO-CTCAE)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Deborah Watkins Bruner, RN, PhD, FAAN, 1 Laura J Hanisch, PsyD, 2 Bryce B Reeve, PhD, 3<lb/> Andy M Trotti, MD, 4 Deborah Schrag, MD, MPH, 5 Laura Sit, 6 Tito R Mendoza, PhD, MS, MEd, 7<lb/> Lori Minasian, MD, 8 Ann O&apos;Mara, PhD, RN, FAAN, 9 Andrea M Denicoff, MS, RN, ANP, 10<lb/> Julia H Rowland, PhD, 11 Michael Montello, PharmD, MBA, 12 Cindy Geoghegan, 13 Amy P Abernethy, MD, 14<lb/> Steven B Clauser, PhD, 15 Kathleen Castro, RN, MS, AOCN, 16 Sandra A Mitchell, CRNP, PhD, 17<lb/> Laurie Burke, RPh, MPH, 18 Ann Marie Trentacosti, MD, 19 Ethan M Basch, MD, MSc 20<lb/></docAuthor>
+	</byline>
+
+	
+
+	Keywords<lb/> 
+	<keyword>Patient-reported outcomes, Symptoms, adverse<lb/> events, Oncology, Cancer, Clinical trials, Toxicity,<lb/> safety, Tolerability, Comparative effectiveness<lb/> research, Cooperative groups, National Cancer Institute<lb/></keyword>
+
+	<byline>
+	<affiliation>1 School of Nursing, Abramson Cancer<lb/> Center, University of Pennsylvania,<lb/></affiliation>
+	</byline>
+
+	<address>Claire M. Fagin Hall, Room 330, 418<lb/> Curie Boulevard, Philadelphia, PA<lb/> 19104-4217, USA</address>
+
+	<byline>
+	<affiliation>2<lb/> Cancer Control and Outcomes<lb/> Program, Abramson Cancer Center,<lb/> University of Pennsylvania,</affiliation>
+	</byline>
+
+	<address>Claire<lb/> M. Fagin Hall, Room 330, 418 Curie<lb/> Boulevard, Philadelphia, PA 19104-<lb/>4217, USA</address>
+
+	<byline>
+	<affiliation>3<lb/> Lineberger Comprehensive Cancer<lb/> Center, Department of Health<lb/> Policy and Management, Gillings<lb/> School of Global Public Health,<lb/> University of North Carolina at<lb/> Chapel Hill,</affiliation>
+	</byline>
+
+	<address>1101-D McGavran-<lb/>Greenberg Building, 135 Dauer<lb/> Drive, CB 7411, Chapel Hill, NC<lb/> 27599-7411, USA</address>
+
+	<byline>
+	<affiliation>4<lb/> H. Lee Moffitt Cancer Center and<lb/> Research Institute,</affiliation>
+	</byline>
+
+	<address>12902 Magnolia<lb/> Drive, Tampa, FL 33612, USA</address>
+
+	<byline>
+	<affiliation>5<lb/> Dana-Farber Cancer Institute,<lb/> Gastrointestinal Cancer Center, </affiliation>
+	</byline>
+
+	<address>44<lb/> Binney Street, SM 205, Boston,<lb/> MA 02115, USA</address>
+
+	<byline>
+	<affiliation>6<lb/> Health Outcomes Group,<lb/> Department of Epidemiology<lb/> and Biostatistics, Memorial Sloan-<lb/>Kettering Cancer Center, </affiliation>
+	</byline>
+
+	<address>307<lb/> E.63rd Street, 2nd floor, New York,<lb/> NY 10065, USA</address>
+
+	<byline>
+	<affiliation>7<lb/> Department of Symptom<lb/> Research, The University of Texas<lb/> MD Anderson Cancer Center, </affiliation>
+	</byline>
+
+	<address>1400<lb/> Pressler St Unit 1450, Room<lb/> Number: FCT11.5074, Houston, TX<lb/> 77030, USA</address>
+
+	<byline>
+	<affiliation>8<lb/> Community Oncology and<lb/> Prevention Trials Research Group,<lb/> Division of Cancer Prevention,<lb/> National Cancer Institute, NIH,<lb/></affiliation>
+	</byline>
+
+	<address>6130 Executive Blvd, EPN, Room<lb/> 2016, MSC-7340, Bethesda, MD<lb/> 20892-7340, USA<lb/></address>
+
+	Cite this as:
+	<reference>TBM 2011;1:110-122<lb/></reference>
+
+	<idno>doi: 10.1007/s13142-011-0025-3</idno>
+
+	<byline>
+	<affiliation>13<lb/> Breast Cancer Network of<lb/> Strength,</affiliation>
+	</byline>
+
+	<address>135 South LaSalle Street,<lb/> Chicago, IL 60603, USA</address>
+
+	<byline>
+	<affiliation>14<lb/> Department of Medicine, Duke<lb/> University School of Medicine,<lb/> 25165 Morris Building, Duke<lb/> University Medical Center ,</affiliation>
+	</byline>
+
+	<address>Box<lb/> 3436, Durham, NC 27710, USA</address>
+
+	<byline>
+	<affiliation>15<lb/> Outcomes Research Branch,<lb/> Applied Research Program, Division<lb/> of Cancer Control and Population<lb/> Sciences, National Cancer Institute,<lb/></affiliation>
+	</byline>
+
+	<address>6130 Executive Boulevard-MSC<lb/> 7344, Bethesda, MD 20892-7344, USA</address>
+
+	<byline>
+	<affiliation>16<lb/> Outcomes Research Branch,<lb/> Applied Research Program, Division<lb/> of Cancer Control and Population<lb/> Sciences, National Cancer Institute,<lb/></affiliation>
+	</byline>
+
+	<address>6130 Executive Blvd, EPN 4091,<lb/> Bethesda, MD 20892, USA</address>
+
+	<byline>
+	<affiliation>17<lb/> Outcomes Research Branch,<lb/> Applied Research Program, Division<lb/> of Cancer Control and Population<lb/> Sciences, National Cancer Institute,<lb/></affiliation>
+	</byline>
+
+	<address>6130 Executive Blvd., EPN 4088,<lb/> Bethesda, MD 20892, USA</address>
+
+	<byline>
+	<affiliation>18<lb/> Study Endpoints and Label<lb/> Development, Office of New Drugs,<lb/> Center for Drug Evaluation and<lb/> Research, Food and Drug<lb/> Administration,</affiliation>
+	</byline>
+
+	<address>Building 22 Room<lb/> 6462, 10903 New Hampshire<lb/> Avenue, Silver Spring, MD 20993-<lb/>0002, USA</address>
+
+	<byline>
+	<affiliation>19<lb/> Study Endpoints and Label<lb/> Development, Office of New Drugs,<lb/> Center for Drug Evaluation and<lb/> Research, Food and Drug<lb/> Administration,</affiliation>
+	</byline>
+
+	<address>Building 22 Room<lb/> 6411, 10903 New Hampshire<lb/> Avenue, Silver Spring, MD 20993-<lb/>0002, USA<lb/></address>
+
+	<byline>
+	<affiliation>20 Health Outcomes Group,<lb/> Department of Epidemiology and<lb/> Biostatistics, Memorial<lb/> Sloan-Kettering Cancer Center,</affiliation>
+	</byline>
+
+	<address>307<lb/> E.63rd Street, 2nd floor, New York,<lb/> NY 10065, USA<lb/></address> 
+
+	Correspondence to:
+	<byline>
+	<docAuthor>E Basch</docAuthor>
+	</byline>
+	<lb/>
+	
+	<email>basche@mskcc.org</email>
+
+		</front>
+	</text>
+</tei>

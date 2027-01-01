@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1038_s41597-022-01570-5"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+	<reference>Scientific Data |<lb/> (2022) 9:448 |</reference>
+
+	<idno>https://doi.org/10.1038/s41597-022-01570-5<lb/></idno>
+
+	<ptr type="web">www.nature.com/scientificdata<lb/></ptr>
+
+	<docTitle>
+	<titlePart>a high spatial resolution land<lb/> surface phenology dataset for<lb/> ameriFlux and NEON sites<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Minkyu Moon 1 ✉ , andrew D. Richardson 2,3 , thomas Milliman 4 &amp; Mark a. Friedl 1<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>1<lb/> Department of earth and environment, Boston University,</affiliation>
+	</byline>
+
+	<address>Boston, USA.</address>
+
+	<byline>
+	<affiliation>2 School of informatics, computing &amp; cyber<lb/> Systems, Northern Arizona University,</affiliation>
+	</byline>
+
+	<address>Flagstaff, USA.</address>
+
+	<byline>
+	<affiliation>3 center for ecosystem Science and Society, northern Arizona<lb/> University,</affiliation>
+	</byline>
+
+	<address>Flagstaff, USA.</address>
+
+	<byline>
+	<affiliation>4 earth Systems Research center, University of new Hampshire,</affiliation>
+	</byline>
+
+	<address>Durham, USA.</address>
+
+	✉ e-mail:<lb/>
+	<email>moon.minkyu@gmail.com<lb/></email>
+
+	<note type="doctype">Data DEScRiPtOR</note>
+
+	<note type="doctype">OPEN<lb/></note>
+
+	<note type="submission">Received: 17 March 2022; Accepted: 19 July 2022;<lb/></note>
+
+	Published: xx xx xxxx<lb/> additional information<lb/>
+
+	Supplementary information The online version contains supplementary material available at
+
+    <!-- idno @type="supplementary" would contain the supplementary DOI. Ignored for now  -->
+    <idno type="supplementary">https://doi.<lb/> org/10.1038/s41597-022-01570-5.<lb/></idno>
+
+	Correspondence and requests for materials should be addressed to M.M.<lb/>
+
+	Reprints and permissions information is available at www.nature.com/reprints.<lb/> Publisher&apos;s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and<lb/> institutional affiliations.<lb/>
+
+	<note type="copyright">Open Access This article is licensed under a Creative Commons Attribution 4.0 International<lb/> License, which permits use, sharing, adaptation, distribution and reproduction in any medium or<lb/> format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Cre-<lb/>ative Commons license, and indicate if changes were made. The images or other third party material in this<lb/> article are included in the article&apos;s Creative Commons license, unless indicated otherwise in a credit line to the<lb/> material. If material is not included in the article&apos;s Creative Commons license and your intended use is not per-<lb/>mitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the<lb/> copyright holder. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.<lb/> © The Author(s) 2022</note>
+
+		</front>
+	</text>
+</tei>

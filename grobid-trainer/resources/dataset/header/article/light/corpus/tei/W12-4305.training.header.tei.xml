@@ -1,0 +1,105 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_W12-4305"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of the 50th Annual Meeting of the Association for Computational Linguistics, pages 37-46,<lb/> Jeju, Republic of Korea, 12 July 2012.</reference>
+
+	<note type="copyright">c 2012 Association for Computational Linguistics<lb/></note>
+
+	<docTitle>
+	<titlePart>A Three-Way Perspective on Scientific Discourse Annotation for<lb/> Knowledge Extraction<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Maria Liakata<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Aberystwyth University,</affiliation>
+	</byline>
+
+	<address>UK /<lb/> </address>
+
+	<byline>
+	<affiliation>EMBL-EBI,</affiliation>
+	</byline> 
+
+	<address>UK<lb/></address>
+
+	<email>liakata@ebi.ac.uk<lb/></email>
+
+	<byline>
+	<docAuthor>Paul Thompson<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Manchester,</affiliation>
+	</byline>
+
+	<address>UK<lb/></address>
+
+	<email>paul.thompson@manchester.<lb/> ac.uk<lb/></email>
+
+	<byline>
+	<docAuthor>Anita de Waard<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Elsevier Labs,</affiliation>
+	</byline>
+
+	<address>USA /<lb/></address>
+
+	<byline>
+	<affiliation>UiL-OTS, Universiteit Utrecht,</affiliation>
+	</byline>
+
+	<address>NL<lb/></address>
+
+	<email>a.dewaard@elsevier.com<lb/></email>
+
+	<byline>
+	<docAuthor>Raheel Nawaz<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Manchester,</affiliation>
+	</byline>
+
+	<address>UK<lb/></address>
+
+	<email>raheel.nawaz@cs.man.<lb/> ac.uk<lb/></email>
+
+	<byline>
+	<docAuthor>Henk Pander Maat<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>UiL-OTS, Universiteit Utrecht, </affiliation>
+	</byline>
+
+	<address>NL<lb/></address>
+
+	<email>h.l.w.pandermaat@uu.nl<lb/></email>
+
+	<byline>
+	<docAuthor>Sophia Ananiadou<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Manchester,</affiliation>
+	</byline>
+
+	<address>UK<lb/></address>
+
+	<email>sophia.ananiadou@manchester.<lb/> ac.uk</email>
+
+	
+
+		</front>
+	</text>
+</tei>

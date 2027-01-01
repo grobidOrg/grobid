@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_313._download"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<docTitle>
+	<titlePart>Raising Roofs, Crashing Cycles, and Playing Pool:<lb/> Applications of a Data Structure for Finding Pairwise Interactions<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>David Eppstein y<lb/> Je Erickson z<lb/></docAuthor>
+	</byline>
+
+	<note type="submission">Submitted to Discrete &amp; Computational Geometry<lb/></note>
+
+	<date>July 1, 1998</date>
+
+	
+
+	An extended abstract of this paper was presented at the 
+	<meeting>14th Annual ACM Symposium on Computational<lb/> Geometry</meeting>
+	29]. See 
+	<ptr type="web">http://www:cs:duke:edu/ je e/pubs/cycles:html</ptr> for the most recent version of this paper.<lb/>
+	
+	<byline>
+	<affiliation>y Department of Information and Computer Science, University of California,</affiliation>
+	</byline>
+
+	<address>Irvine, CA 92697, USA;</address>
+
+	<email>epp-<lb/>stein@ics.uci.edu</email>
+	; 
+	<ptr type="web">http://www:ics:uci:edu/ eppstein</ptr>. 
+
+	<note type="funding">Research partially supported by NSF grant CCR-9258355 and<lb/> by matching funds from Xerox Corporation.<lb/></note>
+
+	<byline>
+	<affiliation>z Center for Geometric Computing, Department of Computer Science, Duke University,</affiliation>
+	</byline>
+
+	<address>Box 90129, Durham,<lb/> NC 27708{0129, USA;</address>
+
+	<email>je e@cs.duke.edu</email>
+	; 
+	<ptr type="web">http://www:cs:duke:edu/ je e</ptr>. 
+
+	<note type="funding">Research supported by NSF grant DMS-<lb/>9627683 and by U. S. Army Research O ce MURI grant DAAH04-96-1-0013.</note>
+		</front>
+	</text>
+</tei>

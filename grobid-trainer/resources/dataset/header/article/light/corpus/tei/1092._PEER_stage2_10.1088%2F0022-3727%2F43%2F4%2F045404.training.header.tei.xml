@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1092._PEER_stage2_10.10880022-3727434045404"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Conductivity engineering of graphene by defect formation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S.H.M. Jafri 1, * , K. Carva 2 , E. Widenkvist 3 , T. Blom 1, * , B.<lb/> Sanyal 2 , J. Fransson 2 , O. Eriksson 2 , U. Jansson 3 , H.<lb/> Grennberg 4 , O. Karis 2 , R.A. Quinlan 5 , B.C. Holloway 6 and K.<lb/> Leifer 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Engineering Sciences, Box 534,Ångström Laboratory, Uppsala<lb/> University,</affiliation>
+	</byline>
+
+	<address>751 21 Uppsala, Sweden.<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Physics and Materials Science, Box 534,Ångström Laboratory,<lb/> Uppsala University,</affiliation>
+	</byline>
+
+	<address>751 21 Uppsala, Sweden.<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Materials Chemistry, Box 534,Ångström Laboratory, Uppsala<lb/> University,</affiliation>
+	</byline>
+
+	<address>751 21 Uppsala, Sweden.<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Biochemistry and Organic Chemistry, Box 576, Uppsala University,<lb/></affiliation>
+	</byline>
+
+	<address>751 23 Uppsala, Sweden.<lb/></address>
+
+	<byline>
+	<affiliation>5 Department of Applied Science, College of William and Mary,</affiliation>
+	</byline>
+
+	<address>325 McGlothin<lb/> Street Hall, Williamsburg, 23187, Virginia, USA.<lb/></address>
+
+	<byline>
+	<affiliation>6 Luna Innovations Incorporated, NanoWorks Division,</affiliation>
+	</byline>
+
+	<address>521 Bridge Street, Danville,<lb/> 24541, Virginia, USA.<lb/></address>
+
+	* These authors contributed equally to the experimental work<lb/> E-mail:
+	<email>Klaus.Leifer@Angstrom.uu.se<lb/></email>
+
+	
+
+	<keyword>PACS numbers: 73.61.Wp, 72.80.-r<lb/></keyword>
+
+	Confidential: not for distribution. 
+
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	
+	<date>27 November 2009</date>
+
+		</front>
+	</text>
+</tei>

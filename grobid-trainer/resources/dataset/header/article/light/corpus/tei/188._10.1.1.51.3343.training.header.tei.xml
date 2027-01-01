@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_188._10.1.1.51.3343"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Route Guidance Support in Intelligent Transportation<lb/> Systems: An Encoded Path View Approach<lb/> </titlePart>
+	</docTitle>
+
+	<byline>
+	<affiliation>University of Michigan </affiliation>
+	</byline>
+
+	<note type="doctype">Technical Report </note>
+	1995.<lb/>
+
+	<byline>
+	<docAuthor>Yun-Wu Huangy, Ning Jingz, and Elke A. Rundensteinery<lb/></docAuthor>
+	</byline>
+
+	e-mail:
+	<email>ywh j jning j rundenst] @eecs.umich.edu<lb/></email>
+
+	
+	<byline>
+	<affiliation>(y) Department of Electrical Engineering and Computer Science<lb/> University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, MI 48109<lb/></address>
+
+	
+	<byline>
+	<affiliation>(z) Department of Electrical Engineering<lb/> Changsha Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Changsha, Hunan, P.R. China</address>
+
+	
+
+	Index Terms |
+	<keyword>View Materialization, Encoded Path Structure, Route Guidance, Path Retrieval, Map Databases,<lb/> Cycle Detection.<lb/></keyword>
+
+	<note type="funding">This work was supported in part by the University of Michigan ITS Center of Excellence grant (DTFH61-93-X-00017-Sub)<lb/> sponsored by the U.S. Department of Transportation and by the Michigan Department of Transportation. Ning Jing, on leave<lb/> from the Changsha Institute of Technology, is currently visiting the University of Michigan and likes to thank the State Education<lb/> Commission of P.R. China. </note>
+
+	0
+	
+		</front>
+	</text>
+</tei>

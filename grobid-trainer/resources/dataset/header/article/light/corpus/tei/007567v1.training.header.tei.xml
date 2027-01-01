@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_007567v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">© Oxford University Press 2005</note>
+
+	1<lb/>
+	<note type="doctype">Sequence Analysis<lb/></note>
+
+	<docTitle>
+	<titlePart>poRe: an R package for the visualization and analysis of na-<lb/>nopore sequencing data<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mick Watson 1* , Marian Thomson 2 , Judith Risse 2 , Richard Talbot 1 , Javier Santoyo-Lopez 2 , Ka-<lb/>rim Gharbi 2 and Mark Blaxter 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Edinburgh Genomics, The Roslin Institute and R(D)SVS, University of Edinburgh,</affiliation>
+	</byline>
+
+	<address>Easter Bush, EH25 9RG<lb/></address>
+
+	<byline>
+	<affiliation>2 Edinburgh Genomics, Ashworth Laboratories, University of Edinburgh, </affiliation>
+	</byline>
+
+	<address>W Mains Rd, Edinburgh, EH9 3JT<lb/></address>
+
+	<note type="submission">Received on XXXXX; revised on XXXXX; accepted on XXXXX<lb/></note>
+
+	Associate Editor: XXXXXXX<lb/> 
+
+	Availability: 
+    <note type="availability">Pre-built R packages for Windows and Linux are avail-<lb/>able under a BSD license at http://sourceforge.net/projects/rpore/<lb/></note>
+
+	Contact:
+	<email>mick.watson@roslin.ed.ac.uk</email>
+
+		</front>
+	</text>
+</tei>

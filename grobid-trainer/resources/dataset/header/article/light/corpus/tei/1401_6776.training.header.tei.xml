@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1401_6776"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:1401.6776v1 [hep-ex]</idno>
+
+	<date>27 Jan 2014<lb/></date>
+
+	August 13, 2019 20:52<lb/>
+	WSPC -Proceedings
+
+	Trim Size: 9in x 6in FPupilli˙OPERA-results˙XIV-ICATPP
+	
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>RECENT RESULTS OF THE OPERA EXPERIMENT<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>F. PUPILLI * +<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>INFN-Laboratori Nazionali del Gran Sasso,<lb/></affiliation>
+	</byline>
+
+	<address>I-67100 Assergi (L&apos;Aquila), Italy<lb/></address>
+
+	+ E-mail:
+	<email>fabio.pupilli@aquila.infn.it<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>Neutrino; Nuclear emulsion; Appearance; OPERA; CNGS; Tau.</keyword>
+
+		</front>
+	</text>
+</tei>

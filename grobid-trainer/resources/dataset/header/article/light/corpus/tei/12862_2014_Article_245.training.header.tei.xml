@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_12862_2014_Article_245"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H A R T I C L E<lb/></note> 
+
+	<note type="doctype">Open Access<lb/></note> 
+	
+	<docTitle>
+	<titlePart>Hybridisation and diversification in the adaptive<lb/> radiation of clownfishes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Glenn Litsios 1,2 and Nicolas Salamin 1,2*</docAuthor>
+	</byline>
+
+	
+
+	Keywords:
+	<keyword>Syngameon, Speciation, Diversification, Cytonuclear discordance, Anemonefish<lb/></keyword>
+
+	* Correspondence:
+	<email>nicolas.salamin@unil.ch</email>
+
+	<byline>
+	<affiliation>1<lb/> Department of Ecology and Evolution, Biophore, University of Lausanne,<lb/></affiliation>
+	</byline>
+
+	<address>1015 Lausanne, Switzerland</address>
+
+	<byline>
+	<affiliation>2<lb/> Swiss Institute of Bioinformatics, Génopode, Quartier Sorge,</affiliation>
+	</byline>
+
+	<address>1015 Lausanne, Switzerland<lb/></address>
+
+	<note type="copyright">© 2014 Litsios and Salamin; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the<lb/> Creative Commons Attribution License (http://creativecommons.org/licenses/by/4.0), which permits unrestricted use,<lb/> distribution, and reproduction in any medium, provided the original work is properly credited. The Creative Commons Public<lb/> Domain Dedication waiver (http://creativecommons.org/publicdomain/zero/1.0/) applies to the data made available in this<lb/> article, unless otherwise stated.<lb/></note>
+
+	<reference>Litsios and Salamin BMC Evolutionary Biology 2014, 14:245<lb/></reference> 
+
+	<ptr type="web">http://www.biomedcentral.com/1471-2148/14/245</ptr>
+
+		</front>
+	</text>
+</tei>

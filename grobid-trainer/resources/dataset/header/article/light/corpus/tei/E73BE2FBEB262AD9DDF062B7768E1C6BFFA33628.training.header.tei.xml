@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_E73BE2FBEB262AD9DDF062B7768E1C6BFFA33628"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>HYDROBIOL. BULL. 25(1), 45-50 (1991)<lb/></reference>
+
+	<docTitle>
+	<titlePart>SOME REFLECTIONS ON THE STRUCTURE OF THE MANDIBLEPLATE<lb/> OF EURYTEMORA AFFINIS (COPEPODA, CALANOIDA)*<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>REVIS N. 1, J. CASTEL2 and M.L.M. TACKX 1<lb/></docAuthor>
+	</byline>
+
+	KEYWORDS:
+	<keyword>Eurytemora affinis; Mandible structure; Westerschelde; Gironde.</keyword>
+
+	
+
+	<page>45<lb/></page> 
+
+	Addresses of the authors<lb/>
+	<byline>
+	<affiliation>1. Ecology and Systematics Laboratory, Free University of Brussels,</affiliation>
+	</byline>
+
+	<address>Pleinlaan 2, 1050 Brussels, Belgium.<lb/></address>
+
+	<byline>
+	<affiliation>2~ Institut de Biologie marine, Universit~ de Bordeaux I, </affiliation>
+	</byline>
+
+	<address>Rue du Professeur Jolyet, 2 33120 Arcachon, France.</address>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,69 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_attachment-affiliation-correspondence-2020.03.09.984393v1.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A single locus underlies variation in Caenorhabditis elegans chemotherapeutic responses<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kathryn S. Evans * ,✝ and Erik C. Andersen * ,✝, ‡<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>*Molecular Biosciences, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Evanston, IL 60208</address>
+
+	<byline>
+	<affiliation>✝<lb/> Interdisciplinary Biological Sciences Program, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Evanston, IL 60208<lb/></address>
+
+	<byline>
+	<affiliation>‡ Robert H. Lurie Comprehensive Cancer Center, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Chicago, IL 60611<lb/></address>
+
+	Corresponding author:<lb/>
+	<byline>
+	<docAuthor>Erik C. Andersen<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Molecular Biosciences<lb/> Northwestern University<lb/></affiliation>
+	</byline>
+
+	<address>4619 Silverman Hall<lb/> 2205 Tech Drive<lb/> Evanston, IL 60208<lb/> </address>
+	<phone>847-467-4382<lb/></phone>
+
+	<email>erik.andersen@northwestern.edu<lb/></email>
+
+	Running title: (35 characters): Pleiotropy in drug responses<lb/> 
+
+	Keywords:
+	(5)<lb/> <keyword>C. elegans , QTL, pleiotropy, chemotherapeutics, mediation</keyword>
+
+	<page>1<lb/></page> 
+
+	.<lb/> 
+
+	<note type="copyright">CC-BY 4.0 International license<lb/> author/funder. It is made available under a<lb/> The copyright holder for this preprint (which was not peer-reviewed) is the<lb/> .</note>
+	<lb/>
+
+	<idno>https://doi.org/10.1101/2020.03.09.984393<lb/></idno>
+
+	doi:<lb/> bioRxiv <note type="doctype">preprint</note> / 
+
+	
+
+		</front>
+	</text>
+</tei>

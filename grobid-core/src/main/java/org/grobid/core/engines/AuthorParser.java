@@ -1,14 +1,47 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines;
 
-import org.apache.commons.lang3.StringUtils;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.StringTokenizer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.grobid.core.GrobidModels;
+import org.grobid.core.analyzers.GrobidAnalyzer;
 import org.grobid.core.data.Person;
+import org.grobid.core.engines.config.DebugCaptureContext;
+import org.grobid.core.engines.config.DebugLabelingCollector;
+import org.grobid.core.engines.config.GrobidAnalysisConfig;
+import org.grobid.core.engines.label.TaggingLabel;
+import org.grobid.core.engines.label.TaggingLabels;
 import org.grobid.core.engines.tagging.GenericTagger;
 import org.grobid.core.engines.tagging.TaggerFactory;
 import org.grobid.core.exceptions.GrobidException;
 import org.grobid.core.features.FeaturesVectorName;
+import org.grobid.core.lang.Language;
 import org.grobid.core.layout.BoundingBox;
 import org.grobid.core.layout.LayoutToken;
 import org.grobid.core.layout.PDFAnnotation;
@@ -16,30 +49,43 @@ import org.grobid.core.lexicon.Lexicon;
 import org.grobid.core.tokenization.TaggingTokenCluster;
 import org.grobid.core.tokenization.TaggingTokenClusteror;
 import org.grobid.core.utilities.LayoutTokensUtil;
-import org.grobid.core.utilities.TextUtilities;
 import org.grobid.core.utilities.OffsetPosition;
-import org.grobid.core.analyzers.GrobidAnalyzer;
-import org.grobid.core.lang.Language;
-import org.grobid.core.engines.label.TaggingLabel;
-import org.grobid.core.engines.label.TaggingLabels;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.StringTokenizer;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import org.grobid.core.utilities.TextUtilities;
 
 public class AuthorParser {
-	private static Logger LOGGER = LoggerFactory.getLogger(AuthorParser.class);
+    private static Logger LOGGER = LoggerFactory.getLogger(AuthorParser.class);
     private final GenericTagger namesHeaderParser;
     private final GenericTagger namesCitationParser;
 
-    private static final Pattern ET_AL_REGEX_PATTERN = Pattern.compile("et\\.? al\\.?.*$");
-	
+    private static final Pattern ET_AL_PATTERN = Pattern.compile("et\\.? al\\.?");
+
+    /**
+     * Splits a raw &lt;marker&gt; cluster string (e.g. "1,2,3*", "1, 2", "**")
+     * into individual markers. Alphanumeric runs stay grouped (so "11", "ii" and
+     * a mixed marker like "1a" each remain a single marker matching an affiliation
+     * marker of the same text); the literal "**" stays grouped (it is
+     * conventionally a single corresponding-author marker); other symbols
+     * (`*`, `†`, etc.) become individual markers.
+     */
+    // A marker is a run of identical characters, taken whole: an alphanumeric run
+    // ("12", "1a"), a repeated symbol ("*", "**", "§§§§"), or a repeated comma (",,").
+    // A single comma separates markers; two or more are a marker in their own right.
+    // Runs must not be split: turning "§§§§" into four "§" makes it collide with the
+    // distinct affiliation marked "§", which then gets assigned once per character.
+    private static final Pattern MARKER_SPLIT_PATTERN = Pattern.compile("[0-9a-zA-Z]+|,{2,}|([^0-9a-zA-Z,\\s])\\1*");
+
+    static List<String> splitMarkers(String markerCluster) {
+        List<String> result = new ArrayList<>();
+        if (StringUtils.isBlank(markerCluster)) {
+            return result;
+        }
+        Matcher m = MARKER_SPLIT_PATTERN.matcher(markerCluster);
+        while (m.find()) {
+            result.add(m.group());
+        }
+        return result;
+    }
+
     public AuthorParser() {
         namesHeaderParser = TaggerFactory.getTagger(GrobidModels.NAMES_HEADER);
         namesCitationParser = TaggerFactory.getTagger(GrobidModels.NAMES_CITATION);
@@ -49,41 +95,99 @@ public class AuthorParser {
      * Processing of authors in citations
      */
     public List<Person> processingCitation(String input) throws Exception {
+        DebugCaptureContext.warnIfActive(GrobidModels.NAMES_CITATION, "AuthorParser.processingCitation(String)");
+        return processingCitation(input, null);
+    }
+
+    public List<Person> processingCitation(String input, GrobidAnalysisConfig config) throws Exception {
         if (StringUtils.isEmpty(input)) {
             return null;
         }
 
-        input = ET_AL_REGEX_PATTERN.matcher(input.trim()).replaceAll(" ");
+        input = input.trim();
+        Matcher matcher = ET_AL_PATTERN.matcher(input);
+        if (matcher.find()) {
+            input = input.substring(0, matcher.start()) + " ";
+        }
 
         // set the language to English for the analyser to avoid any bad surprises
         List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(input, new Language("en", 1.0));
-        return processing(tokens, null, false);
+        return processing(tokens, null, false, config);
     }
 
     public List<Person> processingCitationLayoutTokens(List<LayoutToken> tokens) throws Exception {
+        DebugCaptureContext.warnIfActive(
+                GrobidModels.NAMES_CITATION,
+                "AuthorParser.processingCitationLayoutTokens(List<LayoutToken>)");
+        return processingCitationLayoutTokens(tokens, null);
+    }
+
+    public List<Person> processingCitationLayoutTokens(
+            List<LayoutToken> tokens,
+            GrobidAnalysisConfig config) throws Exception {
         if (CollectionUtils.isEmpty(tokens)) {
             return null;
         }
-        return processing(tokens, null, false);
+        return processing(tokens, null, false, config);
     }
 
     /**
      * Processing of authors in authors
      */
     public List<Person> processingHeader(String input) throws Exception {
+        DebugCaptureContext.warnIfActive(GrobidModels.NAMES_HEADER, "AuthorParser.processingHeader(String)");
+        return processingHeader(input, null);
+    }
+
+    public List<Person> processingHeader(String input, GrobidAnalysisConfig config) throws Exception {
         if (StringUtils.isEmpty(input)) {
             return null;
         }
 
-        input = ET_AL_REGEX_PATTERN.matcher(input.trim()).replaceAll(" ");
+        input = input.trim();
+        Matcher matcher = ET_AL_PATTERN.matcher(input);
+        if (matcher.find()) {
+            input = input.substring(0, matcher.start()) + " ";
+        }
 
         // set the language to English for the analyser to avoid any bad surprises
         List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(input, new Language("en", 1.0));
-        return processing(tokens, null, true);
+        return processing(tokens, null, true, config);
     }
-       
+
     public List<Person> processingHeaderWithLayoutTokens(List<LayoutToken> inputs, List<PDFAnnotation> pdfAnnotations) {
-        return processing(inputs, pdfAnnotations, true);
+        DebugCaptureContext.warnIfActive(
+                GrobidModels.NAMES_HEADER,
+                "AuthorParser.processingHeaderWithLayoutTokens(List, List)");
+        return processing(inputs, pdfAnnotations, true, null);
+    }
+
+    public List<Person> processingHeaderWithLayoutTokens(
+            List<LayoutToken> inputs,
+            List<PDFAnnotation> pdfAnnotations,
+            GrobidAnalysisConfig config) {
+        return processing(inputs, pdfAnnotations, true, config);
+    }
+
+    /**
+     * Copy of the token list where every line break is a space and trailing white space is dropped, so that
+     * only the last real token gets LINEEND, as in the training data.
+     */
+    static List<LayoutToken> withoutLineBreaks(List<LayoutToken> tokens) {
+        List<LayoutToken> result = new ArrayList<>(tokens.size());
+        for (LayoutToken token : tokens) {
+            String text = token.getText();
+            if (text != null && (text.equals("\n") || text.equals("\r") || text.equals("\r\n"))) {
+                result.add(new LayoutToken(" "));
+            } else {
+                result.add(token);
+            }
+        }
+        int end = result.size();
+        while (end > 0 && StringUtils.isBlank(result.get(end - 1).getText())) {
+            end--;
+        }
+        return new ArrayList<>(result.subList(0, end));
     }
 
     /**
@@ -91,89 +195,113 @@ public class AuthorParser {
      *
      * @param tokens list of LayoutToken object to process
      * @param head - if true use the model for header's name, otherwise the model for names in citation
-     * @return List of identified Person entites as POJO.
+     * @return List of identified Person entities as POJO.
      */
     public List<Person> processing(List<LayoutToken> tokens, List<PDFAnnotation> pdfAnnotations, boolean head) {
+        DebugCaptureContext.warnIfActive(
+                head ? GrobidModels.NAMES_HEADER : GrobidModels.NAMES_CITATION,
+                "AuthorParser.processing(List, List, boolean)");
+        return processing(tokens, pdfAnnotations, head, null);
+    }
+
+    public List<Person> processing(
+            List<LayoutToken> tokens,
+            List<PDFAnnotation> pdfAnnotations,
+            boolean head,
+            GrobidAnalysisConfig config) {
         if (CollectionUtils.isEmpty(tokens)) {
             return null;
         }
         List<Person> fullAuthors = null;
         try {
-            List<OffsetPosition> titlePositions = Lexicon.getInstance().tokenPositionsPersonTitle(tokens);
-            List<OffsetPosition> suffixPositions = Lexicon.getInstance().tokenPositionsPersonSuffix(tokens);
+            // The header name model never sees a line break inside a training sequence (the trainer drops
+            // <lb/> and createTraining never writes it), so a runtime line break would give the token before
+            // it a LINEEND feature the model only knows as "end of the author list". Compute the features
+            // without the line breaks; the tagger output is aligned on the non-space tokens, which are the same.
+            List<LayoutToken> featureTokens = head ? withoutLineBreaks(tokens) : tokens;
+            List<OffsetPosition> titlePositions = Lexicon.getInstance().tokenPositionsPersonTitle(featureTokens);
+            List<OffsetPosition> suffixPositions = Lexicon.getInstance().tokenPositionsPersonSuffix(featureTokens);
 
-            String sequence = FeaturesVectorName.addFeaturesName(tokens, null, 
-                titlePositions, suffixPositions);
+            String sequence = FeaturesVectorName.addFeaturesName(
+                    featureTokens,
+                    null,
+                    titlePositions,
+                    suffixPositions);
             if (StringUtils.isEmpty(sequence))
                 return null;
             GenericTagger tagger = head ? namesHeaderParser : namesCitationParser;
             String res = tagger.label(sequence);
-//System.out.println(res);
-            TaggingTokenClusteror clusteror = new TaggingTokenClusteror(head ? GrobidModels.NAMES_HEADER : GrobidModels.NAMES_CITATION, res, tokens);
+            if (config != null && config.getDebugLabelingCollector() != null) {
+                DebugLabelingCollector collector = config.getDebugLabelingCollector();
+                collector.record(head ? GrobidModels.NAMES_HEADER : GrobidModels.NAMES_CITATION, res);
+            }
+            //System.out.println(res);
+            TaggingTokenClusteror clusteror = new TaggingTokenClusteror(
+                    head ? GrobidModels.NAMES_HEADER : GrobidModels.NAMES_CITATION, res, tokens);
             org.grobid.core.data.Person aut = new Person();
             boolean newMarker = false;
             String currentMarker = null;
+            // ORCID of the authors that precede the current one
+            Set<String> previousOrcids = new HashSet<>();
+            Person orcidAuthor = aut;
             List<TaggingTokenCluster> clusters = clusteror.cluster();
             for (TaggingTokenCluster cluster : clusters) {
                 if (cluster == null) {
                     continue;
                 }
 
-                if(pdfAnnotations != null) {
-                    for (LayoutToken authorsToken : cluster.concatTokens()) {
-                        for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
-                            BoundingBox intersectBox = pdfAnnotation.getIntersectionBox(authorsToken);
-                            if (intersectBox != null) {
-                                BoundingBox authorsBox = BoundingBox.fromLayoutToken(authorsToken);
-                                if (intersectBox.equals(authorsBox)) {
-                                } else {
-                                    double pixPerChar = authorsToken.getWidth() / authorsToken.getText().length();
-                                    int charsCovered = (int) ((intersectBox.getWidth() / pixPerChar) + 0.5);
-                                    if (pdfAnnotation.getDestination() != null && pdfAnnotation.getDestination().length() > 0) {
-                                        Matcher orcidMatcher = TextUtilities.ORCIDPattern.matcher(pdfAnnotation.getDestination());
-                                        if (orcidMatcher.find()) {
-                                            // !! here we consider the annot is at the tail or end of the names
-                                            String newToken = authorsToken.getText().substring(0, authorsToken.getText().length() - charsCovered);        
-                                            aut.setORCID(orcidMatcher.group(1) + "-"
-                                                + orcidMatcher.group(2) + "-" + orcidMatcher.group(3)+ "-" + orcidMatcher.group(4));
-                                            authorsToken.setText(newToken);
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                if (aut != orcidAuthor) {
+                    // the previous cluster started a new author
+                    if (orcidAuthor.getORCID() != null) {
+                        previousOrcids.add(orcidAuthor.getORCID());
                     }
-                } 
+                    orcidAuthor = aut;
+                }
+                String orcid = orcidFromAnnotations(cluster.concatTokens(), pdfAnnotations, previousOrcids);
+                if (orcid != null) {
+                    aut.setORCID(orcid);
+                }
 
                 TaggingLabel clusterLabel = cluster.getTaggingLabel();
                 Engine.getCntManager().i(clusterLabel);
                 //String clusterContent = LayoutTokensUtil.normalizeText(LayoutTokensUtil.toText(cluster.concatTokens()));
                 String clusterContent = StringUtils.normalizeSpace(LayoutTokensUtil.toText(cluster.concatTokens()));
-                if (clusterContent.trim().length() == 0)
+                if (StringUtils.isBlank(clusterContent)) {
                     continue;
+                }
+
                 if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_MARKER)) {
-                    // a marker introduces a new author, and the marker could be attached to the previous (usual) 
+                    // a marker introduces a new author, and the marker could be attached to the previous (usual)
                     // or following author (rare)
                     currentMarker = clusterContent;
                     newMarker = true;
+                    // Marker clusters can carry several distinct markers in one
+                    // run (e.g. "1, 2, 3*"); split into individual markers so
+                    // each can be matched independently against affiliation
+                    // markers downstream.
+                    List<String> individualMarkers = splitMarkers(currentMarker);
                     boolean markerAssigned = false;
                     if (aut.notNull()) {
                         if (fullAuthors == null) {
                             fullAuthors = new ArrayList<Person>();
-                        } 
-                        aut.addMarker(currentMarker);
+                        }
+                        for (String m : individualMarkers) {
+                            aut.addMarker(m);
+                        }
                         markerAssigned = true;
-                        
+
                         if (!fullAuthors.contains(aut)) {
                             fullAuthors.add(aut);
                             aut = new Person();
                         }
-                    } 
-                    if (!markerAssigned) {
-                        aut.addMarker(currentMarker);
                     }
-                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_TITLE) || 
-                            clusterLabel.equals(TaggingLabels.NAMES_CITATION_TITLE)) {
+                    if (!markerAssigned) {
+                        for (String m : individualMarkers) {
+                            aut.addMarker(m);
+                        }
+                    }
+                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_TITLE) ||
+                        clusterLabel.equals(TaggingLabels.NAMES_CITATION_TITLE)) {
                     if (newMarker) {
                         aut.setTitle(clusterContent);
                         newMarker = false;
@@ -189,8 +317,8 @@ public class AuthorParser {
                         aut.setTitle(clusterContent);
                     }
                     aut.appendLayoutTokens(cluster.concatTokens());
-                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_FORENAME) || 
-                            clusterLabel.equals(TaggingLabels.NAMES_CITATION_FORENAME)) {
+                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_FORENAME) ||
+                        clusterLabel.equals(TaggingLabels.NAMES_CITATION_FORENAME)) {
                     if (newMarker) {
                         aut.setFirstName(clusterContent);
                         newMarker = false;
@@ -207,8 +335,8 @@ public class AuthorParser {
                         aut.setFirstName(clusterContent);
                     }
                     aut.appendLayoutTokens(cluster.concatTokens());
-                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_MIDDLENAME) || 
-                            clusterLabel.equals(TaggingLabels.NAMES_CITATION_MIDDLENAME)) {
+                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_MIDDLENAME) ||
+                        clusterLabel.equals(TaggingLabels.NAMES_CITATION_MIDDLENAME)) {
                     if (newMarker) {
                         aut.setMiddleName(clusterContent);
                         newMarker = false;
@@ -218,8 +346,8 @@ public class AuthorParser {
                         aut.setMiddleName(clusterContent);
                     }
                     aut.appendLayoutTokens(cluster.concatTokens());
-                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_SURNAME) || 
-                            clusterLabel.equals(TaggingLabels.NAMES_CITATION_SURNAME)) {
+                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_SURNAME) ||
+                        clusterLabel.equals(TaggingLabels.NAMES_CITATION_SURNAME)) {
                     if (newMarker) {
                         aut.setLastName(clusterContent);
                         newMarker = false;
@@ -236,12 +364,12 @@ public class AuthorParser {
                         aut.setLastName(clusterContent);
                     }
                     aut.appendLayoutTokens(cluster.concatTokens());
-                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_SUFFIX) || 
-                            clusterLabel.equals(TaggingLabels.NAMES_CITATION_SUFFIX)) {
+                } else if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_SUFFIX) ||
+                        clusterLabel.equals(TaggingLabels.NAMES_CITATION_SUFFIX)) {
                     /*if (newMarker) {
                         aut.setSuffix(clusterContent);
                         newMarker = false;
-                    } else*/ 
+                    } else*/
                     if (aut.getSuffix() != null) {
                         aut.setSuffix(aut.getSuffix() + " " + clusterContent);
                     } else {
@@ -261,15 +389,74 @@ public class AuthorParser {
 
             // some more person name normalisation
             if (fullAuthors != null) {
-                for(Person author : fullAuthors) {
+                for (Person author : fullAuthors) {
                     author.normalizeName();
                 }
-            } 
+            }
 
         } catch (Exception e) {
             throw new GrobidException("An exception occurred while running Grobid.", e);
         }
         return fullAuthors;
+    }
+
+    /**
+     * ORCID of the link annotation that partly covers one of the tokens, or null. The annotation is the
+     * ORCID icon at the end of a name: the part of the token under the icon is removed from the token text.
+     *
+     * The icon often touches the tokens on both of its sides, so the annotation of an author is also met
+     * with the first tokens of the next author. An ORCID identifies one person: the annotations that give
+     * an ORCID of excludedOrcids, the ORCID of the previous authors, are ignored.
+     */
+    static String orcidFromAnnotations(
+            List<LayoutToken> tokens,
+            List<PDFAnnotation> pdfAnnotations,
+            Set<String> excludedOrcids) {
+        if (pdfAnnotations == null || tokens == null) {
+            return null;
+        }
+        String orcid = null;
+        for (LayoutToken authorsToken : tokens) {
+            for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
+                if (StringUtils.isBlank(pdfAnnotation.getDestination())) {
+                    continue;
+                }
+                BoundingBox intersectBox = pdfAnnotation.getIntersectionBox(authorsToken);
+                if (intersectBox == null || intersectBox.equals(BoundingBox.fromLayoutToken(authorsToken))) {
+                    continue;
+                }
+                Matcher orcidMatcher = TextUtilities.ORCIDPattern.matcher(pdfAnnotation.getDestination());
+                if (!orcidMatcher.find()) {
+                    continue;
+                }
+                String candidate = orcidMatcher.group(1)
+                        + "-"
+                        + orcidMatcher.group(2)
+                        + "-"
+                        + orcidMatcher.group(3)
+                        + "-"
+                        + orcidMatcher.group(4);
+                if (excludedOrcids != null && excludedOrcids.contains(candidate)) {
+                    continue;
+                }
+
+                // !! here we consider the annot is at the tail or end of the names
+
+                // LF: sometimes there is no token at the end of the name, and the annotation covers all the name
+                // Add boundary check to prevent StringIndexOutOfBoundsException
+                int textLength = authorsToken.getText().length();
+                double pixPerChar = authorsToken.getWidth() / textLength;
+                int charsCovered = (int) ((intersectBox.getWidth() / pixPerChar) + 0.5);
+                if (charsCovered > 0 && charsCovered < textLength) {
+                    String newToken = authorsToken.getText().substring(0, textLength - charsCovered);
+                    if (StringUtils.isNotBlank(newToken)) {
+                        authorsToken.setText(newToken);
+                    }
+                }
+                orcid = candidate;
+            }
+        }
+        return orcid;
     }
 
     private boolean nameLabel(String label) {
@@ -278,13 +465,14 @@ public class AuthorParser {
 
     /**
      * Extract results from a list of name strings in the training format without any string modification.
-	 *
-	 * @param input - the sequence of author names to be processed as a string.
-	 * @param head - if true use the model for header's name, otherwise the model for names in citation
-	 * @return the pseudo-TEI training data
-	 */
-    public StringBuilder trainingExtraction(String input,
-                                            boolean head) {
+     *
+     * @param input - the sequence of author names to be processed as a string.
+     * @param head - if true use the model for header's name, otherwise the model for names in citation
+     * @return the pseudo-TEI training data
+     */
+    public StringBuilder trainingExtraction(
+            String input,
+            boolean head) {
         if (StringUtils.isEmpty(input))
             return null;
         // force analyser with English, to avoid bad surprise
@@ -321,11 +509,11 @@ public class AuthorParser {
                 addSpace = false;
                 if ((line.trim().length() == 0)) {
                     // new author
-					if (head)
-                    	buffer.append("/t<author>\n");
-					else {
-						//buffer.append("<author>");
-					}
+                    if (head)
+                        buffer.append("/t<author>\n");
+                    else {
+                        //buffer.append("<author>");
+                    }
                     continue;
                 } else {
                     String theTok = tokens.get(q).getText();
@@ -503,20 +691,21 @@ public class AuthorParser {
                 testClosingTag(buffer, currentTag0, lastTag0, head);
             }
         } catch (Exception e) {
-//			e.printStackTrace();
-            throw new GrobidException("An exception occured while running Grobid.", e);
+            //			e.printStackTrace();
+            throw new GrobidException("An exception occurred while running Grobid.", e);
         }
         return buffer;
     }
 
-    private String writeField(String s1,
-                              String lastTag0,
-                              String s2,
-                              String field,
-                              String outField,
-                              boolean addSpace,
-                              int nbIndent, 
-							  boolean head) {
+    private String writeField(
+            String s1,
+            String lastTag0,
+            String s2,
+            String field,
+            String outField,
+            boolean addSpace,
+            int nbIndent,
+            boolean head) {
         String result = null;
         if ((s1.equals(field)) || (s1.equals("I-" + field))) {
             if ((s1.equals("<other>") || s1.equals("I-<other>"))) {
@@ -531,55 +720,56 @@ public class AuthorParser {
                     result = s2;
             } else {
                 result = "";
-				if (head) {
-	                for (int i = 0; i < nbIndent; i++) {
-	                    result += "\t";
-	                }
-				}
-				if (addSpace)
-					result += " " + outField + s2;
-				else		
- 					result += outField + s2;
+                if (head) {
+                    for (int i = 0; i < nbIndent; i++) {
+                        result += "\t";
+                    }
+                }
+                if (addSpace)
+                    result += " " + outField + s2;
+                else
+                    result += outField + s2;
             }
         }
         return result;
     }
 
-    private boolean testClosingTag(StringBuilder buffer,
-                                   String currentTag0,
-                                   String lastTag0,
-								   boolean head) {
+    private boolean testClosingTag(
+            StringBuilder buffer,
+            String currentTag0,
+            String lastTag0,
+            boolean head) {
         boolean res = false;
         if (!currentTag0.equals(lastTag0)) {
             res = true;
             // we close the current tag
             if (lastTag0.equals("<other>")) {
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else if (lastTag0.equals("<forename>")) {
                 buffer.append("</forename>");
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else if (lastTag0.equals("<middlename>")) {
                 buffer.append("</middlename>");
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else if (lastTag0.equals("<surname>")) {
                 buffer.append("</surname>");
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else if (lastTag0.equals("<title>")) {
                 buffer.append("</roleName>");
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else if (lastTag0.equals("<suffix>")) {
                 buffer.append("</suffix>");
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else if (lastTag0.equals("<marker>")) {
                 buffer.append("</marker>");
-				if (head)
-					buffer.append("\n");
+                if (head)
+                    buffer.append("\n");
             } else {
                 res = false;
             }

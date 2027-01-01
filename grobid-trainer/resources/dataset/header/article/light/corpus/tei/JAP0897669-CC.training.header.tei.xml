@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JAP0897669-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Superconductivity and flux pinning in Y and heavily Pb codoped Bi-2212<lb/> single crystals<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>X. L. Wang, a) H. K. Liu, S. X. Dou, J. Horvat, and D. Millikon<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Superconducting and Electronic Materials, University of Wollongong,</affiliation>
+	</byline>
+
+	<address>NSW 2522, Australia<lb/></address>
+
+	<byline>
+	<docAuthor>G. Heine and W. Lang<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institut fuer Materialphysik der Universitaet Wien and Ludwig Boltzman Institut fuer Festkoerperphysik,<lb/></affiliation>
+	</byline>
+
+	<address>Kopernikussgasse 15, A-1070 Wien, Austria<lb/></address>
+
+	<byline>
+	<docAuthor>H. M. Luo and S. Y. Ding<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Laboratory of Solid State Microstructures and Department of Physics, Nanjing University,<lb/></affiliation>
+	</byline>
+
+	<address>Nanjing 210093, People&apos;s Republic of China<lb/></address>
+
+	
+
+	<note type="copyright">© 2001<lb/> American Institute of Physics.</note>
+
+	<idno>͓DOI: 10.1063/1.1356055͔</idno>
+
+		</front>
+	</text>
+</tei>

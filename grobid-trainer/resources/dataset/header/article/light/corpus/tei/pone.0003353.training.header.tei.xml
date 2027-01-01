@@ -1,0 +1,90 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_pone.0003353"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Rapid Chromosome Evolution in Recently Formed<lb/> Polyploids in Tragopogon (Asteraceae)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>K. Yoong Lim 1 , Douglas E. Soltis 2 , Pamela S. Soltis 3 , Jennifer Tate 4 , Roman Matyasek 5 , Hana Srubarova 5 ,<lb/> Ales Kovarik 5 , J. Chris Pires 6 , Zhiyong Xiong 6 , Andrew R. Leitch 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 School of Biological and Chemical Sciences, Queen Mary College, University of London,</affiliation>
+	</byline>
+
+	<address>London, United Kingdom, </address>
+
+	<byline>
+	<affiliation>2 Department of Botany and the Genetics Institute,<lb/> University of Florida,</affiliation>
+	</byline>
+
+	<address>Gainesville, Florida, United States of America,</address>
+
+	<byline>
+	<affiliation>3 Florida Museum of Natural History and the Genetics Institute, University of Florida,</affiliation>
+	</byline>
+
+	<address>Gainesville, Florida,<lb/> United States of America,</address>
+
+	<byline>
+	<affiliation>4 Massey University, Institute of Molecular Biosciences,</affiliation>
+	</byline>
+
+	<address>Palmerston North, New Zealand,</address>
+
+	<byline>
+	<affiliation>5 Institute of Biophysics, Academy of Sciences of the<lb/> Czech Republic,</affiliation>
+	</byline>
+
+	<address>Brno, Czech Republic,</address>
+
+	<byline>
+	<affiliation>6 Division of Biological Sciences, Life Sciences Center, University of Missouri,</affiliation>
+	</byline>
+
+	<address>Columbia, Missouri, United States of America</address>
+
+	
+
+	Citation:
+	<reference>Lim KY, Soltis DE, Soltis PS, Tate J, Matyasek R et al. (2008) Rapid Chromosome Evolution in Recently Formed Polyploids in Tragopogon<lb/> (Asteraceae). PLoS ONE 3(10): e3353.</reference>
+
+	<idno>doi:10.1371/journal.pone.0003353<lb/></idno>
+
+	Editor:
+	<editor>Samuel P. Hazen,</editor>
+
+	<byline>
+	<affiliation>University of Massachusetts Amherst,</affiliation>
+	</byline>
+
+	<address>United States of America<lb/></address>
+
+	<note type="submission">Received July 3, 2008; Accepted September 8, 2008;</note>
+
+	Published
+	<date>October 9, 2008<lb/></date>
+
+	Copyright:
+	<note type="copyright">ß 2008 Lim et al. This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted<lb/> use, distribution, and reproduction in any medium, provided the original author and source are credited.<lb/></note>
+
+	Funding: 
+	<note type="funding">The authors thank NERC, Grant Agency of the Czech Republic (521/07/0116), and the USA National Science Foundation (grants MCB-0346437, DEB-<lb/>0608268, DBI 0638536 and DBI 0501712) for support. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of<lb/> the manuscript.<lb/></note>
+
+	Competing Interests:
+    <note type="conflict">The authors have declared that no competing interests exist.<lb/></note>
+
+	* E-mail:
+	<email>a.r.leitch@qmul.ac.uk<lb/></email>
+
+	<reference>PLoS ONE | www.plosone.org<lb/> 1<lb/> October 2008 | Volume 3 | Issue 10 | e3353</reference>
+
+		</front>
+	</text>
+</tei>

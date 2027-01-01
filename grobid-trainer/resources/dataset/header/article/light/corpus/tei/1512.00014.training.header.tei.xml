@@ -1,0 +1,345 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1512.00014"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>MNRAS 000, 1-23 (2015)<lb/></reference>
+
+	<note type="doctype">Preprint</note>
+
+	<date>2 December 2015<lb/></date>
+
+	Compiled using MNRAS L A T E X style file v3.0<lb/>
+
+	<docTitle>
+	<titlePart>LOFAR MSSS: Detection of a low-frequency radio transient in<lb/> 400 hrs of monitoring of the North Celestial Pole<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. J. Stewart, 1,2 R. P. Fender, 1,2 J. W. Broderick, 1,2,3 T. E. Hassall, 1,2 T. Muñoz-Darias, 4,5,1,2<lb/> A. Rowlinson, 6,3 J. D. Swinbank, 7,6 T. D. Staley, 1,2 G. J. Molenaar, 6,8 B. Scheers, 9,6<lb/> T. L. Grobler, 8,10 M. Pietka, 1,2 G. Heald, 3,11 J. P. McKean, 3,11 M. E. Bell, 12,13<lb/> A. Bonafede, 14 R. P. Breton, 15,2 D. Carbone, 6 Y. Cendes, 6 A. O. Clarke, 15,2 S. Corbel, 16,17<lb/> F. de Gasperin, 14 J. Eislöffel, 18 H. Falcke, 19,3 C. Ferrari, 20 J.-M. Grießmeier, 21,17<lb/> M. J. Hardcastle, 22 V. Heesen, 2 J. W. T. Hessels, 3,6 A. Horneffer, 23 M. Iacobelli, 3<lb/> P. Jonker, 24,19 A. Karastergiou, 1 G. Kokotanekov, 6 V. I. Kondratiev, 3,25 M. Kuniyoshi, 26<lb/> C. J. Law, 27 J. van Leeuwen, 3,6 S. Markoff, 6 J. C. A. Miller-Jones, 28 D. Mulcahy, 15,2<lb/> E. Orru, 3 M. Pandey-Pommier, 29 L. Pratley, 30 E. Rol, 31 H. J. A. Röttgering, 32<lb/> A. M. M. Scaife, 15 A. Shulevski, 11 C. A. Sobey, 3 B. W. Stappers, 15 C. Tasse, 10,33,8<lb/> A. J. van der Horst, 34 S. van Velzen, 19 R. J. van Weeren, 35 R. A. M. J. Wijers, 6<lb/> R. Wijnands, 6 M. Wise, 3,6 P. Zarka, 36,17 A. Alexov, 37 J. Anderson, 38 A. Asgekar, 3,39<lb/> I. M. Avruch, 24,11 M. J. Bentum, 3,40 G. Bernardi, 35 P. Best, 41 F. Breitling, 42<lb/> M. Brüggen, 14 H. R. Butcher, 43 B. Ciardi, 44 J. E. Conway, 45 A. Corstanje, 19<lb/> E. de Geus, 3,46 A. Deller, 3 S. Duscha, 3 W. Frieswijk, 3 M. A. Garrett, 3,32<lb/> A. W. Gunst, 3 M. P. van Haarlem, 3 M. Hoeft, 18 J. Hörandel, 19 E. Juette, 47<lb/> G. Kuper, 3 M. Loose, 3 P. Maat, 3 R. McFadden, 3 D. McKay-Bukowski, 48,49<lb/> J. Moldon, 3 H. Munk, 3 M. J. Norden, 3 H. Paas, 50 A. G. Polatidis, 3 D. Schwarz, 51<lb/> J. Sluman, 3 O. Smirnov, 8,10 M. Steinmetz, 42 S. Thoudam, 19 M. C. Toribio, 3<lb/> R. Vermeulen, 3 C. Vocks, 42 S. J. Wijnholds, 3 O. Wucknitz 23 and S. Yatawatta 3<lb/></docAuthor>
+	</byline>
+
+	Affiliations are listed at the end of the paper<lb/>
+	<note type="submission">Accepted 2015 November 25. Received 2015 November 24; in original form 2015 July 17</note>
+
+	 
+
+	Key words: 
+	<keywords>instrumentation: interferometers -techniques: image processing -radio contin-<lb/>uum: general.<lb/></keywords>
+
+	<note type="copyright">c 2015 The Authors<lb/></note> 
+
+	<idno>arXiv:1512.00014v1 [astro-ph.HE]</idno>
+	
+	<date>30 Nov 2015<lb/></date>
+
+	<byline>
+	<affiliation>1 Astrophysics, Department of Physics, University of Oxford,</affiliation>
+	</byline>
+
+	<address>Keble<lb/> Road, Oxford OX1 3RH, UK<lb/></address>
+
+	<byline>
+	<affiliation>2 Physics and Astronomy, University of Southampton,</affiliation>
+	</byline>
+
+	<address>Highfield,<lb/> Southampton, SO17 1BJ, UK<lb/></address>
+
+	<byline>
+	<affiliation>3 ASTRON, the Netherlands Institute for Radio Astronomy,</affiliation>
+	</byline>
+
+	<address>Postbus<lb/> 2, 7990 AA Dwingeloo, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>4 Instituto de Astrofísica de Canarias,</affiliation>
+	</byline>
+
+	<address>38200 La Laguna, Tenerife,<lb/> Spain<lb/></address>
+
+	<byline>
+	<affiliation>5 Departamento de astrofísica, Univ. de La Laguna,</affiliation>
+	</byline>
+
+	<address>E-38206 La<lb/> Laguna, Tenerife, Spain<lb/></address>
+
+	<byline>
+	<affiliation>6 Anton Pannekoek Institute for Astronomy,</affiliation>
+	</byline>
+
+	<address>Science Park 904, 1098<lb/> XH Amsterdam, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>7 Department of Astrophysical Sciences, Princeton University,<lb/></affiliation>
+	</byline>
+
+	<address>Princeton, NJ 08544, USA<lb/></address>
+
+	<byline>
+	<affiliation>8 Department of Physics &amp; Electronics, Rhodes University, </affiliation>
+	</byline>
+
+	<address>PO Box<lb/> 94, Grahamstown, 6140 South Africa<lb/></address>
+
+	<byline>
+	<affiliation>9 Centrum Wiskunde &amp; Informatica,</affiliation>
+	</byline>
+
+	<address>Science Park 123, 1098 XG<lb/> Amsterdam, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>10 SKA South Africa, </affiliation>
+	</byline>
+
+	<address>3rd Floor, The Park, Park Road, Pinelands,<lb/> Cape Town 7405, South Africa<lb/></address>
+
+	<byline>
+	<affiliation>11 Kapteyn Astronomical Institute,</affiliation>
+	</byline>
+
+	<address>P.O. Box 800, 9700 AV Gronin-<lb/>gen, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>12 CSIRO Astronomy and Space Science,</affiliation>
+	</byline>
+
+	<address>PO Box 76, Epping, NSW<lb/> 1710, Australia<lb/></address>
+
+	<byline>
+	<affiliation>13 ARC Centre of Excellence for All-sky Astrophysics (CAASTRO),<lb/> The University of Sydney,</affiliation>
+	</byline>
+
+	<address>NSW 2006, Australia<lb/></address>
+
+	<byline>
+	<affiliation>14 Universität Hamburg, </affiliation>
+	</byline>
+
+	<address>Hamburger Sternwarte, Gojenbergsweg<lb/> 112, 21029, Hamburg, Germany<lb/></address>
+
+	<byline>
+	<affiliation>15 Jodrell Bank Center for Astrophysics, School of Physics and As-<lb/>tronomy, The University of Manchester,</affiliation>
+	</byline>
+
+	<address>Manchester M13 9PL,UK<lb/></address>
+
+	<byline>
+	<affiliation>16 Laboratoire AIM (CEA/IRFU -CNRS/INSU -Université Paris<lb/> Diderot), CEA DSM/IRFU/SAp, </affiliation>
+	</byline>
+
+	<address>F-91191 Gif-sur-Yvette, France<lb/></address>
+
+	<byline>
+	<affiliation>17 Station de Radioastronomie de Nançay, Observatoire de Paris,<lb/> PSL Research University, CNRS, Univ. Orléans, OSUC, </affiliation>
+	</byline>
+
+	<address>18330<lb/> Nançay, France<lb/></address>
+
+	<byline>
+	<affiliation>18 Thüringer Landessternwarte,</affiliation>
+	</byline>
+
+	<address>Sternwarte 5, D-07778 Tauten-<lb/>burg, Germany<lb/></address>
+
+	<byline>
+	<affiliation>19 Department of Astrophysics/IMAPP, Radboud University Ni-<lb/> jmegen, </affiliation>
+	</byline>
+
+	<address>P.O. Box 9010, 6500 GL Nijmegen, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>20 Laboratoire Lagrange, UMR 7293, Université de Nice Sophia-<lb/>Antipolis, CNRS, Observatoire de la Côte dâȂŹAzur, </affiliation>
+	</byline>
+
+	<address>06300 Nice,<lb/> France<lb/></address>
+
+	<byline>
+	<affiliation>21 LPC2E -Universite d&apos;Orleans/CNRS<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>22 School of Physics, Astronomy and Mathematics, University of<lb/> Hertfordshire,</affiliation>
+	</byline>
+
+	<address>College Lane, Hatfield AL10 9AB, UK<lb/></address>
+
+	<byline>
+	<affiliation>23 Max-Planck-Institut für Radioastronomie,</affiliation>
+	</byline>
+
+	<address>Auf dem Hügel 69,<lb/> 53121 Bonn, Germany<lb/></address>
+
+	<byline>
+	<affiliation>24 SRON Netherlands Insitute for Space Research, </affiliation>
+	</byline>
+
+	<address>PO Box 800,<lb/> 9700 AV Groningen, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>25 Astro Space Center of the Lebedev Physical Institute,</affiliation>
+	</byline>
+
+	<address>Profsoyuz-<lb/>naya str. 84/32, Moscow 117997, Russia<lb/></address>
+
+	<byline>
+	<affiliation>26 NAOJ Chile Observatory, National Astronomical Observatory of<lb/> Japan,</affiliation>
+	</byline>
+
+	<address>2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan<lb/></address>
+
+	<byline>
+	<affiliation>27 Department of Astronomy and Radio Astronomy Lab, University<lb/> of California,</affiliation>
+	</byline>
+
+	<address>Berkeley, CA, USA<lb/></address>
+
+	<byline>
+	<affiliation>28 International Centre for Radio Astronomy Research -Curtin<lb/> University, </affiliation>
+	</byline>
+
+	<address>GPO Box U1987, Perth, WA 6845, Australia<lb/></address>
+
+	<byline>
+	<affiliation>29 Centre de Recherche Astrophysique de Lyon, Observatoire de<lb/> Lyon, </affiliation>
+	</byline>
+
+	<address>9 av Charles Andr ÌĄe, 69561 Saint Genis Laval Cedex,<lb/> France<lb/></address>
+
+	<byline>
+	<affiliation>30 School of Chemical &amp; Physical Sciences, Victoria University of<lb/> Wellington,</affiliation>
+	</byline>
+
+	<address>PO Box 600, Wellington 6140, New Zealand<lb/></address>
+
+	<byline>
+	<affiliation>31 School of Physics and Astronomy, Monash University, </affiliation>
+	</byline>
+
+	<address>PO Box<lb/> 27, Clayton, Victoria 3800, Australia<lb/></address>
+
+	<byline>
+	<affiliation>32 Leiden Observatory, Leiden University,</affiliation>
+	</byline>
+
+	<address>PO Box 9513, 2300 RA<lb/> Leiden, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>33 GEPI, Observatoire de Paris, CNRS, Université Paris Diderot,<lb/></affiliation>
+	</byline>
+
+	<address>5 place Jules Janssen, 92190, Meudon, France<lb/></address>
+
+	<byline>
+	<affiliation>34 Department of Physics, The George Washington University,</affiliation>
+	</byline>
+
+	<address>725<lb/> 21st Street NW, Washington, DC 20052, USA<lb/></address>
+
+	<byline>
+	<affiliation>35 Harvard-Smithsonian Center for Astrophysics,</affiliation>
+	</byline>
+
+	<address>60 Garden Street,<lb/> Cambridge, MA 02138, USA<lb/></address>
+
+	<byline>
+	<affiliation>36 LESIA, Observatoire de Paris, CNRS, UPMC, Université Paris-<lb/>Diderot,</affiliation>
+	</byline>
+
+	<address>5 place Jules Janssen, 92195 Meudon, France<lb/></address>
+
+	<byline>
+	<affiliation>37 Space Telescope Science Institute,</affiliation>
+	</byline>
+
+	<address>3700 San Martin Drive, Bal-<lb/>timore, MD 21218, USA<lb/></address>
+
+	<byline>
+	<affiliation>38 Helmholtz-Zentrum Potsdam, DeutschesGeoForschungsZen-<lb/>trum GFZ, Department 1: Geodesy and Remote Sensing,</affiliation>
+	</byline>
+
+	<address>Tele-<lb/>grafenberg, A17, 14473 Potsdam, Germany<lb/></address>
+
+	<byline>
+	<affiliation>39 Shell Technology Center,</affiliation>
+	</byline>
+
+	<address>Bangalore, India<lb/></address>
+
+	<byline>
+	<affiliation>40 University of Twente,</affiliation>
+	</byline>
+
+	<address>The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>41 Institute for Astronomy, University of Edinburgh, Royal Obser-<lb/>vatory of Edinburgh,</affiliation>
+	</byline>
+
+	<address>Blackford Hill, Edinburgh EH9 3HJ, UK<lb/></address>
+
+	<byline>
+	<affiliation>42 Leibniz-Institut für Astrophysik Potsdam (AIP),</affiliation>
+	</byline>
+
+	<address>An der Stern-<lb/>warte 16, 14482 Potsdam, Germany<lb/></address>
+
+	<byline>
+	<affiliation>43 Research School of Astronomy and Astrophysics, Australian Na-<lb/>tional University,</affiliation>
+	</byline>
+
+	<address>Mt Stromlo Obs., via Cotter Road, Weston, A.C.T.<lb/> 2611, Australia<lb/></address>
+
+	<byline>
+	<affiliation>44 Max Planck Institute for Astrophysics, </affiliation>
+	</byline>
+
+	<address>Karl Schwarzschild Str.<lb/> 1, 85741 Garching, Germany<lb/></address>
+
+	<byline>
+	<affiliation>45 Onsala Space Observatory, Dept. of Earth and Space Sciences,<lb/> Chalmers University of Technology,</affiliation>
+	</byline>
+
+	<address>SE-43992 Onsala, Sweden<lb/></address>
+
+	<byline>
+	<affiliation>46 SmarterVision BV,</affiliation>
+	</byline>
+
+	<address>Oostersingel 5, 9401 JX Assen<lb/></address>
+
+	<byline>
+	<affiliation>47 Astronomisches Institut der Ruhr-Universität Bochum, </affiliation>
+	</byline>
+
+	<address>Univer-<lb/>sitaetsstrasse 150, 44780 Bochum, Germany<lb/></address>
+
+	<byline>
+	<affiliation>48 Sodankylä Geophysical Observatory, University of Oulu,<lb/></affiliation>
+	</byline>
+
+	<address>Tähteläntie 62, 99600 Sodankylä, Finland<lb/></address>
+
+	<byline>
+	<affiliation>49 STFC Rutherford Appleton Laboratory, Harwell Science and In-<lb/>novation Campus,</affiliation>
+	</byline>
+
+	<address>Didcot OX11 0QX, UK<lb/></address>
+
+	<byline>
+	<affiliation>50 Center for Information Technology (CIT), University of Gronin-<lb/> gen, </affiliation>
+	</byline>
+
+	<address>The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>51 Fakultät für Physik, Universität Bielefeld,</affiliation>
+	</byline>
+
+	<address>Postfach 100131, D-<lb/>33501, Bielefeld, Germany</address>
+
+		</front>
+	</text>
+</tei>

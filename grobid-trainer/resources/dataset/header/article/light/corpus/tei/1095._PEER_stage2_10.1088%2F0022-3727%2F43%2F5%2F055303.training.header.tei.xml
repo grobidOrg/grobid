@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1095._PEER_stage2_10.10880022-3727435055303"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>Measuring dislocation densities in nonpolar a-plane GaN films using atomic force microscopy<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>M. A. Moram a) , C. F. Johnston, M. J. Kappers, C. J. Humphreys<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. Materials Science &amp; Metallurgy, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Pembroke St.,<lb/> Cambridge, CB2 3QZ, UK<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>A1. Atomic force microscopy, A1. Line defects, A1. Planar defects, A3.<lb/> Metalorganic vapour phase epitaxy, B1. Nitrides, B2. Semiconducting III-V materials<lb/></keyword>
+
+	<keyword>PACS codes: 61.72.Ff, 61.72.Lk, 61.72.Nn, 61.72.uj, 68.37.Ps, 81.05.Ea<lb/></keyword>
+
+	a)<lb/> Email:
+	<email>mam65@cam.ac.uk</email>
+
+	, Tel: <phone>+44 1223 334375</phone><lb/> 
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+
+	<date>12 December 2009</date>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1096._PEER_stage2_10.10880022-3727436065002"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	CVD synthesis of polycrystalline magnetite thin films: structural, magnetic, and magnetotransport properties 
+	<page>1<lb/></page>
+	<docTitle>
+	<titlePart>CVD synthesis of polycrystalline magnetite thin films: structural,<lb/> magnetic, and magnetotransport properties<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>R Mantovan 1,3 , A Lamperti 1 , M Georgieva 1 , G Tallarida 1 and M Fanciulli 1,2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Laboratorio Nazionale MDM CNR-INFM,</affiliation>
+	</byline>
+
+	<address>Via C. Olivetti 2, 20041 Agrate Brianza (MI), Italy.</address>
+
+	<byline>
+	<affiliation>2<lb/> Dipartimento di Scienza dei Materiali, Università di Milano Bicocca,</affiliation>
+	</byline>
+
+	<address>Milano, Italy<lb/></address>
+
+	E-mail:
+	<email>roberto.mantovan@mdm.infm.it<lb/></email>
+
+	
+
+	3 Author to whom any correspondence should be addressed.<lb/> Confidential: not for distribution. 
+
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	
+	<date>15 December 2009<lb/></date>
+
+	CVD synthesis of polycrystalline magnetite thin films: structural, magnetic, and magnetotransport properties
+		</front>
+	</text>
+</tei>

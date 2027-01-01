@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_092072v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Title: 
+	<docTitle>
+	<titlePart>C. elegans detect the color of pigmented food sources to guide foraging decisions<lb/></titlePart>
+	</docTitle>
+
+	Authors:
+	<byline>
+	<docAuthor>D. Dipon Ghosh 1 , Xin Jin 1 , and Michael N. Nitabach 1,2,3 *<lb/></docAuthor>
+	</byline>
+
+	Affiliations:<lb/>
+	<byline>
+	<affiliation>1 Department of Cellular and Molecular Physiology, Yale University,</affiliation>
+	</byline>
+
+	<address>New Haven, CT<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Genetics, Yale University,</affiliation>
+	</byline>
+
+	<address>New Haven, CT<lb/></address>
+
+	<byline>
+	<affiliation>3 Program in Cellular Neuroscience, Neurodegeneration and Repair, Yale University,</affiliation>
+	</byline>
+
+	<address>New<lb/> Haven, CT<lb/></address>
+
+	*Correspondence to:
+	<email>michael.nitabach@yale.edu</email>
+
+	2<lb/> 
+
+	
+
+		</front>
+	</text>
+</tei>

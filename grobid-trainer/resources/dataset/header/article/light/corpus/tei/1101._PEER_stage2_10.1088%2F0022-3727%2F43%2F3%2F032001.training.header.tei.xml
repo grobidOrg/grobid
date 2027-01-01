@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1101._PEER_stage2_10.10880022-3727433032001"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Contrasting characteristics of sub-microsecond pulsed<lb/> atmospheric air and atmospheric pressure helium-<lb/>oxygen glow discharges<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. L. Walsh 1 , D. X. Liu 1,2 , F. Iza 1 , M. Z. Rong 2 , and M. G. Kong 1 *</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1<lb/> Dept of Electronic and Electrical Engineering, Loughborough University,</affiliation>
+	</byline>
+
+	<address>Leics LE11 3TU, UK</address>
+
+	<byline>
+	<affiliation>2<lb/> State Key Lab of Electrical Insulation and Power Equipments, Xi&apos;an Jiaotong University,</affiliation>
+	</byline>
+
+	<address>710049, P.<lb/> R. China<lb/></address>
+
+	
+
+	* Author to whom correspondence should be addressed; e-mail:
+	<email>m.g.kong@lboro.ac.uk<lb/></email>
+
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	<date>12 November 2009</date>
+
+		</front>
+	</text>
+</tei>

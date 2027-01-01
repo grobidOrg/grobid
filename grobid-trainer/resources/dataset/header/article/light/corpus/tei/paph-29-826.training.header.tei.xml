@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_paph-29-826"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Language and iconic gesture use in procedural discourse by speakers<lb/> with aphasia<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Madeleine Pritchard a *, Lucy Dipper a , Gary Morgan a and Naomi Cocks b<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Division of Language and Communication Science, City University,</affiliation>
+	</byline>
+
+	<address>London, UK;</address>
+
+	<byline>
+	<affiliation>b School of<lb/> Psychology and Speech Pathology, Curtin University,</affiliation>
+	</byline>
+
+	<address>Perth, Australia<lb/></address>
+
+	(
+	<note type="submission">Received 16 April 2014; accepted 28 November 2014</note>
+	)<lb/>
+
+	
+
+	Keywords:
+	<keyword>aphasia; iconic gesture; procedural discourse; discourse; semantic weight<lb/></keyword>
+
+	*Corresponding author. Email:
+	<email>madeleine.pritchard.1@city.ac.uk<lb/></email>
+
+	<reference>Aphasiology, 2015<lb/> Vol. 29, No. 7, 826-844, </reference>
+
+	<idno>http://dx.doi.org/10.1080/02687038.2014.993912</idno><lb/>
+
+	<note type="copyright">© 2014 The Author(s). Published by Taylor &amp; Francis.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial-NoDerivatives<lb/> License (http://creativecommons.org/licenses/by-nc-nd/4.0/), which permits non-commercial re-use, distribution, and reproduc-<lb/>tion in any medium, provided the original work is properly cited, and is not altered, transformed, or built upon in any way.</note>
+	
+		</front>
+	</text>
+</tei>

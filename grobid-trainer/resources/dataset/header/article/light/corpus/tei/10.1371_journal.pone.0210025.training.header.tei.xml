@@ -1,0 +1,81 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210025"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Waxy allele diversification in foxtail millet<lb/> (Setaria italica) landraces of Taiwan<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Shu-meng Kuo 1 , Yu-ru Chen 2 , Song-yu Yin 1 , Qing-xiong Ba 1 , Yuan-ching Tsai 3 , Warren H.<lb/> J. Kuo 1 , Yann-rong LinID 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Agronomy, National Taiwan University,</affiliation>
+	</byline>
+
+	<address>Taipei, Taiwan,</address>
+
+	<byline>
+	<affiliation>2 Crop Science Division, Taiwan<lb/> Agricultural Research Institute,</affiliation>
+	</byline>
+
+	<address>Taichung, Taiwan,</address>
+
+	<byline>
+	<affiliation>3 Department of Agronomy, National Chiayi University,<lb/></affiliation>
+	</byline>
+
+	<address>Chiayi, Taiwan<lb/></address>
+
+	*
+	<email>ylin@ntu.edu.tw</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210025 December 31, 2018<lb/></reference>
+
+	<page>1 / 18<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Kuo S-m, Chen Y-r, Yin S-y, Ba Q-x, Tsai<lb/> Y-c, Kuo WHJ, et al. (2018) Waxy allele<lb/> diversification in foxtail millet (Setaria italica)<lb/> landraces of Taiwan. PLoS ONE 13(12): e0210025.<lb/></reference>
+
+	<idno>https://doi.org/10.1371/journal.pone.0210025<lb/></idno>
+
+	Editor:
+	<editor>Manoj Prasad,</editor>
+
+	<byline>
+	<affiliation>National Institute of Plant<lb/> Genome Research,</affiliation>
+	</byline>
+
+	<address>INDIA<lb/></address>
+
+	<note type="submission">Received: July 17, 2018<lb/> Accepted: December 14, 2018<lb/></note>
+
+	Published:
+	<date>December 31, 2018<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2018 Kuo et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All relevant data are<lb/> in the paper and its Supporting Information files.<lb/></note>
+
+	Funding:
+	<note type="funding">This work was funded by the Ministry of<lb/> Science and Technology (MOST 104-2313-B-002<lb/> -014 -MY3) of Taiwan (https://www.most.gov.tw/)<lb/> to YL. The funder had no role in study design, data<lb/> collection and analysis, decision to publish, or<lb/> preparation of the manuscript.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

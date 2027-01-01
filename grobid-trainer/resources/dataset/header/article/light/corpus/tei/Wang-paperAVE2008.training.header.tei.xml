@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Wang-paperAVE2008"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Information Synthesis for Answer Validation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Rui Wang 1 and Günter Neumann 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Saarland University<lb/> </affiliation>
+	</byline>
+
+	<address>66123 Saarbrücken, Germany<lb/></address>
+
+	<email>rwang@coli.uni-sb.de<lb/></email>
+
+	<byline>
+	<affiliation>2 LT-Lab, DFKI<lb/></affiliation>
+	</byline>
+
+	<address>Stuhlsatzenhausweg 3, 66123 Saarbrücken, Germany<lb/></address>
+
+	<email>neumann@dfki.de<lb/></email>
+
+	
+
+	Keywords: 
+	<keyword>Answer Validation, Recognizing Textual Entailment, Information Synthesis</keyword>
+
+		</front>
+	</text>
+</tei>

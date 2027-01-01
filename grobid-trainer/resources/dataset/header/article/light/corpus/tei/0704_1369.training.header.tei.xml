@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0704_1369"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0704.1369v1 [hep-ex]</idno>
+
+	<date>11 Apr 2007<lb/></date>
+
+	<docTitle>
+	<titlePart>Double Helicity Asymmetry of Inclusive π 0<lb/> Production in Polarized pp Collisions at<lb/> √<lb/> s = 62.4 GeV<lb/></titlePart>
+	</docTitle>
+
+    <!-- we might want to revisit this -->
+    <byline>
+        <docAuthor>K. Aoki</docAuthor>
+    </byline>
+
+    for the
+
+    <note type="group">PHENIX Collaboration<lb/></note>
+
+	<byline>
+	<affiliation>Department of Physics, Kyoto University,</affiliation>
+	</byline>
+
+	<address>Kyoto, Kyoto, Japan, 606-8502<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>Spin, Proton spin structure<lb/></keyword>
+
+	<keyword>PACS: 14.20.Dh, 13.85.Ni</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Boto_2015_The_role_of"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The role of dispersion forces in metal-supported self-assembled monolayers<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Roberto. A. Boto 1,2,3 , J. Contreras-García 1,2 , M. Calatayud 1,2,4*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Sorbonne Universités, UPMC Univ. Paris 06, UMR 7616, Laboratoire de Chimie Théorique,</affiliation>
+	</byline>
+
+	<address>F-75005,<lb/> Paris, France<lb/></address>
+
+	<byline>
+	<affiliation>2 CNRS, UMR 7616, Laboratoire de Chimie Théorique, </affiliation>
+	</byline>
+
+	<address>F-75005, Paris, France<lb/></address>
+
+	<byline>
+	<affiliation>3 Sorbonne Universités, UPMC Univ. Paris 06, ICS , </affiliation>
+	</byline>
+
+	<address>F-75005, Paris, France<lb/></address>
+
+	<byline>
+	<affiliation>4 Institut Universitaire de France<lb/></affiliation>
+	</byline>
+
+	Corresponding author:<lb/>
+	<byline>
+	<docAuthor>Dr. M. Calatayud<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire de Chimie Théorique Case 137<lb/> Université P. M. Curie<lb/></affiliation>
+	</byline> 
+
+	<address>75252 Paris<lb/></address> 
+	e-mail :
+	<email>calatayu@lct.jussieu.fr<lb/></email>
+
+	phone : <phone>+33 1 44 27 25 05<lb/></phone> 
+	fax : +33 1 44 27 41 17
+
+	
+
+	Keywords:
+	<keyword>SAM, DFT, NCI, platinum, amine</keyword>
+
+		</front>
+	</text>
+</tei>

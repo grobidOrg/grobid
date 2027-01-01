@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1012._bda-axmlview"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Incremental View Maintenance for Active Documents *<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Serge Abiteboul<lb/> Pierre Bourhis †<lb/> Bogdan Marinoiu<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>INRIA Orsay ‡ and University Paris Sud<lb/></affiliation>
+	</byline>
+
+	<email>rstname.lastname@inria.fr<lb/></email>
+
+	<date>July 23, 2007</date>
+
+	
+
+	Keywords
+	<keyword>XML, active XML, active docu-<lb/>ment, incremental evaluation, view maintenance,<lb/> tree-pattern query, datalog, monitoring, stream processing<lb/></keyword>
+
+	<idno>inria-00259069, version 1</idno> -Feb 2008<lb/>
+	<note type="doctype">Author manuscript</note>
+
+	, published in &quot;<meeting>Bases de données avancées, Marseille : France (2007)</meeting>&quot;
+		</front>
+	</text>
+</tei>

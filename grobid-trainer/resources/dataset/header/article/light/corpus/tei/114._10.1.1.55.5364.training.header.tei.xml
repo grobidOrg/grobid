@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_114._10.1.1.55.5364"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Interprocedural Transformations for Parallel Code Generation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mary W. Hall<lb/> Ken Kennedy<lb/> Kathryn S. M c Kinley<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science, Rice University,</affiliation>
+	</byline>
+
+	<address>Houston, TX 77251-1892</address>
+
+	
+
+		</front>
+	</text>
+</tei>

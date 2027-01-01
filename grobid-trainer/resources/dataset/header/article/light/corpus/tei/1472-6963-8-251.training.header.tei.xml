@@ -1,0 +1,120 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1472-6963-8-251"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>BioMed Central<lb/> </publisher>
+
+	<page>Page 1 of 11<lb/></page>
+
+	(page number not for citation purposes)<lb/> 
+
+	<title level="j">BMC Health Services Research<lb/></title>
+	
+	<note type="doctype">Open Access<lb/></note>
+
+	<note type="doctype">Study protocol<lb/></note>
+
+	<docTitle>
+	<titlePart>Heart and Stroke Foundation of Ontario (HSFO) high blood<lb/> pressure strategy&apos;s hypertension management initiative study protocol<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Sheldon W Tobe* 1 , Margaret Moy Lum-Kwong 2 , Nancy Perkins 1 , Shirley Von<lb/> Sychowski 2 , Rolf J Sebaldt 3 and Alex Kiss 4<lb/></docAuthor>
+	</byline>
+
+	Address:
+	<byline>
+	<affiliation>1 Division of Nephrology, Suite A240, Sunnybrook Health Sciences Centre,</affiliation>
+	</byline>
+
+	<address>2075 Bayview Avenue, Toronto, Ontario, Canada,</address>
+
+	<byline>
+	<affiliation>2 Heart and<lb/> Stroke Foundation of Ontario,</affiliation>
+	</byline>
+
+	<address>2300 Yonge Street, Suite 1300, Toronto, Ontario, Canada,</address>
+
+	<byline>
+	<affiliation>3 Centre for Evaluation of Medicines,</affiliation>
+	</byline>
+
+	<address>105 Main Street<lb/> East, Hamilton, Ontario, Canada and</address>
+
+	<byline>
+	<affiliation>4 Institute for Clinical Evaluative Sciences,</affiliation>
+	</byline>
+
+	<address>2075 Bayview Avenue, Toronto, Ontario, Canada<lb/></address>
+
+	Email:
+	<byline>
+	<docAuthor>Sheldon W Tobe*</docAuthor>
+	</byline>
+	-
+	<email>sheldon.tobe@sunnybrook.ca</email>
+	
+	;
+	<byline>
+	<docAuthor>Margaret Moy Lum-Kwong</docAuthor>
+	</byline>
+	-
+	<email>moylumkwong@hsf.on.ca</email>
+
+	;<lb/>
+	<byline>
+	<docAuthor>Nancy Perkins</docAuthor>
+	</byline>
+	-
+	<email>nancy.perkins@sunnybrook.ca</email>
+
+	;
+	<byline>
+	<docAuthor>Shirley Von Sychowski</docAuthor>
+	</byline>
+	-
+	<email>svonsychowski@hsf.on.ca</email>
+
+	;
+	<byline>
+	<docAuthor>Rolf J Sebaldt</docAuthor>
+	</byline>
+	-
+	<email>sebaldt@mcmaster.ca</email>
+
+	;<lb/>
+	<byline>
+	<docAuthor>Alex Kiss</docAuthor>
+	</byline>
+	-
+	<email>alex.kiss@ices.on.ca<lb/></email>
+
+	* Corresponding author 
+
+	
+
+	Published:
+	<date>10 December 2008<lb/></date>
+
+	<reference>BMC Health Services Research 2008, 8:251</reference>
+
+	<idno>doi:10.1186/1472-6963-8-251<lb/></idno>
+
+	<note type="submission">Received: 5 June 2008<lb/> Accepted: 10 December 2008<lb/></note>
+
+	This article is available from:
+	<ptr type="web">http://www.biomedcentral.com/1472-6963/8/251<lb/></ptr>
+
+	<note type="copyright">© 2008 Tobe et al; licensee BioMed Central Ltd.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0),<lb/> which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>BMC Health Services Research 2008, 8:251<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1472-6963/8/251</ptr>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0957-4484_22_27_275610"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>IOP PUBLISHING</publisher>
+
+	<title level="j">NANOTECHNOLOGY<lb/></title>
+	<reference>Nanotechnology 22 (2011) 275610 (7pp)<lb/></reference>
+
+	<idno>doi:10.1088/0957-4484/22/27/275610<lb/></idno>
+
+	<docTitle>
+	<titlePart>Defined-size DNA triple crossover<lb/> construct for molecular electronics:<lb/> modification, positioning and conductance properties<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Veikko Linko 1,3,4 , Jenni Leppiniemi 2,3 , Seppo-Tapio Paasonen 1,3 ,<lb/> Vesa P Hytönen 2 and J Jussi Toppari 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Nanoscience Center, Department of Physics, University of Jyväskylä,</affiliation>
+	</byline>
+
+	<address>PO Box 35,<lb/> FIN-40014, Finland<lb/></address>
+
+	<byline>
+	<affiliation>2 Institute of Biomedical Technology, University of Tampere and Tampere University Hospital,<lb/></affiliation>
+	</byline>
+
+	<address>FIN-33014, Finland<lb/></address>
+
+	E-mail:
+	<email>veikko.linko@jyu.fi<lb/></email>
+
+	<note type="submission">Received 28 September 2010, in final form 19 April 2011<lb/></note>
+
+	Published
+	<date>25 May 2011<lb/></date>
+
+	Online at
+	<ptr type="web">stacks.iop.org/Nano/22/275610<lb/></ptr>
+
+	
+
+	S Online supplementary data available from
+
+	<ptr type="web">stacks. iop.org/Nano/22/275610/mmedia<lb/></ptr>
+
+	(Some figures in this article are in colour only in the electronic version)<lb/> 0957-4484/11/275610+07$33.00<lb/>
+	<note type="copyright">© 2011 IOP Publishing Ltd</note>
+
+	Printed in the UK &amp; the USA
+		</front>
+	</text>
+</tei>

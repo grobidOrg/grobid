@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_14._getPDF"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Neural Network for Attentiond Spotlight<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>W e e Kheng Leowti and Risto Miikkulainent<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>tDept. of Computer Sciences, Univ. of Texas at Austin,<lb/></affiliation>
+	</byline>
+
+	<address>Aust,in, Texas 78712, USA, </address>
+
+	and<lb/> 
+
+	<byline>
+	<affiliation>$Microelectronics and Computer Technology Corporation,<lb/></affiliation>
+	</byline>
+
+	<address>3500 W. Balcones Center Dr., Austin, Texas 78759, USA.<lb/></address>
+
+	<email>leow@cs.utexas.edu</email>
+	,
+	<email>risto@cs.utexas.edu</email>
+
+	
+
+	Authorized licensed use limited to: European Patent Office. Downloaded on July 10, 2009 at 04:34 from IEEE Xplore. Restrictions apply.<lb/>
+
+		</front>
+	</text>
+</tei>

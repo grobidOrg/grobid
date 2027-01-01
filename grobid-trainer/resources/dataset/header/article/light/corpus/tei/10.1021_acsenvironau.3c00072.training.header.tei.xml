@@ -1,0 +1,140 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc xml:id="_10.1021_acsenvironau.3c00072">
+      <titleStmt>
+        <title level="a">Exploring Drivers of Historic Mercury Trends in Beluga Whales Using an Ecosystem Modeling Approach</title>
+        <author>
+          <persName>
+            <forename>Emma J.</forename>
+            <surname>Gillies</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Mi-Ling</forename>
+            <surname>Li</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Villy</forename>
+            <surname>Christensen</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Carie</forename>
+            <surname>Hoover</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Kristen J.</forename>
+            <surname>Sora</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Lisa L.</forename>
+            <surname>Loseto</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>William W. L.</forename>
+            <surname>Cheung</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Hélène</forename>
+            <surname>Angot</surname>
+          </persName>
+        </author>
+        <author>
+          <persName>
+            <forename>Amanda</forename>
+            <surname>Giang</surname>
+          </persName>
+        </author>
+      </titleStmt>
+      <editionStmt>
+        <edition>
+          <date when="2025-10-27T15:01:02.312839Z">27.10.2025 15:01:02</date>
+          <title>grobid.training.header [default]</title>
+          <idno type="fileref">10.1021$1$acsenvironau.3c00072</idno>
+        </edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>American Chemical Society (ACS)</publisher>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by/4.0/"/>
+        </availability>
+        <date type="publication">2024</date>
+        <idno type="DOI">10.1021/acsenvironau.3c00072</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>Emma J. Gillies, Mi-Ling Li, Villy Christensen, Carie Hoover, Kristen J. Sora, Lisa L. Loseto, William W. L. Cheung, Hélène Angot, Amanda Giang. (2024). Exploring Drivers of Historic Mercury Trends in Beluga Whales Using an Ecosystem Modeling Approach. ACS Environmental Au, 4(5), 219-235. DOI: 10.1021/acsenvironau.3c00072</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <appInfo>
+        <application version="1.0" ident="pdf-tei-editor" type="editor">
+          <ref target="https://github.com/mpilhlt/pdf-tei-editor"/>
+        </application>
+        <application version="0.8.3-SNAPSHOT" ident="GROBID" when="2025-10-27T15:01:02.312839Z" type="extractor">
+          <desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+          <label type="revision">eb7768b</label>
+          <label type="flavor">default</label>
+          <label type="variant-id">grobid.training.header</label>
+          <ref target="https://github.com/kermitt2/grobid"/>
+        </application>
+      </appInfo>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2025-10-27T15:01:02.312839Z" status="draft">
+        <desc>Generated with createTraining API</desc>
+      </change>
+    </revisionDesc>
+  </teiHeader>
+  <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Electrical Properties of Laser Patterned Schottky Diode with ALD-<lb/>Grown TiO 2 Interlayer<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Elanur Dikiciogľu,* M. Burcu Balı, Semran Sagľam, Halil Berberogľu, Ihor Pavlov, Arian Goodarzi,<lb/> and Elif Orhan*<lb/></docAuthor>
+	</byline>
+
+	Cite This:
+	<reference>ACS Omega 2024, 9, 21346-21352<lb/></reference>
+
+	Read Online ACCESS<lb/> Metrics &amp; More<lb/> Article Recommendations<lb/> 
+
+	<note type="submission">Received: February 19, 2024<lb/> Revised: April 17, 2024<lb/> Accepted: April 23, 2024<lb/></note>
+
+	Published:
+	<date>May 2, 2024</date>
+
+	<note type="doctype">Article<lb/></note>
+	<ptr type="web">http://pubs.acs.org/journal/acsodf<lb/></ptr>
+
+	<note type="copyright">© 2024 The Authors. Published by<lb/> American Chemical Society</note>
+
+	<page>21346<lb/></page>
+	<idno>https://doi.org/10.1021/acsomega.4c01585<lb/></idno>
+
+	<reference>ACS Omega 2024, 9, 21346-21352<lb/></reference>
+
+	<note type="copyright">This article is licensed under CC-BY 4.0<lb/></note>
+
+	Downloaded via 87.196.73.201 on September 10, 2025 at 13:43:25 (UTC).<lb/>
+
+	See https://pubs.acs.org/sharingguidelines for options on how to legitimately share published articles.
+
+		</front>
+	</text>
+
+</TEI>

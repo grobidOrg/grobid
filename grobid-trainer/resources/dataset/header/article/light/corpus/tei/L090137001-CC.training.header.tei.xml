@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_L090137001-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0303278v1 [cond-mat.supr-con]</idno>
+
+	<date>14 Mar 2003<lb/></date>
+
+	APS/123-QED<lb/>
+
+	<docTitle>
+	<titlePart>Superconductivity of the Sr 2 Ca 12 Cu 24 O 41 spin ladder system : Are the<lb/> superconducting pairing and the spin-gap formation of the same origin?<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Naoki Fujiwara, * Nobuo Môri, † and Yoshiya Uwatoko<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Solid State Physics, University of Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>5-1-5 Kashiwanoha, Kashiwa, Chiba 277-8581,Japan<lb/></address>
+
+	<byline>
+	<docAuthor>Takehiko Matsumoto<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Institute for Materials Science,</affiliation>
+	</byline>
+
+	<address>Tsukuba 305-0047, Japan<lb/></address>
+
+	<byline>
+	<docAuthor>Naoki Motoyama and Shinichi Uchida<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Superconductivity, University of Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>7-3-1 Hongo, Bunkyo-ku, Tokyo 113-8656, Japan<lb/></address>
+
+	<note type="submission">(Dated: July 17 2002 )<lb/></note>
+
+	
+
+	<keyword>PACS numbers: 74.25. Ha, 74.72. Jt,74.70. -b<lb/></keyword>
+
+	* Email:
+	<email>naokif@issp.u-tokyo.ac.jp<lb/></email>
+
+	<byline>
+	<affiliation>† Department of Physics, Faculty of Science, Saitama University,<lb/></affiliation>
+	</byline>
+
+	<address>255 Simookubo, Saitama 338-8581, Japan</address>
+
+		</front>
+	</text>
+</tei>

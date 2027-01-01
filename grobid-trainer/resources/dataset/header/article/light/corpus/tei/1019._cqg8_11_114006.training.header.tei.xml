@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1019._cqg8_11_114006"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>IOP PUBLISHING<lb/></publisher> 
+
+	<title level="j">CLASSICAL AND QUANTUM GRAVITY<lb/></title>
+	
+	<reference>Class. Quantum Grav. 25 (2008) 114006 (17pp)<lb/></reference>
+
+	<idno>doi:10.1088/0264-9381/25/11/114006<lb/></idno>
+
+	<docTitle>
+	<titlePart>The emergence of spacetime or quantum gravity on<lb/> your desktop<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>R Loll<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Theoretical Physics, Utrecht University,</affiliation>
+	</byline>
+
+	<address>Leuvenlaan 4, NL-3584 CE Utrecht,<lb/> The Netherlands<lb/></address>
+
+	E-mail:
+	<email>r.loll@phys.uu.nl<lb/></email>
+
+	<note type="submission">Received 2 November 2007, in final form 18 March 2008<lb/></note>
+
+	Published
+	<date>15 May 2008<lb/></date>
+
+	Online at
+	<ptr type="web">stacks.iop.org/CQG/25/114006<lb/></ptr>
+
+	
+	
+	<keyword>PACS numbers: 04.60.Gw, 04.60.Nc<lb/></keyword>
+
+	(Some figures in this article are in colour only in the electronic version)<lb/> 0264-9381/08/114006+17$30.00
+	<note type="copyright">© 2008 IOP Publishing Ltd</note>
+
+	Printed in the UK
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_13._hougan_neural_network_pole_balancer"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Neural Network Pole Balancer<lb/> that Learns and Operates on a Real Robot in Real Time<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dean Hougen<lb/> John Fischer<lb/> Deva Johnam<lb/></docAuthor>
+	</byline>
+
+	<email>hougen@cs.umn.edu</email> 
+	<email>jfischer@cs.umn.edu</email>
+	<email>johnam@cs.umn.edu<lb/></email>
+	
+	<byline>
+	<affiliation>Artificial Intelligence, Robotics, and Vision Laboratory<lb/> Department of Computer and Information Sciences<lb/> University of Minnesota<lb/></affiliation>
+	</byline>
+
+	<address>4-192 Electrical Engineering and Computer Science Building<lb/> 200 Union St. SE, Minneapolis, MN 55455</address>
+
+	
+
+		</front>
+	</text>
+</tei>

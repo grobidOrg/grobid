@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_084541v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	TITLE<lb/> 
+	<docTitle>
+	<titlePart>Power calculator for instrumental variable analysis in pharmacoepidemiology<lb/></titlePart>
+	</docTitle>
+
+	CO-AUTHORS<lb/>
+	<byline>
+	<docAuthor>Venexia M Walker 1,2 , Neil M Davies 1,2 , Frank Windmeijer 3,2 , Stephen Burgess 4,2 , Richard M Martin 1,2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 School of Social and Community Medicine, University of Bristol,</affiliation>
+	</byline>
+
+	<address>United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>2 MRC University of Bristol Integrative Epidemiology Unit,</affiliation>
+	</byline>
+
+	<address>United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Economics, University of Bristol,</affiliation>
+	</byline>
+
+	<address>United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Public Health and Primary Care, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>United Kingdom<lb/></address>
+
+	FUNDING STATEMENT<lb/>
+	<note type="funding"> This work was supported by the Perros Trust and the Integrative Epidemiology Unit. The Integrative<lb/> Epidemiology Unit is supported by the Medical Research Council and the University of Bristol [grant number<lb/> MC_UU_12013/9]. Stephen Burgess is supported by a post-doctoral fellowship from the Wellcome Trust<lb/> [100114].</note>
+
+	2 
+
+	Keywords:
+	<keyword>pharmacoepidemiology, instrumental variable, power, binary exposure, continuous outcome,<lb/> prescribing preference<lb/></keyword>
+
+	KEY MESSAGES
+		</front>
+	</text>
+</tei>

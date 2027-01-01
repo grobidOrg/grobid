@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Amilhat_Parinas"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<byline>
+	<docAuthor>Anne-Laure AMILHAT SZARY<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institut de Géographie Alpine / Laboratoire PACTE-TERRITOIRES UMR5194<lb/> Université Joseph Fourier<lb/></affiliation>
+	</byline>
+
+	<address>14 bis avenue Marie Reynoard, 38100 Grenoble, France<lb/></address>
+
+	<email>anne-laure.amilhat@ujf-grenoble.fr<lb/></email>
+
+	<docTitle>
+	<titlePart>The impact of growing trans-mountain mobilities : first conclusions of a<lb/> comparative Alpine / Andean research</titlePart>
+	</docTitle>
+
+	
+
+	KEY WORDS : 
+	<keywords>transportation / connection / regulation / identity / sustainability</keywords>
+		</front>
+	</text>
+</tei>

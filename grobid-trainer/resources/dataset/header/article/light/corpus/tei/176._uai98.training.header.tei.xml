@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_176._uai98"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Minimum Encoding Approaches for Predictive Modeling<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Peter Gr unwald<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>CWI<lb/> Dept. of Algorithms and Architectures<lb/></affiliation>
+	</byline>
+
+	<address>P.O.Box 94079<lb/> NL-1090 GB Amsterdam, The Netherlands<lb/></address>
+
+	<ptr type="web">http://www.cwi.nl/ pdg/<lb/></ptr>
+
+	<byline>
+	<docAuthor>Petri Kontkanen, Petri Myllym aki,<lb/> Tomi Silander, Henry Tirri<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Complex Systems Computation Group (CoSCo)<lb/>P.O.Box 26, Department of Computer Science<lb/> FIN-00014 University of Helsinki,</affiliation>
+	</byline>
+
+	<address>Finland<lb/> </address>
+
+	<ptr type="web">http://www.cs.Helsinki.FI/research/cosco/</ptr>
+
+	
+
+		</front>
+	</text>
+</tei>

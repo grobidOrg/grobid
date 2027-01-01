@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1117._fulltext14"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>DOI: 10.1002/zaac.200700513<lb/></idno>
+
+	<docTitle>
+	<titlePart>Synthese, Struktur und EPR-Untersuchungen von binuklearen Bis(N,N,Nٞ,Nٞ-<lb/>tetraisobutyl-NЈ,NЉ-isophthaloylbis(thioureato))-Komplexen des Cu II , Ni II , Zn II ,<lb/> Cd II und Pd II<lb/> </titlePart>
+	</docTitle>
+
+	<docTitle>
+	<titlePart>Synthesis, Structure and EPR Investigations of binuclear Bis(N,N,Nٞ,Nٞ-<lb/>tetraisobutyl-NЈ,NЉ-isophthaloylbis(thioureato)) Complexes of Cu II , Ni II , Zn II ,<lb/> Cd II and Pd II<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Axel Rodenstein, Jan Griebel, Rainer Richter und Reinhard Kirmse*<lb/></docAuthor>
+	</byline>
+
+	<address>Leipzig, </address>
+
+	<byline>
+	<affiliation>Institut für Anorganische Chemie der Universität<lb/></affiliation>
+	</byline>
+
+	<note type="submission">Bei der Redaktion eingegangen am 15. November 2007.<lb/></note>
+
+	
+
+	<byline>
+	<docAuthor>* Prof. Dr. R. Kirmse<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Universität Leipzig<lb/> Institut für Anorganische Chemie<lb/></affiliation>
+	</byline>
+
+	<address>Johannisallee 29<lb/> D-04103 Leipzig<lb/></address>
+
+	Fax: 0341/9736199<lb/> e-Mail:
+	<email>Kirmse@chemie.uni-leipzig.de<lb/></email>
+
+	<reference>Z. Anorg. Allg. Chem. 2008, 634, 867Ϫ874<lb/></reference> 
+
+	<note type="copyright">© 2008 WILEY-VCH Verlag GmbH &amp; Co. KGaA, Weinheim</note> <page>867<lb/></page>
+
+	
+
+	Keywords:
+	<keyword>Quadridentate N-acylbis(thiourea); Binuclear metal(II)<lb/> complexes; Crystal structures; EPR investigations<lb/></keyword>
+
+		</front>
+	</text>
+</tei>

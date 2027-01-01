@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210170"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Comparing the delay with different<lb/> anticoagulants before elective electrical<lb/> cardioversion for atrial fibrillation/flutter<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Christopher Wall ID *, Tania Jankowski, Vinci Naruka, Paula Mota<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Cardiology, William Harvey Hospital,</affiliation>
+	</byline>
+
+	<address>Ashford, Kent, United Kingdom<lb/></address>
+
+	*
+	<email>christopher.wall12@nhs.net</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210170 January 3, 2019<lb/></reference>
+
+	<page>1 / 8<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Wall C, Jankowski T, Naruka V, Mota P<lb/> (2019) Comparing the delay with different<lb/> anticoagulants before elective electrical<lb/> cardioversion for atrial fibrillation/flutter. PLoS ONE<lb/> 14(1): e0210170.</reference>
+
+	<idno>https://doi.org/10.1371/journal.<lb/> pone.0210170<lb/></idno>
+
+	Editor:
+	<editor>Michael Nagler,</editor>
+
+	<byline>
+	<affiliation>Inselspital Universitatsspital<lb/></affiliation>
+	</byline>
+
+	<address>Bern, SWITZERLAND<lb/></address>
+
+	<note type="submission">Received: June 19, 2018<lb/> Accepted: December 18, 2018<lb/></note>
+
+	Published:
+	<date>January 3, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Wall et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All data is available in <lb/>the supporting files. <lb/></note>
+
+	Funding:
+	<note type="funding">This author received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> no competing interest exist.<lb/></note>
+
+	
+
+		</front>
+	</text>
+</tei>

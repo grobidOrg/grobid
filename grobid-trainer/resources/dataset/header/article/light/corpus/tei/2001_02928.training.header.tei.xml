@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2001_02928"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	P JINST<lb/> CHEF<lb/> -C<lb/> H<lb/> E<lb/> F<lb/> -N<lb/> F<lb/> , J<lb/>
+	
+	<docTitle>
+	<titlePart>Performance of the ALICE electromagnetic calorimeters in<lb/> LHC Runs 1 and 2 and upgrade projects<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>D. Blau</docAuthor>
+	</byline> 
+
+	on behalf of 
+
+	<note type="group">ALICE collaboration<lb/></note>
+
+	<byline>
+	<affiliation>NRC &quot;Kurchatov institute&quot;,<lb/></affiliation>
+	</byline>
+
+	<address>123182 Kurchatov sq. 1, Moscow, Russia<lb/></address>
+
+	E-mail:
+	<email>dmitry.blau@cern.ch<lb/></email>
+
+	A<lb/> : 
+	
+
+	K<lb/> : 
+	<keyword>Performance of High Energy Physics Detectors, Calorimeters, Heavy-ion detectors<lb/></keyword>
+
+	<idno>arXiv:2001.02928v1 [hep-ex]</idno>
+
+	<date>9 Jan 2020</date>
+
+		</front>
+	</text>
+</tei>

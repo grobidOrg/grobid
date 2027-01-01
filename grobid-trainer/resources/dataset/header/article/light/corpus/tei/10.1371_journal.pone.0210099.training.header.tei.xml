@@ -1,0 +1,77 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210099"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Comparison of two column agglutination tests<lb/> for red blood cell antibody testing<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jonas Sawierucha 1 , Marion Posset 1 , Viola Ha ¨hnel 1 , Christian L. Johnson 1 , James<lb/> A. HutchinsonID 2 , Norbert AhrensID 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institute for Clinical Chemistry and Laboratory Medicine, Transfusion Medicine, University Hospital<lb/> Regensburg,</affiliation>
+	</byline>
+
+	<address>Regensburg, Germany,</address>
+
+	<byline>
+	<affiliation>2 Department of Surgery, University Hospital Regensburg,<lb/></affiliation>
+	</byline>
+
+	<address>Regensburg, Germany<lb/></address>
+
+	*
+	<email>norbert.ahrens@ukr.de</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210099 December 31, 2018<lb/></reference>
+
+	<page>1 / 9<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Sawierucha J, Posset M, Ha ¨hnel V,<lb/> Johnson CL, Hutchinson JA, Ahrens N (2018)<lb/> Comparison of two column agglutination tests for<lb/> red blood cell antibody testing. PLoS ONE 13(12):<lb/> e0210099.</reference>
+
+	<idno>https://doi.org/10.1371/journal.<lb/> pone.0210099<lb/></idno>
+
+	Editor:
+	<editor>Jeffrey Chalmers,</editor>
+
+	<byline>
+	<affiliation>The Ohio State University,<lb/></affiliation>
+	</byline>
+
+	<address>UNITED STATES<lb/></address>
+
+	<note type="submission">Received: August 8, 2018<lb/> Accepted: December 16, 2018<lb/></note>
+
+	Published:
+	<date>December 31, 2018<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2018 Sawierucha et al. This is an<lb/> open access article distributed under the terms of<lb/> the Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">Data are available at <lb/>protocols.io under this address: dx.doi.org/10. <lb/>17504/protocols.io.vdxe27n. <lb/></note>
+
+	Funding:
+	<note type="funding">The authors received funding from Bio-<lb/>Rad/DiaMed for blood sample testing (JS, MP, NA)<lb/> and from Ortho Clinical Diagnostics for speaking<lb/> engagements (NA). The funders had no role in<lb/> study design, data collection and analysis, decision<lb/> to publish, or preparation of the manuscript.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">This work was supported by<lb/> Bio-Rad DiaMed. This does not alter the adherence<lb/> to all PLOS ONE policies on sharing data and<lb/> materials.<lb/></note>
+
+		</front>
+	</text>
+</tei>

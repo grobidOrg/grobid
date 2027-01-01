@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Y05-1024"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of PACLIC 19, the 19 th Asia-Pacific Conference on Language, Information and Computation.<lb/></reference>
+
+	<docTitle>
+	<titlePart>Speech-Activated Text Retrieval System<lb/> for Cellular Phones with Web Browsing Capability<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Takahiro Ikeda<lb/> Shin-ya Ishikawa<lb/> Kiyokazu Miki<lb/> Fumihiro Adachi<lb/> Ryosuke Isotani<lb/> Kenji Satoh<lb/> Akitoshi Okumura<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Media and Information Research Laboratories, NEC Corporation<lb/></affiliation>
+	</byline>
+
+	<address>1753 Shimonumabe, Nakahara-Ku, Kawasaki, Kanagawa 211-8666, Japan<lb/></address>
+
+	<email>t-ikeda@di.jp.nec.com<lb/></email>
+
+	<email>s-ishikawa@dg.jp.ne.com<lb/></email>
+
+	<email>k-miki@bq.jp.nec.com<lb/></email>
+
+	<email>f-adachi@aj.jp.nec.com<lb/></email>
+
+	<email>r-isotani@bp.jp.nec.com<lb/></email>
+	
+	<email>k-satoh@da.jp.nec.com<lb/></email>
+
+	<email>a-okumura@bx.jp.nec.com<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,34 +1,114 @@
 buildscript {
-    repositories {
-        mavenLocal()
-        mavenCentral()
-        maven {
-            url 'https://plugins.gradle.org/m2/'
+    // The shadow plugin (8.3.x and 9.x alike) declares log4j-core at runtime scope but only touches
+    // it in Log4j2PluginsCacheFileTransformer, which none of the shadowJar tasks here register via
+    // transform(). GROBID itself logs through slf4j/logback. Strip log4j from shadow's dependencies
+    // rather than chase its advisories with version pins. The rule is scoped to shadow on purpose:
+    // a blanket classpath exclude would also silently drop log4j from any future plugin that needs it.
+    // plexus-utils stays: shadow's transformers (including the ServiceFileTransformer behind
+    // mergeServiceFiles()) and relocation selectors use it, and shadow declares 4.0.2, below the
+    // CVE-2025-67030 fix (4.0.3).
+    dependencies {
+        components {
+            withModule('com.gradleup.shadow:shadow-gradle-plugin') {
+                allVariants {
+                    withDependencies { deps ->
+                        deps.removeAll { it.group == 'org.apache.logging.log4j' }
+                    }
+                }
+            }
+        }
+        constraints {
+            classpath('org.codehaus.plexus:plexus-utils:4.3.0') {
+                because 'CVE-2025-67030: directory traversal in extractFile, fixed in plexus-utils 4.0.3'
+            }
         }
     }
-    dependencies {
-        classpath 'gradle.plugin.org.kt3k.gradle.plugin:coveralls-gradle-plugin:2.12.0'
-        classpath "gradle.plugin.com.github.jengelman.gradle.plugins:shadow:7.0.0"
-        classpath 'com.adarshr:gradle-test-logger-plugin:2.0.0'
-    }
+}
+
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.4.10' apply false
+    id 'com.gradleup.shadow' version '8.3.11' apply false
+    id 'com.adarshr.test-logger' version '4.0.0' apply false
+    id 'net.researchgate.release' version '3.2.0' apply false
+    id 'com.diffplug.spotless' version '8.2.1' apply false
 }
 
 repositories {
     mavenLocal()
     mavenCentral()
+    maven {
+        url = uri("https://plugins.gradle.org/m2/")
+    }
+}
+
+def getJavaLibraryPath = {
+    def jepLocalLibraries = ""
+    if (Os.isFamily(Os.FAMILY_MAC)) {
+        if (Os.OS_ARCH.equals("aarch64")) {
+            jepLocalLibraries = "${file("./grobid-home/lib/mac_arm-64").absolutePath}"
+        } else {
+            jepLocalLibraries = "${file("./grobid-home/lib/mac-64").absolutePath}"
+        }
+    } else if (Os.isFamily(Os.FAMILY_UNIX)) {
+        jepLocalLibraries = "${rootProject.rootDir.getAbsolutePath()}/grobid-home/lib/lin-64/jep:" +
+            "${rootProject.rootDir.getAbsolutePath()}/grobid-home/lib/lin-64"
+    } else {
+        throw new RuntimeException("Unsupported platform!")
+    }
+
+    def javaLibraryPath = "${System.getProperty('java.library.path')}:${jepLocalLibraries}"
+
+    def envPrefix = ""
+    if (System.env.CONDA_PREFIX) {
+        envPrefix = "${System.env.CONDA_PREFIX}"
+    } else if (System.env.VIRTUAL_ENV) {
+        envPrefix = "${System.env.VIRTUAL_ENV}"
+    }
+
+    if (envPrefix) {
+        def envLibs = "${envPrefix}/lib"
+        def pythonDirectory = file(envLibs).listFiles({ it.toString().contains("/lib/python") } as FileFilter)?.first()
+        def pythonVersion = (pythonDirectory =~ /python([0-9]\.[0-9]+)/)[0][1]
+
+        javaLibraryPath += ":${envLibs}:${envLibs}/python${pythonVersion}/site-packages/jep"
+    }
+    return javaLibraryPath
 }
 
 apply plugin: 'jacoco'
 
 jacoco {
-    toolVersion = '0.8.8'
+    toolVersion = '0.8.14'
+}
+
+
+def getGitRevision() {
+    def gitRevision = "unknown"
+    try {
+        def stdout = new ByteArrayOutputStream()
+        println("Checking git under ${rootProject.rootDir}")
+        def proc = ['git', 'describe', '--tags', '--always'].execute(null, rootProject.rootDir)
+        proc.waitFor()
+        gitRevision = proc.in.text.trim()
+        println "Current Git revision: ${gitRevision}"
+    } catch (Exception e) {
+        println "Could not get Git revision: ${e}"
+    }
+    return gitRevision
+}
+
+project.ext.gitRevision = getGitRevision()
+
+// Create a task to expose the revision for other tasks
+tasks.register('collectGitRevision') {
+    doLast {
+        project.ext.gitRevision = getGitRevision()
+        println "Git revision: ${project.ext.gitRevision}"
+    }
 }
 
 allprojects {
-    apply plugin: 'java-library'
-    apply plugin: 'base'
-    apply plugin: 'com.github.kt3k.coveralls'
-    apply plugin: 'com.adarshr.test-logger'
+    apply plugin: 'net.researchgate.release'
 
     group = "org.grobid"
 
@@ -39,15 +119,61 @@ allprojects {
     }
 }
 
+
 subprojects {
     apply plugin: 'java'
     apply plugin: 'maven-publish'
+    apply plugin: 'org.jetbrains.kotlin.jvm'
+    apply plugin: 'com.adarshr.test-logger'
+    apply plugin: 'com.diffplug.spotless'
+
+    spotless {
+        java {
+            target 'src/**/*.java'
+            // Exclude files carrying inherited third-party license headers (ASF and
+            // Google diff-match-patch) so their required attribution is preserved.
+            targetExclude(
+                'src/main/java/org/grobid/core/analyzers/ArabicChars.java',
+                'src/main/java/org/grobid/core/analyzers/GrobidDefaultAnalyzer.java',
+                'src/main/java/org/grobid/core/analyzers/GrobidFilterDeleteSpaceBetweenSameAlphabet.java',
+                'src/main/java/org/grobid/core/utilities/matching/DiffMatchPatch.java'
+            )
+            // The formatter is provisioned from an Eclipse mirror: download.eclipse.org fails
+            // to serve the GitHub runners at times ("Failed to provision P2 dependencies").
+            eclipse()
+                .configFile(rootProject.file('eclipse-formatter.xml'))
+                .withP2Mirrors(['https://download.eclipse.org/': 'https://ftp.fau.de/eclipse/'])
+            removeUnusedImports()
+            importOrder('java', 'javax', '', 'org.grobid')
+            licenseHeaderFile(rootProject.file('config/license-header.txt'))
+            trimTrailingWhitespace()
+            endWithNewline()
+        }
+        kotlin {
+            target 'src/**/*.kt'
+            ktlint().editorConfigOverride([
+                'ktlint_standard_no-wildcard-imports': 'disabled',
+                'max_line_length': 'off'
+            ])
+            licenseHeaderFile(rootProject.file('config/license-header.txt'))
+            trimTrailingWhitespace()
+            endWithNewline()
+        }
+    }
 
     publishing {
         publications {
             mavenJava(MavenPublication) {
                 from components.java
-                //artifact jar 
+                //artifact jar
+                pom {
+                    licenses {
+                        license {
+                            name = 'The Apache License, Version 2.0'
+                            url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                        }
+                    }
+                }
             }
         }
         repositories {
@@ -55,21 +181,33 @@ subprojects {
         }
     }
 
-    sourceCompatibility = 1.11
-    targetCompatibility = 1.11
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = "21"
+        }
+    }
 
     repositories {
         mavenCentral()
         maven {
-            url new File(rootProject.rootDir, "grobid-core/localLibs")
+            url = new File(rootProject.rootDir, "grobid-core/localLibs")
         }
-        maven { url "https://jitpack.io" }
+        maven {
+            url = "https://jitpack.io"
+        }
     }
 
     configurations {
         all*.exclude group: 'org.slf4j', module: "slf4j-log4j12"
         all*.exclude group: 'log4j', module: "log4j"
-        implementation.setCanBeResolved(true)
+        // Mockito as an explicit Java agent (JDK 21+ disallows self-attaching agents by default)
+        mockitoAgent
     }
 
     ext {
@@ -77,46 +215,66 @@ subprojects {
         // to avoid missing dependencies from the projects that include grobid-core (see 'jar' task in grobid-core)
         localLibs = ['crfpp-1.0.2.jar',
                      'langdetect-1.1-20120112.jar',
-                     'wipo-analysers-0.0.2.jar',
+                     'grobid-lucene-analysers-0.0.2.jar',
                      'imageio-pnm-1.0.jar',
-                     'wapiti-1.5.0.jar']
+                     'wapiti-1.5.0.jar',
+                     'blingfire-java-0.2.1.jar']
     }
 
     dependencies {
         // packaging local libs inside grobid-core.jar
         implementation fileTree(dir: new File(rootProject.rootDir, 'grobid-core/localLibs'), include: localLibs)
 
-        testRuntimeOnly 'org.junit.vintage:junit-vintage-engine:5.9.3'
-        testImplementation(platform('org.junit:junit-bom:5.9.3'))
+        testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine"
+        testRuntimeOnly "org.junit.vintage:junit-vintage-engine"
+        testImplementation(platform('org.junit:junit-bom:5.14.1'))
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher") {
+            because("Only needed to run tests in a version of IntelliJ IDEA that bundles older versions")
+        }
         testImplementation('org.junit.jupiter:junit-jupiter')
-        testImplementation 'org.easymock:easymock:5.1.0'
-        testImplementation "org.powermock:powermock-api-easymock:2.0.7"
-        testImplementation "org.powermock:powermock-module-junit4:2.0.7"
-        testImplementation "xmlunit:xmlunit:1.6"
+        // JUnit 4 API (run via the vintage engine above). Previously pulled in transitively by
+        // powermock-module-junit4; declared explicitly now that PowerMock is removed.
+        testImplementation 'junit:junit:4.13.2'
+        testImplementation 'org.easymock:easymock:5.7.0'
+        testImplementation "org.mockito:mockito-core:5.25.0"
+        mockitoAgent("org.mockito:mockito-core:5.25.0") { transitive = false }
+        testImplementation "org.xmlunit:xmlunit-matchers:2.14.1"
+        testImplementation "org.xmlunit:xmlunit-legacy:2.14.0"
         testImplementation "org.hamcrest:hamcrest-all:1.3"
+        testImplementation 'org.jetbrains.kotlin:kotlin-test'
 
         implementation "com.cybozu.labs:langdetect:1.1-20120112"
         implementation "com.rockymadden.stringmetric:stringmetric-core_2.11:0.27.4"
         implementation "commons-pool:commons-pool:1.6"
-        implementation "commons-io:commons-io:2.5"
-        implementation "org.apache.commons:commons-lang3:3.6"
-        implementation "org.apache.commons:commons-collections4:4.1"
-        implementation 'org.apache.commons:commons-text:1.11.0'
-        implementation "commons-dbutils:commons-dbutils:1.7"
-        implementation "com.google.guava:guava:31.0.1-jre"
-        implementation "org.apache.httpcomponents:httpclient:4.5.3"
-        implementation "black.ninia:jep:4.0.2"
+        implementation "commons-io:commons-io:2.21.0"
+        implementation "org.apache.commons:commons-lang3:3.20.0"
+        implementation "org.apache.commons:commons-collections4:4.6.0"
+        implementation 'org.apache.commons:commons-text:1.15.0'
+        implementation "com.google.guava:guava:33.8.0-jre"
+        implementation "org.apache.httpcomponents:httpclient:4.5.14"
+        implementation "black.ninia:jep:4.3.2"
+        implementation 'com.github.pemistahl:lingua:1.2.2'
+        // lingua 1.2.2 (its latest release) depends on moshi 1.13.0, which brings okio 2.10.0
+        // (CVE-2023-3635, fixed in okio 3.4.0). moshi 1.15.2, same major line, moves to okio 3.7.0;
+        // moshi-kotlin is kept at the same version as moshi.
+        constraints {
+            implementation('com.squareup.moshi:moshi:1.15.2') {
+                because 'CVE-2023-3635: okio < 3.4.0 via moshi 1.13.0; moshi 1.15.2 brings okio 3.7.0'
+            }
+            implementation('com.squareup.moshi:moshi-kotlin:1.15.2') {
+                because 'keep moshi-kotlin aligned with moshi'
+            }
+        }
 
-        implementation "com.fasterxml.jackson.core:jackson-core:2.14.3"
-        implementation "com.fasterxml.jackson.core:jackson-databind:2.14.3"
-        implementation "com.fasterxml.jackson.module:jackson-module-afterburner:2.14.3"
-        implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.14.3"
+        implementation "com.fasterxml.jackson.core:jackson-core:2.23.1"
+        implementation "com.fasterxml.jackson.core:jackson-databind:2.23.0"
+        implementation "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.23.1"
     }
 
-    task sourceJar(type: Jar) {
+    tasks.register('sourceJar', Jar) {
         description = 'A jar that contains source code'
         archiveClassifier = 'sources'
-        from project.sourceSets.main.java
+        from sourceSets.main.allSource
     }
 
     artifacts {
@@ -124,68 +282,49 @@ subprojects {
         archives jar
     }
 
-    //compileJava.dependsOn(changeVersionIfNeeded)
-
-//    uploadArchives {
-//        // if you want to enable uploading to some maven repo, add those properties to ~/.gradle/gradle.properties, e.g.:
-//        /*
-//            mavenRepoUserName=maven_username
-//            mavenRepoPassword=super_secret
-//            mavenRepoReleasesUrl=https://nexus3.example.org/repository/maven-releases/
-//            mavenRepoSnapshotsUrl=https://nexus3.example.org/repository/maven-snapshots/
-//        */
-//        def user = project.hasProperty('mavenRepoUserName') ? project.findProperty('mavenRepoUserName') : ''
-//        def password = project.hasProperty('mavenRepoPassword') ? project.findProperty('mavenRepoPassword') : ''
-//        def rurl = project.hasProperty('mavenRepoReleasesUrl') ? project.findProperty('mavenRepoReleasesUrl') : ''
-//        def surl = project.hasProperty('mavenRepoSnapshotsUrl') ? project.findProperty('mavenRepoSnapshotsUrl') : ''
-//
-//        repositories.mavenDeployer {
-//            repository(url: rurl) {
-//                authentication(userName: user, password: password)
-//            }
-//            snapshotRepository(url: surl) {
-//                authentication(userName: user, password: password)
-//            }
-//
-//        }
-//    }
-
-    test {
+    tasks.withType(Test) {
         useJUnitPlatform()
-        
-        testLogging.showStandardStreams = true
-        // enable for having separate test executor for different tests
-        forkEvery = 1
-        maxHeapSize = "1024m"        
 
-        def libraries = ""
-        if (Os.isFamily(Os.FAMILY_MAC)) {
-            if (Os.OS_ARCH.equals("aarch64")) {
-                libraries = "${file("./grobid-home/lib/mac_arm-64").absolutePath}"
-            } else {
-                libraries = "${file("./grobid-home/lib/mac-64").absolutePath}"
-            }
-        } else if (Os.isFamily(Os.FAMILY_UNIX)) {            
-            def jepDir = rootProject.rootDir.getAbsolutePath() + "/grobid-home/lib/lin-64/jep"
-            libraries = jepDir
-            jepDir = rootProject.rootDir.getAbsolutePath() + "/grobid-home/lib/lin-64"
-            libraries += ":"+jepDir
-        } else {
-            throw new RuntimeException("Unsupported platform!")
-        }
+        testLogging.showStandardStreams = true
+
+        // One JVM per test task, not one per test class.
+        //
+        // This was forkEvery = 1, which spawns a fresh JVM for every test class -- 109 of
+        // them, run strictly one at a time (maxParallelForks is 1, and
+        // org.gradle.workers.max=1 in gradle.properties would cap it regardless). Each
+        // start pays JVM boot, the 1g heap below, the Mockito -javaagent, and
+        // java.library.path native library loading.
+        //
+        // Measured locally with `test --rerun-tasks -PskipCoverage`, same machine:
+        // 9m20s at forkEvery = 1 against 4m07s here, running an identical 812 tests across
+        // 109 classes with no failures. The difference is almost entirely process startup.
+        //
+        // The tests do share a JVM now, so anything depending on per-class isolation --
+        // static state in GrobidProperties, or a native library loaded through
+        // LibraryLoader -- would surface here rather than being papered over.
+        forkEvery = 0
+        maxHeapSize = "1024m"
+
+        def javaLibraryPath = getJavaLibraryPath()
 
         if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
-            jvmArgs "--add-opens", "java.base/java.util.stream=ALL-UNNAMED", 
-            "--add-opens", "java.base/java.io=ALL-UNNAMED", "--add-opens", "java.xml/jdk.xml.internal=ALL-UNNAMED"
+            jvmArgs "--add-opens", "java.base/java.util.stream=ALL-UNNAMED",
+                "--add-opens", "java.base/java.io=ALL-UNNAMED",
+                "--add-opens", "java.xml/jdk.xml.internal=ALL-UNNAMED"
         }
-        systemProperty "java.library.path","${System.getProperty('java.library.path')}:" + libraries
+
+        // Attach Mockito explicitly so its inline mock maker (used for mockStatic) does not
+        // rely on self-attaching, which JDK 21+ warns about and will eventually disallow.
+        jvmArgs "-javaagent:${configurations.mockitoAgent.asPath}"
+
+        systemProperty "java.library.path", "${javaLibraryPath}"
     }
 }
 
 /** SUBPROJECTS **/
 
 project("grobid-core") {
-    apply plugin: 'com.github.johnrengelman.shadow'
+    apply plugin: 'com.gradleup.shadow'
     apply plugin: 'jacoco'
 
     configurations {
@@ -193,7 +332,7 @@ project("grobid-core") {
     }
 
     dependencies {
-        implementation(group: 'xml-apis', name: 'xml-apis') {
+        implementation("xml-apis:xml-apis") {
             // otherwise xml-apis 2.0.1 will come from XOM and will result in
             // java.lang.ClassNotFoundException: org.w3c.dom.ElementTraversal
             //TODO: sort out this problem better
@@ -202,25 +341,32 @@ project("grobid-core") {
             }
         }
 
-        // Logs
-        implementation 'org.slf4j:slf4j-api:1.7.30'
-        implementation 'ch.qos.logback:logback-classic:1.2.3'
+        // Logs — slf4j 2.0.x + logback 1.5.x must move together: OpenNLP 2.5.x (and Dropwizard 5) pull
+        // slf4j-api 2.0.x, whose ServiceLoader binding (SLF4JServiceProvider) only exists in logback 1.5.x.
+        // logback 1.2.x would leave slf4j with no provider (NOP logging) in batch/standalone mode.
+        implementation 'org.slf4j:slf4j-api:2.0.20'
+        implementation 'ch.qos.logback:logback-classic:1.5.38'
 
-        implementation "org.apache.pdfbox:pdfbox:2.0.18"
+        implementation "org.apache.pdfbox:pdfbox:2.0.37"
 
-        api "xerces:xercesImpl:2.12.0"
-        api "net.arnx:jsonic:1.3.10"
-        api "net.sf.saxon:Saxon-HE:9.6.0-9"
-        api "xom:xom:1.3.2"
-        api 'javax.xml.bind:jaxb-api:2.3.0'
+        api "xerces:xercesImpl:2.12.2"
+        // jsonic has no direct GROBID usage, but the bundled langdetect localLib (the default
+        // language detector) needs it at runtime to parse its language profiles. Keep it as a
+        // runtime-only dependency rather than exposing it on grobid-core's compile API.
+        runtimeOnly "net.arnx:jsonic:1.3.10"
+        api "net.sf.saxon:Saxon-HE:9.9.1-8"
+        api "xom:xom:1.4.6"
+        api 'javax.xml.bind:jaxb-api:2.3.1'
 
-        implementation "joda-time:joda-time:2.9.9"
-        implementation "org.apache.lucene:lucene-analyzers-common:4.5.1"
-        implementation 'black.ninia:jep:4.0.2'
-        implementation 'org.apache.opennlp:opennlp-tools:1.9.1'
-        implementation group: 'org.jruby', name: 'jruby-complete', version: '9.2.13.0'
+        implementation "joda-time:joda-time:2.15.1"
+        implementation "org.apache.lucene:lucene-analyzers-common:4.10.4"
+        implementation 'black.ninia:jep:4.3.2'
+        implementation 'org.apache.opennlp:opennlp-tools:2.5.14'
 
-        shadedLib "org.apache.lucene:lucene-analyzers-common:4.5.1"
+        // jruby-complete bundles BouncyCastle in its gem stdlib; 9.4.16.0 ships BouncyCastle 1.86 (fixes CVE-2026-5598).
+        implementation "org.jruby:jruby-complete:9.4.16.0"
+
+        shadedLib "org.apache.lucene:lucene-analyzers-common:4.10.4"
     }
 
     jar {
@@ -236,7 +382,7 @@ project("grobid-core") {
     shadowJar {
         archiveClassifier = 'onejar'
         mergeServiceFiles()
-        zip64 true
+        zip64 = true
         manifest {
             attributes 'Main-Class': 'org.grobid.core.main.batch.GrobidMain'
         }
@@ -258,22 +404,27 @@ project("grobid-core") {
     }
 
     processResources {
-        filesMatching('grobid-version.txt') {
-            filter {
-                it.replace('project.version', project.property('version'))
-            }
+        inputs.property("gitRevision", rootProject.ext.gitRevision)
+        filesMatching(["grobid-version.txt", "grobid-revision.txt"]) {
+            expand(
+                project_version: project.property('version') ?: "unknown",
+                project_revision: rootProject.ext.gitRevision
+            )
         }
     }
 
-    task install {
-        dependsOn publishToMavenLocal
-        dependsOn 'shadowJar'
-    }
+    tasks.register(
+        "install",
+        {
+            dependsOn publishToMavenLocal
+            dependsOn 'shadowJar'
+        }
+    )
 }
 
 project("grobid-home") {
-    task packageGrobidHome(type: Zip) {
-        zip64 true
+    tasks.register('packageGrobidHome', Zip) {
+        zip64 = true
         from('.') {
             include("config/*")
             include("language-detection/**")
@@ -294,45 +445,27 @@ project("grobid-home") {
 }
 
 import org.apache.tools.ant.taskdefs.condition.Os
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 project(":grobid-service") {
     apply plugin: 'application'
     apply plugin: 'jacoco'
-    apply plugin: 'com.github.johnrengelman.shadow'
+    apply plugin: 'com.gradleup.shadow'
 
-    mainClassName = 'org.grobid.service.main.GrobidServiceApplication'
+    application {
+        mainClass = 'org.grobid.service.main.GrobidServiceApplication'
+    }
+
 
     tasks.run {
-        def libraries = ""
-        if (Os.isFamily(Os.FAMILY_MAC)) {
-            if (Os.OS_ARCH.equals("aarch64")) {
-                libraries = "${file("../grobid-home/lib/mac_arm-64").absolutePath}"
-            } else {
-                libraries = "${file("../grobid-home/lib/mac-64").absolutePath}"
-            }
-        } else if (Os.isFamily(Os.FAMILY_UNIX)) {
-            libraries = "${file("../grobid-home/lib/lin-64/jep").absolutePath}:" +
-                "${file("../grobid-home/lib/lin-64").absolutePath}:"
-        } else  {
-            throw new RuntimeException("Unsupported platform!")
-        }
-        
+        def javaLibraryPath = getJavaLibraryPath()
+
         if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
             jvmArgs "--add-opens", "java.base/java.lang=ALL-UNNAMED"
         }
         workingDir = rootProject.rootDir
-        def javaLibraryPath = "${System.getProperty('java.library.path')}:" + libraries
-//        if (System.env.CONDA_PREFIX) {
-//            def condaEnv = "${System.env.CONDA_PREFIX}/lib"
-//            def pythonDirectory = file(condaEnv).listFiles({ it.toString().contains("/lib/python") } as FileFilter)?.first()
-//            def pythonVersion = (pythonDirectory =~ /python([0-9]\.[0-9]+)/)[0][1]
-//
-//            javaLibraryPath = "${System.getProperty('java.library.path')}:" +
-//                libraries + ":" +
-//                "${System.env.CONDA_PREFIX}/lib:" +
-//                "${System.env.CONDA_PREFIX}/lib/python${pythonVersion}/site-packages/jep"
-//        }
-        systemProperty "java.library.path", javaLibraryPath
+
+        systemProperty "java.library.path", "${javaLibraryPath}"
     }
 
     tasks.distZip.enabled = true
@@ -345,34 +478,75 @@ project(":grobid-service") {
     distTar { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
 
     dependencies {
-        implementation project(':grobid-core') 
+        implementation project(':grobid-core')
         implementation project(':grobid-trainer')
 
-        //Dropwizard
-        implementation 'ru.vyarus:dropwizard-guicey:7.0.0'
+        //Dropwizard 5.x (Jakarta EE 10 / Jetty 12). guicey 8.x is the Dropwizard-5-compatible line.
+        implementation 'ru.vyarus:dropwizard-guicey:8.0.2'
 
-        implementation 'io.dropwizard:dropwizard-bom:4.0.0'
-        implementation 'io.dropwizard:dropwizard-core:4.0.0'
-        implementation 'io.dropwizard:dropwizard-assets:4.0.0'
-        implementation 'io.dropwizard:dropwizard-testing:4.0.0'
-        implementation 'io.dropwizard.modules:dropwizard-testing-junit4:4.0.0'
-        implementation 'io.dropwizard:dropwizard-forms:4.0.0'
-        implementation 'io.dropwizard:dropwizard-client:4.0.0'
-        implementation 'io.dropwizard:dropwizard-auth:4.0.0'
-        implementation 'io.dropwizard.metrics:metrics-core:4.2.22'
-        implementation 'io.dropwizard.metrics:metrics-servlets:4.2.22'
-        implementation 'io.dropwizard:dropwizard-json-logging:4.0.0'
-        
-        implementation "org.apache.pdfbox:pdfbox:2.0.3"
-        implementation "javax.activation:activation:1.1.1"
+        // Dropwizard 5.0.1 ships Jetty 12.1.5, but CVE-2026-2332 (HTTP request smuggling) is only fixed
+        // on the 12.1.x line at 12.1.7+. Import the Jetty BOMs at 12.1.9 so every Jetty artifact is
+        // forced past the vulnerable version (Gradle picks the higher of the two BOM-managed versions).
+        implementation platform('org.eclipse.jetty:jetty-bom:12.1.16')
+        implementation platform('org.eclipse.jetty.ee10:jetty-ee10-bom:12.1.14')
+
+        implementation 'io.dropwizard:dropwizard-bom:5.0.3'
+        implementation 'io.dropwizard:dropwizard-core:5.0.3'
+        implementation 'io.dropwizard:dropwizard-assets:5.0.3'
+        implementation 'io.dropwizard:dropwizard-testing:5.0.3'
+        implementation 'io.dropwizard.modules:dropwizard-testing-junit4:5.0.0'
+        implementation 'io.dropwizard:dropwizard-forms:5.0.3'
+        implementation 'io.dropwizard:dropwizard-client:5.0.3'
+        implementation 'io.dropwizard:dropwizard-auth:5.0.3'
+        implementation 'io.dropwizard.metrics:metrics-core:4.2.40'
+        implementation 'io.dropwizard.metrics:metrics-servlets:4.2.40'
+        implementation 'io.dropwizard:dropwizard-json-logging:5.0.3'
+
+        // dropwizard-client 5.0.2 brings httpclient5 5.6.1, which declares httpcore5-h2 5.4 (and httpcore5
+        // 5.4, raised to 5.4.2 by dropwizard). Both are affected by two memory-exhaustion DoS issues in
+        // core5 <= 5.4.2, fixed in 5.4.3: CVE-2026-54399 (HTTP/1.1 parser, excessive headers) and
+        // CVE-2026-54428 (HTTP/2 HPACK decoder, oversized header blocks). Hold both core5 artifacts at
+        // 5.4.3 until an upstream bump.
+        // httpclient5 5.6.1 (also via dropwizard-client) leaks pooled connections on a
+        // Content-Encoding decode error (CVE-2026-64607, fixed in 5.6.3); 5.6.4 is the current 5.6.x
+        // and itself declares httpcore5 5.4.3. The dropwizard-bom manages logback at 1.5.33, which
+        // still has CVE-2026-10532 (object injection through HardenedObjectInputStream, fixed in
+        // 1.5.34): align the service on the same 1.5.38 as grobid-core and grobid-trainer.
+        constraints {
+            implementation('org.apache.httpcomponents.core5:httpcore5:5.5') {
+                because 'CVE-2026-54399 and CVE-2026-54428: header-based DoS, fixed in httpcore5 5.4.3'
+            }
+            implementation('org.apache.httpcomponents.core5:httpcore5-h2:5.4.3') {
+                because 'CVE-2026-54399 and CVE-2026-54428: header-based DoS, fixed in httpcore5 5.4.3'
+            }
+            implementation('org.apache.httpcomponents.client5:httpclient5:5.6.4') {
+                because 'CVE-2026-64607: connection leak on decode error, fixed in httpclient5 5.6.3'
+            }
+            implementation('ch.qos.logback:logback-classic:1.5.38') {
+                because 'CVE-2026-10532 and CVE-2026-9828: fixed in logback 1.5.34 / 1.5.33'
+            }
+            implementation('ch.qos.logback:logback-core:1.5.38') {
+                because 'CVE-2026-10532 and CVE-2026-9828: fixed in logback 1.5.34 / 1.5.33'
+            }
+        }
+
+        implementation "org.apache.pdfbox:pdfbox:2.0.37"
         implementation "io.prometheus:simpleclient_dropwizard:0.16.0"
-        implementation "io.prometheus:simpleclient_servlet:0.16.0"
+        implementation "io.prometheus:simpleclient_servlet_jakarta:0.16.0"
+        implementation "io.prometheus:simpleclient_hotspot:0.16.0"
+
+        // Push-based metrics export over OTLP (complements the pull-based Prometheus scrape
+        // endpoint): the Prometheus Java client's own OTLP exporter, fed through the simpleclient
+        // bridge so the exact series set of the scrape endpoint (application metrics + hotspot
+        // JVM/process exports) is pushed — no second instrumentation with the OpenTelemetry SDK.
+        implementation "io.prometheus:prometheus-metrics-exporter-opentelemetry:1.10.0"
+        implementation "io.prometheus:prometheus-metrics-simpleclient-bridge:1.10.0"
     }
 
     shadowJar {
         archiveClassifier = 'onejar'
         mergeServiceFiles()
-        zip64 true
+        zip64 = true
         manifest {
             attributes 'Main-Class': 'org.grobid.core.main.batch.GrobidMain'
         }
@@ -404,11 +578,11 @@ project(":grobid-service") {
 }
 
 project(":grobid-trainer") {
-    apply plugin: 'com.github.johnrengelman.shadow'
+    apply plugin: 'com.gradleup.shadow'
     apply plugin: 'jacoco'
 
     dependencies {
-        implementation(group: 'xml-apis', name: 'xml-apis') {
+        implementation("xml-apis:xml-apis") {
             // otherwise xml-apis 2.0.1 will come from XOM and will result in
             // java.lang.ClassNotFoundException: org.w3c.dom.ElementTraversal
             //TODO: sort out this problem better
@@ -417,12 +591,18 @@ project(":grobid-trainer") {
             }
         }
         implementation project(':grobid-core')
-        implementation "com.rockymadden.stringmetric:stringmetric-core_2.10:0.27.3"
-        implementation "me.tongfei:progressbar:0.9.0"
+        // progressbar pulls in the org.jline:jline uber-jar, which bundles the vulnerable
+        // jline-remote-telnet server (GHSA-47qp-hqvx-6r3f, GHSA-2r2c-cx56-8933). GROBID never
+        // starts a telnet server and progressbar only uses the terminal API, so we exclude the
+        // uber-jar and depend solely on jline-terminal, removing the telnet module entirely.
+        implementation("me.tongfei:progressbar:0.10.2") {
+            exclude group: 'org.jline', module: 'jline'
+        }
+        implementation "org.jline:jline-terminal:3.30.16"
 
-        // logs
-        implementation 'org.slf4j:slf4j-api:1.7.30'
-        implementation 'ch.qos.logback:logback-classic:1.2.3'
+        // logs — see grobid-core: slf4j 2.0.x needs logback 1.5.x for its ServiceLoader binding.
+        implementation 'org.slf4j:slf4j-api:2.0.20'
+        implementation 'ch.qos.logback:logback-classic:1.5.38'
     }
 
     configurations {
@@ -442,7 +622,7 @@ project(":grobid-trainer") {
     shadowJar {
         archiveClassifier = 'onejar'
         mergeServiceFiles()
-        zip64 true
+        zip64 = true
         manifest {
             attributes 'Main-Class': 'org.grobid.trainer.TrainerRunner'
         }
@@ -465,45 +645,91 @@ project(":grobid-trainer") {
     }
 
     def trainerTasks = [
-        "train_name_header"           : "org.grobid.trainer.NameHeaderTrainer",
-        "train_name_citation"         : "org.grobid.trainer.NameCitationTrainer",
-        "train_affiliation_address"   : "org.grobid.trainer.AffiliationAddressTrainer",
-        "train_header"                : "org.grobid.trainer.HeaderTrainer",
-        "train_fulltext"              : "org.grobid.trainer.FulltextTrainer",
-        "train_shorttext"             : "org.grobid.trainer.ShorttextTrainer",
-        "train_figure"                : "org.grobid.trainer.FigureTrainer",
-        "train_table"                 : "org.grobid.trainer.TableTrainer",
-        "train_citation"              : "org.grobid.trainer.CitationTrainer",
-        "train_date"                  : "org.grobid.trainer.DateTrainer",
-        "train_segmentation"          : "org.grobid.trainer.SegmentationTrainer",
-        "train_reference_segmentation": "org.grobid.trainer.ReferenceSegmenterTrainer",
-        "train_ebook_model"           : "org.grobid.trainer.EbookTrainer",
-        "train_patent_citation"       : "org.grobid.trainer.PatentParserTrainer",
-        "train_funding_acknowledgement" : "org.grobid.trainer.FundingAcknowledgementTrainer"
+        "train_name_header"            : "org.grobid.trainer.NameHeaderTrainer",
+        "train_name_citation"          : "org.grobid.trainer.NameCitationTrainer",
+        "train_affiliation_address"    : "org.grobid.trainer.AffiliationAddressTrainer",
+        "train_shorttext"              : "org.grobid.trainer.ShorttextTrainer",
+        "train_figure"                 : "org.grobid.trainer.FigureTrainer",
+        "train_table"                  : "org.grobid.trainer.TableTrainer",
+        "train_citation"               : "org.grobid.trainer.CitationTrainer",
+        "train_date"                   : "org.grobid.trainer.DateTrainer",
+        "train_reference_segmentation" : "org.grobid.trainer.ReferenceSegmenterTrainer",
+        "train_patent_citation"        : "org.grobid.trainer.PatentParserTrainer",
+        "train_funding_acknowledgement": "org.grobid.trainer.FundingAcknowledgementTrainer"
+    ]
+
+    def complexTrainerTasks = [
+        "train_header"                        : ["org.grobid.trainer.HeaderTrainer", ""],
+        "train_header_article_light"          : ["org.grobid.trainer.HeaderTrainer", "article/light"],
+        "train_header_article_light_ref"      : ["org.grobid.trainer.HeaderTrainer", "article/light-ref"],
+        "train_header_ietf"                   : ["org.grobid.trainer.HeaderTrainer", "sdo/ietf"],
+        "train_segmentation"                  : ["org.grobid.trainer.SegmentationTrainer", ""],
+        "train_segmentation_article_light"    : ["org.grobid.trainer.SegmentationTrainer", "article/light"],
+        "train_segmentation_article_light_ref": ["org.grobid.trainer.SegmentationTrainer", "article/light-ref"],
+        "train_segmentation_ietf"             : ["org.grobid.trainer.SegmentationTrainer", "sdo/ietf"],
+        "train_fulltext"                      : ["org.grobid.trainer.FulltextTrainer", ""],
+        "train_fulltext_article_light"        : ["org.grobid.trainer.FulltextTrainer", "article/light"],
+        "train_fulltext_article_light_ref"    : ["org.grobid.trainer.FulltextTrainer", "article/light-ref"],
     ]
 
     def libraries = ""
     if (Os.isFamily(Os.FAMILY_MAC)) {
         if (Os.OS_ARCH.equals("aarch64")) {
-            libraries = "${file("../grobid-home/lib/mac_arm-64").absolutePath}"    
+            libraries = "${file("../grobid-home/lib/mac_arm-64").absolutePath}"
         } else {
             libraries = "${file("../grobid-home/lib/mac-64").absolutePath}"
         }
     } else if (Os.isFamily(Os.FAMILY_UNIX)) {
-        libraries = "${file("../grobid-home/lib/lin-64/jep").absolutePath}:" +
+        if (Os.OS_ARCH.equals("aarch64")) {
+            libraries = "${file("../grobid-home/lib/lin_arm-64/jep").absolutePath}:" +
+            "${file("../grobid-home/lib/lin_arm-64").absolutePath}:"
+        } else {
+            libraries = "${file("../grobid-home/lib/lin-64/jep").absolutePath}:" +
             "${file("../grobid-home/lib/lin-64").absolutePath}:"
-    } else  {
+        }
+
+    } else {
         throw new RuntimeException("Unsupported platform!")
     }
-    
+
     trainerTasks.each { taskName, mainClassName ->
         tasks.create(name: taskName, type: JavaExec, group: 'modeltraining') {
-            main = mainClassName
+            mainClass = mainClassName
             classpath = sourceSets.main.runtimeClasspath
-            if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0)
+            def javaLibraryPath = getJavaLibraryPath()
+            if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
                 jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
-            systemProperty "java.library.path","${System.getProperty('java.library.path')}:" + libraries
+            } else {
+                jvmArgs '-Xmx3072m'
+            }
+            systemProperty "java.library.path", "${javaLibraryPath}"
         }
+    }
+
+    complexTrainerTasks.each { taskName, mainClassNameAndArgs ->
+        tasks.create(name: taskName, type: JavaExec, group: 'modeltraining') {
+            mainClass = mainClassNameAndArgs[0]
+            classpath = sourceSets.main.runtimeClasspath
+            def javaLibraryPath = getJavaLibraryPath()
+            if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
+                jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+            } else {
+                jvmArgs '-Xmx3072m'
+            }
+            systemProperty "java.library.path", "${javaLibraryPath}"
+            args mainClassNameAndArgs[1]
+        }
+    }
+
+    // Compact in place every grobid-home/models/**/model.wapiti: drops the observations that no
+    // non-zero weight refers to (same labels, much smaller models). The models are kept uncompacted
+    // in the repository; this is run when building the Docker images. Pass -PmodelsPath=... to
+    // compact the models of another directory.
+    task(compactModels, dependsOn: 'classes', type: JavaExec, group: 'modeltraining') {
+        mainClass = 'org.grobid.trainer.WapitiModelCompactor'
+        classpath = sourceSets.main.runtimeClasspath
+        args project.hasProperty('modelsPath') ? project.getProperty('modelsPath') : "${rootProject.rootDir}/grobid-home/models"
+        jvmArgs '-Xmx1024m'
     }
 
     // evaluation tasks
@@ -512,61 +738,121 @@ project(":grobid-trainer") {
     }
 
     // run like this:
+    // ./gradlew checkEvalConfig
     // ./gradlew jatsEval -Pp2t=/path/to/goldenSet
     // ./gradlew jatsEval -Pp2t=/path/to/goldenSet -Prun=1 -PfileRatio=0.1
+    // ./gradlew jatsEval -Pp2t=/path/to/goldenSet -Prun=1 -PconsolidateHeader=0   (no consolidation)
+    // ./gradlew jatsEval -Pp2t=/path/to/goldenSet -Prun=1 -PincludeRawAffiliations=1   (raw affiliation text in the TEI)
     // ./gradlew teiEval -Pp2t=/path/to/goldenSet
-    // ./gradlew PrepareDOIMatching -Pp2t=ABS_PATH_TO_PMC/PMC_sample_1943 
-    // ./gradlew EvaluateDOIMatching -Pp2t=ABS_PATH_TO_PMC/PMC_sample_1943 
-    task(jatsEval, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
-        main = 'org.grobid.trainer.evaluation.EndToEndEvaluation'
+    // ./gradlew PrepareDOIMatching -Pp2t=ABS_PATH_TO_PMC/PMC_sample_1943
+    // ./gradlew EvaluateDOIMatching -Pp2t=ABS_PATH_TO_PMC/PMC_sample_1943
+
+    // Pre-flight check of grobid.yaml before running the end-to-end evaluation:
+    // verifies biblio-glutton consolidation is enabled and reachable, and that the
+    // DeLFT-recommended models are set to engine: "delft". Fails (exit 1) if not.
+    // Pass -PcheckMode=warn to only report problems without failing (exit 0), and
+    // -PcheckConsolidation=false to skip the biblio-glutton check (evaluation without consolidation).
+    task(checkEvalConfig, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
+        mainClass = 'org.grobid.trainer.evaluation.EvaluationConfigCheck'
         classpath = sourceSets.main.runtimeClasspath
-        args 'nlm', getArg('p2t', '.'), getArg('run', '0'), getArg('fileRatio', '1.0')
+        if (getArg('checkMode', 'strict') == 'warn') {
+            args 'warn'
+        }
+        if (getArg('checkConsolidation', 'true') == 'false') {
+            args 'skip-consolidation'
+        }
+        def javaLibraryPath = getJavaLibraryPath()
+        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
+            jvmArgs '-Xmx1024m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
+        } else {
+            jvmArgs '-Xmx1024m'
+        }
+        systemProperty "java.library.path", "${javaLibraryPath}"
+    }
+
+    task(jatsEval, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
+        mainClass = 'org.grobid.trainer.evaluation.EndToEndEvaluation'
+        classpath = sourceSets.main.runtimeClasspath
+        args 'nlm', getArg('p2t', '.'), getArg('run', '0'), getArg('fileRatio', '1.0'), getArg('flavor', '')
+        def javaLibraryPath = getJavaLibraryPath()
         if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
             jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
         } else {
             jvmArgs '-Xmx3072m'
         }
-        systemProperty "java.library.path","${System.getProperty('java.library.path')}:" + libraries
+        systemProperty "java.library.path", "${javaLibraryPath}"
+        systemProperty "grobid.progressbar", getArg('progressbar', 'auto')
+        systemProperty "grobid.evaluation.consolidateHeader", getArg('consolidateHeader', '1')
+        systemProperty "grobid.evaluation.includeRawAffiliations", getArg('includeRawAffiliations', '0')
     }
 
     task(teiEval, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
-        main = 'org.grobid.trainer.evaluation.EndToEndEvaluation'
+        mainClass = 'org.grobid.trainer.evaluation.EndToEndEvaluation'
         classpath = sourceSets.main.runtimeClasspath
-        args 'tei', getArg('p2t', '.'), getArg('run', '0'), getArg('fileRatio', '1.0')
-        if(JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
+        args 'tei', getArg('p2t', '.'), getArg('run', '0'), getArg('fileRatio', '1.0'), getArg('flavor', '')
+        def javaLibraryPath = getJavaLibraryPath()
+
+        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
             jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
         } else {
             jvmArgs '-Xmx3072m'
         }
-        systemProperty "java.library.path","${System.getProperty('java.library.path')}:" + libraries
+        systemProperty "java.library.path", "${javaLibraryPath}"
+        systemProperty "grobid.progressbar", getArg('progressbar', 'auto')
+        systemProperty "grobid.evaluation.consolidateHeader", getArg('consolidateHeader', '1')
     }
 
     task(PrepareDOIMatching, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
-        main = 'org.grobid.trainer.evaluation.EvaluationDOIMatching'
+        mainClass = 'org.grobid.trainer.evaluation.EvaluationDOIMatching'
         classpath = sourceSets.main.runtimeClasspath
         args 'data', getArg('p2t', '.')
-        if(JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
+        def javaLibraryPath = getJavaLibraryPath()
+
+        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
             jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
         } else {
             jvmArgs '-Xmx3072m'
         }
-        systemProperty "java.library.path","${System.getProperty('java.library.path')}:" + libraries
+
+        systemProperty "java.library.path", "${javaLibraryPath}"
     }
 
     task(EvaluateDOIMatching, dependsOn: 'classes', type: JavaExec, group: 'modelevaluation') {
-        main = 'org.grobid.trainer.evaluation.EvaluationDOIMatching'
+        mainClass = 'org.grobid.trainer.evaluation.EvaluationDOIMatching'
         classpath = sourceSets.main.runtimeClasspath
         args 'eval', getArg('p2t', '.')
-        if(JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
+
+        def javaLibraryPath = getJavaLibraryPath()
+
+        if (JavaVersion.current().compareTo(JavaVersion.VERSION_1_8) > 0) {
             jvmArgs '-Xmx3072m', "--add-opens", "java.base/java.lang=ALL-UNNAMED"
         } else {
             jvmArgs '-Xmx3072m'
         }
-        systemProperty "java.library.path","${System.getProperty('java.library.path')}:" + libraries
+
+        systemProperty "java.library.path", "${javaLibraryPath}"
     }
 }
 
 /** JACOCO **/
+
+// Coverage instrumentation is opt-out, for CI legs that do not publish it.
+//
+// The jacoco agent attaches to every forked test JVM and instruments classes as they load.
+// Only one CI leg publishes it (to Coveralls); on the others that cost is paid and thrown away.
+//
+// configureEach (rather than a plain withType) so this resolves after the subprojects have
+// applied the jacoco plugin, and findByType so projects without it are simply skipped.
+if (providers.gradleProperty('skipCoverage').present) {
+    allprojects {
+        tasks.withType(Test).configureEach {
+            def jacocoExtension = it.extensions.findByType(JacocoTaskExtension)
+            if (jacocoExtension != null) {
+                jacocoExtension.enabled = false
+            }
+        }
+    }
+}
 
 tasks.register("codeCoverageReport", JacocoReport) {
     // If a subproject applies the 'jacoco' plugin, add the result it to the report
@@ -587,27 +873,36 @@ tasks.register("codeCoverageReport", JacocoReport) {
         }
     }
 
-    // XML -> coveralls,
+    // XML -> Coveralls (uploaded by the coverallsapp/github-action step in CI),
     // HTML -> for manual check
     reports {
-        xml.enabled true
-        html.enabled true
-        csv.enabled true
+        xml.required = true
+        csv.required = true
+        html.outputLocation = layout.buildDirectory.dir("jacocoHtml")
+        html.required = true
     }
 
 }
 
-/** COVERALLS **/
-coveralls {
-    sourceDirs = files(subprojects.sourceSets.main.allSource.srcDirs).files.absolutePath
-}
-
-tasks.coveralls {
-    dependsOn codeCoverageReport
-}
-
 wrapper {
-    gradleVersion "7.2"
+    gradleVersion = "9.0.0"
 }
 
 build.dependsOn project.getSubprojects().collect({ it.getTasks().getByName("build") })
+
+release {
+    failOnUnversionedFiles = false
+    failOnCommitNeeded = false
+    tagTemplate = '${version}'
+    git {
+        // Releases must be cut from a branch whose name contains "release"
+        // (e.g. `release/0.9.0`, `feature/release-0.9.0`, `prepare-release-0.9.0`).
+        // Direct release from `master` is intentionally blocked: master is
+        // protected and the gradle-release plugin cannot push there. Cut the
+        // release on a release-named branch, then bring it back to master via
+        // a PR merged with a merge commit (NOT squash) so the tagged commit
+        // remains reachable from master history.
+        // The string is treated as a regex by net.researchgate.release.
+        requireBranch.set('.*release.*')
+    }
+}

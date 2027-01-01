@@ -13,44 +13,60 @@
 # -------------------
 # build builder image
 # -------------------
-FROM openjdk:17-jdk-slim as builder
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble AS builder
 
 USER root
 
 RUN apt-get update && \
-    apt-get -y --no-install-recommends install unzip
+    apt-get -y upgrade && \
+    apt-get -y --no-install-recommends install unzip git
 
 WORKDIR /opt/grobid-source
 
-# gradle
+# Layer 1: Gradle wrapper + build config (rarely changes -> long-lived cache)
 COPY gradle/ ./gradle/
 COPY gradlew ./
 COPY gradle.properties ./
 COPY build.gradle ./
 COPY settings.gradle ./
 
-# source
+# Layer 2: Local libs needed for dependency resolution
+COPY grobid-core/localLibs/ ./grobid-core/localLibs/
+
+# Layer 3: Create subproject dirs so Gradle can configure without source
+RUN mkdir -p grobid-home grobid-service grobid-trainer
+
+# Layer 4: Download all dependencies (cached until build.gradle changes)
+RUN ./gradlew dependencies --no-daemon -q
+
+# Layer 5: Source code (changes every commit -> cache bust from here)
 COPY grobid-home/ ./grobid-home/
 COPY grobid-core/ ./grobid-core/
 COPY grobid-service/ ./grobid-service/
 COPY grobid-trainer/ ./grobid-trainer/
 
+ARG TARGETARCH
+# Layer 6: .git for revision embedding (as late as possible, just before build)
+COPY .git/ ./.git
+
 # cleaning unused native libraries before packaging
 RUN rm -rf grobid-home/pdf2xml
-RUN rm -rf grobid-home/pdfalto/lin-32
-RUN rm -rf grobid-home/pdfalto/mac-64
-RUN rm -rf grobid-home/pdfalto/mac_arm-64
-RUN rm -rf grobid-home/pdfalto/win-*
-RUN rm -rf grobid-home/lib/lin-32
-RUN rm -rf grobid-home/lib/win-*
-RUN rm -rf grobid-home/lib/mac-64
+RUN rm -rf grobid-home/pdfalto/win-* grobid-home/pdfalto/mac-64 grobid-home/pdfalto/mac_arm-64 grobid-home/pdfalto/lin-32
+RUN rm -rf grobid-home/lib/win-* grobid-home/lib/mac-64 grobid-home/lib/mac_arm-64 grobid-home/lib/lin-32
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+      rm -rf grobid-home/pdfalto/lin-64 grobid-home/lib/lin-64; \
+    else \
+      rm -rf grobid-home/pdfalto/lin_arm-64 grobid-home/lib/lin_arm-64; \
+    fi
 
 # cleaning Delft models
-RUN rm -rf grobid-home/models/*-BidLSTM_CRF*
+RUN rm -rf grobid-home/models/*-BidLSTM_*
 
-ENV GROBID_SERVICE_OPTS "-Djava.library.path=grobid-home/lib/lin-64:grobid-home/lib/lin-64/jep"
+# the Wapiti models are kept uncompacted in the repository: compact them for the image
+# (same labels, the observations that no non-zero weight refers to are dropped)
+RUN ./gradlew :grobid-trainer:compactModels --no-daemon --stacktrace
 
-RUN ./gradlew clean assemble --no-daemon  --info --stacktrace
+RUN ./gradlew assemble --no-daemon --info --stacktrace
 
 WORKDIR /opt/grobid
 RUN unzip -o /opt/grobid-source/grobid-service/build/distributions/grobid-service-*.zip && \
@@ -62,15 +78,18 @@ RUN rm -rf grobid-source
 # -------------------
 # build runtime image
 # -------------------
-FROM openjdk:17-slim
+FROM eclipse-temurin:21.0.13.1_2-jre-noble
 
 RUN apt-get update && \
+    apt-get -y upgrade && \
     apt-get -y --no-install-recommends install libxml2 libfontconfig && \
     rm -rf /var/lib/apt/lists/*
 
+ARG TARGETARCH
+
 # Add Tini
-ENV TINI_VERSION v0.19.0
-ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini /tini
+ENV TINI_VERSION=v0.19.0
+ADD https://github.com/krallin/tini/releases/download/${TINI_VERSION}/tini-${TARGETARCH} /tini
 RUN chmod +x /tini
 ENTRYPOINT ["/tini", "-s", "--"]
 
@@ -78,7 +97,8 @@ WORKDIR /opt/grobid
 
 COPY --from=builder /opt/grobid .
 
-ENV GROBID_SERVICE_OPTS "-Djava.library.path=grobid-home/lib/lin-64:grobid-home/lib/lin-64/jep --add-opens java.base/java.lang=ALL-UNNAMED"
+ENV LD_LIBRARY_PATH=grobid-home/lib/lin-64:grobid-home/lib/lin_arm-64
+ENV GROBID_SERVICE_OPTS="--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
 
 CMD ["./grobid-service/bin/grobid-service"]
 

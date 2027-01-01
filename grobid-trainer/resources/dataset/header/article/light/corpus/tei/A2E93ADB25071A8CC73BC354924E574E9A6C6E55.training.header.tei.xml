@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_A2E93ADB25071A8CC73BC354924E574E9A6C6E55"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>HYDROBIOL. BULL. 25(2), 121-124 (1991)<lb/></reference>
+
+	<docTitle>
+	<titlePart>PHYTOPLANKTON COMMUNITY COMPOSITION IN LAKE XOLOTLAN<lb/> (MANAGUA)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>E. HOOKER, M. RUIZ and M. PUM<lb/></docAuthor>
+	</byline>
+
+	KEYWORDS:
+	<keyword>community composition; phytoplankton; tropical lake</keyword>
+
+	
+
+	<page>121<lb/></page> 
+
+	Address of the authors:<lb/>
+	<byline>
+	<affiliation>CENTRO PARA LA INVESTIGACION EN RECURSOS ACUATICOS DE NICARAGUA, </affiliation>
+	</byline>
+
+	<address>Apartado Postal 4598, Managua, Nicaragua.</address>
+
+		</front>
+	</text>
+</tei>

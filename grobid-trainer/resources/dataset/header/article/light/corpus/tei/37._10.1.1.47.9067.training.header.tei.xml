@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_37._10.1.1.47.9067"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>LISP AND SYMBOLIC COMPUTATION: An International Journal, 5, 191{221, 1992<lb/></reference>
+
+	<note type="copyright">c 1992 Kluwer Academic Publishers { Manufactured in The Netherlands<lb/></note>
+
+	<docTitle>
+	<titlePart>Callee-save Registers in Continuation-passing Style<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>ANDREW W. APPEL<lb/></docAuthor>
+	</byline>
+
+	(
+	<email>appel@princeton.edu</email>
+
+	)<lb/>
+	<byline>
+	<docAuthor>ZHONG SHAO y<lb/></docAuthor>
+	</byline>
+
+	(
+	<email>zsh@princeton.edu</email>
+
+	)<lb/>
+	<byline>
+	<affiliation>Department of Computer Science, Princeton University,</affiliation>
+	</byline>
+
+	<address>Princeton, NJ 08544-2087<lb/></address>
+
+	Keywords:
+	<keyword>Register Allocation, Continuation-passing Style, Procedure Call<lb/></keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

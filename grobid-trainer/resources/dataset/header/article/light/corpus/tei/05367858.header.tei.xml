@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_05367858"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Measuring the Generality of Nanotechnologies and<lb/> its Potential Economic Implications<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Fernando Gómez-Baquero<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>College of Nanoscale Science and Engineering, University at Albany<lb/></affiliation>
+	</byline>
+
+	<address>Albany, NY 12203 USA<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

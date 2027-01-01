@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_173._tr-95-3"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Confluent Preorder Parsing<lb/> </titlePart>
+	</docTitle>
+
+	CS-TR-95-03<lb/>
+
+	<byline>
+	<docAuthor>HO, Kei Shiu Edward and CHAN, Lai Wan<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> The Chinese University of Hong Kong<lb/></affiliation>
+	</byline>
+
+	<address>Shatin, N.T., Hong Kong<lb/></address>
+
+	email :
+	<email>ho052@cs.cuhk.hk</email>
+
+	and
+	<email>lwchan@cs.cuhk.hk<lb/></email>
+
+	KEYWORDS:
+	<keyword>Neural Networks, Connectionist Syntactic Parsing, RAAM, Holistic Transformation, Confluent<lb/> Preorder Parser, Linearization of a Hierarchical Parse Tree, Parsing Erroneous Sentences, Syntactic Disambiguation</keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

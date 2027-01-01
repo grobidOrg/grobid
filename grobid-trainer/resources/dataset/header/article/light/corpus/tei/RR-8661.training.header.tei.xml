@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_RR-8661"/>
+	</teiHeader>
+	<text xml:lang="fr">
+		<front>
+<lb/>
+
+	<byline>
+	<affiliation>RESEARCH CENTRE<lb/> PARIS -ROCQUENCOURT<lb/></affiliation>
+	</byline>
+
+	<address>Domaine de Voluceau,-Rocquencourt<lb/> B.P. 105 -78153 Le Chesnay Cedex<lb/></address>
+
+	<docTitle>
+	<titlePart>Wave: a Distributed Scheduling Algorithm for<lb/> Convergecast in IEEE 802.15.4e Networks<lb/> (Extended Version)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ridha Soua, Pascale Minet, Erwan Livolant<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Project-Teams Hipercom2<lb/></affiliation>
+	</byline>
+
+	<note type="doctype">Research Report</note> n°8661 -
+	<date>January 2015</date>
+	-32 pages<lb/>
+
+	
+
+	Key-words:
+	<keyword>Wireless sensor network, IEEE 802.15.4e, conflict-free schedule, convergecast, sched-<lb/>uled access, multichannel, time slot, channel allocation, multiple interfaces, data gathering<lb/></keyword>
+
+    <docTitle>
+	<titlePart>Wave : un Algorithme d&apos;Ordonnancement Distribué pour la<lb/> Collecte de Données dans les Réseaux IEEE 802.15.4e<lb/> (Version Etendue)<lb/></titlePart>
+	</docTitle>
+
+    
+
+	Mots-clés :
+	<keyword>Réseau de capteurs sans fil, IEEE 802.15.4e, ordonnancement sans conflit, col-<lb/>lecte de données, accès ordonnancé, multicanal, slot temporel, allocation de canaux, interfaces multiples</keyword> Wave
+
+		</front>
+	</text>
+</tei>

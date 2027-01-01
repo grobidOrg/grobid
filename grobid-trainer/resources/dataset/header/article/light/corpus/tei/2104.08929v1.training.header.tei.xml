@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.08929v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:2104.08929v1 [cs.IT]</idno>
+
+	<date>18 Apr 2021<lb/></date>
+
+	<title level="j">TRANSACTIONS ON COMMUNICATIONS</title>
+
+     <page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>K-Means Clustering-Aided Non-Coherent<lb/> Detection for Molecular Communications<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Xuewen Qian, Marco Di Renzo, Fellow, IEEE, and Andrew<lb/> Eckford, Senior Member, IEEE</docAuthor>
+	</byline>
+
+	
+
+	Index Terms<lb/>
+	<keyword>Molecular communications, inter-symbol interference, channel state information, non-coherent de-<lb/>tection, K-means clustering.</keyword>
+
+		</front>
+	</text>
+</tei>

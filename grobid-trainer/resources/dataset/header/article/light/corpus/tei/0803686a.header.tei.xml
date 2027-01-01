@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_0803686a"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+			<note type="doctype">ORIGINAL ARTICLE<lb/></note>
+
+			<docTitle>
+			<titlePart>Body mass index and weight change since 20 years of<lb/> age and risk of coronary heart disease among<lb/> Japanese: the Japan Public Health Center-Based Study<lb/></titlePart>
+			</docTitle>
+
+			<byline>
+			<docAuthor>CL Chei 1 , H Iso 2 , K Yamagishi 1 , M Inoue 3 and S Tsugane 3 </docAuthor>
+			</byline>
+
+			, for the
+			<note type="group">JPHC Study Group</note>
+
+			<byline>
+			<affiliation>1 Department of Public Health Medicine, Doctoral Program in Medical Sciences, Graduate School of Comprehensive Human<lb/> Sciences, University of Tsukuba,</affiliation>
+			</byline>
+
+			<address>Tsukuba, Ibaraki-ken, Japan;</address>
+
+			<byline>
+			<affiliation>2 Public Health, Department of Social and Environmental<lb/> Medicine, Graduate School of Medicine, Osaka University,</affiliation>
+			</byline>
+
+			<address>Suita, Osaka, Japan</address> and
+
+			<byline>
+			<affiliation>3 Epidemiology and Prevention Division,<lb/> Research Center for Cancer Prevention and Screening, National Cancer Center,</affiliation>
+			</byline>
+
+			<address>Chuo-ku, Tokyo, Japan<lb/></address>
+
+			
+
+			<reference>International Journal of Obesity (2008) 32, 144–151; </reference>
+
+			<idno>doi:10.1038/sj.ijo.0803686</idno>
+
+			; published online
+
+			<date>17 July 2007<lb/></date>
+
+			Keywords:
+			<keyword>body mass index; weight change; coronary heart disease; follow-up study; Japanese Japanese<lb/></keyword>
+
+			<note type="submission">Received 21 February 2007; revised 17 May 2007; accepted 4 June 2007;<lb/> </note>
+
+			published online
+			<date>17 July 2007<lb/></date>
+
+			Correspondence:
+
+			<byline>
+			<docAuthor>Professor H Iso,</docAuthor>
+			</byline>
+
+			<byline>
+			<affiliation>Public Health, Department of Social and<lb/> Environmental Medicine, Graduate School of Medicine, Osaka University,</affiliation>
+			</byline>
+
+			<address>2-2<lb/> Yamadaoka, Suita, Osaka-fu 565-0871, Japan.<lb/></address>
+
+			E-mail:
+			<email>fvgh5640@mb.infoweb.ne.jp<lb/></email>
+
+			<reference>International Journal of Obesity (2008) 32, 144–151 <lb/> </reference>
+
+			<note type="copyright">&amp; 2008 Nature Publishing Group	All rights reserved	</note>
+
+			0307-0565/08	$30.00<lb/>
+
+			www.nature.com/ijo<lb/>
+
+		</front>
+	</text>
+</tei>

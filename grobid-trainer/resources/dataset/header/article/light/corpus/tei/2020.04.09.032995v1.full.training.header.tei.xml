@@ -1,0 +1,222 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2020.04.09.032995v1.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Acoustic regularities in infant-directed vocalizations across cultures<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Cody J. Moser* 1 , Harry Lee-Rubin 1 , Constance M. Bainbridge 1 , S. Atwood 1,2 , Jan Simson 1 , Dean Knox 3 , Luke<lb/> Glowacki 4 , Andrzej Galbarczyk 5 , Grazyna Jasienska 5 , Cody T. Ross 6 , Mary Beth Neff 7 , Alia Martin 7 , Laura<lb/> K. Cirelli 8,9 , Sandra E. Trehub 9 , Jinqi Song 10 , Minju Kim 11 , Adena Schachner 11 , Tom A. Vardy 12 , Quentin<lb/> D. Atkinson 12,13 , Jan Antfolk 14 , Purnima Madhivanan 15,16,17,18 , Anand Siddaiah 19,20 , Caitlyn D. Placek 21 , Gul<lb/> Deniz Salali 22 , Sarai Keestra 22 , Manvir Singh 1,23 , Scott A. Collins 24 , John Q. Patton 25 , Camila Scaff 26 , Jonathan<lb/> Stieglitz 27,28 , Cristina Moya 29 , Rohan R. Sagar 30 , Brian M. Wood 31 , Max M. Krasnow 1 , and Samuel A. Mehr* 1,7,32<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Psychology, Harvard University,</affiliation>
+	</byline>
+
+	<address>Cambridge, MA 02138, USA<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Psychology, University of Washington,</affiliation>
+	</byline>
+
+	<address>Seattle, WA 98105, USA<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Politics, Princeton University,</affiliation>
+	</byline>
+
+	<address>Princeton, NJ 08544, USA<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Anthropology, Pennsylvania State University,</affiliation>
+	</byline>
+
+	<address>University Park, PA 16802, USA<lb/></address>
+
+	<byline>
+	<affiliation>5 Department of Environmental Health, Faculty of Health Sciences, Jagiellonian University Medical College,</affiliation>
+	</byline>
+
+	<address>31-531 Krakow, Poland<lb/></address>
+
+	<byline>
+	<affiliation>6 Department of Human Behavior, Ecology and Culture, Max Planck Institute for Evolutionary Anthropology,</affiliation>
+	</byline>
+
+	<address>04103 Leipzig, Germany<lb/></address>
+
+	<byline>
+	<affiliation>7 School of Psychology, Victoria University of Wellington,</affiliation>
+	</byline>
+
+	<address>Wellington 6012, New Zealand<lb/></address>
+
+	<byline>
+	<affiliation>8 Department of Psychology, University of Toronto Scarborough,</affiliation>
+	</byline>
+
+	<address>Toronto, Ontario M1C 1A4, Canada<lb/></address>
+
+	<byline>
+	<affiliation>9 Department of Psychology, University of Toronto Mississauga,</affiliation>
+	</byline>
+
+	<address>Mississauga, Ontario L5L 1C6, Canada<lb/></address>
+
+	<byline>
+	<affiliation>10 Department of Mathematics, Univesity of California Los Angeles,</affiliation>
+	</byline>
+
+	<address>Los Angeles, CA 90095, USA<lb/></address>
+
+	<byline>
+	<affiliation>11 Department of Psychology, University of California, San Diego,</affiliation>
+	</byline>
+
+	<address>La Jolla, CA 92093-0109, USA<lb/></address>
+
+	<byline>
+	<affiliation>12 School of Psychology, University of Auckland,</affiliation>
+	</byline>
+
+	<address>Auckland 1010, New Zealand<lb/></address>
+
+	<byline>
+	<affiliation>13 Department of Linguistic and Cultural Evolution, Max Planck Institute for the Science of Human History,</affiliation>
+	</byline>
+
+	<address>D-07745 Jena, Germany<lb/></address>
+
+	<byline>
+	<affiliation>14 Department of Psychology, Åbo Akademi,</affiliation>
+	</byline>
+
+	<address>20500 Turku, Finland<lb/></address>
+
+	<byline>
+	<affiliation>15 Department of Health Promotion Sciences, Mel &amp; Enid Zuckerman College of Public Health, University of Arizona,</affiliation>
+	</byline>
+
+	<address>Tucson, AZ<lb/> 85724, USA<lb/></address>
+
+	<byline>
+	<affiliation>16 Division of Infectious Diseases, College of Medicine, University of Arizona,</affiliation>
+	</byline>
+
+	<address>Tucson, AZ 85724, USA<lb/></address>
+
+	<byline>
+	<affiliation>17 Department of Family &amp; Community Medicine, College of Medicine, University of Arizona,</affiliation>
+	</byline>
+
+	<address>Tucson, AZ 85724, USA<lb/></address>
+
+	<byline>
+	<affiliation>18 Public Health Research Institute of India,</affiliation>
+	</byline>
+
+	<address>Yadavgiri, Mysore 560020, India<lb/></address>
+
+	<byline>
+	<affiliation>19 Department Of Epidemiology, Stempel School Of Public Health, Florida International University,</affiliation>
+	</byline>
+
+	<address>Miami, FL 33157, USA<lb/></address>
+
+	<byline>
+	<affiliation>20 Public Health Research Institute of India,</affiliation>
+	</byline>
+
+	<address>Mysuru 570020, India<lb/></address>
+
+	<byline>
+	<affiliation>21 Department of Anthropology, Ball State University,</affiliation>
+	</byline>
+
+	<address>Muncie, IN 47306, USA<lb/></address>
+
+	<byline>
+	<affiliation>22 Department of Anthropology, University College London,</affiliation>
+	</byline>
+
+	<address>WC1H 0BW London, UK<lb/></address>
+
+	<byline>
+	<affiliation>23 Department of Human Evolutionary Biology, Harvard University,</affiliation>
+	</byline>
+
+	<address>Cambridge, MA 02138, USA<lb/></address>
+
+	<byline>
+	<affiliation>24 School of Human Evolution and Social Change, Arizona State University,</affiliation>
+	</byline>
+
+	<address>Tempe, AZ 85281, USA<lb/></address>
+
+	<byline>
+	<affiliation>25 Division of Anthropology, California State University,</affiliation>
+	</byline>
+
+	<address>Fullerton, CA 92831, USA<lb/></address>
+
+	<byline>
+	<affiliation>26 Institute of Evolutionary Medicine, University of Zurich,</affiliation>
+	</byline>
+
+	<address>8006 Zürich, Switzerland<lb/></address>
+
+	<byline>
+	<affiliation>27 Université Toulouse 1 Capitole,</affiliation>
+	</byline>
+
+	<address>31080 Toulouse Cedex 6, France<lb/></address>
+
+	<byline>
+	<affiliation>28 Institute for Advanced Study in Toulouse,</affiliation>
+	</byline>
+
+	<address>31080 Toulouse Cedex 6, France<lb/></address>
+
+	<byline>
+	<affiliation>29 Department of Anthropology, University of California, Davis,</affiliation>
+	</byline>
+
+	<address>Davis, CA 95616, USA<lb/></address>
+
+	<byline>
+	<affiliation>30 Future Generations University,</affiliation>
+	</byline>
+
+	<address>Circle Ville, WV 26807, USA<lb/></address>
+
+	<byline>
+	<affiliation>31 Department of Anthropology, University of California, Los Angeles,</affiliation>
+	</byline>
+
+	<address>Los Angeles, CA 90095, USA<lb/></address>
+
+	<byline>
+	<affiliation>32 Data Science Initiative, Harvard University,</affiliation>
+	</byline>
+
+	<address>Cambridge, MA 02138, USA<lb/></address>
+
+	*Corresponding author. Emails:
+	<email>cmoser@g.harvard.edu</email>
+	(C.J.M.);
+	<email>sam@wjh.harvard.edu</email> 
+	(S.A.M.)
+
+	
+
+	Keywords:
+	<keyword>vocalization, human infants, human parents, music, speech, form and function, cross-cultural</keyword>
+
+		</front>
+	</text>
+</tei>

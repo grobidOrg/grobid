@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_0953-2048_24_7_075001"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+			<lb/>
+			<publisher>IOP PUBLISHING</publisher>
+			
+			<title level="j">SUPERCONDUCTOR SCIENCE AND TECHNOLOGY<lb/></title>
+
+			<reference>Supercond. Sci. Technol. 24 (2011) 075001 (7pp)<lb/></reference>
+			
+			<idno>doi:10.1088/0953-2048/24/7/075001<lb/></idno>
+			
+			<docTitle>
+			<titlePart>Critical current and AC loss analysis of a<lb/> superconducting power transmission cable<lb/> with ferromagnetic diverters<lb/></titlePart>
+			</docTitle>
+
+			<byline>
+			<docAuthor>M Vojenčiak 1,2 , JŠouc 1 and F Gömöry 1<lb/></docAuthor>
+			</byline>
+
+			<byline>
+			<affiliation>1 Institute of Electrical Engineering, Slovak Academy of Sciences,</affiliation>
+			</byline>
+
+			<address>Dubravska cesta 9,<lb/> 841 04 Bratislava, Slovakia<lb/></address>
+
+			<byline>
+			<affiliation>2 Karlsruhe Institute of Technology, Institute for Technical Physics,<lb/></affiliation>
+			</byline>
+
+			<address>Hermann-von-Helmholtz-Platz 1, 76344 Eggenstein-Leopoldshafen, Germany<lb/></address>
+
+			E-mail: 
+			<email>michal.vojenciak@savba.sk<lb/></email>
+
+			<note type="submission">Received 28 January 2011, in final form 22 March 2011<lb/></note>
+
+			Published 
+			<date>12 May 2011<lb/></date>
+
+			Online at 
+			<ptr type="web">stacks.iop.org/SUST/24/075001<lb/></ptr>
+
+			
+
+			(Some figures in this article are in colour only in the electronic version)<lb/>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC4687136"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H<lb/></note>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>MTA1 promotes metastasis of MPM via<lb/> suppression of E-cadherin<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Caihua Xu, Fei Hua, Yihuan Chen, Haoyue Huang, Wenxue Ye, Yunsheng Yu and Zhenya Shen *</docAuthor>
+	</byline>
+
+	
+
+	Keywords:
+	<keyword>MTA1, E-cadherin, Malignant pleural mesothelioma, Metastasis<lb/></keyword>
+
+	* Correspondence:
+	<email>uuzyshen@126.com<lb/></email>
+
+	<byline>
+	<affiliation>Department of Cardiovascular Surgery of the First Affiliated Hospital and<lb/> Institute for Cardiovascular Science, Soochow University,</affiliation>
+	</byline>
+
+	<address>Suzhou 215000, China<lb/></address>
+
+	<note type="copyright">© 2015 Xu et al. Open Access This article is distributed under the terms of the Creative Commons Attribution 4.0<lb/> International License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided you give appropriate credit to the original author(s) and the source, provide a link to<lb/> the Creative Commons license, and indicate if changes were made. The Creative Commons Public Domain Dedication waiver<lb/> (http://creativecommons.org/publicdomain/zero/1.0/) applies to the data made available in this article, unless otherwise stated.<lb/></note>
+
+	<reference>Xu et al. Journal of Experimental &amp; Clinical Cancer Research (2015) 34:151<lb/></reference>
+
+	<idno>DOI 10.1186/s13046-015-0269-8<lb/></idno>
+
+	<note type="submission">Received: 20 October 2015 Accepted: 9 December 2015</note>
+
+		</front>
+	</text>
+</tei>

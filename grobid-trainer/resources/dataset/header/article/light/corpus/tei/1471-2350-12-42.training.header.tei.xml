@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1471-2350-12-42"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H A R T I C L E<lb/></note>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>Survival bias and drug interaction can attenuate<lb/> cross-sectional case-control comparisons of genes<lb/> with health outcomes. An example of the kinesin-<lb/>like protein 6 (KIF6) Trp719Arg polymorphism and<lb/> coronary heart disease<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Paul Williams 1* , Lakshmana Pendyala 2 and Robert Superko 1</docAuthor>
+	</byline>
+
+	
+
+	* Correspondence:
+	<email>1742spyglass@comcast.net</email>
+
+	<byline>
+	<affiliation>1<lb/> Celera,</affiliation>
+	</byline>
+
+	<address>1401 Harbor Bay Parkway, Alameda, CA 94502, USA<lb/></address>
+
+	Full list of author information is available at the end of the article<lb/>
+	<reference>Williams et al. BMC Medical Genetics 2011, 12:42<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1471-2350/12/42<lb/></ptr>
+
+	<note type="copyright">© 2011 Williams et al; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the Creative Commons<lb/> Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in<lb/> any medium, provided the original work is properly cited.<lb/></note>
+
+	<note type="submission">Received: 16 August 2010 Accepted: 24 March 2011<lb/></note>
+
+	Published:
+	<date>24 March 2011</date>
+
+		</front>
+	</text>
+</tei>

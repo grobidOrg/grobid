@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1009._0802.3824"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0802.3824v1 [gr-qc]</idno>
+
+	<date>26 Feb 2008<lb/></date>
+
+	<docTitle>
+	<titlePart>A new result on the Klein-Gordon equation in the<lb/> background of a rotating black hole<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Horst R. Beyer<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Louisiana State University (LSU)<lb/> Center for Computation &amp; Technology (CCT)<lb/></affiliation>
+	</byline>
+
+	<address>235 Johnston Hall<lb/> LA 70803, USA<lb/></address>
+
+	<byline>
+	<affiliation>&amp;<lb/> Max Planck Institute for Gravitational Physics<lb/> Albert Einstein Institute (AEI)<lb/></affiliation>
+	</byline>
+
+	<address>Am Mühlenberg 1<lb/> D-14476 Potsdam, Germany<lb/></address>
+
+	<date>February 26, 2008</date>
+
+	
+
+		</front>
+	</text>
+</tei>

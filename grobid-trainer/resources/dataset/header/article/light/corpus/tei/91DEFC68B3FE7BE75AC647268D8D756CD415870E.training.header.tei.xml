@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_91DEFC68B3FE7BE75AC647268D8D756CD415870E"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>ECOLOGICAL MANAGEMENT &amp; RESTORATION VOL 5 NO 2 AUGUST 2004 125<lb/></reference>
+
+	<note type="doctype">R E S E A R C H<lb/> R E P O R T<lb/></note>
+
+	<publisher>Blackwell Publishing, Ltd.<lb/></publisher>
+
+	<docTitle>
+	<titlePart>Estimating population abundance in plant species<lb/> with dormant life-stages: Fire and the endangered<lb/> plant Grevillea caleyi R. Br.<lb/></titlePart>
+	</docTitle>
+
+	By 
+	<byline>
+	<docAuthor>Tony D. Auld and Judith Scott<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<docAuthor>Tony Auld and Judith Scott </docAuthor>
+	</byline>
+
+	are with the<lb/> 
+
+	<byline>
+	<affiliation>Biodiversity Research Group of the Depart-<lb/>ment of Environment and Conservation<lb/> (NSW),</affiliation>
+	</byline>
+
+	<address>(PO Box 1967, Hurstville, NSW 2220,<lb/> Australia.</address>
+
+	Email:
+	<email>tony.auld@npws.nsw.gov.au</email>,<lb/> 
+	<email>judy.scott@npws.nsw.gov.au</email>
+
+	). The project is part<lb/> of the research and management arising from<lb/> the implementation of the recovery plan for the<lb/> endangered shrub, Grevillea caleyi.<lb/> 
+
+	
+
+	Key words
+	<keyword>monitoring, plant ecology, population structure, sampling, soil seed bank, threatened<lb/> species.</keyword>
+
+		</front>
+	</text>
+</tei>

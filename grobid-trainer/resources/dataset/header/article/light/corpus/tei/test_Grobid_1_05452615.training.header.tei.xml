@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_test_Grobid_1_05452615"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A New Requirement Prioritization Model for Market Driven Products Using<lb/> Analytical Hierarchical Process<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Muhammad Atif Iqbal<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of computer Sciences,<lb/> NUST,</affiliation>
+	</byline>
+
+	<address>Pakistan<lb/></address>
+
+	<email>atif09@gmail.com<lb/></email>
+
+	<byline>
+	<docAuthor>Athar Mohsin Zaidi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of computer Sciences,<lb/> NUST,</affiliation>
+	</byline>
+
+	<address>Pakistan<lb/></address>
+
+	<email>athar-mcs@nust.edu.pk<lb/></email>
+
+	<byline>
+	<docAuthor>Dr. Saeed Murtaza<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of computer Sciences,<lb/> NUST,</affiliation>
+	</byline>
+
+	<address>Pakistan<lb/></address>
+
+	<email>shouzib@yahoo.com<lb/></email>
+
+	 
+
+	Keywords: 
+	<keyword>AHP, Bespoke, Dynamic validation, Market-<lb/>driven, Model, Requirements, Static validation validation<lb/></keyword>
+
+	<meeting>2010 International Conference on Data Storage and Data Engineering<lb/></meeting>
+
+	978-0-7695-3958-4/10 $26.00
+
+	<note type="copyright">© 2010 IEEE<lb/></note>
+
+	<idno>DOI 10.1109/DSDE.2010.49<lb/></idno>
+
+	<page>142<lb/></page>
+
+	<meeting>2010 International Conference on Data Storage and Data Engineering<lb/></meeting>
+
+	978-0-7695-3958-4/10$26.00
+
+	<note type="copyright">© 2010 IEEE<lb/></note> 
+
+	<idno>DOI 10.1109/DSDE.2010.49</idno>
+
+		</front>
+	</text>
+</tei>

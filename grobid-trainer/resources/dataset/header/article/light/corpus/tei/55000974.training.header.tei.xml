@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000974"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	SSC99-VI-4<lb/>
+
+	<byline>
+	<docAuthor>Patrick A. Stadter, Ph.D.<lb/></docAuthor>
+	</byline>
+
+	<meeting>13th Annual AIAA/USU Conference on Small Satellites<lb/></meeting>
+
+	<docTitle>
+	<titlePart>Discrete Event Command and Control for Formation Flying<lb/> of Distributed Small Spacecraft Systems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>P. A. Stadter, Ph.D.<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>The Johns Hopkins University<lb/> Applied Physics Laboratory<lb/></affiliation>
+	</byline>
+
+	<address>Laurel, MD 20723-6099<lb/></address>
+
+	<email>patrick.stadter@jhuapl.edu<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

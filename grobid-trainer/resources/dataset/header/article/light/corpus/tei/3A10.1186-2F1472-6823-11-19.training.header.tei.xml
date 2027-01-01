@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_3A10.1186-2F1472-6823-11-19"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H A R T I C L E<lb/> </note>
+
+	<note type="doctype">Open Access<lb/></note>
+	
+	<docTitle>
+	<titlePart>Assessment of quality of care given to diabetic<lb/> patients at Jimma University Specialized Hospital<lb/> diabetes follow-up clinic, Jimma, Ethiopia<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Esayas K Gudina 1* , Solomon T Amade 2 , Fessahaye A Tesfamichael 3 and Rana Ram 4</docAuthor>
+	</byline>
+
+	
+
+	* Correspondence:
+	<email>esakgd@gmail.com</email>
+
+	<byline>
+	<affiliation>1<lb/> Department of Internal Medicine, Jimma University,</affiliation>
+	</byline>
+
+	<address>Jimma, Ethiopia<lb/></address>
+
+	Full list of author information is available at the end of the article<lb/>
+	<reference>Gudina et al. BMC Endocrine Disorders 2011, 11:19<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1472-6823/11/19<lb/></ptr>
+
+	<note type="copyright">© 2011 Gudina et al; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the Creative Commons<lb/> Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in<lb/> any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>Gudina et al. BMC Endocrine Disorders 2011, 11:19<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1472-6823/11/19<lb/></ptr>
+
+	<reference>Gudina et al. BMC Endocrine Disorders 2011, 11:19<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1472-6823/11/19<lb/></ptr>
+
+	Author details
+	<byline>
+	<affiliation>1<lb/> Department of Internal Medicine, Jimma University,</affiliation>
+	</byline>
+
+	<address>Jimma, Ethiopia.</address>
+
+	<byline>
+	<affiliation>2<lb/> Department of Internal Medicine, Jimma University,</affiliation>
+	</byline>
+
+	<address>Jimma, Ethiopia.</address>
+
+	<byline>
+	<affiliation>3<lb/> Department of Epidemiology and Biostatistics, Jimma University,</affiliation>
+	</byline>
+
+	<address>Jimma,<lb/> Ethiopia.</address>
+
+	<byline>
+	<affiliation>4 Emergency Medicine Resident, St Barnabas Hospital.</affiliation>
+	</byline>
+
+	<address>Bronx, NY.</address>
+
+		</front>
+	</text>
+</tei>

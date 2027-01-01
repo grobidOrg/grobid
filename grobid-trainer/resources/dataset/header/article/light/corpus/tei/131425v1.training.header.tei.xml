@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_131425v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>Germ cell connectivity enhances cell death in response to DNA damage in Drosophila testis.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kevin L. Lu 1,2,3 , Yukiko M. Yamashita 1,2,4,5<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Life Sciences Institute,</affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>2 Cellular and Molecular Biology Program,</affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>3 Medical Scientist Training<lb/> Program,</affiliation>
+	</byline>
+
+	<byline>	
+	<affiliation>4 Department of Cell and Developmental Biology,</affiliation> 
+	</byline>
+
+	<byline>	
+	<affiliation>5 Howard Hughes Medical Institute,<lb/> University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, MI 48109</address>
+
+	
+
+		</front>
+	</text>
+</tei>

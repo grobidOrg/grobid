@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.06608v2"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Search to aggregate neighborhood<lb/> for graph neural network<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Huan ZHAO 1 , Quanming YAO 1,2 and Weiwei TU 1<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 4Paradigm Inc.</affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>2 Department of Electronic Engineering, Tsinghua University<lb/></affiliation>
+	</byline>
+
+	<email>{zhaohuan,yaoquanming,tuweiwei}@4paradigm.com<lb/></email>
+
+	
+	
+	Index Terms-
+	<keyword>graph neural network, neural architecture<lb/> search, message passing<lb/></keyword>
+
+	<idno>arXiv:2104.06608v2 [cs.LG]</idno>
+
+	<date>20 Apr 2021</date>
+
+		</front>
+	</text>
+</tei>

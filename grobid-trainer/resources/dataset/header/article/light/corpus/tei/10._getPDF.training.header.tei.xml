@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10._getPDF"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>IEEE TRANSACTIONS ON PARALLEL AND DISTRIBUTED SYSTEMS, VOL. 9, NO. 5, MAY 1998 481<lb/></reference>
+
+	<docTitle>
+	<titlePart>Alleviating Consumption Channel Bottleneck in<lb/> Wormhole-Routed k-ary n-Cube Systems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Debashis Basak, Member, IEEE, and Dhabaleswar K. Panda, Member, IEEE<lb/></docAuthor>
+	</byline>
+
+	
+
+	Index Terms-
+
+	<keywords>Parallel computer architecture, wormhole routing, k-ary n-cube, consumption channel, virtual channel, deterministic<lb/> routing, adaptive routing, hot-spot traffic, and interprocessor communication.<lb/></keywords>
+
+	----------3 ----------<lb/>
+
+	1045-9219/98/$10.00
+	<note type="copyright">© 1998 IEEE</note>
+
+	²²²²²²²²²²²²²²²²<lb/>
+	<byline>
+	<docAuthor>• D. Basak</docAuthor>
+	</byline>
+
+	is with 
+
+	<byline>
+	<affiliation>FORE Systems, Inc.,</affiliation>
+	</byline>
+
+	<address>1000 Fore Drive, Warrendale, PA<lb/> 15086-7502.</address>
+
+	E-mail:
+	<email>dbasak@fore.com</email>
+
+	.<lb/>
+	<byline>
+	<docAuthor>• D.K. Panda</docAuthor>
+	</byline>
+
+	is with the
+	<byline>
+	<affiliation>Department of Computer and Information Science,<lb/> Ohio State University,</affiliation>
+	</byline>
+
+	<address>Columbus, OH 43210-1277.<lb/></address>
+
+	E-mail:
+	<email>panda@cis.ohio-state.edu</email>
+
+	.<lb/> Manuscript
+	<note type="submission">received 31 Aug. 1995.<lb/></note>
+
+	For information on obtaining reprints of this article, please send e-mail to:<lb/> tpds@computer.org
+	, and reference IEEECS Log Number 101299. T<lb/> Authorized licensed use limited to:
+	European Patent Office. Downloaded on July 10, 2009 at 03:57 from IEEE Xplore. Restrictions apply.<lb/>
+
+	Authorized licensed use limited to:
+	European Patent Office. Downloaded on July 10, 2009 at 03:57 from IEEE Xplore. Restrictions apply.
+
+		</front>
+	</text>
+</tei>

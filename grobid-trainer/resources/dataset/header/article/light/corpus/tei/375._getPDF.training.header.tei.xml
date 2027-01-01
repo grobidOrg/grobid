@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_375._getPDF"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<meeting>Proceedings of the 35th<lb/> Conference on Decision and Control<lb/> WA05 10:20<lb/> Kobe, Japan</meeting>
+	0 
+	<date>December 1996<lb/></date>
+
+	<docTitle>
+	<titlePart>Construction of Fuzzy Linguistic Model<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Tak-Kuen John Koo<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Robotics and Intelligent Machines Laboratory<lb/> 211-85 Cory Hall, Department of EECS<lb/> University of California at Berkeley<lb/> </affiliation>
+	</byline>
+
+	<address>Berkeley, CA94720<lb/></address>
+
+	<email>koo@robotics.eecs. berkeley.edu</email>
+
+	
+
+	Continuous time<lb/> Discrete time<lb/> 4 t ) = f(+))<lb/> 4 k + 1) = f ( 4 k ) )<lb/> where z E U c !Rn and f : !Rn x !Rn.
+
+	The vector<lb/> 0-7803-3590-2/96 $5.00 
+
+	<note type="copyright">0 1996 IEEE</note> <page>98<lb/></page> 
+
+	Authorized licensed use limited to: European Patent Office. Downloaded on September 18, 2009 at 04:52 from IEEE Xplore. Restrictions apply.
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JPS0723041-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0308506v1 [cond-mat.supr-con]</idno>
+
+	<date>25 Aug 2003<lb/></date>
+
+	Typeset with jpsj2.cls &lt;ver.1.2&gt; Letter<lb/>
+
+	<docTitle>
+	<titlePart>Unconventional Superconductivity and Nearly Ferromagnetic Spin Fluctuations in<lb/> Na x CoO 2 • yH 2 O<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>K. Ishida 1 * , Y. Ihara 1 Y. Maeno 1 C. Michioka 2 M. Kato 2 K. Yoshimura 2 K. Takada 3 T. Sasaki 3 H.<lb/> Sakurai 4 and E. Takayama-Muromachi 5<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Physics, Graduate School of Science, Kyoto University,</affiliation>
+	</byline>
+
+	<address>Kyoto 606-8502, Japan,<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Chemistry, Graduate School of Science, Kyoto University,</affiliation>
+	</byline>
+
+	<address>Kyoto 606-8502, Japan<lb/></address>
+
+	<byline>
+	<affiliation>3 Advanced Materials Laboratory, National Institute for Materials Science,</affiliation>
+	</byline>
+
+	<address>1-1 Namiki, Tsukuba, Ibaraki, 305-0044, Japan<lb/></address>
+
+	<byline>
+	<affiliation>4 Superconducting Materials Center, National Institute for Materials Science,</affiliation>
+	</byline>
+
+	<address>1-1 Namiki, Tsukuba, Ibaraki 305-0044, Japan.<lb/></address>
+
+	
+
+	KEYWORDS:
+	<keyword>superconductivity, hydrous sodium cobalt oxide, NQR, spin fluctuations<lb/></keyword>
+
+	* E-mail address:
+	<email>kishida@scphys.kyoto-u.ac.jp</email>
+
+		</front>
+	</text>
+</tei>

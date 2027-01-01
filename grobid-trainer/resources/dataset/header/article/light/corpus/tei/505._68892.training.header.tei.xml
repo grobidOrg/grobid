@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_505._68892"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	T o<lb/> a p p e a r i n<lb/> 
+
+	<meeting>P r o c . 1 1 t h<lb/> I n t l . C o n f . o n<lb/> D a t a<lb/> E n g g . , 1 9 9 5<lb/></meeting>
+
+	<docTitle>
+	<titlePart>The AQUA Approach to Querying Lists and<lb/> Trees in Object-Oriented Databases<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Bharathi Subramanian<lb/> Theodore W. Leung<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Brown Universityy<lb/></affiliation> <affiliation>Brown Universityy<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Scott L. Vandenberg<lb/> Stanley B. Zdonik<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Siena Collegez<lb/></affiliation> <affiliation>Brown Universityy</affiliation>
+	</byline>
+
+	
+
+	<note type="funding">Partial support for this work was provided by the Ad-<lb/>vanced Research Projects Agency under contract N00014-91-<lb/>J-4052 ARPA order 8225, and contract DAAB-07-91-C-Q518<lb/> under subcontract F41100.<lb/></note>
+
+	<byline>
+	<affiliation>y Dept. of Computer Science, Brown University,</affiliation>
+	</byline>
+
+	<address>Providence,<lb/> RI 02912-1910.<lb/></address>
+
+	<byline>
+	<affiliation>z Dept. of Computer Science, Siena College,</affiliation>
+	</byline>
+
+	<address>Loudonville,<lb/> NY 12211</address>
+
+		</front>
+	</text>
+</tei>

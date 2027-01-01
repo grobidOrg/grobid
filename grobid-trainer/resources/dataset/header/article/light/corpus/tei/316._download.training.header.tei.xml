@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_316._download"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Iterative Optimization and Simpli cation of<lb/> Hierarchical Clusterings<lb/> </titlePart>
+	</docTitle>
+
+	<note type="doctype">Technical Report</note>
+
+	CS-95-01<lb/>
+
+	<byline>
+	<docAuthor>Doug Fisher<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> Box 1679, Station B<lb/> Vanderbilt University<lb/></affiliation>
+	</byline>
+
+	<address>Nashville, TN 37235<lb/></address>
+
+	<email>d sher@vuse.vanderbilt.edu<lb/></email>
+
+	<ptr type="web">http://www.vuse.vanderbilt.edu/~d sher/d sher.html<lb/></ptr>
+
+	<phone>(615) 343-4111</phone><lb/> 
+
+	
+
+	Keywords:
+	<keyword>clustering, iterative optimization, cluster validation, resampling, pruning, ob-<lb/>jective functions.</keyword>
+
+		</front>
+	</text>
+</tei>

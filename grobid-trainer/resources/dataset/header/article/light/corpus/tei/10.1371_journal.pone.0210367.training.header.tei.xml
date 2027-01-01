@@ -1,0 +1,76 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210367"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Mediation of the association of smoking and<lb/> microvascular complications by glycemic<lb/> control in type 1 diabetes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Barbara H. Braffett ID<lb/> 1,2<lb/> *, Madeline Murguia Rice 1,2 , Heather A. Young 1 , John M. Lachin 1,2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Epidemiology &amp; Biostatistics, George Washington University,</affiliation>
+	</byline>
+
+	<address>Washington, D. C., United<lb/> States of America,</address>
+
+	<byline>
+	<affiliation>2 The Biostatistics Center, George Washington University,</affiliation>
+	</byline>
+
+	<address>Rockville, Maryland, United<lb/> States of America<lb/></address>
+
+	*
+	<email>braffett@bsc.gwu.edu</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210367 January 7, 2019<lb/></reference>
+
+	<page>1 / 14<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Braffett BH, Rice MM, Young HA, Lachin<lb/> JM (2019) Mediation of the association of smoking<lb/> and microvascular complications by glycemic<lb/> control in type 1 diabetes. PLoS ONE 14(1):<lb/> e0210367.</reference>
+
+	<idno>https://doi.org/10.1371/journal.<lb/> pone.0210367<lb/></idno>
+
+	Editor:
+	<editor>Antonio Palazo ´n-Bru,</editor>
+	
+	<byline>
+	<affiliation>Universidad Miguel<lb/> Hernandez de Elche,</affiliation>
+	</byline>
+
+	<address>SPAIN<lb/></address>
+
+	<note type="submission">Received: August 29, 2018<lb/> Accepted: December 20, 2018<lb/></note>
+
+	Published:
+	<date>January 7, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Braffett et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All data files are <lb/>available from the NIDDK Repository database <lb/>(https://repository.niddk.nih.gov/studies/edic/? <lb/>query=dcct). <lb/></note>
+
+	Funding:
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_157._10.1.1.34.8494"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Error in Polynomial Tensor-Product,<lb/> and Chung-Yao, Interpolation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Carl de Boor<lb/> </docAuthor>
+	</byline>
+
+	 
+
+	<reference>Surface Fitting and Multiresolution Methods 35<lb/> A. Le M ehaut e, C. Rabut, and L. L. Schumaker (eds.), pp. 35{50.<lb/></reference>
+
+	<note type="copyright">Copyright o c 1997 by Vanderbilt University Press, Nashville, TN.<lb/></note>
+
+	<idno> ISBN 0-8265-1294-1.<lb/></idno>
+
+	<note type="copyright">All rights of reproduction in any form reserved.</note>
+
+		</front>
+	</text>
+</tei>

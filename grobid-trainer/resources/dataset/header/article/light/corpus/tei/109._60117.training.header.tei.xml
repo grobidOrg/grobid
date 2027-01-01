@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_109._60117"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Q-Learning for Bandit Problems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Michael O. Du<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003<lb/></address>
+
+	<email>du @cs.umass.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

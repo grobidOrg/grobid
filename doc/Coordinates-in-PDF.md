@@ -18,7 +18,7 @@ Since April 2017, GROBID version 0.4.2 and higher, coordinate areas can be obtai
 * ```title``` for the title elements (main article title and cited reference titles),
 * ```affiliation``` for the affiliation and address part.
 
-However, there is normally no particular limitation to the type of structures which can have their coordinates in the results, the implementation is on-going, see [issue #69](https://github.com/kermitt2/grobid/issues/69), and it is expected that more or less any structures could be associated with their coordinates in the orginal PDF. 
+However, there is normally no particular limitation to the type of structures which can have their coordinates in the results, the implementation is on-going, see [issue #69](https://github.com/kermitt2/grobid/issues/69), and it is expected that more or less any structures could be associated with their coordinates in the original PDF. 
 
 Coordinates are currently available in full text processing (returning a TEI document) and the PDF annotation services (returning JSON for `ref`, `figure` and `formula` only). 
 
@@ -49,10 +49,10 @@ Generating coordinates can also been obtained with the batch mode by adding the 
 Example (under the project main directory `grobid/`): 
 
 ```bash
-> java -Xmx1024m -Djava.library.path=grobid-home/lib/lin-64:grobid-home/lib/lin-64/jep -jar grobid-core/build/libs/grobid-core-0.5.0-onejar.jar -gH grobid-home -dIn /path/to/input/directory -dOut /path/to/output/directory -teiCoordinates -exe processFullText 
+> java -Xmx1024m -Djava.library.path=grobid-home/lib/lin-64:grobid-home/lib/lin-64/jep -jar grobid-core/build/libs/grobid-core-0.9.1-onejar.jar -gH grobid-home -dIn /path/to/input/directory -dOut /path/to/output/directory -teiCoordinates -exe processFullText 
 ```
 
-See the [batch mode details](https://grobid.readthedocs.io/en/latest/Grobid-batch/#processfulltext). With the batch mode, it is currenlty not possible to cherry pick up certain elements, coordinates will appear for all. Again, we recommend to use the service for significantly better performances and more customization options. 
+See the [batch mode details](https://grobid.readthedocs.io/en/latest/Grobid-batch/#processfulltext). With the batch mode, it is currently not possible to cherry pick up certain elements, coordinates will appear for all. Again, we recommend to use the service for significantly better performances and more customization options. 
 
 ## Coordinate system in the PDF
 
@@ -72,7 +72,7 @@ In addition, contrary to usage in computer science, the index associated to the 
 
 The processing of a PDF document by the GROBID result in JSON containing two specific structures for positioning entity annotations in the PDF :
 
-* the list of page size, introduced by the JSON attribute `pages`. The dimension of each page is given successively by two attributes `page_height` and `page_height`.
+* the list of page size, introduced by the JSON attribute `pages`. The dimension of each page is given successively by two attributes `page_height` and `page_width`.
 
 Example: 
 ```json
@@ -161,4 +161,31 @@ Example 2:
 
 The above ```@coords``` XML attributes introduces 4 bounding boxes to define the area of the bibliographical reference (typically because the reference is on several line).
 
-As side note, in traditional TEI encoding an area should be expressed using SVG. However it would have make the TEI document quickly unreadable and extremely heavy and we are using this more compact notation. 
+As side note, in traditional TEI encoding an area should be expressed using SVG. However it would have make the TEI document quickly unreadable and extremely heavy and we are using this more compact notation.
+
+
+## Common questions
+
+### How do GROBID coordinates relate to other tools (pdfplumber, PyMuPDF)?
+
+([#397](https://github.com/kermitt2/grobid/issues/397))
+
+GROBID uses the original PDF coordinate system (PDF units, origin at upper-left). Other tools may use different scales or origins. To align coordinates, match the page dimensions reported by GROBID (`<facsimile>` in TEI, `pages` in JSON) with those from your tool, then scale accordingly.
+
+### Can I get coordinates for headers, abstracts, and paragraphs?
+
+([#456](https://github.com/kermitt2/grobid/issues/456))
+
+Yes. Use the `teiCoordinates` parameter with element types like `head`, `p`, `s`, `title`, `persName`, `affiliation`, etc. See the supported elements list above.
+
+### CropBox vs MediaBox coordinate mismatch
+
+([#808](https://github.com/kermitt2/grobid/issues/808))
+
+GROBID uses the PDF CropBox (falling back to MediaBox if CropBox is not set). If coordinates seem offset, check whether your PDF has different CropBox and MediaBox values. Workaround: normalize the PDF to set CropBox equal to MediaBox before processing.
+
+### How to get page numbers for specific references?
+
+([#982](https://github.com/kermitt2/grobid/issues/982))
+
+Page numbers are not directly in TEI elements. Use the `coords` attribute (enabled via `teiCoordinates=biblStruct`): the first value in each bounding box is the page number.

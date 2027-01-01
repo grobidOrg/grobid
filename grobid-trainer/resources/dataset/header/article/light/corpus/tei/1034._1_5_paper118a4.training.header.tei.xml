@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1034._1_5_paper118a4"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Volumetric Prediction of Cardiac<lb/> Electrophysiology using a Heart Model<lb/> Personalised to Surface Data<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. Relan 1 , M. Sermesant 1,4 , M. Pop 3 , H. Delingette 1 ,<lb/> M. Sorine 2 , G. A. Wright 3 and N. Ayache 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Asclepios Project, INRIA,</affiliation>
+	</byline>
+
+	<address>Sophia Antipolis, France<lb/></address>
+
+	<byline>
+	<affiliation>2 Sisyphe Project, INRIA, Paris-Rocquencourt,</affiliation>
+	</byline>
+
+	<address>France<lb/></address>
+
+	<byline>
+	<affiliation>3 Sunnybrook Health Sciences Centre, Univ. of Toronto,</affiliation>
+	</byline>
+
+	<address>Canada<lb/></address>
+
+	<byline>
+	<affiliation>4 Division of Imaging Sciences, St. Thomas Hospital, King&apos;s College London.<lb/></affiliation>
+	</byline>
+
+	
+
+	<idno>inria-00418471, version 1</idno> -
+	<date>18 Sep 2009<lb/></date>
+
+	<note type="doctype">Author manuscript</note>
+
+	, published in
+	<meeting>&quot;CI2BM09 -MICCAI Workshop on Cardiovascular Interventional Imaging and Biophysical<lb/> Modelling (2009)</meeting> 
+
+	9 pages&quot;
+
+		</front>
+	</text>
+</tei>

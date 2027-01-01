@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1471-213X-11-21"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H A R T I C L E<lb/></note>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>The zebrafish heart regenerates after cryoinjury-<lb/>induced myocardial infarction<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Fabian Chablais 1,3 , Julia Veit 2 , Gregor Rainer 2 and Anna Jaźwińska 1,3*</docAuthor>
+	</byline>
+
+	
+
+	* Correspondence:
+	<email>anna.jazwinska@unifr.ch</email>
+
+	<byline>
+	<affiliation>1<lb/> Department of Medicine, Unit of Anatomy, University of Fribourg,</affiliation>
+	</byline>
+
+	<address>Fribourg,<lb/> Switzerland<lb/></address>
+
+	Full list of author information is available at the end of the article<lb/>
+	<reference>Chablais et al. BMC Developmental Biology 2011, 11:21<lb/></reference>
+
+	<ptr type="web">http://www.biomedcentral.com/1471-213X/11/21<lb/></ptr>
+
+	<note type="copyright">© 2011 Chablais et al; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the Creative Commons<lb/> Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and reproduction in<lb/> any medium, provided the original work is properly cited.<lb/></note>
+
+	Author details
+	<byline>
+	<affiliation>1<lb/> Department of Medicine, Unit of Anatomy, University of Fribourg,</affiliation>
+	</byline>
+
+	<address>Fribourg,<lb/> Switzerland.</address>
+
+	<byline>
+	<affiliation>2 Department of Medicine, Unit of Physiology, University of<lb/> Fribourg,</affiliation>
+	</byline>
+
+	<address>Fribourg, Switzerland.</address>
+
+	<byline>
+	<affiliation>3 Department of Biology, Unit of Zoology,<lb/> University of Fribourg,</affiliation>
+	</byline>
+
+	<address>Fribourg, Switzerland.<lb/></address>
+
+	<note type="submission">Received: 22 February 2011 Accepted: 7 April 2011<lb/></note>
+
+	Published:
+	<date>7 April 2011</date>
+
+		</front>
+	</text>
+</tei>

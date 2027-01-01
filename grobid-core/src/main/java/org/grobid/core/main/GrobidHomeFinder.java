@@ -1,13 +1,19 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.main;
-
-import com.google.common.collect.Lists;
-import com.google.common.hash.Hashing;
-import org.apache.commons.io.FileUtils;
-import org.grobid.core.exceptions.GrobidException;
-import org.grobid.core.exceptions.GrobidExceptionStatus;
-import org.grobid.core.exceptions.GrobidPropertyException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -25,6 +31,14 @@ import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
+import com.google.common.collect.Lists;
+import com.google.common.hash.Hashing;
+import org.apache.commons.io.FileUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.grobid.core.exceptions.GrobidPropertyException;
+
 /**
  * This class is responsible for finding a right grobid home
  */
@@ -33,7 +47,8 @@ public class GrobidHomeFinder {
     private static final String PROP_GROBID_CONFIG = "org.grobid.config";
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GrobidHomeFinder.class);
-    private static final List<String> GROBID_FOLDER_POSSIBLE_LOCATIONS = Lists.newArrayList("../grobid-home", "grobid-home", "GROBID_HOME");
+    private static final List<String> GROBID_FOLDER_POSSIBLE_LOCATIONS = Lists
+            .newArrayList("../grobid-home", "grobid-home", "GROBID_HOME");
     private static final int BUFFER_SIZE = 4096;
     private final List<String> grobidHomePossibleLocations;
 
@@ -68,8 +83,12 @@ public class GrobidHomeFinder {
         File grobidConfigFile;
         if (grobidConfig == null) {
             grobidConfigFile = new File(grobidHome, "config/grobid.yaml").getAbsoluteFile();
-            LOGGER.info("Grobid config file location was not explicitly set via '" + PROP_GROBID_CONFIG + 
-                "' system variable, defaulting to: " + grobidConfigFile);
+            LOGGER.info(
+                    "Grobid config file location was not explicitly set via '"
+                            + PROP_GROBID_CONFIG
+                            +
+                            "' system variable, defaulting to: "
+                            + grobidConfigFile);
         } else {
             grobidConfigFile = new File(grobidConfig).getAbsoluteFile();
         }
@@ -137,7 +156,10 @@ public class GrobidHomeFinder {
                 fail("Unsupported protocol for Grobid home at location: " + url);
             }
         }
-        fail("Cannot locate Grobid home: add it to classpath or explicitly provide a system property: '-D" + PROP_GROBID_HOME + "'");
+        fail(
+                "Cannot locate Grobid home: add it to classpath or explicitly provide a system property: '-D"
+                        + PROP_GROBID_HOME
+                        + "'");
         // not reachable code since exception is thrown
         return null;
     }
@@ -166,14 +188,16 @@ public class GrobidHomeFinder {
         return new File(grobidHome, "grobid-home");
     }
 
-
     private static List<Path> unzip(InputStream is, File destinationDir) throws IOException {
         List<Path> list = new ArrayList<>();
 
         ZipInputStream zipIn = new ZipInputStream(is);
         ZipEntry entry = zipIn.getNextEntry();
         while (entry != null) {
-            File filePath = new File(destinationDir, entry.getName());
+            File filePath = new File(destinationDir, entry.getName()).toPath().normalize().toFile();
+            if (!filePath.toPath().startsWith(destinationDir.toPath())) {
+                throw new IOException("Bad zip entry: " + entry.getName());
+            }
             try {
                 if (!entry.isDirectory()) {
                     String absolutePath = filePath.getAbsolutePath();

@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_436519v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+
+	Title: &quot;
+	<docTitle>
+	<titlePart>Mitochondrial GWAS and Association of Nuclear -Mitochondrial Epistasis with<lb/> BMI in T1DM Patients</titlePart>
+	</docTitle>
+	&quot;<lb/> 
+
+	Short title: &quot;Mitochondrial epistasis and Body Mass Index&quot;<lb/>
+	
+	<byline>
+	<docAuthor>Agnieszka H. Ludwig-Słomczyńska 1 , Michał T. Seweryn 1,2 , Przemysław Kapusta 1 , Ewelina<lb/> Pitera 1 , Urszula Mantaj 3 , Katarzyna Cyganek 4 , Paweł Gutaj 3 , Łucja Dobrucka 4 , Ewa Wender-<lb/>Ożegowska 3 , Maciej T. Małecki 4,5 , Paweł P. Wołkow 1*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Center for Medical Genomics OMICRON, Jagiellonian University Medical College ,</affiliation>
+	</byline>
+
+	<address>Kraków,<lb/> Poland;<lb/></address>
+
+	<byline>
+	<affiliation>2 The Ohio State University Wexner Medical Center, Department of Cancer Biology and<lb/> Genetics,</affiliation>
+	</byline>
+
+	<address>Columbus, Ohio, United States of America;<lb/></address>
+
+	<byline>
+	<affiliation>3 Poznan University of Medical Sciences, Division of Reproduction,</affiliation>
+	</byline>
+
+	<address>Poznań, Poland;<lb/></address>
+
+	<byline>
+	<affiliation>4 University Hospital Kraków, Department of Metabolic Diseases,</affiliation>
+	</byline>
+
+	<address>Kraków, Poland;<lb/></address>
+
+	<byline>
+	<affiliation>5 Department of Metabolic Diseases, Jagiellonian University Medical College,</affiliation>
+	</byline>
+
+	<address>Kraków, Poland.<lb/></address>
+
+	*Corresponding author:<lb/> e-mail:
+	<email>pawel.wolkow@uj.edu.pl</email>
+
+	(PPW)<lb/>Author contributions:<lb/>
+
+    <note type="contribution">UM, KC, PG and ŁD gathered study cohort and phenotypic data; EWO and MTM supervised<lb/> cohort construction; AHLS and EP performed genotyping; AHLS, MTS and PK analyzed and<lb/> interpreted data; AHLS, MTS, PK and PPW wrote the paper; AHLS and PPW and guarantors<lb/> of this work. All authors contributed to critical revision of the manuscript and approved its<lb/> publication.</note>
+
+    
+
+		</front>
+	</text>
+</tei>

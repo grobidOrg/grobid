@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1037._ChapterMH-LR_V1.1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Encoding models for scholarly literature<lb/></titlePart>
+	</docTitle>
+
+	<docTitle>
+	<titlePart>Does the TEI have a word to say?<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Martin Holmes, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Humanities Computing and Media Centre, University of Victoria<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Laurent Romary, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>INRIA-Gemo &amp; Humboldt Universität Berlin<lb/></affiliation>
+	</byline>
+
+	
+
+	<idno>hal-00390966, version 1</idno> -
+	<date>3 Jun 2009<lb/></date>
+
+		</front>
+	</text>
+</tei>

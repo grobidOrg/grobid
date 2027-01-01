@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_W04-3227"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Phrase Pair Rescoring with Term Weightings for<lb/> Statistical Machine Translation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Bing Zhao Stephan Vogel Alex Waibel<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Carnegie Mellon University<lb/></affiliation>
+	</byline>
+
+	<address>5000 Forbes Avenue<lb/> Pittsburgh, PA, 15213, USA<lb/></address>
+
+	<email>{bzhao, vogel+, ahw}@cs.cmu.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

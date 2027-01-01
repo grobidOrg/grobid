@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_author-affiliation-7C607754F1907B5E8A4DA49238F24575A73B5C59"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E V I E W A R T I C L E<lb/></note>
+
+	<docTitle>
+	<titlePart>Critical review of the vector status of Aedes albopictus<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>N . G . G R A T Z<lb/> </docAuthor>
+	</byline>
+
+	<address>Geneva, Switzerland<lb/></address>
+
+	
+
+	Key words.
+	<keyword>Aedes aegypti, Ae. albopictus, Dirofilaria, anthropophily, arboviruses,<lb/> dengue, invasive species, spread of disease, vector competence, vector control,<lb/> virus surveillance, zoonoses.<lb/></keyword>
+
+	Correspondence:
+	<byline>
+	<docAuthor>Dr Norman Gratz,</docAuthor>
+	</byline>
+
+	<address>4 chemin du Ruisseau, 1291<lb/> Commungy, Switzerland.</address>
+
+	Tel.: <phone>þ41 22 776 5213</phone>; fax: þ41 22 776<lb/> 0332; E-mail:
+	<email>gratz@attglobal.net<lb/></email>
+
+	<reference>Medical and Veterinary Entomology (2004) 18, 215-227<lb/></reference>
+
+	<note type="copyright"># 2004 The Royal Entomological Society</note>
+
+		</front>
+	</text>
+</tei>

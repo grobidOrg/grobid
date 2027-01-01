@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="origin9042278285876124342"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Clim. Past, 20, 701-755, 2024<lb/></reference>
+
+	<idno>https://doi.org/10.5194/cp-20-701-2024<lb/></idno>
+
+	<note type="copyright">© Author(s) 2024. This work is distributed under<lb/> the Creative Commons Attribution 4.0 License.<lb/></note>
+
+	<docTitle>
+	<titlePart>A Greenland-wide empirical reconstruction of paleo ice sheet<lb/> retreat informed by ice extent markers: PaleoGrIS version 1.0<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Tancrède P. M. Leger 1 , Christopher D. Clark 1 , Carla Huynh 2 , Sharman Jones 3 , Jeremy C. Ely 1 , Sarah L. Bradley 1 ,<lb/> Christiaan Diemont 1 , and Anna L. C. Hughes 4<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Geography, University of Sheffield,</affiliation>
+	</byline>
+
+	<address>Sheffield, S10 2TN, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>2 School of GeoSciences, University of Edinburgh,</affiliation>
+	</byline>
+
+	<address>Drummond Street, Edinburgh, EH8 9XP, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>3 Geography and Earth Sciences, Aberystwyth University,</affiliation>
+	</byline>
+
+	<address>Aberystwyth, SY23 3DB, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Geography, School of Environment, Education and Development, The University of Manchester,<lb/></affiliation>
+	</byline>
+
+	<address>Manchester, M13 9PL, United Kingdom<lb/></address>
+
+	Correspondence:
+	<byline>
+	<docAuthor>Tancrède P. M. Leger</docAuthor>
+	</byline>
+
+	(
+	<email>t.p.leger@sheffield.ac.uk</email>
+
+	,
+	<email>tancrede.leger@unil.ch</email>
+
+	)<lb/>
+	<note type="submission">Received: 28 July 2023 -Discussion started: 31 July 2023<lb/> Revised: 29 November 2023 -Accepted: 12 February 2024</note>
+
+	-Published:
+	<date>28 March 2024<lb/></date>
+
+	
+
+	Published by
+	<publisher>Copernicus Publications</publisher>
+
+	on behalf of the European Geosciences Union.<lb/> T. P. M. Leger et al.: PaleoGrIS version 1.0
+
+		</front>
+	</text>
+</tei>
