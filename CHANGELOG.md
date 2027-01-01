@@ -32,6 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 - When two citation callout styles were equally frequent in a document (superscript numbers and plain numbers, for instance), the one kept could change after a restart, and with it the linked callouts: it is now always the same
+- A callout to an equation of which only the number was recognized had a `target` that does not exist in the TEI, such an equation not being written: the callout has no `target` anymore
 - An affiliation printed twice in the header (under the authors and again in a first-page footnote, for instance) was attached twice to the same author, or written a second time under an author without name: it is now kept once (the same text under two different markers is kept twice)
 - A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored
 - BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence
