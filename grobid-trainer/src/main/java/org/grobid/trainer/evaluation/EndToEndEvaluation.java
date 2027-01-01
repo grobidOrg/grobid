@@ -97,6 +97,10 @@ public class EndToEndEvaluation {
     // -PincludeRawAffiliations=1: the arXiv scorer matches the affiliations on it
     private static boolean includeRawAffiliations = false;
 
+    // raw text of each citation in the TEI (note[@type="raw_reference"]), set with
+    // -PincludeRawCitations=1: the footnote scorer matches the footnotes on it
+    private static boolean includeRawCitations = false;
+
     // the list of labels considered for the evaluation
     // the list of fields considered for the evaluation
     private List<FieldSpecification> headerFields = null;
@@ -127,6 +131,7 @@ public class EndToEndEvaluation {
                         .consolidateCitations(0)
                         .consolidateFunders(0)
                         .includeRawAffiliations(includeRawAffiliations)
+                        .includeRawCitations(includeRawCitations)
                         .withPreprocessImages(true)
                         .withSentenceSegmentation(false)
                         .flavor(flavor)
@@ -2312,13 +2317,10 @@ public class EndToEndEvaluation {
         }
         System.out.println("Header consolidation: " + consolidateHeader);
 
-        String rawAffiliations = System.getProperty("grobid.evaluation.includeRawAffiliations", "0").trim();
-        if (!rawAffiliations.equals("0") && !rawAffiliations.equals("1")) {
-            System.err.println("Invalid includeRawAffiliations '" + rawAffiliations + "', must be 0 or 1");
-            System.exit(1);
-        }
-        includeRawAffiliations = rawAffiliations.equals("1");
+        includeRawAffiliations = booleanOption("includeRawAffiliations");
         System.out.println("Raw affiliations: " + includeRawAffiliations);
+        includeRawCitations = booleanOption("includeRawCitations");
+        System.out.println("Raw citations: " + includeRawCitations);
 
         GrobidModels.Flavor parsedFlavor = null;
         if (args.length > 4) {
@@ -2381,6 +2383,16 @@ public class EndToEndEvaluation {
 
         // to be sure jvm stops
         System.exit(0);
+    }
+
+    /** Value of a 0/1 option of the evaluation (0 by default), exits for any other value. */
+    private static boolean booleanOption(String name) {
+        String value = System.getProperty("grobid.evaluation." + name, "0").trim();
+        if (!value.equals("0") && !value.equals("1")) {
+            System.err.println("Invalid " + name + " '" + value + "', must be 0 or 1");
+            System.exit(1);
+        }
+        return value.equals("1");
     }
 
 }
