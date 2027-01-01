@@ -19,11 +19,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import org.grobid.core.exceptions.GrobidException;
@@ -31,6 +30,9 @@ import org.grobid.core.exceptions.GrobidResourceException;
 import org.grobid.core.utilities.GrobidProperties;
 
 public class PythonEnvironmentConfig {
+
+    // the versions supported by DeLFT 1.x, see doc/Deep-Learning-models.md
+    private static final List<String> SUPPORTED_PYTHON_VERSIONS = List.of("3.10", "3.11", "3.12", "3.13");
 
     private Path virtualEnv;
     private Path sitePackagesPath;
@@ -97,6 +99,7 @@ public class PythonEnvironmentConfig {
         if (StringUtils.isEmpty(virtualEnv)) {
             virtualEnv = activeVirtualEnv;
         }
+        final String virtualEnvPath = virtualEnv;
 
         List<Path> pythons;
         try {
@@ -110,34 +113,29 @@ public class PythonEnvironmentConfig {
             throw new GrobidResourceException("failed to get python versions from virtual environment", e);
         }
 
-        List<String> pythonVersions = pythons
-                .stream()
-                .map(
-                        path -> FilenameUtils.getName(path.getFileName().toString())
-                                .replace("libpython", "")
-                                .replace("python", ""))
-                .filter(
-                        version -> version.contains("3.7") || version.contains("3.8") || version.contains("3.9")
-                                || version.contains("3.10") || version.contains("3.11") || version.contains("3.12"))
-                .distinct()
-                .sorted()
-                .collect(Collectors.toList());
+        // the name must match exactly: a conda environment also has a python3.1 link to its python3.1x directory
+        Path pythonPath = pythons.stream()
+                .filter(path -> SUPPORTED_PYTHON_VERSIONS.contains(getVersion(path)))
+                .min(Comparator.comparing(PythonEnvironmentConfig::getVersion))
+                .orElseThrow(
+                        () -> new GrobidException(
+                                "Cannot find a suitable version of python ("
+                                        + String.join(", ", SUPPORTED_PYTHON_VERSIONS)
+                                        + ") in your virtual environment: "
+                                        + virtualEnvPath));
 
-        if (CollectionUtils.isEmpty(pythonVersions)) {
-            throw new GrobidException(
-                    "Cannot find a suitable version (3.7 to 3.12) of python in your virtual environment: "
-                            +
-                            virtualEnv);
-        }
-
-        Path sitePackagesPath = Paths.get(pythons.get(0).toString(), "site-packages");
+        Path sitePackagesPath = Paths.get(pythonPath.toString(), "site-packages");
         Path jepPath = Paths.get(sitePackagesPath.toString(), "jep");
         return new PythonEnvironmentConfig(
                 Paths.get(virtualEnv),
                 sitePackagesPath,
                 jepPath,
-                pythonVersions.get(0),
+                getVersion(pythonPath),
                 StringUtils.equals(virtualEnv, activeVirtualEnv));
+    }
+
+    private static String getVersion(Path pythonPath) {
+        return StringUtils.removeStart(pythonPath.getFileName().toString(), "python");
     }
 
     public static String getActiveVirtualEnv() {

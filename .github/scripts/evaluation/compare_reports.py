@@ -14,6 +14,11 @@ support, then the instance-level results and the citation contexts. When a basel
 given, every score that moved is followed by its delta in brackets. A dataset missing
 from the baseline is rendered without deltas.
 
+The reports of grobid-home/scripts/run_evaluation.sh end with the suffix of the run (its -s
+option), `report-<dataset>-<suffix>.md`. To compare two runs with different suffixes, give them:
+
+    compare_reports.py --reports reports/ --suffix my-branch --baseline baseline/ --baseline-suffix master
+
 With --comments, the overview and the datasets are also written as pull request comments,
 comment-1.md, comment-2.md, ..., each within the size of a GitHub comment:
 
@@ -271,11 +276,15 @@ def write_comments(overview, sections, directory, run_url, limit=COMMENT_LIMIT):
     return parts
 
 
-def load_reports(directory):
+def load_reports(directory, suffix=None):
+    """Return {dataset: path}, of the reports ending with -<suffix> only when a suffix is given."""
+    ending = f"-{suffix}.md" if suffix else ".md"
     reports = {}
-    for path in sorted(glob.glob(os.path.join(directory, "report-*.md"))):
-        name = os.path.basename(path)[len("report-"):-len(".md")]
+    for path in sorted(glob.glob(os.path.join(directory, "report-*" + glob.escape(ending)))):
+        name = os.path.basename(path)[len("report-"):-len(ending)]
         reports[name] = path
+    if suffix and not reports:
+        sys.exit(f"No report-*{ending} found under {directory}")
     return reports
 
 
@@ -283,17 +292,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--reports", required=True, help="directory holding the report-<dataset>.md of the run")
     parser.add_argument("--baseline", help="directory holding the report-<dataset>.md to compare against")
+    parser.add_argument("--suffix", help="suffix of the names of the reports of the run, left out of the dataset name")
+    parser.add_argument("--baseline-suffix", help="suffix of the names of the baseline reports")
     parser.add_argument("--comments", help="directory where to write the pull request comments, comment-<n>.md")
     parser.add_argument("--overview", help="Markdown opening the first comment, starting with its '## ' title")
     parser.add_argument("--run-url", help="URL of the run, linked from the comments after the first")
     args = parser.parse_args()
     if args.comments and not (args.overview and args.run_url):
         parser.error("--comments needs --overview and --run-url")
+    if args.baseline_suffix and not args.baseline:
+        parser.error("--baseline-suffix needs --baseline")
 
-    reports = load_reports(args.reports)
+    reports = load_reports(args.reports, args.suffix)
     if not reports:
         sys.exit(f"No report-*.md found under {args.reports}")
-    baselines = load_reports(args.baseline) if args.baseline and os.path.isdir(args.baseline) else {}
+    baselines = {}
+    if args.baseline and os.path.isdir(args.baseline):
+        baselines = load_reports(args.baseline, args.baseline_suffix)
+    elif args.baseline_suffix:
+        sys.exit(f"No baseline directory {args.baseline}")
+    if baselines and not baselines.keys() & reports.keys():
+        # not an error: a corpus evaluated for the first time has no baseline
+        print(
+            f"Warning: no dataset in common, no delta is shown. Reports: {', '.join(reports)}. "
+            f"Baseline: {', '.join(baselines)}. For names differing by the suffix of the run, "
+            "use --suffix and --baseline-suffix.",
+            file=sys.stderr,
+        )
 
     sections = []
     for name, path in reports.items():

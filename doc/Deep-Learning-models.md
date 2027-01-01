@@ -156,13 +156,13 @@ Normally by setting the Python environment path in the config file (e.g. `python
 
 <span>4.</span> Install [JEP](https://github.com/ninia/jep) manually and preferably globally (outside a virtual env. and not under `~/.local/lib/python3.*/site-packages/`). Use the version of the `black.ninia:jep` dependency in `build.gradle` (currently `4.3.2`), installed after DeLFT so that it builds against the numpy version DeLFT installs: `pip install jep==4.3.2` (it needs a JDK, `JAVA_HOME` pointing to it). 
 
-We provide an installation script for Linux under `grobid-home/scripts`. This script should be launched from GROBID root directory (`grobid/`), e.g.:
+We provide an installation script for Linux (x86_64) and macOS under `grobid-home/scripts`, to be launched with the Python environment of DeLFT activated and `JAVA_HOME` pointing to a JDK:
 
 ```shell
-./grobid-home/scripts/install_jep_lib.sh 
+./grobid-home/scripts/install_jep_lib.sh
 ```
 
-This script will install the right version of the native JEP library according to the local architecture and python version.
+It installs the version of JEP used in `build.gradle` in this environment and copies its native library under `grobid-home/lib/`. The library is specific to the Python version: run the script again after changing the Python version of the environment.
 
 <span>5.</span> Run GROBID, this is the "*but on my machine it works*" moment: 
 

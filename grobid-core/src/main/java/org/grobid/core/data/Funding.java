@@ -16,8 +16,10 @@
 package org.grobid.core.data;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -35,6 +37,7 @@ public class Funding {
 
     // this is an identifier for identifying and referencing the funding inside the full document
     private String identifier = null;
+    private String generatedIdentifier = null;
 
     // program or call
     private String programFullName = null;
@@ -178,16 +181,43 @@ public class Funding {
     }
 
     public String getIdentifier() {
-        if (this.identifier == null) {
-            String localId = KeyGen.getKey().substring(0, 7);
-            this.identifier = "_" + localId;
+        if (identifier != null) {
+            return identifier;
         }
-
-        return this.identifier;
+        if (generatedIdentifier == null) {
+            generatedIdentifier = "_" + KeyGen.getKey().substring(0, 7);
+        }
+        return generatedIdentifier;
     }
 
     public void setIdentifier(String identifier) {
         this.identifier = identifier;
+        this.generatedIdentifier = null;
+    }
+
+    /** Assigns IDs for the current TEI document while retaining explicitly set IDs. */
+    public static void assignIdentifiers(List<Funding> fundings) {
+        if (fundings == null) {
+            return;
+        }
+
+        Set<String> usedIdentifiers = new HashSet<>();
+        for (Funding funding : fundings) {
+            if (funding.isNonEmptyFunding() && funding.identifier != null) {
+                usedIdentifiers.add(funding.identifier);
+            }
+        }
+
+        int nextId = 1;
+        for (Funding funding : fundings) {
+            if (funding.isNonEmptyFunding() && funding.identifier == null) {
+                String identifier;
+                do {
+                    identifier = "_funding_" + nextId++;
+                } while (!usedIdentifiers.add(identifier));
+                funding.generatedIdentifier = identifier;
+            }
+        }
     }
 
     public void appendUrlLayoutTokens(List<LayoutToken> layoutTokens) {
@@ -381,14 +411,9 @@ public class Funding {
         if (projectFullName != null || projectAbbreviatedName != null)
             localType = "funded-project";
 
-        if (this.identifier == null) {
-            String localId = KeyGen.getKey().substring(0, 7);
-            this.identifier = "_" + localId;
-        }
-
         for (int i = 0; i < nbIndent; i++)
             tei.append("\t");
-        tei.append("<org type=\"" + localType + "\" xml:id=\"" + this.identifier + "\">\n");
+        tei.append("<org type=\"" + localType + "\" xml:id=\"" + getIdentifier() + "\">\n");
 
         if (grantNumber != null) {
             for (int i = 0; i < nbIndent + 1; i++)

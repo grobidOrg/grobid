@@ -1,34 +1,54 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# This modest script will build the JEP library according to your JDK, python version and 
-# the shared gcc libraries available on your system and will install it for usage by
-# GROBID. The JEP library is required to use the Deep Learning models of GROBID. 
+# Build and install JEP, which GROBID runs its Deep Learning models with, in the current Python
+# environment, then copy its native library where GROBID looks for it (grobid-home/lib).
+#
+# The version is the one of the black.ninia:jep dependency in build.gradle: the native library and
+# the Java part of JEP must have the same version.
+#
+# Run it after DeLFT is installed (JEP builds its numpy support against the installed numpy), with
+# the Python environment activated and JAVA_HOME pointing to a JDK:
+#
+#   ./grobid-home/scripts/install_jep_lib.sh
+#
+# Supported platforms: Linux x86_64 and macOS.
 
-# Curently JEP library and the GROBID Deep Learning models are supported only for Linux,
-# and thus we only provide a build and install script as linux shell script
+set -euo pipefail
 
-# This script should be launched from grobid root directory (grobid/), e.g.:
-# $ ./grobid-home/scripts/install_jep_lib.sh 
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." >/dev/null 2>&1 && pwd)"
 
-cd grobid-home/tmp
-pwd
-git clone --branch v4.0.2 https://github.com/ninia/jep
-cd jep
-git checkout v4.0.2
-echo "Building jep library..."
-#sudo -E python3 setup.py build install
-python3 setup.py build install
-# python3 setup.py build
-echo "Build successful"
-
-if [ -n "$(ls -d build/lib.linux-x86_64-*/)" ]; then
-    cp build/lib.linux-x86_64-*/jep/jep.*.so ../../lib/lin-64/jep/libjep.so && echo "libjep.so installed successfully (Linux)"
+JEP_VERSION="$(grep -oE 'black\.ninia:jep:[0-9][0-9.]*' "${REPO_ROOT}/build.gradle" | head -n 1 | cut -d: -f3 || true)"
+if [ -z "${JEP_VERSION}" ]; then
+  echo "Error: no black.ninia:jep dependency found in ${REPO_ROOT}/build.gradle" >&2
+  exit 1
 fi
 
-if [ -n "$(ls -d build/lib.macosx-*-x86_64-*/)" ]; then
-    cp build/lib.macosx-*-x86_64-*/jep/jep.*.so ../../lib/mac-64/libjep.dylib && echo "libjep.dylib installed successfully (macOS x86_64)"
-fi
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) TARGET="${REPO_ROOT}/grobid-home/lib/lin-64/jep/libjep.so" ;;
+  Darwin-x86_64) TARGET="${REPO_ROOT}/grobid-home/lib/mac-64/libjep.dylib" ;;
+  Darwin-arm64) TARGET="${REPO_ROOT}/grobid-home/lib/mac_arm-64/libjep.dylib" ;;
+  *)
+    echo "Error: unsupported platform $(uname -s) $(uname -m). Install JEP in a Python environment with" >&2
+    echo "       'pip install jep==${JEP_VERSION}' and start GROBID with this environment activated." >&2
+    exit 1
+    ;;
+esac
 
-cd ..
-rm -rf jep
-echo "done"
+echo "Installing JEP ${JEP_VERSION} with $(command -v python3)..."
+python3 -m pip install --no-cache-dir "jep==${JEP_VERSION}"
+
+# the extension module of the installed package, e.g. jep.cpython-311-x86_64-linux-gnu.so
+# (find_spec does not import it: it can only be loaded from a JVM)
+JEP_LIB="$(python3 - <<'PYTHON'
+import glob, importlib.util, os, sys
+directory = os.path.dirname(importlib.util.find_spec("jep").origin)
+libraries = glob.glob(os.path.join(directory, "jep.*.so"))
+if len(libraries) != 1:
+    sys.exit(f"Error: expected one native library jep.*.so in {directory}, found {libraries}")
+print(libraries[0])
+PYTHON
+)"
+
+mkdir -p "$(dirname "${TARGET}")"
+cp "${JEP_LIB}" "${TARGET}"
+echo "${JEP_LIB} copied to ${TARGET}"
