@@ -31,6 +31,22 @@ A documentation of Grobid customized TEI is available `grobid-home/schemas/doc/G
 
 We recommend to use the RelaxNG schemas, more robust, easier to use, etc., and avoid W3C schemas which are recurrent sources of problems... 
 
+## Identifiers of the document
+
+In the header, the position of an identifier under `<sourceDesc>/<biblStruct>` tells what it identifies:
+
+| Identifier | Position |
+|---|---|
+| DOI, PMID, PMCID, PII and ISTEX id of a journal article, book chapter or proceedings paper | `<analytic>` |
+| the same identifiers when no journal or book is found | directly under `<biblStruct>` |
+| ISSN of the journal | `<monogr>` |
+| arXiv, HAL and ARK identifiers, which identify a deposit of the document | directly under `<biblStruct>` |
+| MD5 of the PDF | directly under `<biblStruct>` |
+
+A document is considered as a part of a journal or a book when the header gives the title or the ISSN of this journal or book. Otherwise the document can be a standalone one (preprint, report, thesis) or an article whose journal is not printed in the PDF: the identifiers stay under `<biblStruct>`, which does not say more than what is known.
+
+The identifiers were previously always written directly under `<biblStruct>`. When they are in `<analytic>`, a copy is still there, with `subtype="deprecatedLocation"`, and will be removed in a future version. Until then, `biblStruct/idno[@type="DOI"]` gives the DOI in both cases.
+
 ## Well-formedness and validation
 
 Grobid ensures that all the generated results are well-formed XML. It is actually not always straightforward to achieve 100% well-formedness because the PDF input documents can be very difficult to parse, the content very noisy, not always fully recoverable, and the Grobid parsing can include many errors. In case you observe a result from Grobid not well-formed, do not hesitate to report an issue. This error should be very rare, we tested recently Grobid on around 300k PDF from the HAL research archive and all the resulting TEI documents were well-formed. 
