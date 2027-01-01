@@ -323,6 +323,25 @@ public class AuthorParserTest {
     }
 
     @Test
+    public void test_removeTextUnderOrcidIcons_linkOnANameInPieces() {
+        // the name itself is the link, in three pieces that start in the middle of its words
+        LayoutToken emma = tokenAt("Emma", 100, 100);
+        LayoutToken le = tokenAt("Le", 130, 100);
+        LayoutToken priol = tokenAt("Priol", 148, 100);
+        List<PDFAnnotation> pieces = new ArrayList<>();
+        for (double[] startAndEnd : new double[][]{{98, 137}, {135, 170}, {168, 180}}) {
+            PDFAnnotation piece = orcidIcon(0, 0, ORCID_1);
+            piece.setBoundingBoxes(
+                    List.of(BoundingBox.fromTwoPoints(1, startAndEnd[0], 99, startAndEnd[1], 111)));
+            pieces.add(piece);
+        }
+        AuthorParser.removeTextUnderOrcidIcons(List.of(emma, le, priol), pieces);
+        assertEquals("Emma", emma.getText());
+        assertEquals("Le", le.getText());
+        assertEquals("Priol", priol.getText());
+    }
+
+    @Test
     public void test_assignOrcids() {
         // "Liu , [icon] Feng 1 [icon over the comma] , [icon] and [icon] Dong", and an icon on the next line
         LayoutToken liu = tokenAt("Liu", 10, 100);

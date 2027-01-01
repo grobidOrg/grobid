@@ -20,12 +20,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -419,26 +422,22 @@ public class AuthorParser {
         if (pdfAnnotations == null || tokens == null) {
             return;
         }
+        List<BoundingBox> links = joinedOrcidLinks(pdfAnnotations);
         for (LayoutToken token : tokens) {
             BoundingBox tokenBox = BoundingBox.fromLayoutToken(token);
             int textLength = token.getText().length();
             // the same icon can have several links: the text is cut once
             int charsKept = textLength;
-            for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
-                if (pdfAnnotation.getPageNumber() != token.getPage()
-                        || pdfAnnotation.getBoundingBoxes() == null
-                        || orcidOf(pdfAnnotation) == null) {
+            for (BoundingBox icon : links) {
+                if (icon.getPage() != token.getPage()
+                        || !onSameLine(icon, tokenBox)
+                        || tokenBox.getX() >= icon.getX()) {
                     continue;
                 }
-                for (BoundingBox icon : pdfAnnotation.getBoundingBoxes()) {
-                    if (!onSameLine(icon, tokenBox) || tokenBox.getX() >= icon.getX()) {
-                        continue;
-                    }
-                    double widthCovered = Math.min(tokenBox.getX2(), icon.getX2()) - icon.getX();
-                    int charsCovered = (int) (widthCovered * textLength / token.getWidth() + 0.5);
-                    if (charsCovered > 0 && charsCovered < textLength) {
-                        charsKept = Math.min(charsKept, textLength - charsCovered);
-                    }
+                double widthCovered = Math.min(tokenBox.getX2(), icon.getX2()) - icon.getX();
+                int charsCovered = (int) (widthCovered * textLength / token.getWidth() + 0.5);
+                if (charsCovered > 0 && charsCovered < textLength) {
+                    charsKept = Math.min(charsKept, textLength - charsCovered);
                 }
             }
             String textKept = token.getText().substring(0, charsKept);
@@ -446,6 +445,42 @@ public class AuthorParser {
                 token.setText(textKept);
             }
         }
+    }
+
+    /**
+     * The boxes of the ORCID links, where the boxes of the same ORCID that touch each other on a line are
+     * one box: the link on a name can be made of several pieces, which start in the middle of its words.
+     */
+    private static List<BoundingBox> joinedOrcidLinks(List<PDFAnnotation> pdfAnnotations) {
+        Map<String, List<BoundingBox>> linksOfOrcid = new LinkedHashMap<>();
+        for (PDFAnnotation annotation : pdfAnnotations) {
+            String orcid = orcidOf(annotation);
+            if (orcid == null) {
+                continue;
+            }
+            List<BoundingBox> links = linksOfOrcid.computeIfAbsent(orcid, key -> new ArrayList<>());
+            for (BoundingBox box : CollectionUtils.emptyIfNull(annotation.getBoundingBoxes())) {
+                BoundingBox joined = BoundingBox
+                        .fromPointAndDimensions(
+                                annotation.getPageNumber(),
+                                box.getX(),
+                                box.getY(),
+                                box.getWidth(),
+                                box.getHeight());
+                for (Iterator<BoundingBox> others = links.iterator(); others.hasNext();) {
+                    BoundingBox other = others.next();
+                    if (other.getPage() == joined.getPage()
+                            && onSameLine(other, joined)
+                            && other.getX() <= joined.getX2()
+                            && joined.getX() <= other.getX2()) {
+                        joined = joined.boundBox(other);
+                        others.remove();
+                    }
+                }
+                links.add(joined);
+            }
+        }
+        return linksOfOrcid.values().stream().flatMap(List::stream).collect(Collectors.toList());
     }
 
     /**
