@@ -726,7 +726,10 @@ class FullTextParserTest {
         val discardedElements = tokens.subList(62, 71)
 
         val output = FullTextParser.revertDiscardedTokensInMainResults(
-            listOf(discardedElements), wapitiResults, tokens.filter { it.text.isNotBlank() }, FIGURE_LABEL,
+            listOf(discardedElements),
+            wapitiResults,
+            tokens.filter { it.text.isNotBlank() },
+            FIGURE_LABEL,
         )
 
         val wapitiResultsAsList = convertResultsToList(output)
@@ -761,8 +764,10 @@ class FullTextParserTest {
         val earlier = captionTokens()
         val later = captionTokens()
         assertFragmentReversion(
-            listOf(earlier, later), listOf(earlier),
-            mapOf(0 to paragraphLabels()), FIGURE_LABEL,
+            listOf(earlier, later),
+            listOf(earlier),
+            mapOf(0 to paragraphLabels()),
+            FIGURE_LABEL,
         )
     }
 
@@ -776,8 +781,10 @@ class FullTextParserTest {
     fun testRevertDiscardedTokens_changesMultipleFragmentsInTheSameCall() {
         val captions = List(3) { captionTokens() } + listOf(captionTokens("A unique fragment."))
         assertFragmentReversion(
-            captions, listOf(captions[1], captions[2], captions[3]),
-            mapOf(1 to paragraphLabels(), 2 to paragraphLabels(), 3 to paragraphLabels()), FIGURE_LABEL,
+            captions,
+            listOf(captions[1], captions[2], captions[3]),
+            mapOf(1 to paragraphLabels(), 2 to paragraphLabels(), 3 to paragraphLabels()),
+            FIGURE_LABEL,
         )
     }
 
@@ -786,7 +793,10 @@ class FullTextParserTest {
         val caption = captionTokens()
         val next = captionTokens("A unique caption.")
         assertFragmentReversion(
-            listOf(caption, next), listOf(caption + next), mapOf(0 to paragraphLabels()), FIGURE_LABEL,
+            listOf(caption, next),
+            listOf(caption + next),
+            mapOf(0 to paragraphLabels()),
+            FIGURE_LABEL,
         )
     }
 
@@ -818,7 +828,10 @@ class FullTextParserTest {
         val caption = captionTokens()
         assertMissingFragmentWarning(0) {
             assertFragmentReversion(
-                listOf(caption), listOf(emptyList(), caption), mapOf(0 to paragraphLabels()), FIGURE_LABEL,
+                listOf(caption),
+                listOf(emptyList(), caption),
+                mapOf(0 to paragraphLabels()),
+                FIGURE_LABEL,
             )
         }
     }
@@ -830,8 +843,10 @@ class FullTextParserTest {
         val nonlocalCopy = captionTokens()
         assertMissingFragmentWarning(nonlocalCopy.size) {
             assertFragmentReversion(
-                listOf(retained, discarded), listOf(nonlocalCopy, discarded),
-                mapOf(1 to paragraphLabels()), FIGURE_LABEL,
+                listOf(retained, discarded),
+                listOf(nonlocalCopy, discarded),
+                mapOf(1 to paragraphLabels()),
+                FIGURE_LABEL,
             )
         }
     }
@@ -856,7 +871,10 @@ class FullTextParserTest {
         val retained = captionTokens()
         val discarded = captionTokens("A unique fragment.")
         assertFragmentReversion(
-            listOf(retained, discarded), listOf(discarded), mapOf(1 to paragraphLabels()), FIGURE_LABEL,
+            listOf(retained, discarded),
+            listOf(discarded),
+            mapOf(1 to paragraphLabels()),
+            FIGURE_LABEL,
         )
     }
 
@@ -881,13 +899,15 @@ class FullTextParserTest {
         assertThat(result.fragmentsToRevert, `is`(listOf(discarded)))
 
         assertFragmentReversion(
-            listOf(retained, main, discarded), result.fragmentsToRevert,
-            mapOf(2 to paragraphLabels()), itemLabel, continued = setOf(2),
+            listOf(retained, main, discarded),
+            result.fragmentsToRevert,
+            mapOf(2 to paragraphLabels()),
+            itemLabel,
+            continued = setOf(2),
         )
     }
 
-    private fun captionTokens(text: String = "Figure 3. Continued"): List<LayoutToken> =
-        GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text)
+    private fun captionTokens(text: String = "Figure 3. Continued"): List<LayoutToken> = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text)
 
     private fun paragraphLabels(): (Int) -> String = { index ->
         if (index == 0) "I-$PARAGRAPH_LABEL" else PARAGRAPH_LABEL
@@ -918,8 +938,10 @@ class FullTextParserTest {
         val featureTokens = tokens.filter { it.text.isNotBlank() }
         val starts = tokens.indices.filter { tokens[it].text == "Figure" }
         val discarded = tokens.subList(starts.last(), tokens.lastIndex)
-        val labels = listOf("I-$itemLabel", itemLabel, itemLabel, itemLabel, "I-$itemLabel",
-            itemLabel, itemLabel, itemLabel, itemLabel, "I-$PARAGRAPH_LABEL")
+        val labels = listOf(
+            "I-$itemLabel", itemLabel, itemLabel, itemLabel, "I-$itemLabel",
+            itemLabel, itemLabel, itemLabel, itemLabel, "I-$PARAGRAPH_LABEL",
+        )
         val results = featureTokens.zip(labels).joinToString("\n") { (token, label) ->
             "${token.text}\tfeature\t$label"
         }
