@@ -40,6 +40,13 @@ import org.grobid.core.data.Person;
  * with the name fragments it contains, after completing the authors with what only it has (ORCID,
  * affiliation markers, full forenames...). The rule looks only at the blocks themselves, never at their
  * wording or position.</p>
+ * <p>When the author list itself is printed twice (repository cover page, journal first page), only
+ * one of the two usually carries the affiliation markers. A re-mention therefore replaces the list,
+ * instead of being dropped, when it names at least half of the persons of the list, no fewer persons
+ * than the list, and more of its persons have a marker with a letter or a digit. Symbols alone do not
+ * count: they usually mark the corresponding author. A contact or contribution line names fewer persons
+ * than the list and does not replace it. The replaced list then completes the new one, like any other
+ * re-mention.</p>
  * <p>Remaining exact duplicates are handled afterwards by {@link Person#deduplicate(List)}.</p>
  */
 public class AuthorBlockFilter {
@@ -81,6 +88,15 @@ public class AuthorBlockFilter {
                 }
             }
             if (named > 0 && known * 2 >= named) {
+                if (isBetterMarkedList(result, block)) {
+                    LOGGER.debug(
+                            "Author block {} replaces the author list: more persons have an affiliation marker",
+                            k);
+                    // before the other re-mentions: an author list is a better source than a contact line
+                    reMentions.add(0, result);
+                    result = new ArrayList<>(block);
+                    continue;
+                }
                 LOGGER.debug("Author block {} dropped: {} of {} persons already listed", k, known, named);
                 reMentions.add(block);
                 continue;
@@ -92,6 +108,33 @@ public class AuthorBlockFilter {
             completeAuthors(result, reMention);
         }
         return result;
+    }
+
+    private static boolean isBetterMarkedList(List<Person> accepted, List<Person> block) {
+        if (countWithAffiliationMarker(block) <= countWithAffiliationMarker(accepted)) {
+            return false;
+        }
+        int named = 0;
+        int repeated = 0;
+        for (Person person : accepted) {
+            if (StringUtils.isBlank(person.getLastName())) {
+                continue;
+            }
+            named++;
+            if (block.stream().anyMatch(other -> Person.isSamePerson(person, other))) {
+                repeated++;
+            }
+        }
+        long namedInBlock = block.stream().filter(person -> StringUtils.isNotBlank(person.getLastName())).count();
+        // a list with fewer persons, such as a contact line, would lose authors
+        return repeated * 2 >= named && namedInBlock >= named;
+    }
+
+    private static long countWithAffiliationMarker(List<Person> persons) {
+        return persons.stream()
+                .filter(person -> StringUtils.isNotBlank(person.getLastName()))
+                .filter(AuthorBlockFilter::hasAffiliationMarker)
+                .count();
     }
 
     /**

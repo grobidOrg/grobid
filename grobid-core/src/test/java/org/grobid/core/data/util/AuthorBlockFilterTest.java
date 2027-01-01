@@ -84,6 +84,7 @@ public class AuthorBlockFilterTest {
     public void testAuthorsCompletedWithTheirReMention() {
         List<Person> authors = block("E. Priol", "Manissa Talmatkadi", "Anita Burgun");
         authors.get(0).addMarker("1");
+        authors.get(2).addMarker("3");
         authors.get(2).setORCID(ORCID_3);
         List<Person> orcidList = block("Emma Priol", "M. Talmatkadi", "Anita Burgun");
         orcidList.get(0).setORCID(ORCID_1);
@@ -107,12 +108,12 @@ public class AuthorBlockFilterTest {
     public void testAuthorAddedAfterTheReMentionCompleted() {
         // the list of the cover page is cut ("et al."), its last author is in a later block
         List<Person> articleList = block("Eva Gril", "Fabien Spicher", "Jonathan Lenoir");
-        articleList.forEach(author -> author.addMarker("1"));
+        articleList.get(2).setORCID(ORCID_1);
         List<Person> result = AuthorBlockFilter
                 .filter(blocks(block("Eva Gril", "Fabien Spicher"), articleList, block("Jonathan Lenoir")));
 
         assertThat(surnames(result), contains("Gril", "Spicher", "Lenoir"));
-        result.forEach(author -> assertThat(author.getMarkers(), contains("1")));
+        assertThat(orcids(result), is(Arrays.asList(null, null, ORCID_1)));
     }
 
     @Test
@@ -124,10 +125,10 @@ public class AuthorBlockFilterTest {
         assertThat(result.get(1).getMarkers(), is(nullValue()));
 
         // the symbol of the corresponding author is not an affiliation marker
-        List<Person> again = block("Emma Priol", "Anita Burgun");
+        List<Person> again = block("Emma Priol", "Anita Burgun", "Anne Tsopra");
         again.get(0).addMarker("*");
         again.get(1).addMarker("2");
-        List<Person> authors = block("Emma Priol", "Anita Burgun");
+        List<Person> authors = block("Emma Priol", "Anita Burgun", "Anne Tsopra^1");
         authors.get(1).addMarker("*");
         result = AuthorBlockFilter.filter(blocks(authors, again));
         assertThat(result.get(0).getMarkers(), is(nullValue()));
@@ -162,18 +163,124 @@ public class AuthorBlockFilterTest {
         assertThat(orcids(AuthorBlockFilter.filter(blocks(authors, mentions))), is(Arrays.asList(null, ORCID_1)));
     }
 
+    @Test
+    public void testRepeatedListWithMarkersReplacesTheListWithout() {
+        // repository cover page, with the first authors only, then the article itself
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Yining Huo", "Marcelo Goulart"),
+                        block("Yining Huo^1", "Marcelo Goulart^1", "Thomas Schlatholter^1,5")));
+
+        assertThat(surnames(result), contains("Huo", "Goulart", "Schlatholter"));
+        assertThat(result.get(2).getMarkers(), contains("1", "5"));
+    }
+
+    @Test
+    public void testRepeatedListWithMoreMarkersReplacesTheListWithFewer() {
+        // first page with the corresponding author sign only, then the list with the affiliation numbers
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Xiaoming Zhou", "Lily Sumrow", "Steven McKnight^*"),
+                        block("Xiaoming Zhou^1", "Lily Sumrow^1", "Steven McKnight^1,*")));
+
+        assertThat(surnames(result), contains("Zhou", "Sumrow", "McKnight"));
+        assertThat(result.get(0).getMarkers(), contains("1"));
+    }
+
+    @Test
+    public void testContactLineWithMarkersDoesNotReplaceTheList() {
+        List<Person> result = AuthorBlockFilter
+                .filter(blocks(block("Shaun Jackman", "Inanc Birol", "Rene Warren"), block("Inanc Birol^*")));
+
+        assertThat(surnames(result), contains("Jackman", "Birol", "Warren"));
+    }
+
+    @Test
+    public void testContactLineWithMostAuthorsDoesNotReplaceTheList() {
+        List<Person> result = AuthorBlockFilter
+                .filter(
+                        blocks(
+                                block("Shaun Jackman", "Inanc Birol", "Rene Warren"),
+                                block("Shaun Jackman^a", "Inanc Birol^b")));
+
+        assertThat(surnames(result), contains("Jackman", "Birol", "Warren"));
+    }
+
+    @Test
+    public void testRepeatedListReplacesAListReadWithWrongNames() {
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Yong Oser", "Gaia Urbinati", "Yu Zhang", "Patrick Remy"),
+                        block("Yong Yu^1", "Dorian Oser^2", "Yu Zhang^1", "Patrick Remy^5")));
+
+        assertThat(surnames(result), contains("Yu", "Oser", "Zhang", "Remy"));
+    }
+
+    @Test
+    public void testRepeatedListWithTheCorrespondingAuthorSignOnlyIsDropped() {
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Georges Repetto", "Caroline Heib", "Vojtech Soltesz"),
+                        block("G Repetto", "C Heib^*")));
+
+        assertThat(surnames(result), contains("Repetto", "Heib", "Soltesz"));
+    }
+
+    @Test
+    public void testRepeatedListWithoutMarkersIsDropped() {
+        List<Person> result = AuthorBlockFilter.filter(
+                blocks(
+                        block("Yining Huo^1", "Marcelo Goulart^2"),
+                        block("Yining Huo", "Marcelo Goulart", "Thomas Schlatholter")));
+
+        assertThat(surnames(result), contains("Huo", "Goulart"));
+        assertThat(result.get(0).getMarkers(), contains("1"));
+    }
+
+    @Test
+    public void testReplacingListKeepsTheFullForenames() {
+        List<Person> result = AuthorBlockFilter
+                .filter(blocks(block("Juul Kusters", "Christian Zuidema"), block("J Kusters^a", "C Zuidema^a")));
+
+        assertThat(surnames(result), contains("Kusters", "Zuidema"));
+        assertThat(result.get(0).getFirstName(), is("Juul"));
+        assertThat(result.get(0).getMarkers(), contains("a"));
+    }
+
+    @Test
+    public void testReplacingListCompletedWithTheReplacedOne() {
+        List<Person> coverPage = block("Emma Priol^1", "Anita Burgun", "Anne Tsopra^3");
+        coverPage.get(0).setORCID(ORCID_1);
+        List<Person> contact = block("Emma Priol");
+        contact.get(0).setORCID(ORCID_2);
+        List<Person> article = block("E Priol^1", "A Burgun^2", "Anne Tsopra", "Marie Curie^2");
+        article.get(1).setORCID(ORCID_3);
+
+        List<Person> result = AuthorBlockFilter.filter(blocks(coverPage, contact, article));
+
+        assertThat(surnames(result), contains("Priol", "Burgun", "Tsopra", "Curie"));
+        assertThat(firstNames(result), contains("Emma", "Anita", "Anne", "Marie"));
+        // the replaced list comes before the contact line
+        assertThat(orcids(result), is(Arrays.asList(ORCID_1, ORCID_3, null, null)));
+        assertThat(result.get(2).getMarkers(), contains("3"));
+    }
+
     private static final String ORCID_1 = "0009-0004-0958-6949";
     private static final String ORCID_2 = "0000-0002-8019-6159";
     private static final String ORCID_3 = "0000-0001-6855-4366";
 
-    /** "First Last", "_" for no first name */
+    /** "First Last" or "First Last^1,2" with markers, "_" for no first name */
     private static Person person(String name) {
-        String[] parts = name.split(" ");
+        String[] nameAndMarkers = name.split("\\^");
+        String[] parts = nameAndMarkers[0].split(" ");
         Person person = new Person();
         if (!parts[0].equals("_")) {
             person.setFirstName(parts[0]);
         }
         person.setLastName(parts[parts.length - 1]);
+        if (nameAndMarkers.length > 1) {
+            person.setMarkers(new ArrayList<>(Arrays.asList(nameAndMarkers[1].split(","))));
+        }
         return person;
     }
 
