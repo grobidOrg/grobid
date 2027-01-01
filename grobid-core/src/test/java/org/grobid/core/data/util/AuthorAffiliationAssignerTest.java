@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.apache.commons.collections4.CollectionUtils;
 import org.junit.BeforeClass;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -246,10 +247,10 @@ public class AuthorAffiliationAssignerTest {
 
     @Test
     public void testMarkerMatching_noOriginalAuthors() {
-        // When originalAuthors is null, marker matching is skipped and
-        // fallback strategies should handle assignment
+        // When originalAuthors is null, marker matching is skipped and each
+        // affiliation goes to its nearest author
         List<Person> authors = authors("Smith", "Jones");
-        // Give them layout tokens for proximity matching
+        // Give them layout tokens to find the nearest author
         authors.get(0).setLayoutTokens(tokensAt(100, 50, 1));
         authors.get(1).setLayoutTokens(tokensAt(100, 200, 1));
 
@@ -263,7 +264,7 @@ public class AuthorAffiliationAssignerTest {
 
         AuthorAffiliationAssigner.assign(authors, affs, null);
 
-        // Proximity fallback should assign
+        // Each affiliation is nearest to a different author
         assertThat(authors.get(0).getAffiliations(), hasSize(1));
         assertThat(authors.get(0).getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
         assertThat(authors.get(1).getAffiliations(), hasSize(1));
@@ -332,13 +333,13 @@ public class AuthorAffiliationAssignerTest {
         assertEquals("Lin", matched.getLastName());
     }
 
-    // --- Proximity matching tests ---
+    // --- Affiliations without marker: each one goes to its nearest author ---
 
     @Test
-    public void testProximity_sharedAffiliation() {
-        // Two authors close to same affiliation, one distant affiliation.
-        // Proximity assigns both to OpenAI, then orphan rescue assigns
-        // Stanford to the nearest author (Edwards at y=70 is closer to y=500).
+    public void testNoMarkers_affiliationGoesToOneAuthorOnly() {
+        // Two authors as close to the first affiliation, one distant affiliation.
+        // OpenAI goes to one author only (the first of the two); Edwards is
+        // not given it for being near, and gets Stanford as its nearest author.
         Person a1 = person("Burda");
         a1.setLayoutTokens(tokensAt(100, 50, 1));
         Person a2 = person("Edwards");
@@ -353,19 +354,20 @@ public class AuthorAffiliationAssignerTest {
 
         AuthorAffiliationAssigner.assign(authors, affs, null);
 
-        // Both get OpenAI via proximity, Stanford is rescued to nearest author
         assertThat(a1.getAffiliations(), hasSize(1));
         assertThat(a1.getAffiliations().get(0).getRawAffiliationString(), is("OpenAI"));
-        // Edwards gets OpenAI + rescued Stanford
-        assertThat(a2.getAffiliations(), hasSize(2));
+        assertThat(a2.getAffiliations(), hasSize(1));
+        assertThat(a2.getAffiliations().get(0).getRawAffiliationString(), is("Stanford"));
         // No affiliation should be orphaned
         assertFalse(aff1.getFailAffiliation());
         assertFalse(aff2.getFailAffiliation());
     }
 
     @Test
-    public void testProximity_interleaved() {
-        // Authors and affiliations are interleaved vertically
+    public void testNoMarkers_authorsFurtherAwayStayWithoutAffiliation() {
+        // Authors and affiliations are interleaved vertically: each affiliation
+        // goes to its nearest author, the other authors are not given the
+        // affiliation nearest to them
         Person burda = person("Burda");
         burda.setLayoutTokens(tokensAt(100, 100, 1));
 
@@ -390,19 +392,20 @@ public class AuthorAffiliationAssignerTest {
 
         AuthorAffiliationAssigner.assign(authors, affs, null);
 
-        assertThat(burda.getAffiliations(), hasSize(1));
-        assertThat(burda.getAffiliations().get(0).getRawAffiliationString(), is("OpenAI"));
         assertThat(edwards.getAffiliations(), hasSize(1));
         assertThat(edwards.getAffiliations().get(0).getRawAffiliationString(), is("OpenAI"));
         assertThat(storkey.getAffiliations(), hasSize(1));
         assertThat(storkey.getAffiliations().get(0).getRawAffiliationString(), is("Univ. of Edinburgh"));
-        assertThat(klimov.getAffiliations(), hasSize(1));
-        assertThat(klimov.getAffiliations().get(0).getRawAffiliationString(), is("Univ. of Edinburgh"));
+        assertTrue(CollectionUtils.isEmpty(burda.getAffiliations()));
+        assertTrue(CollectionUtils.isEmpty(klimov.getAffiliations()));
+        assertFalse(openai.getFailAffiliation());
+        assertFalse(edinburgh.getFailAffiliation());
     }
 
     @Test
-    public void testProximity_interleavedWithMarkerMatch() {
-        // Marker-matched authors (via originalAuthors string), rest by proximity
+    public void testMarkersThenNearestAuthor() {
+        // Marker-matched authors (via originalAuthors string); the affiliation
+        // without marker goes to its nearest author only
         Person burda = person("Burda");
         burda.setLayoutTokens(tokensAt(100, 100, 1));
 
@@ -436,18 +439,18 @@ public class AuthorAffiliationAssignerTest {
         assertThat(edwards.getAffiliations(), hasSize(1));
         assertThat(edwards.getAffiliations().get(0).getRawAffiliationString(), is("OpenAI"));
 
-        // Storkey and Klimov get Edinburgh via proximity
+        // Edinburgh goes to Storkey, its nearest author; Klimov is not given it
         assertThat(storkey.getAffiliations(), hasSize(1));
         assertThat(storkey.getAffiliations().get(0).getRawAffiliationString(), is("Univ. of Edinburgh"));
-        assertThat(klimov.getAffiliations(), hasSize(1));
-        assertThat(klimov.getAffiliations().get(0).getRawAffiliationString(), is("Univ. of Edinburgh"));
+        assertTrue(CollectionUtils.isEmpty(klimov.getAffiliations()));
     }
 
-    // --- Sequential fallback tests ---
+    // --- No markers, no coordinates ---
 
     @Test
-    public void testSequentialFallback_noCoords() {
-        // No markers, no coordinates → sequential 1:1
+    public void testNoCoords_oneAffiliationPerAuthorInOrder() {
+        // No markers, no coordinates → each affiliation goes to the author
+        // with the fewest affiliations, the first one on a tie: 1:1 in order
         List<Person> authors = authors("Smith", "Jones");
         List<Affiliation> affs = affiliations("MIT", "Stanford");
 
@@ -460,24 +463,27 @@ public class AuthorAffiliationAssignerTest {
     }
 
     @Test
-    public void testSequentialFallback_moreAuthorsThanAffs() {
-        // 3 authors, 2 affiliations, no markers/coords → distribute remaining
+    public void testNoCoords_moreAuthorsThanAffs() {
+        // 3 authors, 2 affiliations, no markers/coords → one affiliation each
+        // for the first two authors; the affiliations are not given to everybody
         List<Person> authors = authors("Smith", "Jones", "Wang");
         List<Affiliation> affs = affiliations("MIT", "Stanford");
 
         AuthorAffiliationAssigner.assign(authors, affs, null);
 
-        // With fewer affs than authors, distribute all affs to all authors
-        for (Person aut : authors) {
-            assertThat(aut.getAffiliations(), hasSize(2));
-        }
+        assertThat(authors.get(0).getAffiliations(), hasSize(1));
+        assertThat(authors.get(0).getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
+        assertThat(authors.get(1).getAffiliations(), hasSize(1));
+        assertThat(authors.get(1).getAffiliations().get(0).getRawAffiliationString(), is("Stanford"));
+        assertTrue(CollectionUtils.isEmpty(authors.get(2).getAffiliations()));
     }
 
     // --- Mixed tests ---
 
     @Test
-    public void testMixed_markersAndProximity() {
-        // Author 1 matched by marker string search, author 2 by proximity
+    public void testMixed_markersAndNearestAuthor() {
+        // Author 1 matched by marker string search; the other affiliation
+        // goes to author 2, its nearest author
         Person a1 = person("Smith");
         a1.setLayoutTokens(tokensAt(100, 100, 1));
         Person a2 = person("Jones");
@@ -498,7 +504,7 @@ public class AuthorAffiliationAssignerTest {
         // Smith gets MIT via marker
         assertThat(a1.getAffiliations(), hasSize(1));
         assertThat(a1.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
-        // Jones gets Stanford via proximity
+        // Jones gets Stanford as its nearest author
         assertThat(a2.getAffiliations(), hasSize(1));
         assertThat(a2.getAffiliations().get(0).getRawAffiliationString(), is("Stanford"));
     }
@@ -590,16 +596,14 @@ public class AuthorAffiliationAssignerTest {
         AuthorAffiliationAssigner.assign(authors, affs, null);
 
         // Both authors share marker "1" → both get MIT
-        // Stanford (marker "2") has no matching author but gets rescued
-        // to the first author with fewest affiliations (Smith, since both have 1)
-        assertThat(a1.getAffiliations(), hasSize(2));
+        // Stanford (marker "2") has no matching author and stays without
+        // author: both authors already have their affiliation
+        assertThat(a1.getAffiliations(), hasSize(1));
         assertThat(a1.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
-        assertThat(a1.getAffiliations().get(1).getRawAffiliationString(), is("Stanford"));
         assertThat(a2.getAffiliations(), hasSize(1));
         assertThat(a2.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
-        // No affiliation should be orphaned
         assertFalse(aff1.getFailAffiliation());
-        assertFalse(aff2.getFailAffiliation());
+        assertTrue(aff2.getFailAffiliation());
     }
 
     @Test
@@ -655,10 +659,10 @@ public class AuthorAffiliationAssignerTest {
     // --- Orphan rescue tests ---
 
     @Test
-    public void testOrphanRescue_proximityAllSameButOrphanExists() {
-        // 3 authors on same line, 3 affiliations stacked below.
-        // Without rescue, proximity assigns all authors to nearest aff0,
-        // leaving aff1 and aff2 orphaned.
+    public void testOrphanRescue_stackedAffiliationsAllNearestToTheSameAuthor() {
+        // 3 authors on same line, 3 affiliations stacked below the first one:
+        // the three affiliations go to that author, none is left without author
+        // and the other authors are not given the nearest affiliation.
         Person a1 = person("Jeong");
         a1.setLayoutTokens(tokensAt(100, 50, 1));
         Person a2 = person("Chang");
@@ -683,20 +687,16 @@ public class AuthorAffiliationAssignerTest {
                     "Affiliation '" + aff.getRawAffiliationString() + "' should not be orphaned",
                     aff.getFailAffiliation());
         }
-        // Each author should have at least one affiliation
-        for (Person aut : authors) {
-            assertNotNull(aut.getAffiliations());
-            assertFalse(
-                    "Author '" + aut.getLastName() + "' should have affiliations",
-                    aut.getAffiliations().isEmpty());
-        }
+        assertThat(a1.getAffiliations(), hasSize(3));
+        assertTrue(CollectionUtils.isEmpty(a2.getAffiliations()));
+        assertTrue(CollectionUtils.isEmpty(a3.getAffiliations()));
     }
 
     @Test
     public void testOrphanRescue_noCoordinates() {
         // 2 authors, 3 affiliations, no markers, no coordinates.
-        // Sequential assigns 1:1 (a1->aff0, a2->aff1), leaving aff2 orphaned.
-        // Rescue should assign aff2 to the author with fewest affiliations.
+        // Each affiliation goes to the author with the fewest affiliations
+        // (a1->aff0, a2->aff1, then aff2 to a1 on the tie).
         List<Person> authors = authors("Barua", "Maitra");
         List<Affiliation> affs = affiliations("ISI Kolkata", "UMinn", "Extra Lab");
 
@@ -708,6 +708,57 @@ public class AuthorAffiliationAssignerTest {
                     "Affiliation '" + aff.getRawAffiliationString() + "' should not be orphaned",
                     aff.getFailAffiliation());
         }
+    }
+
+    @Test
+    public void testOrphanRescue_authorWithAnAffiliationTakesNoOrphan() {
+        // Smith has MIT by marker. The leftover affiliation is nearest to
+        // Smith: it stays without author, and does not go to Jones either,
+        // who is further away.
+        Person smith = person("Smith");
+        smith.setLayoutTokens(tokensAt(100, 100, 1));
+        Person jones = person("Jones");
+        jones.setLayoutTokens(tokensAt(400, 100, 1));
+        List<Person> authors = Arrays.asList(smith, jones);
+
+        Affiliation mit = affiliation("MIT");
+        mit.setMarker("1");
+        mit.setLayoutTokens(tokensAt(100, 150, 1));
+        Affiliation leftover = affiliation("Present address: Stanford");
+        leftover.setLayoutTokens(tokensAt(100, 170, 1));
+        List<Affiliation> affs = Arrays.asList(mit, leftover);
+
+        AuthorAffiliationAssigner.assign(authors, affs, "Smith 1, Jones");
+
+        assertThat(smith.getAffiliations(), hasSize(1));
+        assertThat(smith.getAffiliations().get(0).getRawAffiliationString(), is("MIT"));
+        assertTrue(CollectionUtils.isEmpty(jones.getAffiliations()));
+        assertTrue(leftover.getFailAffiliation());
+    }
+
+    @Test
+    public void testOrphanRescue_authorWithoutAffiliationTakesTheOrphan() {
+        // Smith has MIT by marker. The leftover affiliation is nearest to
+        // Jones, who has no affiliation: Jones gets it.
+        Person smith = person("Smith");
+        smith.setLayoutTokens(tokensAt(100, 100, 1));
+        Person jones = person("Jones");
+        jones.setLayoutTokens(tokensAt(400, 100, 1));
+        List<Person> authors = Arrays.asList(smith, jones);
+
+        Affiliation mit = affiliation("MIT");
+        mit.setMarker("1");
+        mit.setLayoutTokens(tokensAt(100, 150, 1));
+        Affiliation leftover = affiliation("Stanford");
+        leftover.setLayoutTokens(tokensAt(400, 150, 1));
+        List<Affiliation> affs = Arrays.asList(mit, leftover);
+
+        AuthorAffiliationAssigner.assign(authors, affs, "Smith 1, Jones");
+
+        assertThat(smith.getAffiliations(), hasSize(1));
+        assertThat(jones.getAffiliations(), hasSize(1));
+        assertThat(jones.getAffiliations().get(0).getRawAffiliationString(), is("Stanford"));
+        assertFalse(leftover.getFailAffiliation());
     }
 
     // --- Null / empty tests ---
@@ -893,13 +944,12 @@ public class AuthorAffiliationAssignerTest {
      * anywhere. After {@code preLinkByPrecedingAuthorCluster} every
      * affiliation is claimed by its preceding author cluster. Victor (whose
      * own affiliation "Google" was tagged {@code <other>} upstream and lost)
-     * is the only floating author. Tier 4 (proximity) used to fall back to
-     * considering all affiliations when none were unresolved — Victor would
-     * grab the nearest, semantically wrong assignment. Post-fix: when every
-     * affiliation is claimed, the floating author stays empty.
+     * is the only floating author. An author without affiliation is never
+     * given the nearest affiliation: when every affiliation is claimed, the
+     * floating author stays empty.
      */
     @Test
-    public void testProximity_floatingAuthorStaysEmptyWhenAllAffsClaimed() {
+    public void testFloatingAuthorStaysEmptyWhenAllAffsClaimed() {
         Person jason = person("Hartford");
         jason.setLayoutTokens(tokensAt(100, 50, 1));
         Person victor = person("Veitch");
