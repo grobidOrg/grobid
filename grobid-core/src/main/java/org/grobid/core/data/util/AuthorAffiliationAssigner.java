@@ -458,6 +458,9 @@ public class AuthorAffiliationAssigner {
      * <p>
      * Multiple authors can share the same marker, and a single author can have
      * multiple markers. Markers are trimmed before comparison.
+     * <p>
+     * Some journals print the letters of an author without separator: "ab" for the affiliations
+     * a and b. See {@link #splitGluedLetters(String, Set)}.
      */
     static void assignByDirectMarkers(List<Person> authors, List<Affiliation> affiliations) {
         // Build marker → affiliations index
@@ -473,6 +476,9 @@ public class AuthorAffiliationAssigner {
             return;
         }
 
+        // a header that separates the markers of an author ("v, ab, ac") does not glue them
+        boolean separatedMarkers = authors.stream().anyMatch(AuthorAffiliationAssigner::hasSeparatedMarkers);
+
         boolean anyMatched = false;
         for (Person aut : authors) {
             if (CollectionUtils.isEmpty(aut.getMarkers())) {
@@ -483,6 +489,12 @@ public class AuthorAffiliationAssigner {
                     continue;
                 }
                 List<Affiliation> matched = markerToAffs.get(marker.trim());
+                if (matched == null && !separatedMarkers) {
+                    matched = new ArrayList<>();
+                    for (String letter : splitGluedLetters(marker.trim(), markerToAffs.keySet())) {
+                        matched.addAll(markerToAffs.get(letter));
+                    }
+                }
                 if (matched != null) {
                     for (Affiliation aff : matched) {
                         aut.addAffiliation(aff);
@@ -501,6 +513,39 @@ public class AuthorAffiliationAssigner {
         if (!anyMatched) {
             LOGGER.debug("Direct marker matching: no person markers matched any affiliation markers");
         }
+    }
+
+    /**
+     * True when two markers with a letter or a digit follow each other, so that something separates them
+     * in the header ("a,b"). A symbol between them ("a‡b") is a marker, not a separator.
+     */
+    private static boolean hasSeparatedMarkers(Person person) {
+        boolean previous = false;
+        for (String marker : CollectionUtils.emptyIfNull(person.getMarkers())) {
+            boolean current = marker.chars().anyMatch(Character::isLetterOrDigit);
+            if (previous && current) {
+                return true;
+            }
+            previous = current;
+        }
+        return false;
+    }
+
+    /**
+     * The letters of a marker such as "ab" when each of them is the marker of an affiliation, otherwise
+     * an empty list. Only letters are split: in "12" or "**" the whole is usually the marker. A repeated
+     * letter is not split either, "aa" being the marker that follows "z".
+     */
+    static List<String> splitGluedLetters(String marker, Set<String> affiliationMarkers) {
+        List<String> letters = new ArrayList<>();
+        for (char c : marker.toCharArray()) {
+            String letter = String.valueOf(c);
+            if (!Character.isLetter(c) || letters.contains(letter) || !affiliationMarkers.contains(letter)) {
+                return Collections.emptyList();
+            }
+            letters.add(letter);
+        }
+        return letters;
     }
 
     /**
