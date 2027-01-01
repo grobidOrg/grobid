@@ -137,7 +137,13 @@ public class DocumentFigureTest {
         return doc;
     }
 
-    private static GraphicObject addGraphic(Document doc, int page, int x, int y, int width, int height,
+    private static GraphicObject addGraphic(
+            Document doc,
+            int page,
+            int x,
+            int y,
+            int width,
+            int height,
             GraphicObjectType type) {
         GraphicObject graphic = new GraphicObject(
                 BoundingBox.fromPointAndDimensions(page, x, y, width, height), type);

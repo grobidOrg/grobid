@@ -74,12 +74,19 @@ public class TEIFormatterTest {
 
     private List<String> renderFundingIds(List<Funding> fundings) {
         TEIFormatter formatter = new TEIFormatter(new Document(), null);
-        String header = formatter.toTEIHeader(null, null, null, null, fundings,
+        String header = formatter.toTEIHeader(
+                null,
+                null,
+                null,
+                null,
+                fundings,
                 GrobidAnalysisConfig.defaultInstance()).toString();
         Pattern id = Pattern.compile("xml:id=\"([^\"]+)\"");
         String organizations = fundings.stream().map(Funding::toTEI).collect(Collectors.joining());
         List<String> ids = id.matcher(organizations)
-                .results().map(match -> match.group(1)).toList();
+                .results()
+                .map(match -> match.group(1))
+                .toList();
         assertEquals(fundings.size(), ids.size());
         assertTrue(header.contains("<funder ref=\"#" + String.join(" #", ids) + "\">"));
         return ids;

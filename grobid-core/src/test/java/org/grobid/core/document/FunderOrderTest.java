@@ -59,15 +59,18 @@ public class FunderOrderTest {
         Funding firstZeta = funding(zeta, "z1");
         Funding noFunder = funding(null, "unattributed");
 
-        assertEquals(List.of("Zeta: #z1", "unknown: #unattributed", "Alpha: #a1 #a2"),
+        assertEquals(
+                List.of("Zeta: #z1", "unknown: #unattributed", "Alpha: #a1 #a2"),
                 references(List.of(firstZeta, noFunder, firstAlpha, secondAlpha)));
-        assertEquals(List.of("Alpha: #a1 #a2", "unknown: #unattributed", "Zeta: #z1"),
+        assertEquals(
+                List.of("Alpha: #a1 #a2", "unknown: #unattributed", "Zeta: #z1"),
                 references(List.of(firstAlpha, noFunder, firstZeta, secondAlpha)));
     }
 
     @Test
     public void testSingleFunder() {
-        assertEquals(List.of("Alpha: #a1 #a2"),
+        assertEquals(
+                List.of("Alpha: #a1 #a2"),
                 references(List.of(funding(funder("Alpha", 0), "a1"), funding(funder("Alpha", 1), "a2"))));
     }
 
@@ -78,19 +81,25 @@ public class FunderOrderTest {
 
     @Test
     public void testFundersWithoutFullNameFollowFirstOccurrenceAndAreNotMerged() {
-        assertEquals(List.of("BBB: #b1", "AAA: #a1", "BBB: #b2"), references(List.of(
-                funding(abbreviatedFunder("BBB", 1), "b1"),
-                funding(abbreviatedFunder("AAA", 0), "a1"),
-                funding(abbreviatedFunder("BBB", 2), "b2"))));
+        assertEquals(
+                List.of("BBB: #b1", "AAA: #a1", "BBB: #b2"),
+                references(
+                        List.of(
+                                funding(abbreviatedFunder("BBB", 1), "b1"),
+                                funding(abbreviatedFunder("AAA", 0), "a1"),
+                                funding(abbreviatedFunder("BBB", 2), "b2"))));
     }
 
     @Test
     public void testFullNamesDifferingByCaseOrWhitespaceAreNotMerged() {
-        assertEquals(List.of("Alpha: #a1 #a4", "alpha: #a2", "Alpha : #a3"), references(List.of(
-                funding(funder("Alpha", 3), "a1"),
-                funding(funder("alpha", 2), "a2"),
-                funding(funder("Alpha ", 1), "a3"),
-                funding(funder("Alpha", 0), "a4"))));
+        assertEquals(
+                List.of("Alpha: #a1 #a4", "alpha: #a2", "Alpha : #a3"),
+                references(
+                        List.of(
+                                funding(funder("Alpha", 3), "a1"),
+                                funding(funder("alpha", 2), "a2"),
+                                funding(funder("Alpha ", 1), "a3"),
+                                funding(funder("Alpha", 0), "a4"))));
     }
 
     @Test
@@ -101,7 +110,8 @@ public class FunderOrderTest {
                 .mapToObj(i -> funding(funder("Funder " + i, (count - 1 - i) / 4), "g" + i))
                 .toList();
 
-        assertEquals(IntStream.range(0, count).mapToObj(i -> "Funder " + i + ": #g" + i).toList(),
+        assertEquals(
+                IntStream.range(0, count).mapToObj(i -> "Funder " + i + ": #g" + i).toList(),
                 references(fundings));
     }
 
@@ -113,7 +123,8 @@ public class FunderOrderTest {
     @Test
     public void testConsolidationReceivesFundersInFirstOccurrenceOrder() {
         List<String> consolidated = new ArrayList<>();
-        headerWithConsolidation(List.of(funding(funder("Zeta", 1), "z1"), funding(funder("Alpha", 0), "a1")),
+        headerWithConsolidation(
+                List.of(funding(funder("Zeta", 1), "z1"), funding(funder("Alpha", 0), "a1")),
                 consolidated);
 
         assertEquals(List.of("Zeta", "Alpha"), consolidated);
@@ -123,13 +134,22 @@ public class FunderOrderTest {
     public void testConsolidatedFunderIsAppliedToTheFunderItWasRequestedFor() {
         List<String> consolidated = new ArrayList<>();
         String header = headerWithConsolidation(
-                List.of(funding(funder("Zeta", 1), "z1"), funding(funder("Alpha", 0), "a1")), consolidated);
+                List.of(funding(funder("Zeta", 1), "z1"), funding(funder("Alpha", 0), "a1")),
+                consolidated);
 
-        assertEquals(List.of(consolidated.get(0) + ": doi=10.1234/first"),
-                FUNDER.matcher(header).results()
+        assertEquals(
+                List.of(consolidated.get(0) + ": doi=10.1234/first"),
+                FUNDER.matcher(header)
+                        .results()
                         .filter(match -> DOI.matcher(match.group(3)).find())
-                        .map(match -> match.group(2) + ": doi=" + DOI.matcher(match.group(3)).results()
-                                .findFirst().orElseThrow().group(1))
+                        .map(
+                                match -> match.group(2)
+                                        + ": doi="
+                                        + DOI.matcher(match.group(3))
+                                                .results()
+                                                .findFirst()
+                                                .orElseThrow()
+                                                .group(1))
                         .toList());
     }
 
@@ -180,11 +200,13 @@ public class FunderOrderTest {
 
     private static String header(List<Funding> fundings, GrobidAnalysisConfig config) {
         return new TEIFormatter(new Document(), null)
-                .toTEIHeader(null, null, null, null, fundings, config).toString();
+                .toTEIHeader(null, null, null, null, fundings, config)
+                .toString();
     }
 
     private static List<String> references(List<Funding> fundings) {
-        return FUNDER.matcher(header(fundings, GrobidAnalysisConfig.defaultInstance())).results()
+        return FUNDER.matcher(header(fundings, GrobidAnalysisConfig.defaultInstance()))
+                .results()
                 .map(match -> match.group(2) + ": " + match.group(1))
                 .toList();
     }
