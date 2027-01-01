@@ -367,6 +367,18 @@ public class LexiconIntegrationTest {
     }
 
     @Test
+    public void testInArXivPatternLayoutToken_oldStyleWithoutPrefix() {
+        String piece = "K.R. Dienes, C. Kolda and J. March-Russell, hep-ph/9610479.";
+        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(piece);
+        List<OffsetPosition> positions = target.tokenPositionsArXivPattern(tokens, LayoutTokensUtil.toText(tokens));
+
+        assertThat(positions, hasSize(1));
+        assertThat(
+                LayoutTokensUtil.toText(tokens.subList(positions.get(0).start, positions.get(0).end + 1)),
+                is("hep-ph/9610479"));
+    }
+
+    @Test
     public void testInIdentifierPatternLayoutToken() {
         String piece = "ATLAS collaboration, Measurements of the Nuclear Modification Factor for Jets in Pb+Pb Collisionsat √ "
                 +

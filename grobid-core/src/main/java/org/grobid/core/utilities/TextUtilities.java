@@ -73,11 +73,56 @@ public class TextUtilities {
     static public final Pattern DOIPattern = Pattern
             .compile("(10\\.\\d{4,5}\\/[\\S]+[^;,.\\s])");
 
+    // the archives of the old style arXiv identifiers (assigned until March 2007), a space being possible around the hyphen
+    private static final String ARXIV_OLD_ARCHIVES = String.join(
+            "|",
+            "acc-phys",
+            "adap-org",
+            "alg-geom",
+            "ao-sci",
+            "astro-ph",
+            "atom-ph",
+            "bayes-an",
+            "chao-dyn",
+            "chem-ph",
+            "cmp-lg",
+            "comp-gas",
+            "cond-mat",
+            "dg-ga",
+            "funct-an",
+            "gr-qc",
+            "hep-ex",
+            "hep-lat",
+            "hep-ph",
+            "hep-th",
+            "math-ph",
+            "mtrl-th",
+            "nucl-ex",
+            "nucl-th",
+            "patt-sol",
+            "plasm-ph",
+            "q-alg",
+            "q-bio",
+            "quant-ph",
+            "solv-int",
+            "supr-con").replace("-", "\\s?-\\s?");
+
     // a regular expression for arXiv identifiers
     // see https://arxiv.org/help/arxiv_identifier and https://arxiv.org/help/arxiv_identifier_for_services
+    // three forms are recognised, spaces inside an identifier being frequent in the text of a PDF:
+    //   new style with prefix: "arXiv:0706.0002v3", "arxiv: 0706.0002"
+    //   old style with prefix: "arXiv:hep-th/9901001v2", "arXiv.org:hep -th/ 9901001"
+    //   old style without prefix (group "bare"): "hep-th/9901001v2", "math.GT/0309136", only for a known
+    //   archive and digits starting with a year and a month, as nothing else tells that it is an identifier
     static public final Pattern arXivPattern = Pattern
             .compile(
-                    "(arXiv\\s?(\\.org)?\\s?\\:\\s?\\d{4}\\s?\\.\\s?\\d{4,5}(v\\d+)?)|(arXiv\\s?(\\.org)?\\s?\\:\\s?[ a-zA-Z\\-\\.]*\\s?/\\s?\\d{7}(v\\d+)?)");
+                    "((?i:arXiv)\\s?(\\.org)?\\s?\\:\\s?\\d{4}\\s?\\.\\s?\\d{4,5}(v\\d+)?)"
+                            + "|((?i:arXiv)\\s?(\\.org)?\\s?\\:\\s?[ a-zA-Z\\-\\.]*\\s?/\\s?\\d{7}(v\\d+)?)"
+                            + "|(?<bare>(?i:"
+                            + ARXIV_OLD_ARCHIVES
+                            + "|(?<![a-z\\-])(?:cs|math|nlin|physics))"
+                            + "(?:\\s?\\.\\s?[a-zA-Z]{2,6}(?:-[a-zA-Z]{2,4})?)?"
+                            + "\\s?/\\s?\\d{2}(?:0[1-9]|1[0-2])\\d{3}(?!\\d)(?:v\\d+)?)");
 
     // regular expression for PubMed identifiers, last group gives the PMID digits
     static public final Pattern pmidPattern = Pattern
