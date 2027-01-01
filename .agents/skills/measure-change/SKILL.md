@@ -82,12 +82,12 @@ at random and give the sample size.
 ## 4. Separate noise from effect
 
 - **Code change, same models**: with the values of step 3 removed, a document gives the same output on
-  every run, so a difference is caused by the change. This only holds when **both sides contain #1724**:
-  before it, the identifiers of the funders, the figures given to a caption and the detected language
-  could change each time the service started. For an older revision, or when a difference looks
-  unrelated to the change, process some documents twice with the same build, **restarting the service in
-  between**, and count what differs: two runs of one service do not show this variation. A rare case can
-  remain after #1724, such as citation callouts of two styles in equal number.
+  every run, so a difference is caused by the change. This only holds when both
+  sides are recent enough: before #1724, the identifiers of the funders, the figures given to a caption
+  and the detected language could change each time the service started, and before #1729 the linked
+  citation callouts, when two styles were equally frequent. For an older revision, or when a difference
+  looks unrelated to the change, process some documents twice with the same build, **restarting the
+  service in between**, and count what differs: two runs of one service do not show this variation.
 - **Retrained model**: training is not deterministic. Retraining on unchanged data already changes some
   outputs and moves the end-to-end scores of a field by a few tenths of a point, sometimes more on a
   small corpus. So, for a change of data or features:

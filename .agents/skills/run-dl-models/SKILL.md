@@ -32,7 +32,7 @@ Versions are not free choices; read them from the tree, do not assume them:
 | DeLFT | `DELFT_VERSION` in `Dockerfile.delft` |
 | JEP | the `black.ninia:jep` dependency in `build.gradle` |
 | Java | 21 |
-| Python | `PYTHON_VERSION` in `Dockerfile.delft` is the one the image uses. Grobid only accepts an environment with Python 3.7 to 3.12 (`PythonEnvironmentConfig`), whatever range DeLFT itself supports |
+| Python | `PYTHON_VERSION` in `Dockerfile.delft` is the one the image uses. Grobid accepts an environment with Python 3.10 to 3.13 (`PythonEnvironmentConfig`), the versions DeLFT 1.x supports |
 
 1. Create a **new** Python environment (venv or conda) with that Python, and install DeLFT at that
    version with the `tensorflow-models` extra, from the CPU or the CUDA index of PyTorch, as in
@@ -40,8 +40,10 @@ Versions are not free choices; read them from the tree, do not assume them:
    DeLFT 0.4.x (`model_weights.hdf5`).
 2. Install JEP **after** DeLFT, in the same environment, at the version of `build.gradle`
    (`pip install jep==<version>`, with `JAVA_HOME` set to the JDK 21), so that it builds against the
-   numpy DeLFT installed. The version must be the one of the Java dependency: check the version that
-   `grobid-home/scripts/install_jep_lib.sh` builds before using that script.
+   numpy DeLFT installed. The version must be the one of the Java dependency.
+   `grobid-home/scripts/install_jep_lib.sh` (Linux x86_64 and macOS) does this with the version read from
+   `build.gradle`, and copies the native library under `grobid-home/lib/`: run it again after changing
+   the Python version of the environment.
 3. Choose the DeLFT directory, the one `delft.install` will point to: a source checkout of DeLFT at
    that version, or, to run models only, any directory that will hold the embeddings. From that
    directory, fetch the embeddings (about 2 GB, into `data/db/`) and test DeLFT alone before involving
@@ -92,7 +94,7 @@ nothing downstream could tell.
 | Symptom | Cause |
 |---|---|
 | `No DeLFT model <name>-<architecture> under .../grobid-home/models` | `architecture` or `suffix` of the model in `grobid.yaml` does not match a directory of `grobid-home/models`; a flavor inherits them from its base model |
-| `Cannot find a suitable version (3.7 to 3.12) of python in your virtual environment` | the environment has another Python version than the ones Grobid accepts |
+| `Cannot find a suitable version of python (3.10, 3.11, 3.12, 3.13) in your virtual environment` | the environment has another Python version than the ones Grobid accepts |
 | the weights of a shipped model are refused, or cannot be read | DeLFT installed without the `tensorflow-models` extra; or `delft.install` is a DeLFT checkout of another version than the installed package: Grobid changes directory to `delft.install`, so a `delft/` package found there is imported instead of the installed one |
 | the JVM stops at start without a Java stack trace | a dependency problem when JEP starts, typically JEP built against another Python or numpy than the one running: reinstall JEP in the environment, after DeLFT |
 | `UnsatisfiedLinkError` on `jep` | the service was not started from the activated environment, or `java.library.path` lacks its `site-packages/jep` directory |

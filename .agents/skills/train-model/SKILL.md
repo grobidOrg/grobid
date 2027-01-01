@@ -76,17 +76,10 @@ A change of training data makes both stale. Retrain both, or say explicitly whic
   `too many synchronization issues, file not used in training data and to be fixed!` for a document it
   drops. A dropped document is a data problem to fix first (skill `training-data`), not something to
   train around.
-- A flavor name the trainer does not know is not an error: it prints
-  `Warning, the flavor is not recognized` and trains the standard model.
-- **A flavor whose model is not on disk yet is trained as the standard model.** The trainer resolves
-  the flavor only when its model exists (`grobid-home/models/<model>/<flavor>/model.wapiti`, or the
-  DeLFT directory when the engine is `delft`); otherwise it silently takes the base model: it reads
-  the standard corpus and, at the end, replaces the **standard** model. This is the case of the first
-  training of a new flavor, and of a flavor whose model was deleted or whose engine was switched.
-  Before the first training, create the model file (an empty `model.wapiti` at the flavor's path is
-  enough for the flavor to be resolved), and in every flavor training check the two paths printed at
-  the start (`TEI files: .../dataset/<model>/<flavor>/corpus/tei`): if they are those of the standard
-  corpus, stop the training at once.
+- A flavor is always trained on its own corpus, into its own model, whether that model exists already or
+  not. An unknown flavor name (`Unknown flavor '...', must be one of ...`) or a flavor without corpus
+  (`No training corpus for the model ...`) stops the training. The paths printed at the start
+  (`TEI files: .../dataset/<model>/<flavor>/corpus/tei`) confirm which corpus is read.
 - Never stop the Gradle daemons (`./gradlew --stop`) to "clean up": it kills the trainings of every
   checkout of the user.
 

@@ -24,16 +24,11 @@ happens otherwise depends on the side:
 
 | | Unregistered or misspelt flavor | Registered flavor, no model on disk |
 |---|---|---|
-| service | rejected with a `400` error that lists the known flavors | uses the standard model, with a line in the log |
-| trainer | **prints a warning and trains the standard model** | **trains the standard model** |
+| service | rejected with a `400` error that lists the known flavors | **uses the standard model**, with a line in the log |
+| trainer | stops with an error that lists the known flavors | trains the flavor on its own corpus; an error if it has no corpus |
 
-Except for the `400`, all of them give plausible results from the wrong model.
-
-For the trainer of a registered flavor, this means: **as long as the flavored model is
-not on disk, training the flavor trains the standard model**, on the standard corpus, and replaces the
-standard model at the end. The first training of a new flavor therefore needs the bootstrap of the
-skill `train-model` ("Run it"): create the model file at the flavor's path first, and check the corpus
-paths the trainer prints.
+The case to watch is the service with a flavor that has no model: the result is plausible and comes from
+the standard model.
 
 For a flavor `xxx/yyy` of the `segmentation` model (the same for `header` and `fulltext`):
 
@@ -49,8 +44,7 @@ For a flavor `xxx/yyy` of the `segmentation` model (the same for `header` and `f
 | 8. Tests | the per-flavor cases of `GrobidModelsTest` and `GrobidRestServiceParamsTest` |
 | 9. Console and documentation | the flavor selector of `grobid-service/src/main/resources/web/index.html`; the table of flavors in `doc/Grobid-specialized-processes.md` |
 
-Then train it (skill `train-model`, with the bootstrap above); the model lands in
-`grobid-home/models/segmentation/xxx/yyy/`.
+Then train it (skill `train-model`); the model lands in `grobid-home/models/segmentation/xxx/yyy/`.
 
 To make the flavor part of the end-to-end evaluation (only meaningful if a gold corpus of that kind of
 document exists):
@@ -63,12 +57,11 @@ document exists):
 
 ### Check that the flavored model is really used
 
-Because of the silent fallback, this check is part of the work, not an option:
+Because the service falls back to the standard model, this check is part of the work, not an option:
 
 1. the training log reads the corpus of the flavor (the trainer prints the paths at its start:
-   `.../dataset/segmentation/xxx/yyy/corpus/...`, not `.../dataset/segmentation/corpus/...`), with no
-   `Warning, the flavor is not recognized`, and `git status` shows the model of the flavor as the only
-   model changed;
+   `.../dataset/segmentation/xxx/yyy/corpus/...`, not `.../dataset/segmentation/corpus/...`), and
+   `git status` shows the model of the flavor as the only model changed;
 2. the model file exists at the flavor's path, with a date after the training started;
 3. after a restart of the service, `curl localhost:8070/api/flavors` lists the model under the flavor
    (`{"flavor": "xxx/yyy", "models": ["segmentation"]}`): it gives the models found on disk for the

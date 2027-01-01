@@ -74,11 +74,17 @@ runs the check and each corpus, and names the reports `report-<dataset>-<suffix>
 `bash`: the script uses bash options and fails under a POSIX `sh`. `-n` prints the commands only. It
 has no option for consolidation: it runs `jatsEval` with its default, header consolidation on.
 
-Compare two sets of reports with
-`python .github/scripts/evaluation/compare_reports.py --reports <new> --baseline <old>`. The files are
-matched on everything after `report-` in their name: two runs of `run_evaluation.sh` must use **the
-same suffix** (`-s`) and different output directories, otherwise nothing matches and the scores are
-shown without deltas, with no error.
+Compare two runs of `run_evaluation.sh`, written to different output directories, by giving the suffix
+(`-s`) of each:
+
+```bash
+python .github/scripts/evaluation/compare_reports.py --reports <new> --suffix <new suffix> \
+       --baseline <old> --baseline-suffix <old suffix>
+```
+
+Without the two options the reports are matched on everything after `report-` in their name, which only
+works when both runs have the same suffix. A warning says when no dataset is in common: the scores are
+then shown without deltas.
 
 `-Prun=0` scores existing TEI in a few minutes: after changing only the evaluation code, or to score TEI
 produced elsewhere, do not process the PDFs again.
