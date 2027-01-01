@@ -15,6 +15,10 @@
  */
 package org.grobid.core.engines
 
+import ch.qos.logback.classic.Level
+import ch.qos.logback.classic.Logger
+import ch.qos.logback.classic.spi.ILoggingEvent
+import ch.qos.logback.core.read.ListAppender
 import org.apache.commons.lang3.StringUtils
 import org.apache.commons.lang3.tuple.Triple
 import org.grobid.core.analyzers.GrobidAnalyzer
@@ -40,6 +44,7 @@ import org.junit.AfterClass
 import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Test
+import org.slf4j.LoggerFactory
 import java.util.*
 import java.util.stream.Collectors
 
@@ -720,7 +725,12 @@ class FullTextParserTest {
 
         val discardedElements = tokens.subList(62, 71)
 
-        val output = FullTextParser.revertDiscardedTokensInMainResults(listOf(discardedElements), wapitiResults)
+        val output = FullTextParser.revertDiscardedTokensInMainResults(
+            listOf(discardedElements),
+            wapitiResults,
+            tokens.filter { it.text.isNotBlank() },
+            FIGURE_LABEL,
+        )
 
         val wapitiResultsAsList = convertResultsToList(output)
 
@@ -737,6 +747,211 @@ class FullTextParserTest {
         assertThat(paragraphsCount, `is`(5))
         assertThat(figuresCount, `is`(2))
         assertThat(tablesCount, `is`(1))
+    }
+
+    @Test
+    fun testRevertDiscardedFigureTokens_onlyChangesTheLaterIdenticalCaption() {
+        assertOnlyLaterCaptionReverted(FIGURE_LABEL)
+    }
+
+    @Test
+    fun testRevertDiscardedTableTokens_onlyChangesTheLaterIdenticalCaption() {
+        assertOnlyLaterCaptionReverted(TABLE_LABEL)
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_keepsTheLaterIdenticalCaption() {
+        val earlier = captionTokens()
+        val later = captionTokens()
+        assertFragmentReversion(
+            listOf(earlier, later),
+            listOf(earlier),
+            mapOf(0 to paragraphLabels()),
+            FIGURE_LABEL,
+        )
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_onlyChangesTheMiddleIdenticalCaption() {
+        val captions = List(3) { captionTokens() }
+        assertFragmentReversion(captions, listOf(captions[1]), mapOf(1 to paragraphLabels()), FIGURE_LABEL)
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_changesMultipleFragmentsInTheSameCall() {
+        val captions = List(3) { captionTokens() } + listOf(captionTokens("A unique fragment."))
+        assertFragmentReversion(
+            captions,
+            listOf(captions[1], captions[2], captions[3]),
+            mapOf(1 to paragraphLabels(), 2 to paragraphLabels(), 3 to paragraphLabels()),
+            FIGURE_LABEL,
+        )
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_startsAParagraphButStopsAtTheNextEntity() {
+        val caption = captionTokens()
+        val next = captionTokens("A unique caption.")
+        assertFragmentReversion(
+            listOf(caption, next),
+            listOf(caption + next),
+            mapOf(0 to paragraphLabels()),
+            FIGURE_LABEL,
+        )
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_preservesAnInlineLabelWithinTheFragment() {
+        val tokens = captionTokens()
+        val featureTokens = tokens.filter { it.text.isNotBlank() }
+        fun rows(labels: List<String>) = featureTokens.zip(labels).joinToString("\n") { (token, label) ->
+            "${token.text}\tfeature\t$label"
+        }
+        val input = rows(listOf("I-$FIGURE_LABEL", FIGURE_LABEL, CITATION_MARKER_LABEL, FIGURE_LABEL))
+        val expected = rows(listOf("I-$PARAGRAPH_LABEL", PARAGRAPH_LABEL, CITATION_MARKER_LABEL, PARAGRAPH_LABEL))
+
+        assertThat(
+            FullTextParser.revertDiscardedTokensInMainResults(listOf(tokens), input, featureTokens, FIGURE_LABEL),
+            `is`(expected),
+        )
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_skipsLeadingAndEmbeddedTokensWithoutFeatureRows() {
+        val caption = captionTokens(" \nFigure 3.\n Continued")
+        val piece = caption.take(2) + LayoutToken("@IMAGE") + caption.drop(2)
+        assertFragmentReversion(listOf(caption), listOf(piece), mapOf(0 to paragraphLabels()), FIGURE_LABEL)
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_skipsAnEmptyPieceAndContinues() {
+        val caption = captionTokens()
+        assertMissingFragmentWarning(0) {
+            assertFragmentReversion(
+                listOf(caption),
+                listOf(emptyList(), caption),
+                mapOf(0 to paragraphLabels()),
+                FIGURE_LABEL,
+            )
+        }
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_ignoresANonlocalCopyAndContinues() {
+        val retained = captionTokens()
+        val discarded = captionTokens("A unique fragment.")
+        val nonlocalCopy = captionTokens()
+        assertMissingFragmentWarning(nonlocalCopy.size) {
+            assertFragmentReversion(
+                listOf(retained, discarded),
+                listOf(nonlocalCopy, discarded),
+                mapOf(1 to paragraphLabels()),
+                FIGURE_LABEL,
+            )
+        }
+    }
+
+    private fun assertMissingFragmentWarning(tokenCount: Int, revert: () -> Unit) {
+        val logger = LoggerFactory.getLogger(FullTextParser::class.java) as Logger
+        val appender = ListAppender<ILoggingEvent>()
+        appender.start()
+        logger.addAppender(appender)
+        try {
+            revert()
+            val warnings = appender.list.filter { it.level == Level.WARN }.map { it.formattedMessage }
+            assertThat(warnings, `is`(listOf("Discarded $FIGURE_LABEL fragment has no fulltext result rows ($tokenCount layout tokens)")))
+        } finally {
+            logger.detachAppender(appender)
+            appender.stop()
+        }
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_revertsTheUniqueCaption() {
+        val retained = captionTokens()
+        val discarded = captionTokens("A unique fragment.")
+        assertFragmentReversion(
+            listOf(retained, discarded),
+            listOf(discarded),
+            mapOf(1 to paragraphLabels()),
+            FIGURE_LABEL,
+        )
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_revertsARepeatedFigureFragmentFromTypedAreaMerger() {
+        assertTypedAreaFragmentReverted(Figure(), FIGURE_LABEL, "Figure")
+    }
+
+    @Test
+    fun testRevertDiscardedTokens_revertsARepeatedTableFragmentFromTypedAreaMerger() {
+        assertTypedAreaFragmentReverted(Table(), TABLE_LABEL, "Table")
+    }
+
+    private fun assertTypedAreaFragmentReverted(item: Figure, itemLabel: String, kind: String) {
+        val phrase = "$kind 3. Continued"
+        val retained = captionTokens(phrase).onEach { it.page = 7 }
+        val main = captionTokens("Start of the item.").onEach { it.page = 7 }
+        val discarded = captionTokens(phrase).onEach { it.page = 8 }
+        item.layoutTokens = (main + discarded).toMutableList()
+        val merger = TypedAreaMerger(emptyList(), emptyList(), emptyList(), emptyMap())
+        val result = merger.merge(listOf(item), true)
+        assertThat(result.fragmentsToRevert, `is`(listOf(discarded)))
+
+        assertFragmentReversion(
+            listOf(retained, main, discarded),
+            result.fragmentsToRevert,
+            mapOf(2 to paragraphLabels()),
+            itemLabel,
+            continued = setOf(2),
+        )
+    }
+
+    private fun captionTokens(text: String = "Figure 3. Continued"): List<LayoutToken> = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text)
+
+    private fun paragraphLabels(): (Int) -> String = { index ->
+        if (index == 0) "I-$PARAGRAPH_LABEL" else PARAGRAPH_LABEL
+    }
+
+    private fun assertFragmentReversion(
+        blocks: List<List<LayoutToken>>,
+        discarded: List<List<LayoutToken>>,
+        expectedChanges: Map<Int, (Int) -> String>,
+        itemLabel: String,
+        continued: Set<Int> = emptySet(),
+    ) {
+        val featureBlocks = blocks.map { block -> block.filter { it.text.isNotBlank() } }
+        fun rows(changes: Map<Int, (Int) -> String>): String = featureBlocks.flatMapIndexed { block, tokens ->
+            tokens.mapIndexed { index, token ->
+                val label = changes[block]?.invoke(index) ?: if (index == 0 && block !in continued) "I-$itemLabel" else itemLabel
+                "${token.text}\tfeature\t$label"
+            }
+        }.joinToString("\n")
+
+        val output = FullTextParser.revertDiscardedTokensInMainResults(discarded, rows(emptyMap()), featureBlocks.flatten(), itemLabel)
+        assertThat(output, `is`(rows(expectedChanges)))
+    }
+
+    private fun assertOnlyLaterCaptionReverted(itemLabel: String) {
+        val caption = "Figure 3. Continued"
+        val tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken("$caption\nLead $caption\nAfter")
+        val featureTokens = tokens.filter { it.text.isNotBlank() }
+        val starts = tokens.indices.filter { tokens[it].text == "Figure" }
+        val discarded = tokens.subList(starts.last(), tokens.lastIndex)
+        val labels = listOf(
+            "I-$itemLabel", itemLabel, itemLabel, itemLabel, "I-$itemLabel",
+            itemLabel, itemLabel, itemLabel, itemLabel, "I-$PARAGRAPH_LABEL",
+        )
+        val results = featureTokens.zip(labels).joinToString("\n") { (token, label) ->
+            "${token.text}\tfeature\t$label"
+        }
+        val expectedLabels = labels.take(5) + "I-$PARAGRAPH_LABEL" + List(3) { PARAGRAPH_LABEL } + labels.last()
+        val expected = featureTokens.zip(expectedLabels).joinToString("\n") { (token, label) ->
+            "${token.text}\tfeature\t$label"
+        }
+
+        val output = FullTextParser.revertDiscardedTokensInMainResults(listOf(discarded), results, featureTokens, itemLabel)
+        assertThat(output, `is`(expected))
     }
 
     private fun convertResultsToList(output: String): MutableList<List<String>> = Arrays.stream(output.split("\n".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray())

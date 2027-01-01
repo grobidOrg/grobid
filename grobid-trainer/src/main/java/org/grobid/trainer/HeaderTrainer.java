@@ -39,7 +39,7 @@ public class HeaderTrainer extends AbstractTrainer {
     }
 
     public HeaderTrainer(Flavor flavor) {
-        super(GrobidModels.getModelFlavor(GrobidModels.HEADER, flavor));
+        super(GrobidModels.getModelFlavorWithoutFallback(GrobidModels.HEADER, flavor));
         this.flavor = flavor;
     }
 

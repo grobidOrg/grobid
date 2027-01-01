@@ -103,6 +103,18 @@ public class GrobidModelsTest {
     }
 
     @Test
+    public void testGrobidFlavor_missingWithoutFallback_shouldReturnTheFlavor() throws Exception {
+        GrobidModel modelFlavor = GrobidModels
+                .getModelFlavorWithoutFallback(GrobidModels.DATE, GrobidModels.Flavor.IETF);
+        assertThat(modelFlavor.getFolderName(), is("date/sdo/ietf"));
+        assertThat(modelFlavor.getModelPath(), endsWith("date/sdo/ietf/model.wapiti"));
+
+        assertThat(
+                GrobidModels.getModelFlavorWithoutFallback(GrobidModels.DATE, null),
+                is((GrobidModel) GrobidModels.DATE));
+    }
+
+    @Test
     public void testGetFlavoredModels_flavorsWithTrainedModels_shouldReturnTheModelsOnDisk() throws Exception {
         assertThat(
                 GrobidModels.getFlavoredModels(GrobidModels.Flavor.ARTICLE_LIGHT),
