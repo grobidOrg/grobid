@@ -33,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
 
 ### Fixed
+- An ORCID icon is now given to the author printed just before it on the same line, when this author has no ORCID yet. It was given to any name its link touched, even by a hair: a name of the line above, which also lost its last letters ("Fang" became "Fan"), or the author after the comma; an icon that touched no text was ignored
 - A list of authors printed again in the header (article page after a repository cover page, ORCID list, contact lines) was dropped with all it contained. It now completes the authors already found with what they do not have: ORCID, full forenames, title, suffix and, when it names most of the authors, affiliation markers
 - Training a flavor that has no model on disk yet (its first training) read the corpus of the standard model and replaced the standard model, without a message: the flavor is now always trained on its own corpus, into its own model. A flavor without corpus, or an unknown flavor name, is an error
 - A Python 3.13 environment was rejected when starting GROBID with DeLFT models, although documented as supported. The versions accepted are now those of DeLFT 1.x, 3.10 to 3.13
