@@ -1,6 +1,6 @@
 ---
 name: measure-change
-description: Measure whether a change to Grobid (a rule in the code, a retrained model, corrected or added training data, a new pdfalto) improves the output, with a paired before/after comparison. Use when asked whether a change helps, to assess a rule or a model before proposing it, to explain a difference between two evaluation runs, or to decide whether a small score difference is real.
+description: Measure whether a change to Grobid (a rule in the code, a retrained model, corrected or added training data, a new pdfalto) improves the output, with a paired before/after comparison. Use when asked whether a change helps, to assess a rule or a model before proposing it, to explain a difference between two evaluation runs, or to find out whether a small score difference is more than noise.
 ---
 
 # Measure the effect of a change
@@ -44,7 +44,8 @@ Two sets, for two questions:
 - **A study set, to see what the change does.** A few hundred to a few thousand documents of varied
   sources and layouts that are in no evaluation corpus and no training corpus. Without gold data, the
   outputs are compared with each other. This is where cases are read and the rule is adjusted.
-- **The evaluation corpora, for the score** (skill `e2e-evaluation`), run once the change is settled.
+- **The evaluation corpora, for the score** (skill `e2e-evaluation`), run once the change is settled. The
+  score is a measurement to report next to the counts, not a target to reach.
 
 Do not study and adjust on the evaluation corpora: after a few rounds the rule fits their documents,
 and the score no longer says anything about other documents.
@@ -93,8 +94,8 @@ at random and give the sample size.
   small corpus. So, for a change of data or features:
   - compare with a model retrained on the old data in the same conditions, not only with the shipped
     one, when the expected effect is small;
-  - repeat the training when a decision hangs on a difference of that size: an effect that survives
-    several runs is real;
+  - repeat the training before stating a difference of that size as an effect of the change: one that
+    survives several runs is real;
   - an effect on fields the change cannot touch gives the size of the noise in the run.
 - **Evaluation reports**: check what the baseline is before reading a delta (skill `e2e-evaluation`,
   "Reading a report"). Per corpus, give the number of documents behind a difference: 0.3 point over
@@ -109,7 +110,10 @@ at random and give the sample size.
   not of content; it can also be an artefact of how the evaluator normalises the gold. Look at the
   cases before calling it a regression or an improvement.
 
-## 5. Decide
+## 5. Judge the change on the cases
+
+This is about the changed outputs counted in step 3. The end-to-end scores are not a criterion here:
+they are reported as measured, and whether to accept the change is for the maintainers to decide.
 
 - Better and worse cases are not exchangeable: a rule that fixes 40 documents and damages 10 others in
   a new way is a different proposal from one that fixes 30 and damages none. Give both numbers.
@@ -118,7 +122,7 @@ at random and give the sample size.
 - Prefer the rule that is stated on structure and layout and needs no tuning to the one with a
   threshold or a word list fitted to the study set: a parameter fitted on a sample is noise on the next
   one. When a threshold is unavoidable, show the counts on both sides of it.
-- A change that helps the score and that nobody can explain on the cases is not understood yet.
+- A score that moves, up or down, without cases that explain it is not understood yet: report it as such.
 - Propose the change when the changed outputs are mostly better, every class of damage is known and
   counted, and none of them is worse than what is fixed. Otherwise narrow the rule and measure again;
   "it fixes my examples" is where the measure starts.

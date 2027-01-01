@@ -12,6 +12,14 @@ The evaluation processes the PDFs of a gold corpus and compares the TEI with the
 field, for the header, the citations and the full text. It measures the whole pipeline, not one model:
 for one model on its own evaluation set, see the skill `train-model`.
 
+**It is a measurement, not a target.** Do not work towards the scores: no rule, parameter, model or
+training document is chosen because it raises them, otherwise they stop measuring anything. Report what
+was measured: the scores, the baseline, what moved and what is known about why. Do not conclude from the
+scores that a change is good or bad, that a pull request should be merged or reverted, or that one model
+should replace another: a score mixes the change with the retraining variation, the choices of the gold
+data and the way the fields are matched, and fields and corpora often move in opposite directions. That
+judgement belongs to the maintainers, with other evidence next to the scores (skill `measure-change`).
+
 ## On GitHub Actions (the usual way)
 
 A full run takes hours on a workstation; the workflow splits each corpus into shards and reports the
@@ -91,7 +99,8 @@ produced elsewhere, do not process the PDFs again.
 
 ## Reading a report
 
-Do these checks before explaining any number.
+Do these checks before explaining any number. They establish what the numbers measure, not whether the
+change should be accepted.
 
 1. **Which baseline.** The report of a pull request is compared with the latest successful run of the
    same profile, flavor and consolidation **on the default branch**, not with the commit the branch
@@ -125,6 +134,10 @@ are in the collapsed full report under it, with precision, recall and F1 per fie
 a difference of punctuation, case or spacing; a drop in recall alone is missing content; a drop in
 precision alone is extra content. Find the cause with the skill `diagnose-extraction` on documents
 where the field changed, and count the cases over the whole corpus rather than describing one document.
+
+When reporting, give the gains and the losses with the same detail, per corpus and per field, and say
+which deltas are within the usual variation or unexplained. Do not sum them up in a verdict ("better
+overall", "safe to merge").
 
 ## Traps
 

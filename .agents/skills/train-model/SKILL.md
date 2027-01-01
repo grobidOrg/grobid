@@ -103,8 +103,9 @@ in `Dockerfile.delft`.
    comparison with the previous model, on the model's own evaluation set.
 2. Process a few documents with the new model and look at the output before any benchmark.
 3. Run the end-to-end evaluation (skill `e2e-evaluation`) for a model that feeds the published scores,
-   and judge the result with the skill `measure-change`: retraining on unchanged data already moves the
-   scores a little.
+   and report the scores as a measurement, not as the reason to keep or drop the model: retraining on
+   unchanged data already moves them a little. The effect of the new model on the output is studied
+   with the skill `measure-change`.
 4. Commit the model together with the training data or the code that produced it, so that a commit
    never holds a model that its own tree cannot reproduce. Say in the message which data and engine.
 
