@@ -234,7 +234,7 @@ public class GrobidRestServiceParamsTest {
     @Test
     public void processStatelessHeaderDocumentReturnXml_allParamsSet_routesParsedValuesAsXml() {
         Response response = target
-                .processStatelessHeaderDocumentReturnXml(input, "3", "1", "0", "true", 1, 4, "1", "header", null);
+                .processStatelessHeaderDocumentReturnXml(input, "3", "1", "0", "true", "0", 1, 4, "1", "header", null);
 
         verify(restProcessFiles).processStatelessHeaderDocument(
                 same(input),
@@ -242,6 +242,7 @@ public class GrobidRestServiceParamsTest {
                 eq(true),
                 eq(false),
                 eq(true),
+                eq(false),
                 eq(1),
                 eq(4),
                 eq(Collections.emptyList()),
@@ -254,7 +255,7 @@ public class GrobidRestServiceParamsTest {
 
     @Test
     public void processStatelessHeaderDocumentReturnXml_complementaryFlags_routesParsedValuesAsXml() {
-        target.processStatelessHeaderDocumentReturnXml(input, "1", "0", "1", "0", 0, 2, "0", null, null);
+        target.processStatelessHeaderDocumentReturnXml(input, "1", "0", "1", "0", "1", 0, 2, "0", null, null);
 
         verify(restProcessFiles).processStatelessHeaderDocument(
                 same(input),
@@ -262,6 +263,7 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(true),
                 eq(false),
+                eq(true),
                 eq(0),
                 eq(2),
                 eq(Collections.emptyList()),
@@ -305,6 +307,7 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(true),
                 eq(false),
+                eq(false),
                 eq(1),
                 eq(3),
                 eq(Collections.emptyList()),
@@ -345,6 +348,7 @@ public class GrobidRestServiceParamsTest {
                 7,
                 "1",
                 "0",
+                "0",
                 coordinates,
                 "1",
                 "fulltext",
@@ -363,6 +367,7 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(7),
                 eq(true),
+                eq(false),
                 eq(false),
                 eq(Arrays.asList("ref", "biblStruct")),
                 eq(true),
@@ -390,6 +395,7 @@ public class GrobidRestServiceParamsTest {
                 7,
                 "1",
                 "0",
+                "0",
                 coordinates,
                 "1",
                 "fulltext",
@@ -408,6 +414,7 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(7),
                 eq(true),
+                eq(false),
                 eq(false),
                 eq(Arrays.asList("ref", "biblStruct")),
                 eq(true),
@@ -433,6 +440,7 @@ public class GrobidRestServiceParamsTest {
                 -1,
                 "0",
                 "true",
+                "1",
                 null,
                 "0",
                 null,
@@ -451,6 +459,7 @@ public class GrobidRestServiceParamsTest {
                 eq(-1),
                 eq(-1),
                 eq(false),
+                eq(true),
                 eq(true),
                 eq(Collections.emptyList()),
                 eq(false),
@@ -472,6 +481,7 @@ public class GrobidRestServiceParamsTest {
                 "1",
                 2,
                 7,
+                "0",
                 "0",
                 "0",
                 null,
@@ -557,6 +567,7 @@ public class GrobidRestServiceParamsTest {
                 7,
                 "1",
                 "0",
+                "0",
                 coordinates,
                 "1",
                 "segmentation,fulltext",
@@ -574,6 +585,7 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(7),
                 eq(true),
+                eq(false),
                 eq(false),
                 eq(Arrays.asList("figure", "ref")),
                 eq(true),
@@ -600,6 +612,7 @@ public class GrobidRestServiceParamsTest {
                 7,
                 "1",
                 "0",
+                "0",
                 coordinates,
                 "1",
                 "segmentation,fulltext",
@@ -617,6 +630,7 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(7),
                 eq(true),
+                eq(false),
                 eq(false),
                 eq(Arrays.asList("figure", "ref")),
                 eq(true),
@@ -641,6 +655,7 @@ public class GrobidRestServiceParamsTest {
                 2,
                 "0",
                 "true",
+                "0",
                 null,
                 "0",
                 null,
@@ -659,6 +674,7 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(false),
                 eq(true),
+                eq(false),
                 eq(Collections.emptyList()),
                 eq(false),
                 isNull(),
@@ -680,6 +696,7 @@ public class GrobidRestServiceParamsTest {
                 2,
                 "0",
                 "true",
+                "0",
                 null,
                 "0",
                 null,
@@ -698,6 +715,7 @@ public class GrobidRestServiceParamsTest {
                 eq(2),
                 eq(false),
                 eq(true),
+                eq(false),
                 eq(Collections.emptyList()),
                 eq(false),
                 isNull(),
@@ -719,6 +737,7 @@ public class GrobidRestServiceParamsTest {
                 -1,
                 null,
                 null,
+                "0",
                 null,
                 "0",
                 null,
@@ -742,6 +761,7 @@ public class GrobidRestServiceParamsTest {
                 -1,
                 null,
                 null,
+                "0",
                 null,
                 "0",
                 null,
@@ -765,12 +785,56 @@ public class GrobidRestServiceParamsTest {
                 -1,
                 null,
                 null,
+                "0",
                 null,
                 "0",
                 null,
                 null);
 
         verifyFulltextAssetConsolidation(0, 2, 0);
+    }
+
+    @Test
+    public void processFulltextAssetDocument_includeTextStyles_isPassed() throws Exception {
+        target.processFulltextAssetDocument_post(
+                input,
+                null,
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                -1,
+                -1,
+                null,
+                null,
+                "1",
+                null,
+                "0",
+                null,
+                null);
+
+        verify(restProcessFiles).processStatelessFulltextAssetDocument(
+                same(input),
+                isNull(),
+                eq(0),
+                eq(0),
+                eq(0),
+                eq(false),
+                eq(false),
+                eq(false),
+                eq(-1),
+                eq(-1),
+                eq(false),
+                eq(false),
+                eq(true),
+                eq(Collections.emptyList()),
+                eq(false),
+                isNull(),
+                eq(Collections.emptyList()));
+        assertThat(defaultValueOf(POST_FULLTEXT_ASSET, GrobidRestService.INCLUDE_TEXT_STYLES), is("0"));
+        assertThat(defaultValueOf(PUT_FULLTEXT_ASSET, GrobidRestService.INCLUDE_TEXT_STYLES), is("0"));
     }
 
     @Test
@@ -1461,6 +1525,7 @@ public class GrobidRestServiceParamsTest {
                     -1,
                     generateIDs,
                     segmentSentences,
+                    "0",
                     coordinates,
                     "0",
                     null,
@@ -1479,6 +1544,7 @@ public class GrobidRestServiceParamsTest {
                 -1,
                 generateIDs,
                 segmentSentences,
+                "0",
                 coordinates,
                 "0",
                 null,
@@ -1505,6 +1571,7 @@ public class GrobidRestServiceParamsTest {
                 eq(-1),
                 eq(false),
                 eq(false),
+                eq(false),
                 eq(Collections.emptyList()),
                 eq(false),
                 isNull(),
@@ -1524,6 +1591,7 @@ public class GrobidRestServiceParamsTest {
                 eq(false),
                 eq(-1),
                 eq(-1),
+                eq(false),
                 eq(false),
                 eq(false),
                 eq(Collections.emptyList()),
@@ -1554,6 +1622,7 @@ public class GrobidRestServiceParamsTest {
                 anyInt(),
                 anyBoolean(),
                 anyBoolean(),
+                eq(false),
                 anyList(),
                 anyBoolean(),
                 any(),
@@ -1584,6 +1653,7 @@ public class GrobidRestServiceParamsTest {
                 anyInt(),
                 generate.capture(),
                 segment.capture(),
+                eq(false),
                 anyList(),
                 anyBoolean(),
                 any(),
@@ -1614,6 +1684,7 @@ public class GrobidRestServiceParamsTest {
                 anyInt(),
                 anyBoolean(),
                 anyBoolean(),
+                eq(false),
                 routed.capture(),
                 anyBoolean(),
                 any(),

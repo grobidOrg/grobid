@@ -3117,6 +3117,7 @@ public class FullTextParser extends AbstractParser {
                     currentResult = new Equation();
                 }
                 currentResult.appendContent(clusterContent);
+                currentResult.addContentTokens(cluster.concatTokens());
                 currentResult.addLayoutTokens(cluster.concatTokens());
             } else if (clusterLabel.equals(TaggingLabels.EQUATION_LABEL)) {
                 currentResult.appendLabel(clusterContent);

@@ -100,6 +100,8 @@ public class GrobidMain {
                 "  -addElementId:\n \tadd xml:id attribute automatically to the XML elements in the resulting TEI XML, by default no xml:id are added.\n");
         help.append(
                 "  -segmentSentences:\n \tadd sentence segmentation level structures for paragraphs in the TEI XML result, by default no sentence segmentation is present.\n");
+        help.append(
+                "  -includeTextStyles:\n \twrite the bold, italic, superscript and subscript text as <hi rend=\"...\"> in the TEI XML result, by default the font styles are not written.\n");
         help.append("  -exe:\n \tgives the command to execute. The value should be one of these:\n");
         help.append("\t" + availableCommands + "\n");
         return help.toString();
@@ -182,6 +184,10 @@ public class GrobidMain {
                 }
                 if (currArg.equals("-segmentSentences")) {
                     gbdArgs.setSegmentSentences(true);
+                    continue;
+                }
+                if (currArg.equals("-includeTextStyles")) {
+                    gbdArgs.setIncludeTextStyles(true);
                     continue;
                 }
                 if (currArg.equals("-r")) {

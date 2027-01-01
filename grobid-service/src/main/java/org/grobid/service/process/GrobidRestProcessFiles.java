@@ -152,6 +152,7 @@ public class GrobidRestProcessFiles {
                 includeRawAffiliations,
                 includeRawCopyrights,
                 includeDiscardedText,
+                false,
                 startPage,
                 endPage,
                 null,
@@ -166,6 +167,7 @@ public class GrobidRestProcessFiles {
             final boolean includeRawAffiliations,
             final boolean includeRawCopyrights,
             final boolean includeDiscardedText,
+            final boolean includeTextStyles,
             int startPage,
             int endPage,
             final List<org.grobid.core.layout.TypedArea> typedAreas,
@@ -212,6 +214,7 @@ public class GrobidRestProcessFiles {
                     .includeRawAffiliations(includeRawAffiliations)
                     .includeRawCopyrights(includeRawCopyrights)
                     .includeDiscardedText(includeDiscardedText)
+                    .includeTextStyles(includeTextStyles)
                     .typedAreas(typedAreas)
                     .debugLabelingCollector(debugCollector)
                     .build();
@@ -397,6 +400,7 @@ public class GrobidRestProcessFiles {
                 endPage,
                 generateIDs,
                 segmentSentences,
+                false,
                 teiCoordinates,
                 false,
                 null,
@@ -417,6 +421,7 @@ public class GrobidRestProcessFiles {
             final int endPage,
             final boolean generateIDs,
             final boolean segmentSentences,
+            final boolean includeTextStyles,
             final List<String> teiCoordinates,
             final boolean debugMode,
             final String modelsParam,
@@ -467,6 +472,7 @@ public class GrobidRestProcessFiles {
                     .generateTeiIds(generateIDs)
                     .generateTeiCoordinates(teiCoordinates)
                     .withSentenceSegmentation(segmentSentences)
+                    .includeTextStyles(includeTextStyles)
                     .flavor(flavor)
                     .typedAreas(typedAreas)
                     .debugLabelingCollector(debugCollector)
@@ -630,6 +636,7 @@ public class GrobidRestProcessFiles {
                 endPage,
                 generateIDs,
                 segmentSentences,
+                false,
                 teiCoordinates,
                 false,
                 null,
@@ -649,6 +656,7 @@ public class GrobidRestProcessFiles {
             final int endPage,
             final boolean generateIDs,
             final boolean segmentSentences,
+            final boolean includeTextStyles,
             final List<String> teiCoordinates,
             final boolean debugMode,
             final String modelsParam,
@@ -702,6 +710,7 @@ public class GrobidRestProcessFiles {
                     .generateTeiCoordinates(teiCoordinates)
                     .pdfAssetPath(new File(assetPath))
                     .withSentenceSegmentation(segmentSentences)
+                    .includeTextStyles(includeTextStyles)
                     .flavor(flavor)
                     .typedAreas(typedAreas)
                     .debugLabelingCollector(debugCollector)

@@ -177,6 +177,7 @@ public class GrobidRestProcessFilesTest {
         assertThat(config.getValue().getIncludeRawAffiliations(), is(true));
         assertThat(config.getValue().getIncludeRawCopyrights(), is(false));
         assertThat(config.getValue().isIncludeDiscardedText(), is(true));
+        assertThat(config.getValue().isIncludeTextStyles(), is(true));
         assertThat(config.getValue().getDebugLabelingCollector(), is(nullValue()));
     }
 
@@ -438,6 +439,7 @@ public class GrobidRestProcessFilesTest {
         assertThat(config.getValue().getEndPage(), is(7));
         assertThat(config.getValue().isGenerateTeiIds(), is(true));
         assertThat(config.getValue().isWithSentenceSegmentation(), is(false));
+        assertThat(config.getValue().isIncludeTextStyles(), is(true));
         assertThat(config.getValue().getGenerateTeiCoordinates(), is(COORDINATES));
         assertThat(config.getValue().getFlavor(), is("article/light"));
         assertThat(config.getValue().getPdfAssetPath(), is(nullValue()));
@@ -594,6 +596,7 @@ public class GrobidRestProcessFilesTest {
         assertThat(config.getValue().getEndPage(), is(7));
         assertThat(config.getValue().isGenerateTeiIds(), is(true));
         assertThat(config.getValue().isWithSentenceSegmentation(), is(false));
+        assertThat(config.getValue().isIncludeTextStyles(), is(true));
         assertThat(config.getValue().getGenerateTeiCoordinates(), is(COORDINATES));
         assertThat(config.getValue().getFlavor(), is("article/light"));
         assertThat(config.getValue().getPdfAssetPath().getParentFile(), is(GrobidProperties.getTempPath()));
@@ -1126,6 +1129,7 @@ public class GrobidRestProcessFilesTest {
                         true,
                         false,
                         true,
+                        true,
                         1,
                         3,
                         Collections.emptyList(),
@@ -1153,6 +1157,7 @@ public class GrobidRestProcessFilesTest {
                 7,
                 true,
                 false,
+                true,
                 COORDINATES,
                 debugMode,
                 models,
@@ -1177,6 +1182,7 @@ public class GrobidRestProcessFilesTest {
                 7,
                 true,
                 false,
+                true,
                 COORDINATES,
                 debugMode,
                 models,

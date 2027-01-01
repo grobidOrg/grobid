@@ -222,12 +222,14 @@ public class ProcessEngine implements Closeable {
                                     .pdfAssetPath(new File(assetPath))
                                     .generateTeiCoordinates(elementCoordinates)
                                     .withSentenceSegmentation(segmentSentences)
+                                    .includeTextStyles(pGbdArgs.getIncludeTextStyles())
                                     .generateTeiIds(addElementId)
                                     .build();
                         } else
                             config = GrobidAnalysisConfig.builder()
                                     .generateTeiCoordinates(elementCoordinates)
                                     .withSentenceSegmentation(segmentSentences)
+                                    .includeTextStyles(pGbdArgs.getIncludeTextStyles())
                                     .generateTeiIds(addElementId)
                                     .build();
                         result = getEngine().fullTextToTEI(currPdf, config);

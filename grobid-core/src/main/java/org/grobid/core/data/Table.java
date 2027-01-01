@@ -15,6 +15,8 @@
  */
 package org.grobid.core.data;
 
+import static org.grobid.core.document.TEIFormatter.appendRefNodes;
+import static org.grobid.core.document.TEIFormatter.appendText;
 import static org.grobid.core.document.TEIFormatter.generateDiscardedTextNote;
 import static org.grobid.core.document.TEIFormatter.isNewParagraph;
 import static org.grobid.core.document.xml.XmlBuilderUtils.*;
@@ -177,15 +179,13 @@ public class Table extends Figure {
                                     false,
                                     citationMarkerType);
                             if (refNodes != null) {
-                                for (Node n : refNodes) {
-                                    desc.appendChild(n);
-                                }
+                                appendRefNodes(desc, refNodes, cluster.concatTokens(), config);
                             }
                         } catch (Exception e) {
                             LOGGER.warn("Problem when serializing TEI fragment for table caption", e);
                         }
                     } else {
-                        desc.appendChild(textNode(clusterContent));
+                        appendText(desc, clusterContent, cluster.concatTokens(), config);
                     }
 
                     if (StringUtils.isNotBlank(desc.getValue()) && config.isWithSentenceSegmentation()) {
@@ -210,7 +210,11 @@ public class Table extends Figure {
                     }
                 }
             } else {
-                desc.appendChild(LayoutTokensUtil.normalizeText(caption.toString()).trim());
+                appendText(
+                        desc,
+                        LayoutTokensUtil.normalizeText(caption.toString()).trim(),
+                        captionLayoutTokens,
+                        config);
             }
         }
 
@@ -256,9 +260,7 @@ public class Table extends Figure {
                                     false,
                                     citationMarkerType);
                             if (refNodes != null) {
-                                for (Node n : refNodes) {
-                                    p.appendChild(n);
-                                }
+                                appendRefNodes(p, refNodes, cluster.concatTokens(), config);
                             }
                         } catch (Exception e) {
                             LOGGER.warn("Problem when serializing TEI fragment for table note", e);
@@ -268,7 +270,7 @@ public class Table extends Figure {
                             noteNode.appendChild(p);
                             p = teiElement("p");
                         }
-                        p.appendChild(textNode(clusterContent));
+                        appendText(p, clusterContent, cluster.concatTokens(), config);
                     }
                 }
                 if (p.getChildCount() > 0) {
@@ -285,7 +287,7 @@ public class Table extends Figure {
                 }
             } else {
                 Element p = teiElement("p");
-                p.appendChild(LayoutTokensUtil.normalizeText(note.toString()).trim());
+                appendText(p, LayoutTokensUtil.normalizeText(note.toString()).trim(), noteLayoutTokens, config);
 
                 if (config.isWithSentenceSegmentation()) {
                     // we need a sentence segmentation of the figure caption

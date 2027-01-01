@@ -110,6 +110,10 @@ public class GrobidAnalysisConfig {
     // if true, the TEI text will be segmented into sentences
     private boolean withSentenceSegmentation = false;
 
+    // if true, the font styles of the PDF (bold, italic, superscript, subscript) are written in the
+    // TEI as <hi rend="...">
+    private boolean includeTextStyles = false;
+
     // when non-null, parsers append their raw CRF labelling output to this collector
     // so the REST layer can return it in debug mode instead of the TEI XML
     private DebugLabelingCollector debugLabelingCollector = null;
@@ -226,6 +230,14 @@ public class GrobidAnalysisConfig {
             return this;
         }
 
+        /**
+         * @param b if true, write the bold, italic, superscript and subscript text as {@code <hi rend="...">}
+         */
+        public GrobidAnalysisConfigBuilder includeTextStyles(boolean b) {
+            config.includeTextStyles = b;
+            return this;
+        }
+
         public GrobidAnalysisConfigBuilder analyzer(Analyzer a) {
             config.analyzer = a;
             return this;
@@ -291,6 +303,9 @@ public class GrobidAnalysisConfig {
         sb.append(", includeRawCopyrights=").append(includeRawCopyrights);
         sb.append(", generateTeiIds=").append(generateTeiIds);
         sb.append(", generateTeiCoordinates=").append(generateTeiCoordinates);
+        if (includeTextStyles) {
+            sb.append(", includeTextStyles=").append(includeTextStyles);
+        }
         sb.append(", flavor=").append(flavor);
         sb.append(", debugLabelingCollector=").append(debugLabelingCollector != null ? "enabled" : "disabled");
 
@@ -371,6 +386,10 @@ public class GrobidAnalysisConfig {
 
     public boolean isWithSentenceSegmentation() {
         return withSentenceSegmentation;
+    }
+
+    public boolean isIncludeTextStyles() {
+        return includeTextStyles;
     }
 
     public String getFlavor() {

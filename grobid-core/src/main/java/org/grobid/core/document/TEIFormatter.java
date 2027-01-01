@@ -45,6 +45,7 @@ import org.grobid.core.data.*;
 import org.grobid.core.data.CopyrightsLicense.CopyrightsOwner;
 import org.grobid.core.data.CopyrightsLicense.License;
 import org.grobid.core.data.Date;
+import org.grobid.core.document.xml.TextStyles;
 import org.grobid.core.document.xml.XmlBuilderUtils;
 import org.grobid.core.engines.Engine;
 import org.grobid.core.engines.FullTextParser;
@@ -196,7 +197,7 @@ public class TEIFormatter {
         }
 
         if (biblio.getTitle() != null) {
-            tei.append(TextUtilities.HTMLEncode(biblio.getTitle()));
+            tei.append(encodeTitle(biblio.getTitle(), biblio.getLayoutTokens(TaggingLabels.HEADER_TITLE), config));
         }
 
         tei.append("</title>\n");
@@ -494,10 +495,11 @@ public class TEIFormatter {
             }
 
             // here check the language ?
+            String titleText = encodeTitle(title, biblio.getLayoutTokens(TaggingLabels.HEADER_TITLE), config);
             if (english_title == null)
-                tei.append(">" + TextUtilities.HTMLEncode(title) + "</title>\n");
+                tei.append(">" + titleText + "</title>\n");
             else
-                tei.append(" xml:lang=\"" + language + "\">" + TextUtilities.HTMLEncode(title) + "</title>\n");
+                tei.append(" xml:lang=\"" + language + "\">" + titleText + "</title>\n");
         }
 
         boolean hasEnglishTitle = false;
@@ -1086,7 +1088,9 @@ public class TEIFormatter {
                     String divID = KeyGen.getKey().substring(0, 7);
                     tei.append(" xml:id=\"_" + divID + "\"");
                 }
-                tei.append(">").append(TextUtilities.HTMLEncode(abstractText)).append("</p>");
+                tei.append(">")
+                        .append(encodeText(abstractText, biblio.getLayoutTokens(TaggingLabels.HEADER_ABSTRACT), config))
+                        .append("</p>");
             }
 
             tei.append("\n\t\t\t</abstract>\n");
@@ -1493,15 +1497,13 @@ public class TEIFormatter {
                                     config.isGenerateTeiCoordinates("ref"),
                                     false);
                             if (refNodes != null) {
-                                for (Node n : refNodes) {
-                                    pNote.appendChild(n);
-                                }
+                                appendRefNodes(pNote, refNodes, cluster.concatTokens(), config);
                             }
                         } catch (Exception e) {
                             LOGGER.warn("Problem when serializing TEI fragment for figure caption", e);
                         }
                     } else {
-                        pNote.appendChild(textNode(clusterContent));
+                        appendText(pNote, clusterContent, cluster.concatTokens(), config);
                     }
                 }
             } else {
@@ -1913,7 +1915,8 @@ public class TEIFormatter {
             } else if (clusterLabel.equals(TaggingLabels.ITEM)) {
                 String clusterContent = LayoutTokensUtil.normalizeText(cluster.concatTokens());
                 //curDiv.appendChild(teiElement("item", clusterContent));
-                Element itemNode = teiElement("item", clusterContent);
+                Element itemNode = teiElement("item");
+                appendText(itemNode, clusterContent, cluster.concatTokens(), config);
                 if (!MARKER_LABELS.contains(lastClusterLabel) && (lastClusterLabel != TaggingLabels.ITEM)) {
                     curList = teiElement("list");
                     curDiv.appendChild(curList);
@@ -2028,7 +2031,7 @@ public class TEIFormatter {
                             }
                         }
                     }
-                    curParagraph.appendChild(clusterContent);
+                    appendText(curParagraph, clusterContent, clusterTokens, config);
                     curParagraphTokens.addAll(clusterTokens);
                 } else {
                     if (isNewParagraph(lastClusterLabel, curParagraph)) {
@@ -2102,7 +2105,7 @@ public class TEIFormatter {
                             curParagraph.appendChild(new Text(" "));
                         }
 
-                        curParagraph.appendChild(clusterContentBefore);
+                        appendText(curParagraph, clusterContentBefore, before, config);
                         if (config.isGenerateTeiCoordinates("p")) {
                             String coords = LayoutTokensUtil.getCoordsString(before);
                             if (curParagraph.getAttribute("coords") != null
@@ -2160,7 +2163,7 @@ public class TEIFormatter {
                         }
                     }
 
-                    curParagraph.appendChild(remainingClusterContent);
+                    appendText(curParagraph, remainingClusterContent, remaining, config);
                     curParagraphTokens.addAll(remaining);
                 }
             } else if (MARKER_LABELS.contains(clusterLabel)) {
@@ -2250,9 +2253,7 @@ public class TEIFormatter {
                     }
 
                     if (!footNoteCallout) {
-                        for (Node n : refNodes) {
-                            parent.appendChild(n);
-                        }
+                        appendRefNodes(parent, refNodes, refTokens, config);
                     }
                 }
 
@@ -2332,6 +2333,51 @@ public class TEIFormatter {
         return buffer;
     }
 
+    /**
+     * Append a text to an element, with the font styles of its tokens when they are requested.
+     */
+    public static void appendText(Element parent, String text, List<LayoutToken> tokens, GrobidAnalysisConfig config) {
+        if (config.isIncludeTextStyles()) {
+            TextStyles.append(parent, text, tokens);
+        } else {
+            parent.appendChild(text);
+        }
+    }
+
+    /**
+     * Append the result of the resolution of a reference marker. A marker which is not a reference after all
+     * (e.g. the exponent of "cm2") is a simple text, and keeps its font styles like the text around it.
+     */
+    public static void appendRefNodes(
+            Element parent,
+            List<Node> refNodes,
+            List<LayoutToken> tokens,
+            GrobidAnalysisConfig config) {
+        if (refNodes.size() == 1 && refNodes.get(0) instanceof Text) {
+            appendText(parent, refNodes.get(0).getValue(), tokens, config);
+        } else {
+            for (Node node : refNodes) {
+                parent.appendChild(node);
+            }
+        }
+    }
+
+    /**
+     * The bold of a title belongs to the layout, as for the section titles, and is not written.
+     */
+    private static String encodeTitle(String title, List<LayoutToken> tokens, GrobidAnalysisConfig config) {
+        return config.isIncludeTextStyles()
+                ? TextStyles.toXml(
+                        title,
+                        tokens,
+                        List.of(TextStyles.ITALIC, TextStyles.SUPERSCRIPT, TextStyles.SUBSCRIPT))
+                : TextUtilities.HTMLEncode(title);
+    }
+
+    private static String encodeText(String text, List<LayoutToken> tokens, GrobidAnalysisConfig config) {
+        return config.isIncludeTextStyles() ? TextStyles.toXml(text, tokens) : TextUtilities.HTMLEncode(text);
+    }
+
     private static Element generateNoteRef(
             List<LayoutToken> noteTokens,
             String noteLabel,
@@ -2382,6 +2428,9 @@ public class TEIFormatter {
         String text = curParagraph.getValue();
         if (StringUtils.isBlank(text))
             return;
+
+        // the font styles play no role in the segmentation: they are put back in the sentences at the end
+        List<TextStyles.Span> styles = TextStyles.detach(curParagraph);
 
         // identify ref nodes, ref spans and ref positions
         Map<Integer, Node> mapRefNodes = new HashMap<>();
@@ -2548,6 +2597,7 @@ public class TEIFormatter {
                 local_text_chunk = XmlBuilderUtils.stripNonValidXMLCharacters(local_text_chunk);
                 sentenceElement.appendChild(local_text_chunk);
             }
+            TextStyles.attach(sentenceElement, theSentences.get(i).start, styles);
             curParagraph.appendChild(sentenceElement);
         }
 

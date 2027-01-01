@@ -24,6 +24,7 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -34,6 +35,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.analyzers.GrobidAnalyzer;
+import org.grobid.core.data.BiblioItem;
 import org.grobid.core.data.Equation;
 import org.grobid.core.data.Figure;
 import org.grobid.core.data.Funder;
@@ -41,6 +43,7 @@ import org.grobid.core.data.Funding;
 import org.grobid.core.data.Note;
 import org.grobid.core.data.Table;
 import org.grobid.core.document.TEIFormatter.SectionLevelInfo;
+import org.grobid.core.document.xml.XmlBuilderUtils;
 import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.engines.label.TaggingLabels;
 import org.grobid.core.layout.LayoutToken;
@@ -809,4 +812,80 @@ public class TEIFormatterTest {
         assertThat(ref.getAttribute("target"), is(nullValue()));
     }
 
+    private static List<LayoutToken> tokenize(String text, int... italicTokens) {
+        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text);
+        for (int index : italicTokens) {
+            tokens.get(index).setItalic(true);
+        }
+        return tokens;
+    }
+
+    private static String segmentWithStyles(boolean withRef) {
+        GrobidAnalysisConfig config = GrobidAnalysisConfig.builder()
+                .withSentenceSegmentation(true)
+                .includeTextStyles(true)
+                .build();
+        Element paragraph = XmlBuilderUtils.teiElement("p");
+        // the style starts in the first sentence and ends in the second one
+        List<LayoutToken> first = tokenize("One sentence", 2);
+        TEIFormatter.appendText(paragraph, "One sentence", first, config);
+        List<LayoutToken> tokens = new ArrayList<>(first);
+        if (withRef) {
+            paragraph.appendChild(" ");
+            paragraph.appendChild(XmlBuilderUtils.teiElement("ref", "(Foppiano et al.)"));
+            tokens.addAll(tokenize(" (Foppiano et al.)"));
+        }
+        List<LayoutToken> second = tokenize(". Second sentence.", 0, 2);
+        TEIFormatter.appendText(paragraph, ". Second sentence.", second, config);
+        tokens.addAll(second);
+
+        new TEIFormatter(null, null).segmentIntoSentences(paragraph, tokens, config, "en");
+        return paragraph.toXML().replace(" xmlns=\"http://www.tei-c.org/ns/1.0\"", "");
+    }
+
+    @Test
+    public void testSegmentIntoSentences_styleAcrossTwoSentences_isSplit() {
+        assertEquals(
+                "<p><s>One <hi rend=\"italic\">sentence</hi><hi rend=\"italic\">.</hi></s>"
+                        + "<s><hi rend=\"italic\">Second</hi> sentence.</s></p>",
+                segmentWithStyles(false));
+    }
+
+    @Test
+    public void testSegmentIntoSentences_styleAroundReference_keepsTheReference() {
+        assertEquals(
+                "<p><s>One <hi rend=\"italic\">sentence</hi> <ref>(Foppiano et al.)</ref><hi rend=\"italic\">.</hi></s>"
+                        + "<s><hi rend=\"italic\">Second</hi> sentence.</s></p>",
+                segmentWithStyles(true));
+    }
+
+    private static String headerWithStyledTitle(String title, boolean includeTextStyles) {
+        BiblioItem biblio = new BiblioItem();
+        biblio.setTitle(title);
+        List<LayoutToken> tokens = tokenize("Growth of Escherichia coli & others", 4, 6);
+        // the bold of the title belongs to the layout
+        tokens.forEach(token -> token.setBold(true));
+        biblio.setLayoutTokensForLabel(tokens, TaggingLabels.HEADER_TITLE);
+        return new TEIFormatter(new Document(), null).toTEIHeader(
+                biblio,
+                null,
+                null,
+                null,
+                null,
+                GrobidAnalysisConfig.builder().includeTextStyles(includeTextStyles).build()).toString();
+    }
+
+    @Test
+    public void testHeaderTitle_stylesAreOptionalAndTheTextIsEscaped() {
+        String title = "Growth of Escherichia coli & others";
+        assertTrue(headerWithStyledTitle(title, false).contains(">Growth of Escherichia coli &amp; others</title>"));
+        assertTrue(
+                headerWithStyledTitle(title, true)
+                        .contains(">Growth of <hi rend=\"italic\">Escherichia coli</hi> &amp; others</title>"));
+    }
+
+    @Test
+    public void testHeaderTitle_consolidatedTitleIsKept() {
+        assertTrue(headerWithStyledTitle("The title from Crossref", true).contains(">The title from Crossref</title>"));
+    }
 }
