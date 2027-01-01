@@ -31,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
 
 ### Fixed
+- An ORCID icon is now given to the author printed just before it on the same line, when this author has no ORCID yet. It was given to any name its link touched, even by a hair: a name of the line above, which also lost its last letters ("Fang" became "Fan"), or the author after the comma; an icon that touched no text was ignored
 - An affiliation printed twice in the header (under the authors and again in a first-page footnote, for instance) was attached twice to the same author, or written a second time under an author without name: it is now kept once (the same text under two different markers is kept twice)
 - A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored
 - BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence

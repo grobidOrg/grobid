@@ -254,7 +254,10 @@ public class HeaderParser extends AbstractParser {
                         List<Person> localAuthors = parsers.getAuthorParser()
                                 .processingHeaderWithLayoutTokens(
                                         authorSegments.get(k),
-                                        doc.getPDFAnnotations(),
+                                        AuthorParser.annotationsOfBlock(
+                                                authorSegments.get(k),
+                                                authorSegments,
+                                                doc.getPDFAnnotations()),
                                         config);
                         authorBlocks.add(localAuthors != null ? localAuthors : new ArrayList<>());
                     }

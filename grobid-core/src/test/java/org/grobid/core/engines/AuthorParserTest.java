@@ -26,7 +26,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -257,33 +257,6 @@ public class AuthorParserTest {
     }
 
     @Test
-    public void test_orcidFromAnnotations_ignoresTheOrcidOfAPreviousAuthor() {
-        // grobid#1695: the icon after the markers of an author also touches the comma that follows it
-        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken("3 , Ewelina");
-        layOutOnOneLine(tokens);
-        LayoutToken marker = nthToken(tokens, "3", 1);
-        LayoutToken comma = nthToken(tokens, ",", 1);
-        List<PDFAnnotation> annotations = List.of(orcidIconBetween(marker, comma, "0000-0003-0321-3557"));
-        Set<String> previousOrcids = new HashSet<>();
-
-        String orcid = AuthorParser.orcidFromAnnotations(List.of(marker), annotations, previousOrcids);
-        assertEquals("0000-0003-0321-3557", orcid);
-
-        // the same icon, met with the token after it once the author is complete
-        previousOrcids.add(orcid);
-        assertNull(AuthorParser.orcidFromAnnotations(List.of(comma), annotations, previousOrcids));
-        assertEquals(",", comma.getText());
-    }
-
-    @Test
-    public void test_orcidFromAnnotations_noAnnotation() {
-        List<LayoutToken> tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken("Ann Lee");
-        layOutOnOneLine(tokens);
-        assertNull(AuthorParser.orcidFromAnnotations(tokens, null, new HashSet<>()));
-        assertNull(AuthorParser.orcidFromAnnotations(tokens, new ArrayList<>(), new HashSet<>()));
-    }
-
-    @Test
     public void testHeaderOrcidIconNotGivenToTheNextAuthor() throws Exception {
         // grobid#1695: the second author has no ORCID icon, and got the ORCID of the first one
         AuthorParser parser = new AuthorParser();
@@ -307,4 +280,178 @@ public class AuthorParserTest {
         assertEquals("0000-0002-9413-3976", persons.get(2).getORCID());
         assertNull(persons.get(3).getORCID());
     }
+
+    private static PDFAnnotation orcidIcon(double x, double y, String orcid) {
+        PDFAnnotation annotation = new PDFAnnotation();
+        annotation.setType(PDFAnnotation.Type.URI);
+        annotation.setPageNumber(1);
+        annotation.setDestination("https://orcid.org/" + orcid);
+        annotation.setBoundingBoxes(List.of(BoundingBox.fromPointAndDimensions(1, x, y, 11, 10)));
+        return annotation;
+    }
+
+    /** One token per word, at the given position of page 1. */
+    private static LayoutToken tokenAt(String text, double x, double y) {
+        LayoutToken token = new LayoutToken(text);
+        token.setPage(1);
+        token.setX(x);
+        token.setY(y);
+        token.setHeight(10);
+        token.setWidth(6.0 * text.length());
+        return token;
+    }
+
+    @Test
+    public void test_removeTextUnderOrcidIcons() {
+        LayoutToken fang = tokenAt("Fang", 100, 100);
+        // the icon of the second line is taller than its line and touches the name printed above it
+        AuthorParser.removeTextUnderOrcidIcons(List.of(fang), List.of(orcidIcon(115, 109, ORCID_1)));
+        assertEquals("Fang", fang.getText());
+        // the icon touches the beginning of the next name
+        AuthorParser.removeTextUnderOrcidIcons(List.of(fang), List.of(orcidIcon(95, 100, ORCID_1)));
+        assertEquals("Fang", fang.getText());
+
+        // the icon is drawn with characters glued to the name, and has two links
+        LayoutToken pauw = tokenAt("PauwID", 100, 100);
+        AuthorParser.removeTextUnderOrcidIcons(
+                List.of(pauw),
+                List.of(orcidIcon(124, 100, ORCID_1), orcidIcon(124, 99, ORCID_1)));
+        assertEquals("Pauw", pauw.getText());
+
+        AuthorParser.removeTextUnderOrcidIcons(List.of(fang), null);
+        assertEquals("Fang", fang.getText());
+    }
+
+    @Test
+    public void test_assignOrcids() {
+        // "Liu , [icon] Feng 1 [icon over the comma] , [icon] and [icon] Dong", and an icon on the next line
+        LayoutToken liu = tokenAt("Liu", 10, 100);
+        LayoutToken comma = tokenAt(",", 28, 100);
+        LayoutToken feng = tokenAt("Feng", 60, 100);
+        LayoutToken marker = tokenAt("1", 84, 98);
+        LayoutToken secondComma = tokenAt(",", 92, 100);
+        LayoutToken and = tokenAt("and", 120, 100);
+        LayoutToken dong = tokenAt("Dong", 160, 100);
+        Person liuAuthor = new Person();
+        Person fengAuthor = new Person();
+        Person dongAuthor = new Person();
+        Map<LayoutToken, Person> authorOfToken = new IdentityHashMap<>();
+        authorOfToken.put(liu, liuAuthor);
+        authorOfToken.put(feng, fengAuthor);
+        authorOfToken.put(marker, fengAuthor);
+        authorOfToken.put(dong, dongAuthor);
+        Set<LayoutToken> nameTokens = Set.of(liu, feng, dong);
+        List<LayoutToken> tokens = List.of(liu, comma, feng, marker, secondComma, and, dong);
+
+        AuthorParser.assignOrcids(
+                tokens,
+                authorOfToken,
+                nameTokens,
+                List.of(
+                        orcidIcon(40, 100, ORCID_1),
+                        orcidIcon(91, 100, ORCID_2),
+                        // Feng has one already
+                        orcidIcon(104, 100, "0000-0002-0000-0003"),
+                        // after "and"
+                        orcidIcon(142, 100, "0000-0002-0000-0004"),
+                        // another line
+                        orcidIcon(190, 115, "0000-0002-0000-0005")));
+
+        assertEquals(ORCID_1, liuAuthor.getORCID());
+        assertEquals(ORCID_2, fengAuthor.getORCID());
+        assertNull(dongAuthor.getORCID());
+
+        AuthorParser.assignOrcids(tokens, authorOfToken, nameTokens, null);
+        assertNull(dongAuthor.getORCID());
+    }
+
+    @Test
+    public void test_assignOrcids_linkOnAName() {
+        // the name of the second author is the link: it says nothing about the first one
+        LayoutToken liu = tokenAt("Liu", 10, 100);
+        LayoutToken li = tokenAt("Li", 40, 100);
+        Person liuAuthor = new Person();
+        Person liAuthor = new Person();
+        Map<LayoutToken, Person> authorOfToken = new IdentityHashMap<>();
+        authorOfToken.put(liu, liuAuthor);
+        authorOfToken.put(li, liAuthor);
+        PDFAnnotation link = orcidIcon(0, 0, ORCID_1);
+        link.setBoundingBoxes(List.of(BoundingBox.fromPointAndDimensions(1, 39, 99, 14, 12)));
+
+        AuthorParser.assignOrcids(List.of(liu, li), authorOfToken, Set.of(liu, li), List.of(link));
+
+        assertNull(liuAuthor.getORCID());
+        assertEquals(ORCID_1, liAuthor.getORCID());
+    }
+
+    @Test
+    public void test_assignOrcids_iconsBeforeNames() {
+        // Brain Communications: "Drenth ,1 [icon]Foster [icon]Bertens"
+        LayoutToken drenth = tokenAt("Drenth", 10, 100);
+        LayoutToken marker = tokenAt("1", 50, 98);
+        LayoutToken foster = tokenAt("Foster", 71, 100);
+        LayoutToken bertens = tokenAt("Bertens", 123, 100);
+        Person drenthAuthor = new Person();
+        Person fosterAuthor = new Person();
+        Person bertensAuthor = new Person();
+        Map<LayoutToken, Person> authorOfToken = new IdentityHashMap<>();
+        authorOfToken.put(drenth, drenthAuthor);
+        authorOfToken.put(marker, drenthAuthor);
+        authorOfToken.put(foster, fosterAuthor);
+        authorOfToken.put(bertens, bertensAuthor);
+
+        AuthorParser.assignOrcids(
+                List.of(drenth, marker, foster, bertens),
+                authorOfToken,
+                Set.of(drenth, foster, bertens),
+                List.of(orcidIcon(60, 100, ORCID_1), orcidIcon(112, 100, ORCID_2)));
+
+        assertNull(drenthAuthor.getORCID());
+        assertEquals(ORCID_1, fosterAuthor.getORCID());
+        assertEquals(ORCID_2, bertensAuthor.getORCID());
+    }
+
+    @Test
+    public void test_assignOrcids_orcidWrittenAfterTheName() {
+        // "https://...  Haakman": the written ORCID of the author on the left, who is not in this block
+        LayoutToken haakman = tokenAt("Haakman", 120, 100);
+        Person haakmanAuthor = new Person();
+        Map<LayoutToken, Person> authorOfToken = new IdentityHashMap<>();
+        authorOfToken.put(haakman, haakmanAuthor);
+        PDFAnnotation link = orcidIcon(0, 0, ORCID_1);
+        link.setBoundingBoxes(List.of(BoundingBox.fromPointAndDimensions(1, 10, 99, 100, 12)));
+        AuthorParser.assignOrcids(List.of(haakman), authorOfToken, Set.of(haakman), List.of(link));
+        assertNull(haakmanAuthor.getORCID());
+
+        // "Olthof  https://...  Haakman", closer to the next name
+        LayoutToken olthof = tokenAt("Olthof", 10, 100);
+        Person olthofAuthor = new Person();
+        authorOfToken.put(olthof, olthofAuthor);
+        link.setBoundingBoxes(List.of(BoundingBox.fromPointAndDimensions(1, 63, 99, 50, 12)));
+        AuthorParser.assignOrcids(List.of(olthof, haakman), authorOfToken, Set.of(olthof, haakman), List.of(link));
+        assertEquals(ORCID_1, olthofAuthor.getORCID());
+        assertNull(haakmanAuthor.getORCID());
+    }
+
+    @Test
+    public void test_annotationsOfBlock() {
+        // two authors side by side, each in its own block: "Archivio [icon]      Korman [icon]"
+        List<LayoutToken> archivio = List.of(tokenAt("Archivio", 10, 100));
+        List<LayoutToken> korman = List.of(tokenAt("Korman", 200, 100));
+        PDFAnnotation archivioIcon = orcidIcon(60, 100, ORCID_1);
+        PDFAnnotation kormanIcon = orcidIcon(238, 100, ORCID_2);
+        PDFAnnotation otherLink = orcidIcon(60, 100, ORCID_1);
+        otherLink.setDestination("https://example.org");
+        List<List<LayoutToken>> blocks = List.of(archivio, korman);
+        List<PDFAnnotation> annotations = List.of(archivioIcon, kormanIcon, otherLink);
+
+        assertThat(
+                AuthorParser.annotationsOfBlock(archivio, blocks, annotations),
+                contains(archivioIcon, otherLink));
+        assertThat(AuthorParser.annotationsOfBlock(korman, blocks, annotations), contains(kormanIcon, otherLink));
+        assertNull(AuthorParser.annotationsOfBlock(korman, blocks, null));
+    }
+
+    private static final String ORCID_1 = "0000-0002-0194-4738";
+    private static final String ORCID_2 = "0000-0003-0481-3853";
 }
