@@ -839,6 +839,9 @@ public class FullTextParser extends AbstractParser {
                 }
                 first = false;
             }
+            if (first) {
+                LOGGER.warn("Discarded {} fragment has no fulltext result rows ({} layout tokens)", itemLabel, piece.size());
+            }
         }
 
         return String.join("\n", rows);
