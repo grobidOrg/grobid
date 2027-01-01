@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1113._PEER_stage2_10.10880022-37274324243001"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Nonlocal impact ionization and avalanche multiplication<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>G J Rees and J P R David<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Electronic and Electrical Engineering<lb/> Sheffield University<lb/></affiliation>
+	</byline>
+
+	<address>Sheffield S1 3JD<lb/></address>
+
+	In memory of Peter Robson, who inspired and<lb/>
+	encouraged scientists and engineers, young and old 
+
+		</front>
+	</text>
+</tei>

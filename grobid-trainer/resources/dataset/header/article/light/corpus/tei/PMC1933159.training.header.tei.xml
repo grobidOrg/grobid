@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC1933159"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Nucleic Acids Research, 2007, Vol. 35, Web Server issue W325-W329<lb/></reference>
+
+	<idno>doi:10.1093/nar/gkm303<lb/></idno>
+
+	<docTitle>
+	<titlePart>taveRNA: a web suite for RNA algorithms and applications<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Cagri Aksay 1 , Raheleh Salari 1 , Emre Karakoc 1 , Can Alkan 2 and S. Cenk Sahinalp 1, *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Lab for Computational Biology, SFU,</affiliation>
+	</byline>
+
+	<address>Canada</address>
+
+	and
+
+	<byline>
+	<affiliation>2 Department of Genome Sciences, University of Washington<lb/></affiliation>
+	</byline>
+
+	<note type="submission">Received January 31, 2007; Revised April 3, 2007; Accepted April 14, 2007</note>
+
+	
+
+	The authors wish it to be known that, in their opinion, the first three authors should be regarded as joint First Authors.<lb/> *To whom correspondence should be addressed. 
+	Tel: <phone>þ1-604-268-7040</phone>; Fax: þ1-604-291-3045; Email:
+	<email>cenk@cs.sfu.ca<lb/></email>
+
+	<note type="copyright">ß 2007 The Author(s)<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License (http://creativecommons.org/licenses/<lb/> by-nc/2.0/uk/) which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.</note>
+
+		</front>
+	</text>
+</tei>

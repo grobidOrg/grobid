@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JP01103169-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/9903023v2 [cond-mat.supr-con]</idno>
+
+	<date>24 Mar 1999<lb/></date>
+
+	<docTitle>
+	<titlePart>Anisotropic resistivity of the antiferromagnetic<lb/> insulator Bi 2 Sr 2 ErCu 2 O 8<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>T Kitajima, T Takayanagi, T Takemura and I Terasaki †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Applied Physics, Waseda University,</affiliation>
+	</byline>
+
+	<address>Tokyo 169-8555, Japan<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

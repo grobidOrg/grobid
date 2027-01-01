@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_124._CS-TR-3628"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>On Hybrid Synthesis for Hierarchical Structured Petri Nets<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hong Liu Jun-Cheol Park Raymond E. Miller<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Maryland,</affiliation>
+	</byline>
+
+	<address>College Park, MD 20742<lb/></address>
+
+	<email>flhong, jcpark, millerg@cs.umd.edu<lb/></email>
+
+	<date>April 23, 1996</date>
+
+	
+
+	<note type="funding">This research was supported by NASA Grant No. NAG 5-2648.</note> 
+
+	<page>1</page>
+
+		</front>
+	</text>
+</tei>

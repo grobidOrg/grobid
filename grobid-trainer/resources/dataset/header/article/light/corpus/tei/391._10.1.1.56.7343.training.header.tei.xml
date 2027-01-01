@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_391._10.1.1.56.7343"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Semantic Query Caching for Heterogeneous Databases<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Parke Godfrey<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>U.S. Army Research Laboratory<lb/></affiliation>
+	</byline>
+
+	<address>2800 Powder Mill Road<lb/> Adelphi, Maryland 20783-1197<lb/> U.S.A.<lb/></address>
+
+	<email>godfrey@arl.mil<lb/></email>
+
+	<byline>
+	<docAuthor>Jarek Gryz<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> York University<lb/></affiliation>
+	</byline>
+
+	<address>Toronto, Ontario M3J 1P3<lb/> Canada<lb/></address>
+
+	<email>jarek@cs.yorku.ca</email>
+
+	
+
+	<note type="copyright">The copyright of this paper belongs to the papers authors. Per-<lb/>mission to copy without fee all or part of this material is granted<lb/> provided that the copies are not made or distributed for direct<lb/> commercial advantage.<lb/></note>
+
+	<meeting>Proceedings of the 4th KRDB Workshop<lb/> Athens, Greece, 30-August-1997<lb/></meeting>
+
+	(<editor>F. Baader, M.A. Jeusfeld, W. Nutt,</editor> eds.)<lb/>
+
+	<ptr type="web">http://sunsite.informatik.rwth-aachen.de/Publications/CEUR-WS/Vol-8/</ptr>
+
+		</front>
+	</text>
+</tei>

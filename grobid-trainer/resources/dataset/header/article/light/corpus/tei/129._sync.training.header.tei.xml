@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_129._sync"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Sync: A System for Mobile Collaborative Applications<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jonathan P. Munson and Prasun Dewan<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science, University of North Carolina at Chapel Hill<lb/></affiliation>
+	</byline>
+
+	<date>March 14, 1997</date>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1041._falketal-ranlp09-camera-ready"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Grouping synonyms by definitions<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ingrid Falk *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>INRIA / Université Nancy 2<lb/></affiliation>
+	</byline>
+
+	<email>ingrid.falk @loria.fr<lb/></email>
+
+	<byline>
+	<docAuthor>Claire Gardent<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>CNRS / LORIA,</affiliation>
+	</byline>
+
+	<address>Nancy<lb/></address>
+
+	<email>claire.gardent@loria.fr<lb/></email>
+
+	<byline>
+	<docAuthor>Evelyne Jacquey<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>CNRS / ATILF,</affiliation>
+	</byline>
+
+	<address>Nancy<lb/></address>
+
+	<email>evelyne.jacquey@atilf.fr<lb/></email>
+
+	<byline>
+	<docAuthor>Fabienne Venant<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Université Nancy 2 / LORIA,</affiliation>
+	</byline>
+
+	<address>Nancy<lb/></address>
+
+	<email>fabienne.venant@loria.fr</email>
+
+	
+
+	Keywords<lb/>
+	<keyword>Similarity measures, Synonyms, Lexical Acquisition<lb/></keyword>
+
+	<idno>inria-00418458, version 1</idno> -
+
+	<date>18 Sep 2009<lb/></date>
+
+	<note type="doctype">Author manuscript</note>
+
+	, published in &quot;<meeting>Recent Advances in Natural Language Processing (RANLP), Borovets : Bulgaria (2009)</meeting>&quot;
+		</front>
+	</text>
+</tei>

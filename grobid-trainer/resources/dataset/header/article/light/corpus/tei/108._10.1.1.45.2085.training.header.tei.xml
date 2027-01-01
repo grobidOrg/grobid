@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_108._10.1.1.45.2085"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Evaluating Weak Memories with Maya<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Divyakant Agrawal<lb/> Manhoi Choy<lb/> Hong Va Leong<lb/> Ambuj K. Singh<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of California at Santa Barbara<lb/></affiliation>
+	</byline>
+
+	<address>Santa Barbara, CA 93106</address>
+
+	
+
+	Keywords:
+	<keyword>distributed shared memory, memory consistency, parallel programming, weak memories</keyword>
+
+		</front>
+	</text>
+</tei>

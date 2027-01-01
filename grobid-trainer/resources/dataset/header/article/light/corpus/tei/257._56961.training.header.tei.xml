@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_257._56961"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Parallelization of Linearized<lb/> Applications in Fortran D<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lorie M. Liebrock<lb/> Ken Kennedy<lb/></docAuthor>
+	</byline>
+
+	CRPC TR93342-S<lb/>
+
+	<date>November, 1993<lb/></date>
+
+	<byline>
+	<affiliation>Center for Research on Parallel Computation<lb/> Rice University<lb/></affiliation>
+	</byline>
+
+	<address>P.O. Box 1892<lb/> Houston, TX 77251-1892<lb/></address>
+
+	<note type="funding">This research was supported by: Center for Research on<lb/> Parallel Computation, a National Science Foundation Sci-<lb/>ence and Technology Center, through Cooperative Agree-<lb/>ment No. CCR-9120008, NSF/NASA Agreement No.<lb/> ASC-9213821, and ONR Agreement No. N00014-93-1-<lb/>0158. Use of the Intel i860 was provided under a Texas<lb/> CER Grant No. CISE 8619893.</note> 
+
+	
+
+		</front>
+	</text>
+</tei>

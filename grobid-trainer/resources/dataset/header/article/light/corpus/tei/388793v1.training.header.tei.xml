@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_388793v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>Monocyte depletion attenuates the development of posttraumatic hydrocephalus and<lb/> preserves white matter integrity after traumatic brain injury.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hadijat M. Makinde 1&amp; , Talia B. Just 1&amp; , Carla M. Cuda 2 , Nicola Bertolino 3 , Daniele<lb/> Procissi 3,4 ¶ , Steven J. Schwulst 1* ¶<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Surgery, Division of Trauma and Critical Care, Northwestern University,<lb/></affiliation>
+	</byline>
+
+	<address>Chicago, Illinois, United States of America<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Medicine, Division of Rheumatology, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Chicago,<lb/> Illinois, United States of America<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Radiology, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Chicago, Illinois, United States of<lb/> America<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Biomedical Engineering, Northwestern University,</affiliation>
+	</byline>
+
+	<address>Chicago, Illinois,<lb/> United States of America<lb/></address>
+
+	* Corresponding author<lb/> E-Mail:
+	<email>s-schwulst@northwestern.edu<lb/></email>
+
+	¶ SJS and DP are Joint Senior Authors<lb/> &amp; HMM and TBJ are Joint First Authors 
+
+		</front>
+	</text>
+</tei>

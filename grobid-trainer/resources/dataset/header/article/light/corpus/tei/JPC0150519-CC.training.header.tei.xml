@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JPC0150519-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0305503v2 [cond-mat.supr-con]</idno>
+
+	<date>26 May 2003<lb/></date>
+
+	<docTitle>
+	<titlePart>Superconductivity in a layered cobalt oxyhydrate Na 0.31 CoO 2 •1.3H 2 O<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Guanghan Cao, 1, * Chunmu Feng, 2 Yi Xu, 1 Wen Lu, 1 Jingqin Shen, 1 Minghu Fang, 1 and Zhu&apos;an Xu 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Physics, Zhejiang University,</affiliation>
+	</byline>
+
+	<address>Hangzhou 310027, P. R. China<lb/></address>
+
+	<byline>
+	<affiliation>2 Test &amp; Analysis Center, Zhejiang University,</affiliation>
+	</byline>
+
+	<address>Hangzhou 310027, P. R. China<lb/></address>
+
+	<note type="submission">(Dated: November 18, 2018 )<lb/></note>
+	
+
+	<keyword>PACS numbers: 74.70.-b, 74.25.-q, 74.20.Rp<lb/></keyword>
+
+	Keywords:
+	<keyword>Cobalt oxyhydrate superconductor, Type-II superconductivity, Superconducting gap structure<lb/></keyword>
+
+	* Author to whom correspondence should be addressed;<lb/> Electronic address:
+	<email>ghcao@zju.edu.cn</email>
+
+		</front>
+	</text>
+</tei>

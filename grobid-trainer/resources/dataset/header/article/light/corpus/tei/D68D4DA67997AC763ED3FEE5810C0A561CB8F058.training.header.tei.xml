@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_D68D4DA67997AC763ED3FEE5810C0A561CB8F058"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Appl. Magn. Reson. 4, 203--211 (1993)<lb/></reference>
+
+	<title level="j">Applled<lb/> Magnetic Resonance<lb/></title>
+
+	<note type="copyright">9 Springer-Verlag 1993<lb/></note>
+
+	Printed in Austria<lb/> 
+
+	<docTitle>
+	<titlePart>27A1 Double-Rotation NMR Study of<lb/> Al2SiO 5 Polymorph Minerals<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Z. Xu and B.L. Sherriff<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Departrnent of Geological Sciences, University of Manitoba,</affiliation>
+	</byline>
+
+	<address>Winnipeg, Manitoba, Canada<lb/></address>
+
+	<note type="submission">Received January 18, 1992; revised March 15, 1992<lb/></note>
+
+	
+
+	Author&apos;s address:
+	<byline>
+	<docAuthor>Dr. Barbara L. Sherriff,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Geological Sciences, University of<lb/> Manitoba,</affiliation>
+	</byline>
+
+	<address>Winnipeg, Manitoba, R3T 2N2 Canada</address>
+
+		</front>
+	</text>
+</tei>

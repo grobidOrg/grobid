@@ -1,0 +1,76 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_234.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Biostatistics (2008), 9, 2, pp. 234-248<lb/></reference>
+
+	<idno>doi:10.1093/biostatistics/kxm025<lb/></idno>
+
+	Advance Access publication on
+	<date>July 11, 2007<lb/></date>
+
+	<docTitle>
+	<titlePart>Regression analysis of multivariate panel count data<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>XIN HE<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Statistics, University of Missouri,</affiliation>
+	</byline>
+
+	<address>146 Middlebush Hall,<lb/> Columbia, MO 65211-6100, USA<lb/></address>
+
+	<byline>
+	<docAuthor>XINGWEI TONG *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Statistics, Beijing Normal University,</affiliation>
+	</byline>
+
+	<address>Beijing 100875,<lb/> People&apos;s Republic of China<lb/></address>
+
+	<email>xweitong@bnu.edu.cn<lb/></email>
+
+	<byline>
+	<docAuthor>JIANGUO SUN<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Statistics, University of Missouri,</affiliation>
+	</byline>
+
+	<address>146 Middlebush Hall,<lb/> Columbia, MO 65211-6100, USA<lb/></address>
+
+	<byline>
+	<docAuthor>RICHARD J. COOK<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Statistics and Actuarial Sciences, University of Waterloo,<lb/></affiliation>
+	</byline>
+
+	<address>Waterloo, Ontario, Canada N2L 3G1<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>Counting processes; Estimating equations; Marginal mean model; Multivariate recurrent events; Observa-<lb/>tion processes.<lb/></keyword>
+
+	* To whom correspondence should be addressed.<lb/>
+	<note type="copyright">c The Author 2007. Published by Oxford University Press. All rights reserved. For permissions, please e-mail: journals.permissions@oxfordjournals.org.<lb/></note>
+
+	at European Patent Office on May 27, 2011<lb/> 
+	biostatistics.oxfordjournals.org<lb/>
+	Downloaded from<lb/> at European Patent Office on May 27, 2011<lb/>
+	biostatistics.oxfordjournals.org<lb/> Downloaded from
+		</front>
+	</text>
+</tei>

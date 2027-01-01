@@ -1,17 +1,33 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines.tagging;
-
-import com.google.common.base.Joiner;
-import com.google.common.base.Splitter;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.tuple.Pair;
-import org.grobid.core.engines.label.TaggingLabels;
-import org.grobid.core.utilities.Triple;
-import org.wipo.analyzers.wipokr.utils.StringUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 import java.util.regex.Pattern;
+
+import com.google.common.base.Joiner;
+import com.google.common.base.Splitter;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Pair;
+
+import org.grobid.analyzers.grobidkr.utils.StringUtil;
+import org.grobid.core.engines.label.TaggingLabels;
+import org.grobid.core.utilities.Triple;
 
 public class GenericTaggerUtils {
 
@@ -40,14 +56,15 @@ public class GenericTaggerUtils {
      * and the third element is a string with the features
      * Note an empty line in the result will be transformed to a 'null' pointer of a pair
      */
-    public static List<Triple<String, String, String>> getTokensWithLabelsAndFeatures(String labeledResult,
-                                                                                      final boolean addFeatureString) {
+    public static List<Triple<String, String, String>> getTokensWithLabelsAndFeatures(
+            String labeledResult,
+            final boolean addFeatureString) {
         Function<List<String>, Triple<String, String, String>> fromSplits = splits -> {
             String featureString = addFeatureString ? Joiner.on("\t").join(splits.subList(0, splits.size() - 1)) : null;
             return new Triple<>(
-                splits.get(0),
-                splits.get(splits.size() - 1),
-                featureString);
+                    splits.get(0),
+                    splits.get(splits.size() - 1),
+                    featureString);
         };
 
         return processLabeledResult(labeledResult, fromSplits);
@@ -74,7 +91,7 @@ public class GenericTaggerUtils {
 
     public static boolean isBeginningOfIOBEntity(String label) {
         return StringUtil.startsWith(label, TaggingLabels.IOB_START_ENTITY_LABEL_PREFIX)
-            || StringUtil.startsWith(label, TaggingLabels.ENAMEX_START_ENTITY_LABEL_PREFIX);
+                || StringUtil.startsWith(label, TaggingLabels.ENAMEX_START_ENTITY_LABEL_PREFIX);
     }
 
     // I-<citation> --> <citation>
@@ -85,6 +102,6 @@ public class GenericTaggerUtils {
 
     public static boolean isBeginningOfEntity(String label) {
         return StringUtils.startsWith(label, TaggingLabels.GROBID_START_ENTITY_LABEL_PREFIX)
-            || StringUtil.startsWith(label, TaggingLabels.ENAMEX_START_ENTITY_LABEL_PREFIX);
+                || StringUtil.startsWith(label, TaggingLabels.ENAMEX_START_ENTITY_LABEL_PREFIX);
     }
 }

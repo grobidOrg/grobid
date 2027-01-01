@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1007._0811.1219"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0811.1219v2 [astro-ph]</idno>
+
+	<date>30 Jun 2009<lb/></date>
+
+	<reference>Mon. Not. R. Astron. Soc. 000, 1-7 (2008)<lb/></reference>
+
+	Printed
+	<date>30 June 2009<lb/></date>
+
+	(MN L A T E X style file v2.2)<lb/>
+
+	<docTitle>
+	<titlePart>The growth of supermassive black holes in pseudo-bulges,<lb/> classical bulges and elliptical galaxies<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dimitri A. Gadotti ⋆ and Guinevere Kauffmann<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Max-Planck-Institut für Astrophysik,</affiliation>
+	</byline>
+
+	<address>Karl-Schwarzschild-Str. 1, D-85748 Garching bei München, Germany<lb/></address>
+
+	<date>30 June 2009</date>
+
+	
+
+	Key words:
+	<keyword>galaxies: bulges -galaxies: evolution -galaxies: formation -galaxies:<lb/> fundamental parameters -galaxies: kinematics and dynamics -galaxies: photometry</keyword>
+
+		</front>
+	</text>
+</tei>

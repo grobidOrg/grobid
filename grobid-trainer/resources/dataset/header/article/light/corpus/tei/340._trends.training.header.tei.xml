@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_340._trends"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<note type="doctype">DRAFT<lb/></note>
+
+	<page>1<lb/></page>
+	
+	<date>January 23, 1996<lb/></date>
+
+	<docTitle>
+	<titlePart>The Impact of Trends in Technology on<lb/> File System Design<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Michael D. Dahlin<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of California,</affiliation>
+	</byline>
+
+	<address>Berkeley<lb/></address>
+
+	<email>dahlin@cs.berkeley.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

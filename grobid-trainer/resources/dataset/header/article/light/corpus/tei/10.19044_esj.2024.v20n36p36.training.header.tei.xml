@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="origin10514392054570657484"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+            ESI
+            <note type="doctype">Preprints<lb/></note>
+
+            <note type="doctype">Not Peer-reviewed<lb/></note>
+
+            <!-- how should I annotate this? no annotation... -->
+            www.esipreprints.org
+
+            <page>199<lb/></page>
+
+            <docTitle>
+            <titlePart>The Determinants of Success in the Implementation of<lb/> Information Technology in Moroccan Companies:<lb/> Exploratory Case Study<lb/></titlePart>
+            </docTitle>
+
+            <byline>
+            <docAuthor>Mohamed Alami<lb/></docAuthor>
+            </byline>
+
+            <byline>
+            <affiliation>Faculty of Legal, Economic and Social Sciences,<lb/> Sidi Mohamed Ben Abdellah University,</affiliation>
+            </byline>
+
+            <address>Fes, Morocco<lb/></address>
+
+            <idno>Doi: 10.19044/esipreprint.3.2024.p199<lb/></idno>
+
+            <note type="submission">Approved: 06 March 2024<lb/></note>
+
+            Posted:
+            <date>07 March 2024<lb/></date>
+
+            <note type="copyright">Copyright 2024 Author(s)<lb/> Under Creative Commons CC-BY 4.0<lb/></note>
+
+            <note type="doctype">OPEN ACCESS<lb/></note>
+
+            Cite As:<lb/>
+            <reference>Alami M. (2024). The Determinants of Success in the Implementation of Information<lb/> Technology in Moroccan Companies: Exploratory Case Study. ESI Preprints.<lb/></reference>
+
+            <idno>https://doi.org/10.19044/esipreprint.3.2024.p199<lb/></idno>
+
+            
+
+            <!-- Same as above, how should I annotate this? no annotation... -->
+            ESI Preprints<lb/> March 2024<lb/> www.esipreprints.org
+
+            <page>200<lb/></page>
+
+            Keywords:<lb/>
+            <keyword>Implementation<lb/> process;<lb/> information<lb/> technology;<lb/> complementarity of resources; IT strategy; cooperation and coordination</keyword>
+
+        </front>
+	</text>
+</tei>

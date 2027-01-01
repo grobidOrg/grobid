@@ -1,12 +1,31 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines;
-
-import org.grobid.core.engines.entities.ChemicalParser;
-import org.grobid.core.engines.patent.ReferenceExtractor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.io.Closeable;
 import java.io.IOException;
+import java.util.EnumMap;
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.grobid.core.GrobidModels.Flavor;
+import org.grobid.core.engines.entities.ChemicalParser;
+import org.grobid.core.engines.patent.ReferenceExtractor;
 
 public class EngineParsers implements Closeable {
     public static final Logger LOGGER = LoggerFactory.getLogger(EngineParsers.class);
@@ -14,12 +33,16 @@ public class EngineParsers implements Closeable {
     private AuthorParser authorParser = null;
     private AffiliationAddressParser affiliationAddressParser = null;
     private HeaderParser headerParser = null;
+    private Map<Flavor, HeaderParser> headerParsers = null;
     private DateParser dateParser = null;
     private CitationParser citationParser = null;
     private FullTextParser fullTextParser = null;
+    private FullTextBlankParser fullTextBlankParser = null;
     private ReferenceExtractor referenceExtractor = null;
     private ChemicalParser chemicalParser = null;
     private Segmentation segmentationParser = null;
+    private Map<Flavor, Segmentation> segmentationParsers = null;
+    private Map<Flavor, FullTextParser> fullTextParsers = null;
     private ReferenceSegmenterParser referenceSegmenterParser = null;
     private FigureParser figureParser = null;
     private TableParser tableParser = null;
@@ -49,14 +72,30 @@ public class EngineParsers implements Closeable {
     }
 
     public HeaderParser getHeaderParser() {
-        if (headerParser == null) {
-            synchronized (this) {
-                if (headerParser == null) {
-                    headerParser = new HeaderParser(this);
+        return getHeaderParser(null);
+    }
+
+    public HeaderParser getHeaderParser(Flavor flavor) {
+        if (flavor == null) {
+            if (headerParser == null) {
+                synchronized (this) {
+                    if (headerParser == null) {
+                        headerParser = new HeaderParser(this);
+                    }
                 }
             }
+            return headerParser;
+        } else {
+            synchronized (this) {
+                if (headerParsers == null || headerParsers.get(flavor) == null) {
+                    HeaderParser localHeaderParser = new HeaderParser(this, flavor);
+                    if (headerParsers == null)
+                        headerParsers = new EnumMap<>(Flavor.class);
+                    headerParsers.put(flavor, localHeaderParser);
+                }
+            }
+            return headerParsers.get(flavor);
         }
-        return headerParser;
     }
 
     public DateParser getDateParser() {
@@ -82,6 +121,30 @@ public class EngineParsers implements Closeable {
         return citationParser;
     }
 
+    public FullTextParser getFullTextParser(Flavor flavor) {
+        if (flavor == null) {
+            if (fullTextParser == null) {
+                synchronized (this) {
+                    if (fullTextParser == null) {
+                        fullTextParser = new FullTextParser(this);
+                    }
+                }
+            }
+            return fullTextParser;
+        }
+        {
+            synchronized (this) {
+                if (fullTextParsers == null || fullTextParsers.get(flavor) == null) {
+                    FullTextParser localFulltextParser = new FullTextParser(this, flavor);
+                    if (fullTextParsers == null)
+                        fullTextParsers = new EnumMap<>(Flavor.class);
+                    fullTextParsers.put(flavor, localFulltextParser);
+                }
+            }
+            return fullTextParsers.get(flavor);
+        }
+    }
+
     public FullTextParser getFullTextParser() {
         if (fullTextParser == null) {
             synchronized (this) {
@@ -94,15 +157,44 @@ public class EngineParsers implements Closeable {
         return fullTextParser;
     }
 
-    public Segmentation getSegmentationParser() {
-        if (segmentationParser == null) {
+    public FullTextBlankParser getFullTextBlankParser() {
+        if (fullTextBlankParser == null) {
             synchronized (this) {
-                if (segmentationParser == null) {
-                    segmentationParser = new Segmentation();
+                if (fullTextBlankParser == null) {
+                    fullTextBlankParser = new FullTextBlankParser(this);
                 }
             }
         }
-        return segmentationParser;
+
+        return fullTextBlankParser;
+    }
+
+    public Segmentation getSegmentationParser() {
+        return getSegmentationParser(null);
+    }
+
+    public Segmentation getSegmentationParser(Flavor flavor) {
+        if (flavor == null) {
+            if (segmentationParser == null) {
+                synchronized (this) {
+                    if (segmentationParser == null) {
+                        segmentationParser = new Segmentation();
+                    }
+                }
+            }
+            return segmentationParser;
+        }
+        {
+            synchronized (this) {
+                if (segmentationParsers == null || segmentationParsers.get(flavor) == null) {
+                    Segmentation localSegmentationParser = new Segmentation(flavor);
+                    if (segmentationParsers == null)
+                        segmentationParsers = new EnumMap<>(Flavor.class);
+                    segmentationParsers.put(flavor, localSegmentationParser);
+                }
+            }
+            return segmentationParsers.get(flavor);
+        }
     }
 
     public ReferenceExtractor getReferenceExtractor() {
@@ -180,25 +272,34 @@ public class EngineParsers implements Closeable {
             }
         }
         return fundingAcknowledgementParser;
-    } 
+    }
 
     /**
-     * Init all model, this will also load the model into memory
+     * Init all model, this will also load the model into memory.
+     * Each parser is initialized independently so that one failure doesn't prevent others from loading.
      */
     public void initAll() {
-        affiliationAddressParser = getAffiliationAddressParser();
-        authorParser = getAuthorParser();
-        headerParser = getHeaderParser();
-        dateParser = getDateParser();
-        citationParser = getCitationParser();
-        fullTextParser = getFullTextParser();
-        //referenceExtractor = getReferenceExtractor();
-        segmentationParser = getSegmentationParser();
-        referenceSegmenterParser = getReferenceSegmenterParser();
-        figureParser = getFigureParser();
-        tableParser = getTableParser();
-        //MonographParser monographParser = getMonographParser();
-        fundingAcknowledgementParser = getFundingAcknowledgementParser();
+        tryInit(() -> affiliationAddressParser = getAffiliationAddressParser(), "affiliationAddress");
+        tryInit(() -> authorParser = getAuthorParser(), "author");
+        tryInit(() -> headerParser = getHeaderParser(), "header");
+        tryInit(() -> dateParser = getDateParser(), "date");
+        tryInit(() -> citationParser = getCitationParser(), "citation");
+        tryInit(() -> fullTextParser = getFullTextParser(), "fullText");
+        //tryInit(() -> referenceExtractor = getReferenceExtractor(), "referenceExtractor");
+        tryInit(() -> segmentationParser = getSegmentationParser(), "segmentation");
+        tryInit(() -> referenceSegmenterParser = getReferenceSegmenterParser(), "referenceSegmenter");
+        tryInit(() -> figureParser = getFigureParser(), "figure");
+        tryInit(() -> tableParser = getTableParser(), "table");
+        //tryInit(() -> monographParser = getMonographParser(), "monograph");
+        tryInit(() -> fundingAcknowledgementParser = getFundingAcknowledgementParser(), "fundingAcknowledgement");
+    }
+
+    private void tryInit(Runnable init, String parserName) {
+        try {
+            init.run();
+        } catch (Exception e) {
+            LOGGER.error("Failed to initialize " + parserName + " parser", e);
+        }
     }
 
     @Override

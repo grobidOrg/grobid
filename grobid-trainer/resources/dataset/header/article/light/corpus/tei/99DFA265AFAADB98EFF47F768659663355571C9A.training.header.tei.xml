@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_99DFA265AFAADB98EFF47F768659663355571C9A"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Appl. Magn. Reson. 4,261--264 (1993)<lb/></reference>
+
+	<title level="j">Applied<lb/> Magnetic Resonance<lb/></title>
+
+	<note type="copyright">9 Springer-Verlag 1993<lb/></note>
+
+	Printed in Austria<lb/>
+
+	<docTitle>
+	<titlePart>Ala Empirical C¡<lb/> for Estimating/&quot;1 Error<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Xi-an Mao<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Wuhan Institute of Physics, The Chinese Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Wuhan, China<lb/></address>
+
+	<note type="submission">Received October 14, 1992<lb/></note>
+
+	
+
+	Author&apos;s address:
+	<byline>
+	<docAuthor>Dr. Xi-an Mao, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Wuhan Institute of Physics, The Chinese Academy of<lb/> Sciences,</affiliation>
+	</byline>
+
+	<address>P.O. Box 7101, Wuhan 430071, People&apos;s Republic of China</address>
+
+		</front>
+	</text>
+</tei>

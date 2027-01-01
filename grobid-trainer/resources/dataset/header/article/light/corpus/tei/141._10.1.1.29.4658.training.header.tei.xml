@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_141._10.1.1.29.4658"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Algorithms for Fence Design<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Robert-Paul Berretty</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Utrecht,</affiliation>
+	</byline>
+
+	<address>Utrecht, The Netherlands<lb/></address>
+
+	<byline>
+	<docAuthor>Ken Goldberg</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of California at Berkeley,</affiliation>
+	</byline>
+
+	<address>CA, USA<lb/></address>
+
+	<byline>
+	<docAuthor>Mark H. Overmars </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Utrecht,</affiliation>
+	</byline>
+
+	<address>Utrecht, The Netherlands<lb/></address>
+
+	<byline>
+	<docAuthor>A. Frank van der Stappen </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Utrecht,</affiliation>
+	</byline>
+
+	<address>Utrecht, The Netherlands</address>
+
+	
+
+		</front>
+	</text>
+</tei>

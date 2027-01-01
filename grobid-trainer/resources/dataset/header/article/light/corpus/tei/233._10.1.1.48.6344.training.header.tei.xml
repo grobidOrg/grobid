@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_233._10.1.1.48.6344"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Optimal Smoothing of Stored Video and the Impact on<lb/> Network Resource Requirements y<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>James D. Salehi, Zhi-Li Zhang, James F. Kurose, and Don Towsley<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003, U.S.A<lb/></address>
+
+	<phone>(413) 545-3179</phone> (voice), (413) 545-1249
+	(fax)<lb/> 
+
+	<email>fsalehi,zhzhang,kurose,towsleyg@cs.umass.edu</email>
+
+	
+
+	An earlier version of this paper appeared at the 1996 ACM SIGMETRICS conference.<lb/> 
+
+	<note type="funding">y This work was supported by NSF under grant NCR-9206908 and by ARPA under ESD/AVS contract F-19628-92-C-<lb/>0089.</note>
+		</front>
+	</text>
+</tei>

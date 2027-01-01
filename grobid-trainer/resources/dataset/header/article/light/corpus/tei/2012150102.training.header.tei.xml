@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2012150102"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>IADIS International Journal on Computer Science and Information Systems<lb/> Vol. 7, No.2, pp. 18-31<lb/></reference>
+
+	<idno>ISSN: 1646-3692</idno>
+
+	<page>18<lb/></page>
+	
+	<docTitle>
+	<titlePart>EMPIRICAL EVALUATION OF CRF-BASED<lb/> BIBLIOGRAPHY EXTRACTION FROM<lb/> RESEARCH PAPERS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Manabu Ohta.</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Okayama University,</affiliation>
+	</byline>
+
+	<address>Japan<lb/></address>
+
+	<byline>
+	<docAuthor>Ryohei Inoue.</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Shikoku Hitachi Systems, Ltd.,</affiliation>
+	</byline> 
+
+	<address>Japan<lb/></address>
+
+	<byline>
+	<docAuthor>Atsuhiro Takasu. </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Institute of Informatics,</affiliation>
+	</byline>
+
+	<address>Japan</address>
+
+	
+
+	KEYWORDS<lb/>
+	<keyword>Bibliography extraction, conditional random field (CRF), error detection, OCR, digital library.</keyword>
+
+		</front>
+	</text>
+</tei>

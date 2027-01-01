@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SSC1270493-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+    <title level="j">Solid State Communications<lb/></title>
+
+	<note type="submission">Submitted: April 22, 2003<lb/></note>
+
+	<docTitle>
+	<titlePart>Superconductivity in CoSr 2 (Y 1-x Ca x )Cu 2 O 7+δ<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Y. Morita, H. Yamauchi, M. Karppinen*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Materials and Structures Laboratory, Tokyo Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Yokohama 226-8503, Japan</address>
+
+	____________________________________________________________________________ 
+
+	<keyword>PACS : 74.10.+v; 74.25.Dw; 74.62.Bf; 74.72.Jt<lb/></keyword>
+
+	Keywords:
+	<keyword>A. High-T c superconductors; B. Chemical synthesis; E. High-pressure</keyword>
+
+	____________________________________________________________________________<lb/> *Corresponding author:
+	<email>karppinen@msl.titech.ac.jp</email>
+
+		</front>
+	</text>
+</tei>

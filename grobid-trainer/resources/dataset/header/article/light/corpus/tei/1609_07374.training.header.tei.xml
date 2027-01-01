@@ -1,0 +1,270 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1609_07374"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Physics Letters B 770 (2017) 138-145<lb/></reference>
+
+	Contents lists available at ScienceDirect<lb/> 
+
+	<title level="j">Physics Letters B<lb/> </title>
+
+	www.elsevier.com/locate/physletb<lb/> 
+
+	<docTitle>
+	<titlePart>Sivers asymmetry extracted in SIDIS at the hard scales of the<lb/> Drell-Yan process at COMPASS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>C. Adolph h , M. Aghasyan y , R. Akhunzyanov g , M.G. Alexeev z , G.D. Alexeev g ,<lb/> A. Amoroso z,aa , V. Andrieux ab,u , N.V. Anfimov g , V. Anosov g , K. Augsten g,s ,<lb/> W. Augustyniak ac , A. Austregesilo p , C.D.R. Azevedo a , B. Badełek ad , F. Balestra z,aa ,<lb/> M. Ball c , J. Barth d , R. Beck c , Y. Bedfer u , J. Bernhard m,j , K. Bicker p,j , E.R. Bielert j ,<lb/> R. Birsa y , M. Bodlak r , P. Bordalo l,1 , F. Bradamante x,y , C. Braun h , A. Bressan x,y ,<lb/> M. Büchele i , W.-C. Chang v , C. Chatterjee f , M. Chiosso z,aa , I. Choi ab , S.-U. Chung p,2 ,<lb/> A. Cicuttin y,3 , M.L. Crespo y,3 , Q. Curiel u , S. Dalla Torre y , S.S. Dasgupta f , S. Dasgupta x,y ,<lb/> O.Yu. Denisov aa, * , L. Dhara f , S.V. Donskov t , N. Doshita af , Ch. Dreisbach p , V. Duic x ,<lb/> W. Dünnweber 4 , M. Dziewiecki ae , A. Efremov g , P.D. Eversheim c , W. Eyrich h ,<lb/> M. Faessler 4 , A. Ferrero u , M. Finger r , M. Finger Jr. r , H. Fischer i , C. Franco l ,<lb/> N. du Fresne von Hohenesche m , J.M. Friedrich p , V. Frolov g,j , E. Fuchey u , F. Gautheron b ,<lb/> O.P. Gavrichtchouk g , S. Gerassimov o,p , J. Giarra m , F. Giordano ab , I. Gnesi z,aa ,<lb/> M. Gorzellik i,5 , S. Grabmüller p , A. Grasso z,aa , M. Grosse Perdekamp ab , B. Grube p ,<lb/> T. Grussenmeyer i , A. Guskov g , F. Haas p , D. Hahne d , G. Hamar x,y , D. von Harrach m ,<lb/> F.H. Heinsius i , R. Heitz ab , F. Herrmann i , N. Horikawa q,6 , N. d&apos;Hose u , C.-Y. Hsieh v,7 ,<lb/> S. Huber p , S. Ishimoto af,8 , A. Ivanov z,aa , Yu. Ivanshin g , T. Iwata af , V. Jary s , R. Joosten c ,<lb/> P. Jörg i , E. Kabuß m , B. Ketzer c , G.V. Khaustov t , Yu.A. Khokhlov t,9,10 , Yu. Kisselev g ,<lb/> F. Klein d , K. Klimaszewski ac , J.H. Koivuniemi b , V.N. Kolosov t , K. Kondo af , K. Königsmann i ,<lb/> I. Konorov o,p , V.F. Konstantinov t , A.M. Kotzinian z,aa , O.M. Kouznetsov g , M. Krämer p ,<lb/> P. Kremser i , F. Krinner p , Z.V. Kroumchtein g,24 , Y. Kulinich ab , F. Kunne u , K. Kurek ac ,<lb/> R.P. Kurjata ae , A.A. Lednev t,24 , A. Lehmann h , M. Levillain u , S. Levorato y , Y.-S. Lian v,11 ,<lb/> J. Lichtenstadt w , R. Longo z,aa , A. Maggiora aa , A. Magnon ab , N. Makins ab , N. Makke y,3 ,<lb/> G.K. Mallot j, * , B. Marianski ac , A. Martin x,y , J. Marzec ae , J. Matoušek r,y , H. Matsuda af ,<lb/> T. Matsuda n , G.V. Meshcheryakov g , M. Meyer ab,u , W. Meyer b , Yu.V. Mikhailov t ,<lb/> M. Mikhasenko c , E. Mitrofanov g , N. Mitrofanov g , Y. Miyachi af , A. Nagaytsev g , F. Nerling m ,<lb/> D. Neyret u , J. Nový s,j , W.-D. Nowak m , G. Nukazuka af , A.S. Nunes l , A.G. Olshevsky g ,<lb/> I. Orlov g , M. Ostrick m , D. Panzieri aa,12 , B. Parsamyan z,aa, * , S. Paul p , J.-C. Peng ab ,<lb/> F. Pereira a , M. Pešek r , D.V. Peshekhonov g , N. Pierre m,u , S. Platchkov u , J. Pochodzalla m ,<lb/> V.A. Polyakov t , J. Pretz d,13 , M. Quaresma l , C. Quintans l , S. Ramos l,1 , C. Regali i ,<lb/> G. Reicherz b , C. Riedl ab , M. Roskot r , N.S. Rossiyskaya g , D.I. Ryabchikov t,10 , A. Rybnikov g ,<lb/> A. Rychter ae , R. Salac s , V.D. Samoylenko t , A. Sandacz ac , C. Santos y , S. Sarkar f , I.A. Savin g ,<lb/> T. Sawada v , G. Sbrizzai x,y , P. Schiavon x,y , K. Schmidt i,5 , H. Schmieden d , K. Schönning j,14 ,<lb/> E. Seder u , A. Selyunin g , L. Silva l , L. Sinha f , S. Sirtl i , M. Slunecka g , J. Smolik g , A. Srnka e ,<lb/> D. Steffen j,p , M. Stolarski l , O. Subrt j,s , M. Sulc k , H. Suzuki af,6 , A. Szabelski ac,y ,<lb/> T. Szameitat i,5 , P. Sznajder ac , S. Takekawa z,aa , M. Tasevsky g , S. Tessaro y , F. Tessarotto y ,<lb/> F. Thibaud u , A. Thiel c , F. Tosello aa , V. Tskhay o , S. Uhl p , J. Veloso a , M. Virius s , J. Vondra s ,<lb/> S. Wallner p , T. Weisrock m , M. Wilfert m , J. ter Wolbeek i,5 , K. Zaremba ae , P. Zavada g ,<lb/></docAuthor>
+	</byline>
+
+	<idno>http://dx.doi.org/10.1016/j.physletb.2017.04.042<lb/></idno>
+
+	0370-2693/
+	<note type="copyright">© 2017 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY license (http://creativecommons.org/licenses/by/4.0/). Funded by<lb/> SCOAP 3 .<lb/></note>
+
+	<reference>C. Adolph et al. / Physics Letters B 770 (2017) 138-145</reference>
+
+	<page>139<lb/></page>
+
+	<byline>
+	<docAuthor>M. Zavertyaev o , E. Zemlyanichkina g , N. Zhuravlev g , M. Ziembicki ae , A. Zink h<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a University of Aveiro, Dept. of Physics,</affiliation>
+	</byline>
+
+	<address>3810-193 Aveiro, Portugal<lb/></address>
+
+	<byline>
+	<affiliation>b Universität Bochum, Institut für Experimentalphysik,</affiliation>
+	</byline>
+
+	<address>44780 Bochum, Germany</address> 15 ,16<lb/>
+
+	<byline>
+	<affiliation>c Universität Bonn, Helmholtz-Institut für Strahlen-und Kernphysik,</affiliation>
+	</byline>
+
+	<address>53115 Bonn, Germany</address> 15<lb/>
+
+	<byline>
+	<affiliation>d Universität Bonn, Physikalisches Institut,</affiliation>
+	</byline>
+
+	<address>53115 Bonn, Germany</address> 15<lb/>
+
+	<byline>
+	<affiliation>e Institute of Scientific Instruments, AS CR,</affiliation>
+	</byline>
+
+	<address>61264 Brno, Czech Republic</address> 17<lb/>
+
+	<byline>
+	<affiliation>f Matrivani Institute of Experimental Research &amp; Education,</affiliation>
+	</byline>
+
+	<address>Calcutta-700 030, India</address>
+
+	<byline>
+	18<lb/> <affiliation>g Joint Institute for Nuclear Research,</affiliation>
+	</byline>
+
+	<address>141980 Dubna, Moscow Region, Russia</address> 19<lb/>
+
+	<byline>
+	<affiliation>h Universität Erlangen-Nürnberg, Physikalisches Institut,</affiliation>
+	</byline>
+
+	<address>91054 Erlangen, Germany</address> 15<lb/>
+
+	<byline>
+	<affiliation>i Universität Freiburg, Physikalisches Institut,</affiliation>
+	</byline>
+
+	<address>79104 Freiburg, Germany</address> 15 ,16<lb/>
+
+	<byline>
+	<affiliation>j CERN,</affiliation>
+	</byline>
+
+	<address>1211 Geneva 23, Switzerland<lb/></address>
+
+	<byline>
+	<affiliation>k Technical University in Liberec,</affiliation>
+	</byline>
+
+	<address>46117 Liberec, Czech Republic</address> 17<lb/>
+
+	<byline>
+	<affiliation>l LIP,</affiliation>
+	</byline>
+
+	<address>1000-149 Lisbon, Portugal</address> 20<lb/>
+
+	<byline>
+	<affiliation>m Universität Mainz, Institut für Kernphysik,</affiliation>
+	</byline>
+
+	<address>55099 Mainz, Germany</address> 15<lb/>
+
+	<byline>
+	<affiliation>n University of Miyazaki,</affiliation>
+	</byline>
+
+	<address>Miyazaki 889-2192, Japan</address> 21<lb/>
+
+	<byline>
+	<affiliation>o Lebedev Physical Institute,</affiliation>
+	</byline>
+
+	<address>119991 Moscow, Russia<lb/></address>
+
+	<byline>
+	<affiliation>p Technische Universität München, Physik Dept.,</affiliation>
+	</byline>
+
+	<address>85748 Garching, Germany</address> 15 ,4<lb/>
+
+	<byline>
+	<affiliation>q Nagoya University,</affiliation>
+	</byline>
+
+	<address>464 Nagoya, Japan</address> 21<lb/>
+
+	<byline>
+	<affiliation>r Charles University in Prague, Faculty of Mathematics and Physics,</affiliation>
+	</byline>
+
+	<address>18000 Prague, Czech Republic</address> 17<lb/>
+
+	<byline>
+	<affiliation>s Czech Technical University in Prague,</affiliation>
+	</byline>
+
+	<address>16636 Prague, Czech Republic</address> 17<lb/>
+
+	<byline>
+	<affiliation>t State Scientific Center Institute for High Energy Physics of National Research Center &apos;Kurchatov Institute&apos;,</affiliation>
+	</byline>
+
+	<address>142281 Protvino, Russia<lb/></address>
+
+	<byline>
+	<affiliation>u IRFU, CEA, Université Paris-Saclay,</affiliation>
+	</byline>
+
+	<address>91191 Gif-sur-Yvette, France</address> 16<lb/>
+
+	<byline>
+	<affiliation>v Academia Sinica, Institute of Physics,</affiliation>
+	</byline>
+
+	<address>Taipei 11529, Taiwan<lb/></address>
+
+	<byline>
+	<affiliation>w Tel Aviv University, School of Physics and Astronomy,</affiliation>
+	</byline>
+
+	<address>69978 Tel Aviv, Israel</address> 22<lb/>
+
+	<byline>
+	<affiliation>x University of Trieste, Dept. of Physics,</affiliation>
+	</byline>
+
+	<address>34127 Trieste, Italy<lb/></address>
+
+	<byline>
+	<affiliation>y Trieste Section of INFN,</affiliation>
+	</byline>
+
+	<address>34127 Trieste, Italy<lb/></address>
+
+	<byline>
+	<affiliation>z University of Turin, Dept. of Physics,</affiliation>
+	</byline>
+
+	<address>10125 Turin, Italy<lb/></address>
+
+	<byline>
+	<affiliation>aa Torino Section of INFN,</affiliation>
+	</byline>
+
+	<address>10125 Turin, Italy<lb/></address>
+
+	<byline>
+	<affiliation>ab University of Illinois at Urbana-Champaign, Dept. of Physics,</affiliation>
+	</byline>
+
+	<address>Urbana, IL 61801-3080, USA<lb/></address>
+
+	<byline>
+	<affiliation>ac National Centre for Nuclear Research,</affiliation>
+	</byline>
+
+	<address>00-681 Warsaw, Poland</address> 23<lb/>
+
+	<byline>
+	<affiliation>ad University of Warsaw, Faculty of Physics,</affiliation>
+	</byline>
+
+	<address>02-093 Warsaw, Poland</address> 23<lb/>
+
+	<byline>
+	<affiliation>ae Warsaw University of Technology, Institute of Radioelectronics,</affiliation>
+	</byline>
+
+	<address>00-665 Warsaw, Poland</address> 23<lb/>
+
+	<byline>
+	<affiliation>af Yamagata University,</affiliation>
+	</byline>
+
+	<address>Yamagata 992-8510, Japan</address>
+
+	21<lb/> a r t i c l e i n f o<lb/> a b s t r a c t<lb/> Article history:<lb/>
+	<note type="submission">Received 15 December 2016<lb/> Received in revised form 13 April 2017<lb/> Accepted 20 April 2017<lb/></note>
+
+	Available online
+	<date>27 April 2017<lb/></date>
+
+	Editor:
+	<editor>M. Doser<lb/></editor>
+
+	Keywords:<lb/>
+	<keyword>SIDIS<lb/> Drell-Yan<lb/> Spin<lb/> Azimuthal asymmetries<lb/> Sivers TMDs<lb/></keyword>
+
+	
+
+	<note type="copyright">© 2017 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY license<lb/> (http://creativecommons.org/licenses/by/4.0/). Funded by SCOAP 3 .<lb/></note>
+
+	* Corresponding authors.<lb/> E-mail addresses:
+	<email>oleg.denisov@cern.ch</email>
+
+	(
+	<byline>
+	<docAuthor>O.Yu. Denisov</docAuthor>
+	</byline>
+	),
+	<email>gerhard.mallot@cern.ch</email>
+
+	(
+	<byline>
+	<docAuthor>G.K. Mallot</docAuthor>
+	</byline>
+	),
+	<email>bakur.parsamyan@cern.ch</email>
+
+	(
+	<byline>
+	<docAuthor>B. Parsamyan</docAuthor>
+	</byline>
+	).
+		</front>
+	</text>
+</tei>

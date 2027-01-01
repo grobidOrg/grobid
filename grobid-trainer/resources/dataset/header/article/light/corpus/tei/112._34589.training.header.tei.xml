@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_112._34589"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Design-to-time Real-Time Scheduling 1<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Alan Garvey<lb/> Victor Lesser<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, Massachusetts 01003<lb/></address>
+
+	CSNET:
+	<email>GARVEY@CS.UMASS.EDU<lb/></email>
+
+	<date>April 14, 1994</date>
+
+	
+
+	<note type="funding">1 This work was partly supported by the Office of Naval Research under a University Research Initiative<lb/> grant, number N00014-86-K-0764, NSF contract CDA 8922572, and ONR contract N00014-89-J-1877.<lb/> This work is sponsored by the Department of the Navy, Office of the Chief of Naval Research, and the<lb/> content of the information does not necessarily reflect the position or the policy of the Government and<lb/> no official endorsement should be inferred.</note>
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_904771v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Integrative analysis identifies candidate tumor<lb/> microenvironment and intracellular signaling<lb/> pathways that define tumor heterogeneity in NF1</titlePart>
+	</docTitle>
+
+	Authors<lb/>
+
+	<byline>
+	<docAuthor>Jineta Banerjee 1 *, Robert J Allaway 1 *, Jaclyn N Taroni 2 , Aaron Baker 1,4 , Xiaochun Zhang 5 ,<lb/> Chang In Moon 5 , Jaishri O Blakeley 6 , Justin Guinney 1 , Angela Hirbe 5 , Casey S Greene 2,3 , Sara<lb/> JC Gosline 1 ^<lb/></docAuthor>
+	</byline>
+
+	*co-first authors<lb/> ^corresponding author 
+	Affiliations<lb/> 
+
+	<byline>
+	<affiliation>1 Computational Oncology, Sage Bionetworks,</affiliation>
+	</byline>
+
+	<address>Seattle, WA, 98121<lb/></address>
+
+	<byline>
+	<affiliation>2 Childhood Cancer Data Lab, Alex&apos;s Lemonade Stand Foundation,</affiliation>
+	</byline>
+
+	<address>Philadelphia, PA, 19102<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Systems Pharmacology and Translational Therapeutics, Perelman School of<lb/> Medicine, University of Pennsylvania,</affiliation>
+	</byline>
+
+	<address>Philadelphia, PA, 19104<lb/></address>
+
+	<byline>
+	<affiliation>4 University of Wisconsin-Madison,</affiliation>
+	</byline>
+
+	<address>Madison, WI, 53715<lb/></address>
+
+	<byline>
+	<affiliation>5 Division of Oncology, Washington University Medical School,</affiliation>
+	</byline>
+
+	<address>St. Louis, MO 63110<lb/></address>
+
+	<byline>
+	<affiliation>6 Neurology, Neurosurgery and Oncology, Johns Hopkins University,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD 21287</address>
+
+	
+
+	Keywords<lb/>
+	<keyword>neurofibromatosis type 1, nerve sheath tumor, cancer, latent variables, machine learning,<lb/> supervised learning, transfer learning, random forest, metaVIPER, tumor deconvolution</keyword>
+
+		</front>
+	</text>
+</tei>

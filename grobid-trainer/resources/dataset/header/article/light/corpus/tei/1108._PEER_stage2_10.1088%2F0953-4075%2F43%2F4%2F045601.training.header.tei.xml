@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1108._PEER_stage2_10.10880953-4075434045601"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">LETTER TO THE EDITOR<lb/></note>
+
+	<docTitle>
+	<titlePart>Influence of autoionizing states on the pulse-length<lb/> dependence of strong-field Ne + photoionization at<lb/> 38.4 eV<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Linda Hamonou, Michael A. Lysaght and Hugo W. van der Hart<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Centre for Theoretical Atomic, Molecular and Optical Physics, Queen&apos;s University<lb/> Belfast,</affiliation>
+	</byline>
+
+	<address>Belfast BT7 1NN, United Kingdom<lb/></address>
+
+	
+
+	<keyword>PACS numbers: 32.80.Rm, 32.30.Rj<lb/></keyword>
+
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	<date>30 November 2009</date>
+
+		</front>
+	</text>
+</tei>

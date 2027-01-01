@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_293._download"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Feature selection for classi cation based on text hierarchy<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dunja Mladeni c and Marko Grobelnik<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Intelligent Systems, J.Stefan Institute,<lb/></affiliation>
+	</byline>
+
+	<address>Jamova 39, 1111 Ljubljana, Slovenia<lb/></address>
+
+	Phone: <phone>(+386)(61) 1773 272</phone>, Fax: (+386)(61) 1258-158<lb/> E-mail:
+	<email>Dunja.Mladenic@ijs.si</email>, 
+	<email>Marko.Grobelnik@ijs.si</email>
+
+	
+
+		</front>
+	</text>
+</tei>

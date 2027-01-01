@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_380550v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+	Full title: 
+
+	<docTitle>
+	<titlePart>How do citizens perceive farm animal welfare conditions in Brazil?<lb/></titlePart>
+	</docTitle> 
+
+	Short title: Citizens&apos; perceptions about animal welfare<lb/>
+	
+	<byline>
+	<docAuthor>Ricardo Guimarães de Queiroz 1 ¶ , Carla Heloisa de Faria Domingues 1 ¶ , Maria Eugênia Andrighetto<lb/> Canozzi 2 ¶ , Rodrigo Garófallo Garcia 1&amp; , Clandio Favarini Ruviaro 1&amp; , Júlio Otávio Jardim Barcellos 2&amp; ,<lb/> João Augusto Rossi Borges 1 ¶ *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Federal University of Grande Dourados,</affiliation>
+	</byline>
+
+	<address>Dourados, Mato Grosso do Sul, Brazil<lb/></address>
+
+	<byline>
+	<affiliation>2 Centro de Estudos e Pesquisas em Agronegócios, Federal University of Rio Grande do Sul,</affiliation>
+	</byline>
+
+	<address>Porto<lb/> Alegre, Rio Grande do Sul, Brazil<lb/></address>
+
+	* Corresponding author<lb/> E-mail:
+	<email>joaoborges@ufgd.edu.br</email>
+
+	(JARB)<lb/> ¶ These authors contributed equally to this work.<lb/> &amp; These authors also contributed equally to this work. 
+
+		</front>
+	</text>
+</tei>

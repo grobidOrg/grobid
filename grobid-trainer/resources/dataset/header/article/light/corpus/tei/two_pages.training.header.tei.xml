@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_two_pages"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+
+	GE98<lb/> 
+
+	<docTitle>
+	<titlePart>Ability of different obturation techniques to fill canal irregularities using gutta-percha and<lb/> RealSeal<lb/> </titlePart>
+	</docTitle>
+
+	<byline>
+		<docAuthor>Alabsi S1, *Alhadainy HA 2, Darrag AM 2, Mohammed AA 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+		<affiliation>Department of Endodontics, 1Ministry of Health, </affiliation>
+	</byline>
+
+	<address>Sanaa, Yemen,</address>
+
+	<byline>
+		<affiliation>2Tanta University,</affiliation>
+	</byline>
+
+	<address>Tanta,<lb/> Egypt,</address> 
+
+	<byline>
+		<affiliation>3Endodontics, Islamic University,</affiliation>
+	</byline> 
+
+	<address>Medina, Saudi Arabia<lb/></address> 
+
+	
+
+		</front>
+	</text>
+</tei>

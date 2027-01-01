@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1013._technote"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Multiple Retrieval Models and Regression Models<lb/> for Prior Art Search<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Patrice Lopez * and Laurent Romary †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Humboldt Universität zu Berlin -Institut für Deutsche Sprache und Linguistik<lb/></affiliation> <affiliation>† INRIA -Gemo Research Group<lb/></affiliation> <affiliation>* European Patent Office,</affiliation>
+	</byline>
+
+	<address>Berlin<lb/></address>
+	
+	<email>patrice lopez@hotmail.com</email> 
+
+	<email>laurent.romary@loria.fr</email>
+
+	
+
+	Categories and Subject Descriptors<lb/>
+	<keyword>H.3 [Information Storage and Retrieval]: H.3.1 Content Analysis and Indexing; H.3.3 Infor-<lb/>mation Search and Retrieval; H.3.4 Systems and Software; H.3.7 Digital Libraries; H.2.3 [Database<lb/> Managment]: Languages-Query Languages<lb/></keyword>
+
+	General Terms<lb/>
+	<keyword>Measurement, Performance, Experimentation</keyword> 
+
+	Keywords<lb/>
+	<keyword>Patent, Prior Art Search, Multilinguality, Regression models, Re-ranking<lb/></keyword>
+
+		</front>
+	</text>
+</tei>

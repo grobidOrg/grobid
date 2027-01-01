@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1105._PEER_stage2_10.10880022-3727437075201"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Three distinct modes in a cold atmospheric<lb/> pressure plasma jet<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. L. Walsh 1 , F. Iza 1 , N. B. Janson 2 , V. Law 3 , and M. G. Kong 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Electronic and Electrical Engineering, Loughborough University,</affiliation>
+	</byline>
+
+	<address>UK<lb/></address>
+
+	<byline>
+	<affiliation>2 School of Mathematics, Loughborough University,</affiliation>
+	</byline>
+
+	<address>UK<lb/></address>
+
+	<byline>
+	<affiliation>3 National Centre for Plasma Science and Technology, Dublin City University,</affiliation>
+	</byline>
+
+	<address>Ireland</address>
+
+	
+
+	* Author to whom correspondence should be addressed; e-mail:
+	<email>m.g.kong@lboro.ac.uk</email>
+
+		</front>
+	</text>
+</tei>

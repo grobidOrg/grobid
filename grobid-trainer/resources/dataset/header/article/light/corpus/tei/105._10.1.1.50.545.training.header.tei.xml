@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_105._10.1.1.50.545"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	To appear in 
+	<reference>Jordan, MI, Kearns MJ, and Solla, SA Advances in Neural Information<lb/> Processing Systems 10. MIT Press: Cambridge, MA, 1998.<lb/></reference>
+
+	<docTitle>
+	<titlePart>Hierarchical Non-linear Factor Analysis<lb/> and Topographic Maps<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Zoubin Ghahramani and Geo rey E. Hinton<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. of Computer Science, University of Toronto<lb/></affiliation>
+	</byline>
+
+	<address>Toronto, Ontario, M5S 3H5, Canada<lb/></address>
+
+	<ptr type="web">http://www.cs.toronto.edu/neuron/<lb/></ptr>
+
+	<email>fzoubin,hintong@cs.toronto.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_F2480F437088E394C74A6D3C585D256D081D8F29"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>HYDROBIOL. BULL. 25(2), 145-149 (1991)<lb/></reference>
+
+	<docTitle>
+	<titlePart>HETEROTROPHIC BACTERIAL PRODUCTION IN LAKE XOLOTI..AN<lb/> (MANAGUA) DURING 1988-1989<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>RUSSELL T. BELL 1, ROLF ERIKSON 1, KATHLEEN VAMMEN, MARIA HELENA VARGAS<lb/> and ARGENTINA ZELAYA<lb/></docAuthor>
+	</byline>
+
+	KEYWORDS:
+	<keyword>heterotrophic bacterioplankton, biomass, production, tropical lake</keyword>
+
+	
+
+	<page>145<lb/></page> 
+
+	Addresses of the authors:<lb/>
+	<byline>
+	<affiliation>CENTRO PARA LA INVESTIGAClON EN RECURSOS ACUATICOS DE NICARAGUA (CIRA),</affiliation>
+	</byline>
+
+	<address>Apartado Postal 4598, Managua, Nicaragua.<lb/></address>
+
+	<byline>
+	<affiliation>1 Permanent address: Institute of Limnology, Uppsala University,</affiliation>
+	</byline>
+
+	<address>S-751 22 Uppsala Sweden.</address>
+
+		</front>
+	</text>
+</tei>

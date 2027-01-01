@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1112._PEER_stage2_10.10880022-37274322225502"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Numerical simulation and PIV experimental analysis of<lb/> electrohydrodynamic plumes induced by a blade electrode.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ph Traoré<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire d&apos;Etudes Aérodynamiques<lb/></affiliation>
+	</byline>
+
+	<address>Boulevard Pierre et Marie Curie, BP 30179,<lb/> 86962 Futuroscope-Chasseneuil, France<lb/></address>
+
+	<email>philippe.traore@univ-poitiers.fr<lb/></email>
+
+	<byline>
+	<docAuthor>M Daaboul<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire d&apos;Etudes Aérodynamiques<lb/></affiliation>
+	</byline>
+
+	<address>Boulevard Pierre et Marie Curie, BP 30179,<lb/> 86962 Futuroscope-Chasseneuil, France<lb/></address>
+
+	<byline>
+	<docAuthor>Ch Louste<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire d&apos;Etudes Aérodynamiques<lb/></affiliation>
+	</byline>
+
+	<address>Boulevard Pierre et Marie Curie, BP 30179,<lb/> 86962 Futuroscope-Chasseneuil, France<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

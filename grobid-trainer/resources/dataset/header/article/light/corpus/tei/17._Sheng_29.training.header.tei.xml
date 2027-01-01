@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_17._Sheng_29"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>SIMULATION OF SEMICONDUCTOR DEVICES AND PROCESSES Vol. 4<lb/> Edited by W. Fichtner, D. Aemmer -Zurich (Switzerland) September 12-14,1991 -Hartung-Gorre<lb/></reference>
+
+	<docTitle>
+	<titlePart>Massively Parallel Computation for Three-Dimensional<lb/> Monte Carlo Semiconductor Device Simulation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Henry Sheng, Roberto Guenieri t<lb/> and Alberto Sangiovanni-Vincentelli<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Electrical Engineering and Computer Sciences<lb/> University of California,</affiliation>
+	</byline>
+
+	<address>Berkeley, CA 94720, U.S.A.<lb/></address>
+
+	<byline>
+	<affiliation>t Dipartimento di Elettronica e Informatica<lb/> Universita di Bologna,</affiliation>
+	</byline>
+
+	<address>Italy</address>
+
+	
+
+		</front>
+	</text>
+</tei>

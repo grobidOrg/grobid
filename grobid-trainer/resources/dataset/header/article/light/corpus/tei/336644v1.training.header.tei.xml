@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_336644v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+
+	Classification: <keyword>Biological Sciences; Biochemistry</keyword><lb/> 
+
+	<docTitle>
+	<titlePart>A skin pigment compound that also functions as &quot;sunglasses&quot; for<lb/> birds<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Malgorzata Zawadzka 1 , Beatrix Ràcz 1 , Dario Ambrosini 1 , Carl Henrik Gørbitz 1 , Jens Preben<lb/> Morth 2 , Elsa Lundanes 1 , Frode Rise 1 , Amund Ringvold 3 *, Steven Ray Wilson 1 **<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Chemistry, University of Oslo,</affiliation>
+	</byline>
+
+	<address>Post Box 1033, Blindern, NO-0315 Oslo,<lb/> Norway<lb/></address>
+
+	<byline>
+	<affiliation>2 Center for Molecular Medicine, University of Oslo,</affiliation>
+	</byline>
+
+	<address>Postbox 1137 Blindern 0318 Oslo<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Ophthalmology, Oslo University Hospital,</affiliation>
+	</byline>
+
+	<address>Ullevål Postbox 4956 Nydalen<lb/> 0424 Oslo<lb/></address>
+
+	*Corresponding author:
+	<email>a.d.ringvold@medisin.uio.no</email>
+
+	, <phone>+4793887575</phone> (telephone)<lb/>
+
+	**Corresponding author:
+	<email>stevenw@kjemi.uio.no</email>
+
+	, <phone>+47 97010953</phone> (telephone)<lb/>
+
+	<idno type="orcid">https://orcid.org/0000-0002-9755-1188</idno>
+
+	
+
+	Keywords:
+	<keyword>Bird; Eye; UV; Melanin; 5,6-dihydroxyindole<lb/> </keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

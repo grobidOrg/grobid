@@ -1,8 +1,38 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines;
 
+import static org.apache.commons.lang3.StringUtils.*;
+
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.regex.Matcher;
+
+import javax.imageio.ImageIO;
+
 import eugfc.imageio.plugins.PNMRegistry;
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.io.FileUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.grobid.core.GrobidModels;
+import org.grobid.core.GrobidModels.Flavor;
 import org.grobid.core.document.BasicStructureBuilder;
 import org.grobid.core.document.Document;
 import org.grobid.core.document.DocumentSource;
@@ -11,20 +41,11 @@ import org.grobid.core.exceptions.GrobidException;
 import org.grobid.core.exceptions.GrobidExceptionStatus;
 import org.grobid.core.features.FeatureFactory;
 import org.grobid.core.features.FeaturesVectorSegmentation;
+import org.grobid.core.lang.Language;
 import org.grobid.core.layout.*;
 import org.grobid.core.utilities.GrobidProperties;
 import org.grobid.core.utilities.LanguageUtilities;
 import org.grobid.core.utilities.TextUtilities;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.*;
-import java.util.*;
-import java.util.regex.Matcher;
-
-import static org.apache.commons.lang3.StringUtils.*;
 
 // for image conversion we're using an ImageIO plugin for PPM format support
 // see https://github.com/eug/imageio-pnm
@@ -38,23 +59,25 @@ import static org.apache.commons.lang3.StringUtils.*;
  */
 public class Segmentation extends AbstractParser {
 
-	/*
+    /*
         13 labels for this model:
-	 		cover page <cover>, 
-			document header <header>, 
-			page footer <footnote>, 
-			page header <headnote>,
-            note in margin <marginnote>, 
-			document body <body>, 
-			bibliographical section <references>, 
-			page number <page>,
-			annexes <annex>,
-		    acknowledgement <acknowledgement>,
-		   	availability <availability>,
-		   	funding <funding>,
+     		cover page <cover>,
+    		document header <header>,
+    		page footer <footnote>,
+    		page header <headnote>,
+            note in margin <marginnote>,
+    		document body <body>,
+    		bibliographical section <references>,
+    		page number <page>,
+    		annexes <annex>,
+    	    acknowledgement <acknowledgement>,
+    	   	availability <availability>,
+    	   	funding <funding>,
+    	   	conflict of interest / declaration of interest <conflict>,
+    	   	author contribution <contribution>,
             other <other>,
-		    toc <toc> -> not yet used because not yet training data for this
-	*/
+    	    toc <toc> -> not yet used because not yet training data for this
+    */
 
     private static final Logger LOGGER = LoggerFactory.getLogger(Segmentation.class);
 
@@ -79,7 +102,11 @@ public class Segmentation extends AbstractParser {
     public Segmentation() {
         super(GrobidModels.SEGMENTATION);
     }
-    
+
+    public Segmentation(Flavor flavor) {
+        super(GrobidModels.getModelFlavor(GrobidModels.SEGMENTATION, flavor));
+    }
+
     /**
      * Segment a PDF document into high level zones: cover page, document header,
      * page footer, page header, body, page numbers, biblio section and annexes.
@@ -93,7 +120,7 @@ public class Segmentation extends AbstractParser {
             if (config.getAnalyzer() != null)
                 doc.setAnalyzer(config.getAnalyzer());
             doc.addTokenizedDocument(config);
-            doc = prepareDocument(doc);
+            doc = prepareDocument(doc, config);
 
             // if assets is true, the images are still there under directory pathXML+"_data"
             // we copy them to the assetPath directory
@@ -121,24 +148,37 @@ public class Segmentation extends AbstractParser {
     }
 
     public Document prepareDocument(Document doc) {
+        warnIfDebugUncaptured("Segmentation.prepareDocument(Document)");
+        return prepareDocument(doc, null);
+    }
+
+    public Document prepareDocument(Document doc, GrobidAnalysisConfig config) {
 
         List<LayoutToken> tokenizations = doc.getTokenizations();
         if (tokenizations.size() > GrobidProperties.getPdfTokensMax()) {
-            throw new GrobidException("The document has " + tokenizations.size() + " tokens, but the limit is " + GrobidProperties.getPdfTokensMax(),
+            throw new GrobidException(
+                    "The document has "
+                            + tokenizations.size()
+                            + " tokens, but the limit is "
+                            + GrobidProperties.getPdfTokensMax(),
                     GrobidExceptionStatus.TOO_MANY_TOKENS);
         }
 
         doc.produceStatistics();
         String content = getAllLinesFeatured(doc);
         if (isNotEmpty(trim(content))) {
-            String labelledResult = label(content);
+            String labelledResult = labelAndCapture(content, config);
             // set the different sections of the Document object
             doc = BasicStructureBuilder.generalResultSegmentation(doc, labelledResult, tokenizations);
         }
         return doc;
     }
 
-    private void dealWithImages(DocumentSource documentSource, Document doc, File assetFile, GrobidAnalysisConfig config) {
+    private void dealWithImages(
+            DocumentSource documentSource,
+            Document doc,
+            File assetFile,
+            GrobidAnalysisConfig config) {
         if (assetFile != null) {
             // copy the files under the directory pathXML+"_data" (the asset files) into the path specified by assetPath
 
@@ -171,12 +211,17 @@ public class Segmentation extends AbstractParser {
                                 FileUtils.copyFileToDirectory(currFile, assetFile);
                                 nbFiles++;
                             } catch (IOException e) {
-                                LOGGER.error("Cannot copy file " + currFile.getAbsolutePath() + " to " + assetFile.getAbsolutePath(), e);
+                                LOGGER.error(
+                                        "Cannot copy file "
+                                                + currFile.getAbsolutePath()
+                                                + " to "
+                                                + assetFile.getAbsolutePath(),
+                                        e);
                             }
                         } else if (toLowerCaseName.endsWith(".jpg")
                                 || toLowerCaseName.endsWith(".ppm")
-                            //	|| currFile.getName().toLowerCase().endsWith(".pbm")
-                                ) {
+                        //	|| currFile.getName().toLowerCase().endsWith(".pbm")
+                        ) {
 
                             String outputFilePath = "";
                             try {
@@ -197,7 +242,9 @@ public class Segmentation extends AbstractParser {
                                 ImageIO.write(bi, "png", new File(outputFilePath));
                                 nbFiles++;
                             } catch (IOException e) {
-                                LOGGER.error("Cannot convert file " + currFile.getAbsolutePath() + " to " + outputFilePath, e);
+                                LOGGER.error(
+                                        "Cannot convert file " + currFile.getAbsolutePath() + " to " + outputFilePath,
+                                        e);
                             }
                         }
                     }
@@ -230,7 +277,7 @@ public class Segmentation extends AbstractParser {
      * Addition of the features at line level for the complete document.
      * <p/>
      * This is an alternative to the token level, where the unit for labeling is the line - so allowing faster
-     * processing and involving less features.
+     * processing and involving fewer features.
      * Lexical features becomes line prefix and suffix, the feature text unit is the first 10 characters of the
      * line without space.
      * The dictionary flags are at line level (i.e. the line contains a name mention, a place mention, a year, etc.)
@@ -245,7 +292,8 @@ public class Segmentation extends AbstractParser {
 
         //guaranteeing quality of service. Otherwise, there are some PDF that may contain 300k blocks and thousands of extracted "images" that ruins the performance
         if (blocks.size() > GrobidProperties.getPdfBlocksMax()) {
-            throw new GrobidException("Postprocessed document is too big, contains: " + blocks.size(), GrobidExceptionStatus.TOO_MANY_BLOCKS);
+            throw new GrobidException("Postprocessed document is too big, contains: " + blocks.size(),
+                    GrobidExceptionStatus.TOO_MANY_BLOCKS);
         }
 
         //boolean graphicVector = false;
@@ -259,8 +307,8 @@ public class Segmentation extends AbstractParser {
         for (Page page : doc.getPages()) {
             // we just look at the two first and last blocks of the page
             if ((page.getBlocks() != null) && (page.getBlocks().size() > 0)) {
-                for(int blockIndex=0; blockIndex < page.getBlocks().size(); blockIndex++) {
-                    if ( (blockIndex < 2) || (blockIndex > page.getBlocks().size()-2)) {
+                for (int blockIndex = 0; blockIndex < page.getBlocks().size(); blockIndex++) {
+                    if ((blockIndex < 2) || (blockIndex > page.getBlocks().size() - 2)) {
                         Block block = page.getBlocks().get(blockIndex);
                         String localText = block.getText();
                         if ((localText != null) && (localText.length() > 0)) {
@@ -273,9 +321,8 @@ public class Segmentation extends AbstractParser {
                                     if (nb == null) {
                                         patterns.put(pattern, Integer.valueOf(1));
                                         firstTimePattern.put(pattern, false);
-                                    }
-                                    else
-                                        patterns.put(pattern, Integer.valueOf(nb+1));
+                                    } else
+                                        patterns.put(pattern, Integer.valueOf(nb + 1));
                                 }
                             }
                         }
@@ -284,14 +331,18 @@ public class Segmentation extends AbstractParser {
             }
         }
 
-        String featuresAsString = getFeatureVectorsAsString(doc,
-                patterns, firstTimePattern);
+        String featuresAsString = getFeatureVectorsAsString(
+                doc,
+                patterns,
+                firstTimePattern);
 
         return featuresAsString;
     }
 
-    private String getFeatureVectorsAsString(Document doc, Map<String, Integer> patterns,
-                                     Map<String, Boolean> firstTimePattern) {
+    private String getFeatureVectorsAsString(
+            Document doc,
+            Map<String, Integer> patterns,
+            Map<String, Boolean> firstTimePattern) {
         StringBuilder fulltext = new StringBuilder();
         int documentLength = doc.getDocumentLenghtChar();
 
@@ -318,11 +369,12 @@ public class Segmentation extends AbstractParser {
             BoundingBox pageBoundingBox = page.getMainArea();
             mm = 0;
             //endPage = true;
-            
-            if ((page.getBlocks() == null) || (page.getBlocks().size() == 0)) 
-                continue;
 
-            for(int blockIndex=0; blockIndex < page.getBlocks().size(); blockIndex++) {
+            if (CollectionUtils.isEmpty(page.getBlocks())) {
+                continue;
+            }
+
+            for (int blockIndex = 0; blockIndex < page.getBlocks().size(); blockIndex++) {
                 Block block = page.getBlocks().get(blockIndex);
                 /*if (start) {
                     newPage = true;
@@ -330,17 +382,17 @@ public class Segmentation extends AbstractParser {
                 }*/
                 boolean graphicVector = false;
                 boolean graphicBitmap = false;
-                
+
                 boolean lastPageBlock = false;
                 boolean firstPageBlock = false;
-                if (blockIndex == page.getBlocks().size()-1) {        
+                if (blockIndex == page.getBlocks().size() - 1) {
                     lastPageBlock = true;
                 }
-                
+
                 if (blockIndex == 0) {
                     firstPageBlock = true;
                 }
-                
+
                 //endblock = false;
 
                 /*if (endPage) {
@@ -351,16 +403,17 @@ public class Segmentation extends AbstractParser {
                 // check if we have a graphical object connected to the current block
                 List<GraphicObject> localImages = Document.getConnectedGraphics(block, doc);
                 if (localImages != null) {
-                    for(GraphicObject localImage : localImages) {
+                    for (GraphicObject localImage : localImages) {
                         if (localImage.getType() == GraphicObjectType.BITMAP)
                             graphicBitmap = true;
-                        if (localImage.getType() == GraphicObjectType.VECTOR || localImage.getType() == GraphicObjectType.VECTOR_BOX)
+                        if (localImage.getType() == GraphicObjectType.VECTOR
+                                || localImage.getType() == GraphicObjectType.VECTOR_BOX)
                             graphicVector = true;
                     }
                 }
 
-                if (lowestPos >  block.getY()) {
-                    // we have a vertical shift, which can be due to a change of column or other particular layout formatting 
+                if (lowestPos > block.getY()) {
+                    // we have a vertical shift, which can be due to a change of column or other particular layout formatting
                     spacingPreviousBlock = doc.getMaxBlockSpacing() / 5.0; // default
                 } else
                     spacingPreviousBlock = block.getY() - lowestPos;
@@ -371,25 +424,30 @@ public class Segmentation extends AbstractParser {
 
                 // character density of the block
                 double density = 0.0;
-                if ( (block.getHeight() != 0.0) && (block.getWidth() != 0.0) && 
-                     (block.getText() != null) && (!block.getText().contains("@PAGE")) && 
-                     (!block.getText().contains("@IMAGE")) )
-                    density = (double)block.getText().length() / (block.getHeight() * block.getWidth());
+                if ((block.getHeight() != 0.0) && (block.getWidth() != 0.0) &&
+                        (block.getText() != null) && (!block.getText().contains("@PAGE")) &&
+                        (!block.getText().contains("@IMAGE")))
+                    density = (double) block.getText().length() / (block.getHeight() * block.getWidth());
 
                 // is the current block in the main area of the page or not?
                 boolean inPageMainArea = true;
-                BoundingBox blockBoundingBox = BoundingBox.fromPointAndDimensions(page.getNumber(), 
-                    block.getX(), block.getY(), block.getWidth(), block.getHeight());
-                if (pageBoundingBox == null || (!pageBoundingBox.contains(blockBoundingBox) && !pageBoundingBox.intersect(blockBoundingBox)))
+                BoundingBox blockBoundingBox = BoundingBox.fromPointAndDimensions(
+                        page.getNumber(),
+                        block.getX(),
+                        block.getY(),
+                        block.getWidth(),
+                        block.getHeight());
+                if (pageBoundingBox == null || (!pageBoundingBox.contains(blockBoundingBox)
+                        && !pageBoundingBox.intersect(blockBoundingBox)))
                     inPageMainArea = false;
 
                 String[] lines = localText.split("[\\n\\r]");
-    			// set the max length of the lines in the block, in number of characters
-    			int maxLineLength = 0;
-    			for(int p=0; p<lines.length; p++) {
-    				if (lines[p].length() > maxLineLength) 
-    					maxLineLength = lines[p].length();
-    			}
+                // set the max length of the lines in the block, in number of characters
+                int maxLineLength = 0;
+                for (int p = 0; p < lines.length; p++) {
+                    if (lines[p].length() > maxLineLength)
+                        maxLineLength = lines[p].length();
+                }
                 List<LayoutToken> tokens = block.getTokens();
                 if ((tokens == null) || (tokens.size() == 0)) {
                     continue;
@@ -404,19 +462,19 @@ public class Segmentation extends AbstractParser {
                     if (endPage)
                         lastPageBlock = true;
                     */
-                    
-                    // for the layout information of the block, we take simply the first layout token
-    				LayoutToken token = null;
-    				if (tokens.size() > 0)
-    					token = tokens.get(0);
 
-    				double coordinateLineY = token.getY();
+                    // for the layout information of the block, we take simply the first layout token
+                    LayoutToken token = null;
+                    if (tokens.size() > 0)
+                        token = tokens.get(0);
+
+                    double coordinateLineY = token.getY();
 
                     features = new FeaturesVectorSegmentation();
                     features.token = token;
                     features.line = line;
 
-                    if ( (blockIndex < 2) || (blockIndex > page.getBlocks().size()-2)) {
+                    if ((blockIndex < 2) || (blockIndex > page.getBlocks().size() - 2)) {
                         String pattern = featureFactory.getPattern(line);
                         Integer nb = patterns.get(pattern);
                         if ((nb != null) && (nb > 1)) {
@@ -444,14 +502,14 @@ public class Segmentation extends AbstractParser {
                     if (text == null)
                         continue;
 
-                    // final sanitisation and filtering
+                    // final sanitization and filtering
                     text = text.replaceAll("[ \n\r]", "");
                     text = text.trim();
 
-                    if ( (text.length() == 0) ||
-//                            (text.equals("\n")) ||
-//                            (text.equals("\r")) ||
-//                            (text.equals("\n\r")) ||
+                    if ((text.length() == 0) ||
+                    //                            (text.equals("\n")) ||
+                    //                            (text.equals("\r")) ||
+                    //                            (text.equals("\n\r")) ||
                             (TextUtilities.filterLine(line))) {
                         continue;
                     }
@@ -464,14 +522,14 @@ public class Segmentation extends AbstractParser {
                     //features.lineLength = line.length() / LINESCALE;
                     features.lineLength = featureFactory
                             .linearScaling(line.length(), maxLineLength, LINESCALE);
-    				
+
                     features.punctuationProfile = TextUtilities.punctuationProfile(line);
 
                     if (graphicBitmap) {
-                    	features.bitmapAround = true;
+                        features.bitmapAround = true;
                     }
                     if (graphicVector) {
-                    	features.vectorAround = true;
+                        features.vectorAround = true;
                     }
 
                     features.lineStatus = null;
@@ -570,10 +628,10 @@ public class Segmentation extends AbstractParser {
                         currentFontSize = newFontSize;
                     }
 
-                    if (token.getBold())
+                    if (token.isBold())
                         features.bold = true;
 
-                    if (token.getItalic())
+                    if (token.isItalic())
                         features.italic = true;
 
                     // HERE horizontal information
@@ -592,29 +650,35 @@ public class Segmentation extends AbstractParser {
 
                     features.relativeDocumentPosition = featureFactory
                             .linearScaling(nn, documentLength, NBBINS_POSITION);
-//System.out.println(nn + " " + documentLength + " " + NBBINS_POSITION + " " + features.relativeDocumentPosition); 
+                    //System.out.println(nn + " " + documentLength + " " + NBBINS_POSITION + " " + features.relativeDocumentPosition);
                     features.relativePagePositionChar = featureFactory
-                            .linearScaling(mm, pageLength, NBBINS_POSITION); 
-//System.out.println(mm + " " + pageLength + " " + NBBINS_POSITION + " " + features.relativePagePositionChar);                     			
-    				int pagePos = featureFactory
+                            .linearScaling(mm, pageLength, NBBINS_POSITION);
+                    //System.out.println(mm + " " + pageLength + " " + NBBINS_POSITION + " " + features.relativePagePositionChar);
+                    int pagePos = featureFactory
                             .linearScaling(coordinateLineY, pageHeight, NBBINS_POSITION);
-//System.out.println(coordinateLineY + " " + pageHeight + " " + NBBINS_POSITION + " " + pagePos);  
-    				if (pagePos > NBBINS_POSITION)
-    					pagePos = NBBINS_POSITION;
+                    //System.out.println(coordinateLineY + " " + pageHeight + " " + NBBINS_POSITION + " " + pagePos);
+                    if (pagePos > NBBINS_POSITION)
+                        pagePos = NBBINS_POSITION;
                     features.relativePagePosition = pagePos;
-//System.out.println(coordinateLineY + "\t" + pageHeight);
+                    //System.out.println(coordinateLineY + "\t" + pageHeight);
 
                     if (spacingPreviousBlock != 0.0) {
                         features.spacingWithPreviousBlock = featureFactory
-                            .linearScaling(spacingPreviousBlock-doc.getMinBlockSpacing(), doc.getMaxBlockSpacing()-doc.getMinBlockSpacing(), NBBINS_SPACE);                          
+                                .linearScaling(
+                                        spacingPreviousBlock - doc.getMinBlockSpacing(),
+                                        doc.getMaxBlockSpacing() - doc.getMinBlockSpacing(),
+                                        NBBINS_SPACE);
                     }
 
                     features.inMainArea = inPageMainArea;
 
                     if (density != -1.0) {
                         features.characterDensity = featureFactory
-                            .linearScaling(density-doc.getMinCharacterDensity(), doc.getMaxCharacterDensity()-doc.getMinCharacterDensity(), NBBINS_DENSITY);
-//System.out.println((density-doc.getMinCharacterDensity()) + " " + (doc.getMaxCharacterDensity()-doc.getMinCharacterDensity()) + " " + NBBINS_DENSITY + " " + features.characterDensity);             
+                                .linearScaling(
+                                        density - doc.getMinCharacterDensity(),
+                                        doc.getMaxCharacterDensity() - doc.getMinCharacterDensity(),
+                                        NBBINS_DENSITY);
+                        //System.out.println((density-doc.getMinCharacterDensity()) + " " + (doc.getMaxCharacterDensity()-doc.getMinCharacterDensity()) + " " + NBBINS_DENSITY + " " + features.characterDensity);
                     }
 
                     if (previousFeatures != null) {
@@ -624,8 +688,8 @@ public class Segmentation extends AbstractParser {
                     previousFeatures = features;
                 }
 
-//System.out.println((spacingPreviousBlock-doc.getMinBlockSpacing()) + " " + (doc.getMaxBlockSpacing()-doc.getMinBlockSpacing()) + " " + NBBINS_SPACE + " " 
-//    + featureFactory.linearScaling(spacingPreviousBlock-doc.getMinBlockSpacing(), doc.getMaxBlockSpacing()-doc.getMinBlockSpacing(), NBBINS_SPACE));    
+                //System.out.println((spacingPreviousBlock-doc.getMinBlockSpacing()) + " " + (doc.getMaxBlockSpacing()-doc.getMinBlockSpacing()) + " " + NBBINS_SPACE + " "
+                //    + featureFactory.linearScaling(spacingPreviousBlock-doc.getMinBlockSpacing(), doc.getMaxBlockSpacing()-doc.getMinBlockSpacing(), NBBINS_SPACE));
 
                 // lowest position of the block
                 lowestPos = block.getY() + block.getHeight();
@@ -643,19 +707,17 @@ public class Segmentation extends AbstractParser {
         return fulltext.toString();
     }
 
-
     /**
      * Process the content of the specified pdf and format the result as training data.
      *
      * @param inputFile    input file
      * @param pathFullText path to fulltext
      * @param pathTEI      path to TEI
-     * @param id           id
      */
-    public void createTrainingSegmentation(String inputFile,
-                                           String pathFullText,
-                                           String pathTEI,
-                                           int id) {
+    public void createTrainingSegmentation(
+            String inputFile,
+            String pathFullText,
+            String pathTEI) {
         DocumentSource documentSource = null;
         try {
             File file = new File(inputFile);
@@ -664,7 +726,10 @@ public class Segmentation extends AbstractParser {
             documentSource = DocumentSource.fromPdf(file, -1, -1, true, true, true);
             Document doc = new Document(documentSource);
 
-            String PDFFileName = file.getName();
+            // the sanitized base name is used for the training file names, while the xml:id
+            // carries an additional leading '_' when required to be a valid NCName
+            String baseName = TextUtilities.sanitizeFileName(file.getName().replaceAll("(?i)\\.pdf$", ""));
+            String xmlId = TextUtilities.sanitizeXmlId(baseName);
             doc.addTokenizedDocument(GrobidAnalysisConfig.defaultInstance());
 
             if (doc.getBlocks() == null) {
@@ -678,39 +743,48 @@ public class Segmentation extends AbstractParser {
             List<LayoutToken> tokenizations = doc.getTokenizations();
 
             // we write the full text untagged (but featurized)
-            String outPathFulltext = pathFullText + File.separator + 
-				PDFFileName.replace(".pdf", ".training.segmentation");
-            Writer writer = new OutputStreamWriter(new FileOutputStream(new File(outPathFulltext), false), "UTF-8");
-            writer.write(fulltext + "\n");
-            writer.close();
+            String outPathFulltext = pathFullText + File.separator + baseName + ".training.segmentation";
+            try (Writer writer = new OutputStreamWriter(new FileOutputStream(new File(outPathFulltext), false),
+                    StandardCharsets.UTF_8)) {
+                writer.write(fulltext + "\n");
+            }
 
-			// also write the raw text as seen before segmentation
-			StringBuffer rawtxt = new StringBuffer();
-			for(LayoutToken txtline : tokenizations) {
-				rawtxt.append(txtline.getText());
-			}
-			String outPathRawtext = pathFullText + File.separator +
-				PDFFileName.replace(".pdf", ".training.segmentation.rawtxt");
-			FileUtils.writeStringToFile(new File(outPathRawtext), rawtxt.toString(), "UTF-8");
+            // also write the raw text as seen before segmentation
+            StringBuffer rawtxt = new StringBuffer();
+            for (LayoutToken txtline : tokenizations) {
+                rawtxt.append(txtline.getText());
+            }
+            String outPathRawtext = pathFullText + File.separator + baseName + ".training.segmentation.rawtxt";
+            FileUtils.writeStringToFile(new File(outPathRawtext), rawtxt.toString(), StandardCharsets.UTF_8);
 
             if (isNotBlank(fulltext)) {
                 String rese = label(fulltext);
                 StringBuffer bufferFulltext = trainingExtraction(rese, tokenizations, doc);
 
-                // write the TEI file to reflect the extact layout of the text as extracted from the pdf
-                writer = new OutputStreamWriter(new FileOutputStream(new File(pathTEI +
-                        File.separator + 
-						PDFFileName.replace(".pdf", ".training.segmentation.tei.xml")), false), "UTF-8");
-                writer.write("<?xml version=\"1.0\" ?>\n<tei xml:space=\"preserve\">\n\t<teiHeader>\n\t\t<fileDesc xml:id=\"" + id +
-                        "\"/>\n\t</teiHeader>\n\t<text xml:lang=\"en\">\n");
+                // detect the actual document language so the training TEI is annotated
+                // accordingly instead of always assuming English (issue #671); fall back
+                // to "en" when detection is inconclusive
+                String lang = detectLanguageOrDefault(rawtxt.toString());
 
-                writer.write(bufferFulltext.toString());
-                writer.write("\n\t</text>\n</tei>\n");
-                writer.close();
+                // write the TEI file to reflect the exact layout of the text as extracted from the pdf
+                File teiFile = new File(pathTEI + File.separator + baseName + ".training.segmentation.tei.xml");
+                try (Writer writer = new OutputStreamWriter(new FileOutputStream(teiFile, false),
+                        StandardCharsets.UTF_8)) {
+                    writer.write(
+                            "<?xml version=\"1.0\" ?>\n<tei xml:space=\"preserve\">\n\t<teiHeader>\n\t\t<fileDesc xml:id=\""
+                                    + xmlId
+                                    + "\"/>\n\t</teiHeader>\n\t<text xml:lang=\""
+                                    + lang
+                                    + "\">\n");
+
+                    writer.write(bufferFulltext.toString());
+                    writer.write("\n\t</text>\n</tei>\n");
+                }
             }
 
         } catch (Exception e) {
-            throw new GrobidException("An exception occured while running Grobid training" +
+            throw new GrobidException("An exception occurred while running Grobid training"
+                    +
                     " data generation for segmentation model.", e);
         } finally {
             DocumentSource.close(documentSource, true, true, true);
@@ -718,19 +792,38 @@ public class Segmentation extends AbstractParser {
     }
 
     /**
+     * Detect the language of the given text for annotating generated training data,
+     * returning its ISO code or "en" when detection is unavailable or inconclusive
+     * (issue #671). Detection failures are non-fatal: training data generation should
+     * never abort because the language model is missing.
+     */
+    private String detectLanguageOrDefault(String text) {
+        if (isNotBlank(text)) {
+            try {
+                Language langID = languageUtilities.runLanguageId(text);
+                if (langID != null && isNotBlank(langID.getLang())) {
+                    return langID.getLang();
+                }
+            } catch (Exception e) {
+                LOGGER.warn("Language detection failed while generating training data, defaulting to 'en'.", e);
+            }
+        }
+        return "en";
+    }
+
+    /**
      * Get the content of the pdf and produce a blank training data TEI file, i.e. a text only TEI file
-     * without any tags. This is usefull to start from scratch the creation of training data at the same
-     * level as the segmentation parser. 
+     * without any tags. This is useful to start from scratch the creation of training data at the same
+     * level as the segmentation parser.
      *
      * @param inputFile    input file
      * @param pathFullText path to fulltext
      * @param pathTEI      path to TEI
-     * @param id           id
      */
-    public void createBlankTrainingData(File file,
-                                        String pathFullText,
-                                        String pathTEI,
-                                        int id) {
+    public void createBlankTrainingData(
+            File file,
+            String pathFullText,
+            String pathTEI) {
         DocumentSource documentSource = null;
         try {
             //File file = new File(inputFile);
@@ -739,7 +832,10 @@ public class Segmentation extends AbstractParser {
             documentSource = DocumentSource.fromPdf(file, -1, -1, true, true, true);
             Document doc = new Document(documentSource);
 
-            String PDFFileName = file.getName();
+            // the sanitized base name is used for the training file names, while the xml:id
+            // carries an additional leading '_' when required to be a valid NCName
+            String baseName = TextUtilities.sanitizeFileName(file.getName().replaceAll("(?i)\\.pdf$", ""));
+            String xmlId = TextUtilities.sanitizeXmlId(baseName);
             doc.addTokenizedDocument(GrobidAnalysisConfig.defaultInstance());
 
             if (doc.getBlocks() == null) {
@@ -753,34 +849,42 @@ public class Segmentation extends AbstractParser {
             List<LayoutToken> tokenizations = doc.getTokenizations();
 
             // we write the full text untagged (but featurized)
-            String outPathFulltext = pathFullText + File.separator + 
-                PDFFileName.replace(".pdf", ".training.blank");
-            Writer writer = new OutputStreamWriter(new FileOutputStream(new File(outPathFulltext), false), "UTF-8");
-            writer.write(fulltext + "\n");
-            writer.close();
+            String outPathFulltext = pathFullText + File.separator + baseName + ".training.blank";
+            try (Writer writer = new OutputStreamWriter(new FileOutputStream(new File(outPathFulltext), false),
+                    StandardCharsets.UTF_8)) {
+                writer.write(fulltext + "\n");
+            }
 
             // also write the raw text as seen before segmentation
             StringBuffer rawtxt = new StringBuffer();
-            for(LayoutToken txtline : tokenizations) {
+            for (LayoutToken txtline : tokenizations) {
                 rawtxt.append(TextUtilities.HTMLEncode(txtline.getText()));
             }
 
             fulltext = rawtxt.toString();
             if (isNotBlank(fulltext)) {
-                // write the TEI file to reflect the extact layout of the text as extracted from the pdf
-                writer = new OutputStreamWriter(new FileOutputStream(new File(pathTEI +
-                        File.separator + 
-                        PDFFileName.replace(".pdf", ".training.blank.tei.xml")), false), "UTF-8");
-                writer.write("<?xml version=\"1.0\" ?>\n<tei xml:space=\"preserve\">\n\t<teiHeader>\n\t\t<fileDesc xml:id=\"f" + id +
-                        "\"/>\n\t</teiHeader>\n\t<text xml:lang=\"en\">\n");
+                // detect the actual document language instead of always assuming English (issue #671)
+                String lang = detectLanguageOrDefault(fulltext);
 
-                writer.write(fulltext);
-                writer.write("\n\t</text>\n</tei>\n");
-                writer.close();
+                // write the TEI file to reflect the exact layout of the text as extracted from the pdf
+                File teiFile = new File(pathTEI + File.separator + baseName + ".training.blank.tei.xml");
+                try (Writer writer = new OutputStreamWriter(new FileOutputStream(teiFile, false),
+                        StandardCharsets.UTF_8)) {
+                    writer.write(
+                            "<?xml version=\"1.0\" ?>\n<tei xml:space=\"preserve\">\n\t<teiHeader>\n\t\t<fileDesc xml:id=\""
+                                    + xmlId
+                                    + "\"/>\n\t</teiHeader>\n\t<text xml:lang=\""
+                                    + lang
+                                    + "\">\n");
+
+                    writer.write(fulltext);
+                    writer.write("\n\t</text>\n</tei>\n");
+                }
             }
 
         } catch (Exception e) {
-            throw new GrobidException("An exception occured while running Grobid training" +
+            throw new GrobidException("An exception occurred while running Grobid training"
+                    +
                     " data generation for segmentation model.", e);
         } finally {
             DocumentSource.close(documentSource, true, true, true);
@@ -790,13 +894,14 @@ public class Segmentation extends AbstractParser {
     /**
      * Extract results from a labelled full text in the training format without any string modification.
      *
-     * @param result        reult
+     * @param result        result
      * @param tokenizations toks
      * @return extraction
      */
-    public StringBuffer trainingExtraction(String result,
-                                            List<LayoutToken> tokenizations,
-                                            Document doc) {
+    public StringBuffer trainingExtraction(
+            String result,
+            List<LayoutToken> tokenizations,
+            Document doc) {
         // this is the main buffer for the whole full text
         StringBuffer buffer = new StringBuffer();
         try {
@@ -906,7 +1011,7 @@ public class Segmentation extends AbstractParser {
 
                 //boolean closeParagraph = false;
                 if (lastTag != null) {
-                    //closeParagraph = 
+                    //closeParagraph =
                     testClosingTag(buffer, currentTag0, lastTag0, s1);
                 }
 
@@ -917,16 +1022,40 @@ public class Segmentation extends AbstractParser {
                     output = writeField(buffer, line, s1, lastTag0, s2, "<other>", "", addSpace, 3);
                 }
                 if (!output) {
-                    output = writeField(buffer, line, s1, lastTag0, s2, "<headnote>", "<note place=\"headnote\">",
-                            addSpace, 3);
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<headnote>",
+                            "<note place=\"headnote\">",
+                            addSpace,
+                            3);
                 }
                 if (!output) {
-                    output = writeField(buffer, line, s1, lastTag0, s2, "<footnote>", "<note place=\"footnote\">",
-                            addSpace, 3);
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<footnote>",
+                            "<note place=\"footnote\">",
+                            addSpace,
+                            3);
                 }
                 if (!output) {
-                    output = writeField(buffer, line, s1, lastTag0, s2, "<marginnote>", "<note place=\"margin\">",
-                            addSpace, 3);
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<marginnote>",
+                            "<note place=\"margin\">",
+                            addSpace,
+                            3);
                 }
                 if (!output) {
                     output = writeField(buffer, line, s1, lastTag0, s2, "<page>", "<page>", addSpace, 3);
@@ -949,13 +1078,64 @@ public class Segmentation extends AbstractParser {
                     output = writeField(buffer, line, s1, lastTag0, s2, "<annex>", "<div type=\"annex\">", addSpace, 3);
                 }
                 if (!output) {
-                    output = writeField(buffer, line, s1, lastTag0, s2, "<acknowledgement>", "<div type=\"acknowledgement\">", addSpace, 3);
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<acknowledgement>",
+                            "<div type=\"acknowledgement\">",
+                            addSpace,
+                            3);
                 }
                 if (!output) {
-                    output = writeField(buffer, line, s1, lastTag0, s2, "<availability>", "<div type=\"availability\">", addSpace, 3);
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<availability>",
+                            "<div type=\"availability\">",
+                            addSpace,
+                            3);
                 }
                 if (!output) {
-                    output = writeField(buffer, line, s1, lastTag0, s2, "<funding>", "<div type=\"funding\">", addSpace, 3);
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<funding>",
+                            "<div type=\"funding\">",
+                            addSpace,
+                            3);
+                }
+                if (!output) {
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<conflict>",
+                            "<div type=\"conflict\">",
+                            addSpace,
+                            3);
+                }
+                if (!output) {
+                    output = writeField(
+                            buffer,
+                            line,
+                            s1,
+                            lastTag0,
+                            s2,
+                            "<contribution>",
+                            "<div type=\"contribution\">",
+                            addSpace,
+                            3);
                 }
                 lastTag = s1;
 
@@ -971,7 +1151,7 @@ public class Segmentation extends AbstractParser {
 
             return buffer;
         } catch (Exception e) {
-            throw new GrobidException("An exception occured while running Grobid.", e);
+            throw new GrobidException("An exception occurred while running Grobid.", e);
         }
     }
 
@@ -988,15 +1168,16 @@ public class Segmentation extends AbstractParser {
      * @param nbIndent
      * @return
      */
-    private boolean writeField(StringBuffer buffer,
-                               String line,
-                               String s1,
-                               String lastTag0,
-                               String s2,
-                               String field,
-                               String outField,
-                               boolean addSpace,
-                               int nbIndent) {
+    private boolean writeField(
+            StringBuffer buffer,
+            String line,
+            String s1,
+            String lastTag0,
+            String s2,
+            String field,
+            String outField,
+            boolean addSpace,
+            int nbIndent) {
         boolean result = false;
         // filter the output path
         if ((s1.equals(field)) || (s1.equals("I-" + field))) {
@@ -1018,9 +1199,9 @@ public class Segmentation extends AbstractParser {
                 }
                 buffer.append(outField).append(line);
             } /*else {
-                // otherwise we continue by ouputting the token
+                // otherwise we continue by outputting the token
                 buffer.append(line);
-            }*/
+              }*/
         }
         return result;
     }
@@ -1065,8 +1246,8 @@ public class Segmentation extends AbstractParser {
                     buffer.append("\t");
                 }
                 buffer.append(outField + s2);
-            } 
-			else {
+            }
+    		else {
                 if (addSpace)
                     buffer.append(" " + s2);
                 else
@@ -1085,10 +1266,11 @@ public class Segmentation extends AbstractParser {
      * @param currentTag
      * @return
      */
-    private boolean testClosingTag(StringBuffer buffer,
-                                   String currentTag0,
-                                   String lastTag0,
-                                   String currentTag) {
+    private boolean testClosingTag(
+            StringBuffer buffer,
+            String currentTag0,
+            String lastTag0,
+            String currentTag) {
         boolean res = false;
         // reference_marker and citation_marker are two exceptions because they can be embedded
 
@@ -1133,6 +1315,12 @@ public class Segmentation extends AbstractParser {
                 buffer.append("</div>\n\n");
                 res = true;
             } else if (lastTag0.equals("<availability>")) {
+                buffer.append("</div>\n\n");
+                res = true;
+            } else if (lastTag0.equals("<conflict>")) {
+                buffer.append("</div>\n\n");
+                res = true;
+            } else if (lastTag0.equals("<contribution>")) {
                 buffer.append("</div>\n\n");
                 res = true;
             } else if (lastTag0.equals("<funding>")) {

@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_172._10.1.1.55.2163"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Explaining Anomalies as a Basis for Knowledge Base Re nement<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Neli P. Zlatareva<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> Central Connecticut State University<lb/></affiliation>
+	</byline>
+
+	<address>New Britain, CT 06050</address>
+
+	
+
+		</front>
+	</text>
+</tei>

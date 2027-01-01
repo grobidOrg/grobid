@@ -13,8 +13,10 @@
 	</docTitle>
 
 	<byline>
-	<docAuthor>James Wilton 1 ‡ , Juan Liu ID<lb/> 2 ‡ , Ashleigh Sullivan 3 , Beth Rachlis 1,4,5 , Alex Marchand-<lb/>Austin ID 2<lb/> , Madison Giles 1 , Lucia Light 1 , Claudia Rank 3 , Ann N. Burchell 6,7,8 ,<lb/> Sandra Gardner 9,10 , Doug Sider 2 , Mark Gilbert 11,12 , Abigail E. Kroch 1,4 *,<lb/> Ontario HIV Epidemiology and Surveillance Initiative ¶<lb/></docAuthor>
+	<docAuthor>James Wilton 1 ‡ , Juan Liu ID<lb/> 2 ‡ , Ashleigh Sullivan 3 , Beth Rachlis 1,4,5 , Alex Marchand-<lb/>Austin ID 2<lb/> , Madison Giles 1 , Lucia Light 1 , Claudia Rank 3 , Ann N. Burchell 6,7,8 ,<lb/> Sandra Gardner 9,10 , Doug Sider 2 , Mark Gilbert 11,12 , Abigail E. Kroch 1,4 *,<lb/></docAuthor>
 	</byline>
+
+	<note type="group">Ontario HIV Epidemiology and Surveillance Initiative ¶<lb/></note>
 
 	<byline>
 	<affiliation>1 Data and Applied Science Impact, Ontario HIV Treatment Network,</affiliation>
@@ -23,10 +25,10 @@
 	<address>Toronto, Canada,</address>
 
 	<byline>
-	<affiliation>2 Public Health<lb/></affiliation>
+	<affiliation>2 Public Health<lb/> Ontario,</affiliation>
 	</byline>
 
-	<address>Ontario, Toronto, Canada,</address>
+	<address>Toronto, Canada,</address>
 
 	<byline>
 		<affiliation>3 Public Health Agency of Canada,</affiliation>
@@ -133,7 +135,8 @@
 	Funding:
 	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
 
-	Competing interests: The authors have declared<lb/> that no competing interests exist.
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
 
 	<div type="abstract">Results<lb/> The number of diagnosed PLWH increased from 8,859 (8,859-11,389) in 2000 to 16,110<lb/> (16,110-17,423) in 2015. Over this 16-year period, the percent of diagnosed PLWH who<lb/> were: in care increased from 81% (63-81%) to 87% (81-87%), on ART increased from 55%<lb/> (34-60%) to 81% (70-82%) and virally suppressed increased from 41% (23-46%) to 80%<lb/> (67-81%). Between 2000 and 2014, the percent of newly diagnosed individuals who linked<lb/> to care within three months of diagnosis or achieved viral suppression within six months of<lb/> diagnosis increased from 67% to 82% and from 22% to 42%, respectively. Estimates were<lb/> generally lower for females and younger individuals. Discussion<lb/> HIV cascade indicators among diagnosed PLWH in Ontario improved between 2000 and<lb/> 2015, but gaps still remain-particularly for younger individuals.</div>
 

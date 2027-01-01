@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_225._10.1.1.12.1690"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Machine Translation, 10:1-2, 139{180 (1995)<lb/></reference>
+
+	<note type="copyright">c 1995 Kluwer Academic Publishers, Boston. Manufactured in The Netherlands.<lb/></note>
+
+	<docTitle>
+	<titlePart>Toward a Lexicalized Grammar for Interlinguas<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>CLARE VOSS<lb/></docAuthor>
+	</byline>
+
+	<email>voss@cs.umd.edu<lb/></email>
+
+	<byline>
+	<docAuthor>BONNIE J. DORR<lb/></docAuthor>
+	</byline>
+
+	<email>bonnie@cs.umd.edu<lb/></email>
+
+	<byline>
+	<affiliation>Department of Computer Science, University of Maryland,</affiliation>
+	</byline>
+
+	<address>College Park, MD 20742<lb/></address>
+
+	<note type="submission">Received September 1,1994; Revised July 15, 1995<lb/></note>
+
+	
+
+	Keywords:
+	<keyword>interlingua, machine translation, lexicon, lexicalized grammar</keyword>
+
+	<page>140<lb/></page>
+
+	C. VOSS AND B. DORR
+		</front>
+	</text>
+</tei>

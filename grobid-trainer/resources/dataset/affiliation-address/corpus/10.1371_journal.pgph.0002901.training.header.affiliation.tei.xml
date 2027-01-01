@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tei xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+	<teiHeader>
+		<fileDesc>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author>
+
+						<affiliation>
+							<marker>1</marker>
+							<orgName type="institution">Universite ´Quisqueya</orgName>,
+							<address>
+								<settlement>Port-au-Prince</settlement>,
+                                <country>Republic of Haiti</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>2</marker>
+							<orgName type="laboratory">Programme National de Contro ˆle de la Malaria</orgName>,
+							<lb/>
+							<orgName type="institution">Ministère de la Sante ´Publique et de la Population</orgName>,
+							<address>
+								<settlement>Port-au-Prince</settlement>,
+                                <country>Republic of Haiti</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>3</marker>
+							<orgName type="institution">Envu UK Ltd</orgName>,
+							<lb/>
+							<address>
+								<addrLine>Cambridge</addrLine>,
+								<addrLine>Milton</addrLine>,
+								<settlement>Cambridge</settlement>,
+								<country>United Kingdom</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>4</marker>
+							<orgName type="department">Institute of Biodiversity, Animal Health and Comparative<lb/> Medicine</orgName>,
+							<orgName type="institution">University of Glasgow</orgName>,
+							<address>
+								<settlement>Glasgow</settlement>,
+								<country>United Kingdom</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>5</marker>
+							<orgName type="institution">Abt Associates</orgName>,
+							<address>
+								<settlement>Nairobi</settlement>,
+								<country>Kenya</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>6</marker>
+							<orgName type="institution">Institut de<lb/> Recherche pour le Developpement</orgName>,
+							<orgName type="institution">University of Montpellier</orgName>,
+							<address>
+								<settlement>Montpellier</settlement>,
+								<country>France</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>7</marker>
+							<orgName type="department">Laborato ´rio de Fisiologia<lb/> e Controle de Artro ´podes Vetores (Laficave)</orgName>,
+							<orgName type="institution">Instituto Oswaldo Cruz (IOC)</orgName>,
+							<orgName type="institution">Fundac ¸ão Oswaldo Cruz<lb/> (FIOCRUZ)</orgName>,
+							<address>
+								<settlement>Rio de Janeiro</settlement>,
+								<region>RJ</region>,
+								<country>Brazil</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>8</marker>
+							<orgName type="institution">Centers for Disease Control and Prevention</orgName>,
+							<address>
+								<settlement>Atlanta</settlement>,
+								<region>Georgia</region>,
+							<lb/>
+								<country>United States of America</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>9</marker>
+							<orgName type="institution">Ifakara Health Institute</orgName>,
+							<address>
+								<settlement>Ifakara</settlement>,
+								<region>Morogoro</region>,
+                                <country>United Republic of Tanzania</country>,
+							</address>
+                        </affiliation>
+                        <affiliation>
+							<lb/>
+                            <marker>10</marker>
+							<orgName type="institution">Liverpool School of Tropical Medicine</orgName>,
+							<orgName type="department">Department of Vector Biology</orgName>,
+							<address>
+								<settlement>Liverpool</settlement>,
+								<country>United Kingdom</country>,
+							<lb/>
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>11</marker>
+							<orgName type="department">School of Biological Earth &amp; Environmental Sciences</orgName>,
+							<orgName type="department">Environmental Research Institute</orgName>,
+							<orgName type="institution">University<lb/> College Cork</orgName>,
+							<address>
+								<settlement>Cork</settlement>,
+                                <country>Republic of Ireland</country>,
+							</address>
+                        </affiliation>
+                        <affiliation>
+                            <marker>12</marker>
+							<orgName type="institution">Entente Interde ´partementale pour la De ´moustication du Littoral<lb/> Me ´diterrane ´en (EID Me ´diterrane ´e)</orgName>,
+							<address>
+								<settlement>Montpellier</settlement>,
+								<country>France</country>
+							<lb/>
+							</address>
+                        </affiliation>
+                        <affiliation>
+							<orgName type="institution">Innovative Vector Control Consortium</orgName>,
+							<address>
+								<addrLine>Pembroke Place</addrLine>,
+								<settlement>Liverpool</settlement>,
+								<country>United Kingdom</country>
+							<lb/>
+							</address>
+                        </affiliation>
+                        <affiliation>
+							<orgName type="institution">University of Glasgow</orgName>
+							<orgName type="department">College of<lb/> Medical Veterinary and Life Sciences</orgName>,
+							<address>
+								<country>UNITED<lb/> KINGDOM</country>
+							</address>
+						</affiliation>
+
+						</author>
+					</analytic>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+	</teiHeader>
+</tei>

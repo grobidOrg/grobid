@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_159._61449"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Recovering Shape by Purposive Viewpoint Adjustment<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kiriakos N. Kutulakos<lb/> Charles R. Dyer<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Sciences Department<lb/> University of Wisconsin<lb/></affiliation>
+	</byline>
+
+	<address>Madison, Wisconsin 53706<lb/></address>
+
+	<note type="doctype">Technical Report</note> #1035<lb/> 
+
+	<date>August 1991</date>
+
+	
+
+	<note type="funding">The support of the National Science Foundation under Grant No. IRI-9002582 is gratefully acknowledged.</note>
+		</front>
+	</text>
+</tei>

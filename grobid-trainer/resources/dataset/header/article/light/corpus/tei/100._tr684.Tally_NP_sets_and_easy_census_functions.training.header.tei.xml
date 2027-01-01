@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_100._tr684.Tally_NP_sets_and_easy_census_functions"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Tally NP Sets and Easy Census Functions<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Judy Goldsmith 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Kentucky<lb/></affiliation>
+	</byline>
+
+	<address>Lexington, KY 40506, USA<lb/></address>
+
+	<email>goldsmit@cs.engr.uky.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Mitsunori Ogihara 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Rochester<lb/></affiliation>
+	</byline>
+
+	<address>Rochester, NY 14627, USA<lb/></address>
+
+	<email>ogihara@cs.rochester.edu<lb/></email>
+
+	<byline>
+	<docAuthor>J org Rothe 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institut f ur Informatik<lb/> Friedrich-Schiller-Universit at Jena<lb/></affiliation>
+	</byline>
+
+	<address>07740 Jena, Germany<lb/></address>
+
+	<email>rothe@informatik.uni-jena.de<lb/></email>
+
+	<date>March 19, 1998<lb/></date>
+
+	<note type="funding">1 Supported in part by NSF grant CCR-9315354.<lb/> 2 Supported in part by NSF CAREER Award CCR-9701911.<lb/> 3 Supported in part by grants NSF-INT-9513368/DAAD-315-PRO-fo-ab and NSF-CCR-9322513<lb/> and by a NATO Postdoctoral Science Fellowship from the Deutscher Akademischer Austausch-<lb/>dienst (\Gemeinsames Hochschulsonderprogramm III von Bund und L andern&quot;).</note> 
+
+	Current address:<lb/>
+	<byline>
+	<affiliation>Department of Computer Science, University of Rochester,</affiliation>
+	</byline>
+
+	<address>Rochester, NY 14627, USA.</address>
+
+	Work done<lb/> in part while visiting the University of Kentucky and the University of Rochester. 
+
+	
+
+		</front>
+	</text>
+</tei>

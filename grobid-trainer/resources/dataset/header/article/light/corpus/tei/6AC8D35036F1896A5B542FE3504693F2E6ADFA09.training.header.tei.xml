@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_6AC8D35036F1896A5B542FE3504693F2E6ADFA09"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Perceiving the Affordance of Contaet in Four-<lb/>and Five-Month-Old Infants<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Albert Yonas and Brenda Hartman<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Minnesota<lb/></affiliation>
+	</byline>
+
+	<reference>YONAS, ALBERT, and HARTMAN, BBENDA. Perceiving the Affordance of Contact in Four-and<lb/> Five-Month-Old Infants. CHILD DEVELOPMENT, 1993, 64, 298-308.</reference>
+
+	
+
+	[<reference>Child Development, 1993, 64, 298-308.</reference>
+	<note type="copyright">© 1993 by the Society for Research in Child Development, Inc.<lb/> Al! rights reserved.</note>
+
+	0009-3920/93/6401-0019$OLOO]
+		</front>
+	</text>
+</tei>

@@ -1,17 +1,29 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.features;
-
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.collections4.CollectionUtils;
-
-import org.grobid.core.utilities.OffsetPosition;
-import org.grobid.core.utilities.TextUtilities;
-import org.grobid.core.utilities.UnicodeUtil;
-import org.grobid.core.utilities.TextUtilities;
-
-import org.grobid.core.layout.LayoutToken;
 
 import java.util.List;
 import java.util.regex.Matcher;
+
+import org.apache.commons.collections4.CollectionUtils;
+
+import org.grobid.core.layout.LayoutToken;
+import org.grobid.core.utilities.OffsetPosition;
+import org.grobid.core.utilities.TextUtilities;
+import org.grobid.core.utilities.UnicodeUtil;
 
 /**
  * Class for features used for parsing sequence of names.
@@ -34,8 +46,10 @@ public class FeaturesVectorName {
     public boolean isKnownSuffix = false;
 
     public String printVector() {
-        if (string == null) return null;
-        if (string.length() == 0) return null;
+        if (string == null)
+            return null;
+        if (string.length() == 0)
+            return null;
         StringBuffer res = new StringBuffer();
 
         // token string (1)
@@ -113,10 +127,13 @@ public class FeaturesVectorName {
     }
 
     /**
-     * Add feature for name parsing. 
+     * Add feature for name parsing.
      */
-    static public String addFeaturesName(List<LayoutToken> tokens, List<String> labels,
-            List<OffsetPosition> titlePosition, List<OffsetPosition> suffixPosition) throws Exception {
+    static public String addFeaturesName(
+            List<LayoutToken> tokens,
+            List<String> labels,
+            List<OffsetPosition> titlePosition,
+            List<OffsetPosition> suffixPosition) throws Exception {
         FeatureFactory featureFactory = FeatureFactory.getInstance();
 
         StringBuffer header = new StringBuffer();
@@ -133,7 +150,7 @@ public class FeaturesVectorName {
         boolean isSuffixToken;
         boolean skipTest;
 
-        for(int n=0; n<tokens.size(); n++) {
+        for (int n = 0; n < tokens.size(); n++) {
             boolean outputLineStatus = false;
             isTitleToken = false;
             isSuffixToken = false;
@@ -178,9 +195,10 @@ public class FeaturesVectorName {
                 continue;
             }
 
-            // parano normalisation
-            text = UnicodeUtil.normaliseTextAndRemoveSpaces(text);
-            if (text.trim().length() == 0 ) {
+            // tokens are already normalised before tokenisation, normalising a sub-token again
+            // could alter it (see UnicodeUtil.removeSpaces), so we only remove the spaces
+            text = UnicodeUtil.removeSpaces(text);
+            if (text.trim().length() == 0) {
                 continue;
             }
 

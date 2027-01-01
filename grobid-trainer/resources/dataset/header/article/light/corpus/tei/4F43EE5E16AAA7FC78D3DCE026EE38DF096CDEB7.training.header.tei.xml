@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_4F43EE5E16AAA7FC78D3DCE026EE38DF096CDEB7"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A century of getting to know the chimpanzee<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Frans B. M. de Waal 1<lb/></docAuthor>
+	</byline>
+
+	
+
+	<note type="doctype">PROGRESS<lb/></note>
+
+	<byline>
+	<affiliation>1 Living Links, Yerkes National Primate Research Center, Emory University,</affiliation>
+	</byline>
+
+	<address>954 North Gatewood Road, Atlanta, Georgia 30322, USA.<lb/></address>
+
+	Vol 437|
+
+	<date>1 September 2005</date>|
+
+	<idno>doi:10.1038/nature03999</idno>
+
+	<page>56<lb/></page>
+	
+	<note type="copyright">© 2005 Nature Publishing Group</note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_EPL0330153-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/9504062v1</idno>
+
+	<date>14 Apr 1995<lb/></date>
+
+	<docTitle>
+	<titlePart>Linear Temperature Variation of the Penetration Depth in<lb/> YBa 2 Cu 3 O 7−δ Thin Films<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>L.A. de Vaulchier, J.P. Vieren, Y. Guldner, N. Bontemps<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire de Physique de la Matière Condensée, Ecole Normale Supérieure,</affiliation>
+	</byline>
+
+	<address>24 rue Lhomond,<lb/> 75231 Paris Cedex 05, France<lb/></address>
+
+	<byline>
+	<docAuthor>R. Combescot<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire de Physique Statistique, Ecole Normale Supérieure,</affiliation>
+	</byline>
+
+	<address>24 rue Lhomond, 75231 Paris<lb/> Cedex 05, France<lb/></address>
+
+	<byline>
+	<docAuthor>Y. Lemaître and J.C. Mage<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire Central de Recherches, Thomson-CSF,</affiliation>
+	</byline>
+
+	<address>Domaine de Corbeville, 91404 Orsay Cedex, France<lb/></address>
+
+	(
+	<note type="submission">Received May 10, 2019</note>
+
+	) 
+
+	<page>1<lb/></page>
+	<keyword>PACS numbers: 74.25.Gz, 74.25.Nf, 74.72.Bk, 74.76.Bz<lb/></keyword>
+
+	Typeset using REVT E X 2
+		</front>
+	</text>
+</tei>

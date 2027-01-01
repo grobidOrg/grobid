@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_5F751327C876B157B0A9D6F3DCFE6EC72EBD0C6F"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Community Mental Health Journal, Vol. 29, No. 5, October 1993<lb/></reference>
+
+	<note type="doctype">CLINICAL CARE UPDATE<lb/></note>
+
+	<docTitle>
+	<titlePart>&quot;Aggressive&quot; and &quot;Problem-Focused&quot;<lb/> Models of Case Management<lb/> for the Severely Mentally Ill<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Patrick W. Corrigan, Psy.D.<lb/> Donna Kayton-Weinberg, MS<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<docAuthor>Patrick W. Corrigan</docAuthor>
+	</byline>
+
+	is Director of the 
+
+	<byline>
+	<affiliation>University of Chicago Center for Psychiatric Rehabilita-<lb/>tion.</affiliation>
+	</byline> 
+
+	<byline>
+	<docAuthor>Donna Kayton-Weinberg</docAuthor>
+	</byline> 
+
+	is affiliated with the 
+
+	<byline>
+	<affiliation>Illinois School of Professional Psychology.<lb/></affiliation>
+	</byline> 
+
+	Address correspondence to
+	<byline>
+	<docAuthor>Patrick W. Corrigan, Psy. D.,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Chicago Center for<lb/> Psychiatric Rehabilitation,</affiliation>
+	</byline>
+
+	<address>7230 Arbor Drive, Tinley Park, IL 60430.<lb/></address>
+
+	<page>449<lb/></page>
+	
+	<note type="copyright">9 1993 Human Sciences Press, l~c.</note>
+
+		</front>
+	</text>
+</tei>

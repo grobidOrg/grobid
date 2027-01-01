@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_16._10.1.1.81.3056"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Scheduling Issues in the<lb/> Co-Synthesis of Reactive Real-Time Systems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Pai Chou, Elizabeth A. Walkup, Gaetano Borriello<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science and Engineering<lb/> University o f W ashington<lb/></affiliation>
+	</byline>
+
+	<address>Seattle, WA 98195<lb/></address>
+
+	<date>April 20, 1994</date>
+
+	
+
+		</front>
+	</text>
+</tei>

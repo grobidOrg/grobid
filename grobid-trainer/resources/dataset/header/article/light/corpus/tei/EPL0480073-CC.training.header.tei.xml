@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_EPL0480073-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/9908383v1 [cond-mat.supr-con]</idno>
+
+	<date>26 Aug 1999<lb/></date>
+
+	<docTitle>
+	<titlePart>Universal relationship between the penetration depth and the<lb/> normal-state conductivity in YBaCuO.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. Pimenov 1 , A. Loidl 1 , B. Schey 1 , B. Stritzker 1 , G. Jakob 2 , H. Adrian 2 , A. V. Pronin 3 ,<lb/> and Yu. G. Goncharov 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institut für Physik, Universität Augsburg,</affiliation>
+	</byline>
+
+	<address>86135 Augsburg, Germany<lb/></address>
+
+	<byline>
+	<affiliation>2 Institut für Physik, Universität Mainz,</affiliation>
+	</byline>
+
+	<address>55099 Mainz, Germany<lb/></address>
+
+	<byline>
+	<affiliation>3 Institute of General Physics, Russian Acad. Sci.,</affiliation>
+	</byline>
+
+	<address>117942 Moscow, Russia</address>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2006-149_hal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>New Trends for Pyrotechnic Automotive Safety in the European Union<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lionel Aufauvre<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>INERIS Certification Division<lb/></affiliation>
+	</byline> 
+
+	<address>Parc Technologique Alata BP 2<lb/> F-60550 Verneuil-en-Halate, France</address>
+
+	
+
+		</front>
+	</text>
+</tei>

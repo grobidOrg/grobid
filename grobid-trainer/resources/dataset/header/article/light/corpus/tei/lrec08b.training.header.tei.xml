@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_lrec08b"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>ParsCit: An open-source CRF reference string parsing package<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Isaac G. Councill * , C. Lee Giles * , Min-Yen Kan †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>* College of Information Sciences &amp; Technology<lb/> The Pennsylvania State University<lb/></affiliation>
+	</byline>
+
+	<email>{icouncil,giles}@ist.psu.edu<lb/></email>
+
+	<byline>
+	<affiliation>† Department of Computer Science<lb/> National University of Singapore<lb/></affiliation>
+	</byline>
+
+	<email>kanmy@comp.nus.edu.sg</email>
+
+	
+
+		</front>
+	</text>
+</tei>

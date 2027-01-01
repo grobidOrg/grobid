@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_509._how_good_are_genetic_algorithms_at_findi_69023"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>How good are genetic algorithms at nding<lb/> large cliques: an experimental study<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Bob Carter<lb/></docAuthor>
+	</byline>
+
+	<email>carter@cs.bu.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Kihong Park y<lb/></docAuthor>
+	</byline>
+
+	<email>park@cs.bu.edu<lb/></email>
+
+	BU-CS-93-015<lb/>
+	<date>October 10, 1993<lb/></date>
+
+	<byline>
+	<affiliation>Boston University<lb/> Computer Science Department<lb/></affiliation>
+	</byline>
+
+	<address>Boston, MA 02215<lb/></address>
+
+	Phone: <phone>617 353-8919</phone><lb/> Fax: 617 353-6457 
+
+	
+
+	Part of this research was presented at the
+	<meeting>2nd DIMACS Implementation Challenge on Combinatorial Optimiza-<lb/>tion, DIMACS, October, 1993.<lb/></meeting>
+
+	<note type="funding">y Supported in part by NSF grant CCR-9204284</note> 
+
+	0
+	
+		</front>
+	</text>
+</tei>

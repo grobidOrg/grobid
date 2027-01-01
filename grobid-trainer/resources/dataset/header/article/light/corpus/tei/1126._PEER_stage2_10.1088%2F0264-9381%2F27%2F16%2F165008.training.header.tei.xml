@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1126._PEER_stage2_10.10880264-93812716165008"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Axially symmetric solutions in f (R)-gravity<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Salvatore Capozziello 1 , Mariafelicia De Laurentis 1 , Arturo Stabile 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Dipartimento di Scienze Fisiche, Università di Napoli &quot;Federico II&quot;, INFN Sez. di Napoli,<lb/> Compl. Univ. di Monte S. Angelo,</affiliation>
+	</byline>
+
+	<address>Edificio G, Via Cinthia, I-80126, Napoli, Italy<lb/></address>
+
+	<byline>
+	<affiliation>2 Dipartimento di Ingegneria, Università del Sannio,<lb/></affiliation>
+	</byline>
+
+	<address>Benevento, C.so Garibaldi 107, I-80125 Benevento, Italy<lb/></address>
+
+	<note type="submission">(Dated: May 11, 2010 )<lb/></note>
+
+	
+
+	<keyword>PACS numbers: 98.80.-k, 95.35.+x, 95.35.+d, 04.50.+h</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_161._10.1.1.48.7848"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Team Learning of Formal Languages<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Sanjay Jain<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. of Info. Systems &amp; Computer Science<lb/> National University of Singapore<lb/></affiliation>
+	</byline>
+
+	<address>Singapore 0511, Republic of Singapore<lb/></address>
+
+	<email>sanjay@iscs.nus.sg<lb/></email>
+
+	<byline>
+	<docAuthor>Arun Sharma<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>School of Computer Science and Engineering<lb/> The University of New South Wales<lb/></affiliation>
+	</byline>
+
+	<address>Sydney, NSW 2052, Australia<lb/></address>
+
+	<email>arun@cse.unsw.edu.au</email>
+
+	
+
+		</front>
+	</text>
+</tei>

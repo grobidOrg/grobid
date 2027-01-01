@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_token-pointer-error-Manuscript_141015b"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Solute transport in periodical heterogeneous porous media: Importance<lb/> of observation scale and experimental sampling<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S. Majdalani (1), J.P. Chazarin (2) , C. Delenne (1), V. Guinot (1, 3).<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>(1) Université Montpellier 2 Polytech Montpellier/HSM, </affiliation>
+	</byline>
+
+	<address>CC 057, Place Eugène Bataillon, 34095<lb/> Montpellier Cedex 5, France<lb/></address>
+
+	<byline>
+	<affiliation>(2) Institut de Recherche pour le Développement (IRD)/ HSM, </affiliation>
+	</byline>
+
+	<address>CC 057, Place Eugène Bataillon,<lb/> 34095 montpellier Cedex 5, France<lb/> </address>
+
+	<byline>
+	<affiliation>(3) Inria, Team LEMon<lb/></affiliation>
+	</byline>
+
+	Corresponding Author:
+	<byline>
+	<docAuthor>Samer Majdalani<lb/></docAuthor>
+	</byline>
+
+	Tel: <phone>+33 4 67 14 90 59<lb/></phone> Fax : +33 4 67 14 47 74<lb/> Email:
+	<email>samer.majdalani@msem.univ-montp2.fr<lb/></email>
+
+	Acepted for publication in 
+	<reference>Journal of Hydrology, 520, 52-60, 2015</reference>
+
+	
+
+	Keywords<lb/>
+	<keyword>Dispersion modelling<lb/> Intermediate Scale Experiment<lb/> Heterogeneous media</keyword>
+
+		</front>
+	</text>
+</tei>

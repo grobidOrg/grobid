@@ -1,59 +1,71 @@
-<h1>GROBID Documentation</h1>
+# GROBID Documentation
 
 
-<h3>About</h3>
+## Getting Started
 
-* [Introduction](Introduction.md)
+New to GROBID? Start here to get up and running quickly.
 
-* [How GROBID works](Principles.md)
+* [Quick start](getting_started.md) — install and launch GROBID in minutes
 
-* [References](References.md)
+* [Run with Docker](Grobid-docker.md) — the easiest way to deploy GROBID
+
+* [Troubleshooting and FAQ](Frequently-asked-questions.md) — common issues and solutions
+
+## Upgrading
+
+* [Upgrade guide](Upgrading.md) — what to know when moving between major GROBID versions
+
+## User Guide
+
+Everything you need to use GROBID once it's running.
+
+* [Using the REST API](Grobid-service.md) — endpoints, parameters, and client libraries
+
+* [Understanding the output (TEI)](TEI-encoding-of-results.md) — structure of the TEI XML results
+
+* [PDF coordinates](Coordinates-in-PDF.md) — extracting bounding boxes for structures in the original PDF
+
+* [Configuration](Configuration.md) — tuning GROBID for your use case
+
+* [Consolidation service](Consolidation.md) — linking extracted references to external metadata
+
+* [Specialized processes](Grobid-specialized-processes.md) — patents, medical, and other domain-specific workflows
+
+## About
+
+* [Introduction](Introduction.md) — what GROBID is and what it does
+
+* [How GROBID works](Principles.md) — architecture and processing pipeline
+
+* [Benchmarks](benchmarks/Benchmarking.md) — evaluation methodology and overview of results
+
+* [References](References.md) — publications about GROBID
 
 * [License](License.md)
 
-<h3>User manual</h3>
+* [Community](Community.md) — mailing list, Discord, and how to get involved
 
-* [Run GROBID](Run-Grobid.md)
+## Developer Guide
 
-* [Use GROBID as a service](Grobid-service.md)
+Building, training, and extending GROBID.
 
-* [Build a GROBID development environment](Install-Grobid.md)
+* [Build from source](Install-Grobid.md) — set up a development environment
 
-* [Manage GROBID with containers (Docker)](Grobid-docker.md)
+* [Typed Areas API](Typed-Areas-API.md) — region-based PDF processing control
 
-* [Use GROBID in batch mode](Grobid-batch.md)
+* [Training and evaluating models](Training-the-models-of-Grobid.md) — retrain or fine-tune GROBID models
 
-* [GROBID configuration](Configuration.md)
+* [End-to-end evaluation](End-to-end-evaluation.md) — evaluate full pipeline performance
 
-* [Troubleshooting and known issues](Troubleshooting.md)
+* [Deep Learning models](Deep-Learning-models.md) — using DL models instead of default CRF
 
-* [Use Grobid library in third party Java applications](Grobid-java-library.md)
+* [Developer notes](Notes-grobid-developers.md) — internal conventions and tips for contributors
 
-* [TEI encoding of results](TEI-encoding-of-results.md)
+* [Recompiling CRF libraries](Recompiling-and-integrating-CRF-libraries.md) — rebuilding native CRF dependencies
 
-* [Coordinates of structures in the original PDF](Coordinates-in-PDF.md)
+## Annotation Guidelines
 
-* [Adding a consolidation service](Consolidation.md)
-
-* [Training and evaluating the GROBID models](Training-the-models-of-Grobid.md)
-
-* [End-to-end evaluation](End-to-end-evaluation.md)
-
-* [FAQ](Frequently-asked-questions.md)
-
-<h3>Benchmarking</h3>
-
-* [Description](Benchmarking.md)
-
-* [Evaluation PubMed Central](Benchmarking-pmc.md)
-
-* [Evaluation bioRxiv](Benchmarking-biorxiv.md)
-
-* [Evaluation PLOS](Benchmarking-plos.md)
-
-* [Evaluation eLife](Benchmarking-elife.md)
-
-<h3>Annotation guidelines</h3>
+Guidelines for annotating training data.
 
 * [General principles](training/General-principles.md)
 
@@ -63,19 +75,30 @@
 
 * [Header model](training/header.md)
 
-* [Bibliographical reference](training/Bibliographical-references.md)
+* [Bibliographical references](training/Bibliographical-references.md)
 
 * [Affiliation-address model](training/affiliation-address.md)
 
 * [Date model](training/date.md)
 
-<h3>Developer notes</h3>
+## Benchmarking
 
-* [Notes for the Grobid Developers](Notes-grobid-developers.md)
+Detailed evaluation results on specific datasets.
 
-* [Using Deep Learning models instead of default CRF](Deep-Learning-models.md)
+* [PubMed Central](benchmarks/Benchmarking-pmc.md)
 
-* [Recompiling and integrating CRF libraries into GROBID](Recompiling-and-integrating-CRF-libraries.md)
+* [bioRxiv](benchmarks/Benchmarking-biorxiv.md)
 
+* [PLOS](benchmarks/Benchmarking-plos.md)
 
+* [eLife](benchmarks/Benchmarking-elife.md)
 
+* [Model comparison](benchmarks/Benchmarking-models.md)
+
+## Archive
+
+Deprecated features kept for reference.
+
+* [Batch mode (deprecated)](Grobid-batch.md)
+
+* [Java library (deprecated)](Grobid-java-library.md)

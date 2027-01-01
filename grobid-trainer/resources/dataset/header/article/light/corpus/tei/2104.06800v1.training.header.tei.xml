@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.06800v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>VOLDOR + SLAM:<lb/> For the times when feature-based or direct methods are not good enough<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Zhixiang Min 1 and Enrique Dunn 1<lb/></docAuthor>
+	</byline>
+
+	
+
+	<idno>arXiv:2104.06800v1 [cs.CV]</idno>
+
+	<date>14 Apr 2021<lb/></date>
+
+	Optical Flow Estimator<lb/>
+
+	① Pre-process<lb/> ② Front-end<lb/> ④ Back-end<lb/> ③ Mapping<lb/>
+
+	Key-frame Selection<lb/> Key-frame Alignment<lb/> Geom. Prior
+	
+		</front>
+	</text>
+</tei>

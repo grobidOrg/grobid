@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_11EA8DB43FB1309658548CF4DF17A17B73DC5130"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Depth and homogeneity in regional flood frequency analysis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>F. Chebana 1 and T. B. M. J. Ouarda 1<lb/></docAuthor>
+	</byline>
+
+	<note type="submission">Received 17 December 2007; revised 22 July 2008; accepted 3 September 2008;</note>
+
+	published
+	<date>15 November 2008.<lb/></date>
+
+	[1]
+	
+
+	Citation: 
+	<reference>Chebana, F., and T. B. M. J. Ouarda (2008), Depth and homogeneity in regional flood frequency analysis, Water Resour.<lb/> Res., 44, W11422, </reference>
+
+	<idno>doi:10.1029/2007WR006771</idno>.<lb/>
+
+	<byline>
+	<affiliation>1 Institut National de la Recherche Scientifique, Centre Eau Terre et<lb/> Environment,</affiliation>
+	</byline>
+
+	<address>Quebec, Quebec, Canada.<lb/></address>
+
+	<note type="copyright">Copyright 2008 by the American Geophysical Union.<lb/></note>
+
+	0043-1397/08/2007WR006771 W11422<lb/>
+	<reference>WATER RESOURCES RESEARCH, VOL. 44, W11422, doi:10.1029/2007WR006771, 2008<lb/></reference>
+
+	<page>1 of 14<lb/></page>
+
+	<byline>
+	<docAuthor>F. Chebana and T. B. M. J. Ouarda, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institut de la Recherche Scientifique,<lb/> Centre Eau Terre et Environment,</affiliation>
+	</byline>
+
+	<address>490 rue de la Couronne, Quebec, QC,<lb/> Canada G1K 9A9.</address>
+
+	(<email>fateh_chebana@ete.inrs.ca</email>)
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Hadbi_11990"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>COMPARISON BETWEEN SYSTEM DESIGN OPTIMIZATION<lb/> STRATEGIES FOR MORE ELECTRIC AIRCRAFT NETWORKS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Djamel Hadbi * , ** , Nicolas Retière * , Frederic Wurtz * , Xavier Roboam ** , Bruno Sareni **<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>* Univ. Grenoble Alpes, G2Elab, </affiliation>
+	</byline>
+
+	<address>F-38000 Grenoble, France,</address> 
+
+	<byline>
+	<affiliation>CNRS, G2Elab,</affiliation>
+	</byline> 
+
+	<address>F-38000 Grenoble, France<lb/></address>
+
+	<email>firstname.lastname@g2elab.grenoble-inp.fr<lb/></email>
+
+	<byline>
+	<affiliation>** Université de Toulouse, LAPLACE, UMR CNRS-INPT-UPS,</affiliation>
+	</byline>
+
+	<address>2 rue Camichel, 31071 Toulouse, France<lb/></address>
+
+	<email>firstname.lastname@laplace.univ-tlse.fr<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>system design, integrated design, multilevel optimization, embedded electrical system.</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,559 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_nihms352394"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Association Between Chromosome 9p21 Variants and the Ankle-<lb/>Brachial Index Identified by a Meta-Analysis of 21 Genome-Wide<lb/> Association Studies<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Joanne M. Murabito, MD, ScM 1,2,* , Charles C. White, MPH 3,* , Maryam Kavousi, MD, MSc 4,5,* ,<lb/> Yan V. Sun, PhD 6,* , Mary F. Feitosa, PhD 7,* , Vijay Nambi, MD 8,* , Claudia Lamina, PhD 9,* ,<lb/> Arne Schillert, PhD 1,* , Stefan Coassin, PhD 9 , Joshua C. Bis, PhD 11 , Linda Broer, MSc 4,5 ,<lb/> Dana C. Crawford, PhD 12 , Nora Franceschini, MD, MPH 13 , Ruth Frikke-Schmidt, MD, PhD 14 ,<lb/> Margot Haun, MSc 9 , Suzanne Holewijn, PhD 15 , Jennifer E. Huffman, MSc 16 , Shih-Jen<lb/> Hwang, PhD 1 , Stefan Kiechl, MD 17 , Barbara Kollerits, PhD, MPH 9 , May E. Montasser,<lb/> PhD 18 , Ilja M. Nolte, PhD 19 , Megan E. Rudock, PhD 20 , Andrea Senft, MSc 10 , Alexander<lb/> Teumer, PhD 21 , Pim van der Harst, MD, PhD 22,23 , Veronique Vitart, PhD 16 , Lindsay L.<lb/> Waite, MS 24 , Andrew R. Wood, MRes 25 , Christina L. Wassel, PhD 26 , Devin M. Absher,<lb/> PhD 24 , Matthew A. Allison, MD, MPH 26 , Najaf Amin, PhD 4 , Alice Arnold, PhD 27 , Folkert W.<lb/> Asselbergs, MD, PhD 28,29,30 , Yurii Aulchenko, PhD 4 , Stefania Bandinelli, MD 31 , Maja<lb/> Barbalic, PhD 32 , Mladen Boban, MD, PhD 33 , Kristin Brown-Gentry, MS 34 , David J. Couper,<lb/> PhD 35 , Michael H. Criqui, MD, MPH 26 , Abbas Dehghan, MD, PhD 4,5 , Martin den Heijer, MD,<lb/> PhD 36 , Benjamin Dieplinger, MD 37 , Jingzhong Ding, PhD 38 , Marcus Dörr, MD 39 , Christine<lb/> Espinola-Klein, MD 40 , Stephan B. Felix, MD 39 , Luigi Ferrucci, MD, PhD 41 , Aaron R. Folsom,<lb/> MD 42 , Gustav Fraedrich, MD 43 , Quince Gibson, MBA 18 , Robert Goodloe, MS 34 , Grgo<lb/> Gunjaca, MD 33 , Meinhard Haltmayer, MD 37 , Gerardo Heiss, MD, PhD 13 , Albert Hofman, MD,<lb/> PhD 4,5 , Arne Kieback, MD 39 , Lambertus A. Kiemeney, PhD 44 , Ivana Kolcic, MD, PhD 45 ,<lb/> Iftikhar J. Kullo, MD 46 , Stephen B. Kritchevsky, PhD 38 , Karl J. Lackner, MD 40 , Xiaohui Li,<lb/> MD, MSc 47 , Wolfgang Lieb, MD, MSc 48 , Kurt Lohman, Mstat 49 , Christa Meisinger, MD,<lb/> MPH 50 , David Melzer, MD, PhD 51 , Emile R Mohler III, MD 52 , Ivana Mudnic, MD 33 , Thomas<lb/> Mueller, MD 37 , Gerjan Navis, MD, PhD 53 , Friedrich Oberhollenzer, MD 54 , Jeffrey W. Olin,<lb/> MD 55 , Jeff O&apos;Connell, PhD 18 , Christopher J. O&apos;Donnell, MD, MPH 1,56 , Walter Palmas, MD,<lb/> MS 57 , Brenda W. Penninx, PhD 58,59,60 , Astrid Petersmann, MD, PhD 61 , Ozren Polasek, MD,<lb/> PhD 45 , Bruce M. Psaty, MD, PhD 62,63 , Barbara Rantner, MD, PhD 9,43 , Ken Rice, PhD 27 ,<lb/> Fernando Rivadeneira, MD, PhD 4,5,64 , Jerome I. Rotter, MD 65 , Adrie Seldenrijk, PhD 58 ,<lb/> Marietta Stadler, MD 66 , Monika Summerer, PhD 9 , Toshiko Tanaka, PhD 67 , Anne Tybjaerg-<lb/>Hansen, MD, DMSc 14 , Andre G. Uitterlinden, PhD 4,5,64 , Wiek H. van Gilst, PhD 22 , Sita H.<lb/> Vermeulen, PhD 44 , Sarah H. Wild, MB, BChir, PhD 68 , Philipp S. Wild, MD 40,69 , Johann<lb/> Willeit, MD 17 , Tanja Zeller, PhD 70 , Tatijana Zemunik, MD, PhD 71 , Lina Zgaga, MD, PhD 68,72 ,<lb/> Themistocles L. Assimes, MD, PhD 73 , Stefan Blankenberg, MD 70 , Eric Boerwinkle, PhD 32 ,<lb/> Harry Campbell, MD 68 , John P. Cooke, MD, PhD 73 , Jacqueline de Graaf, MD, PhD 15 , David<lb/> Herrington, MD, MHS 74 , Sharon L. R. Kardia, PhD 75 , Braxton D. Mitchell, PhD 18 , Anna<lb/> Murray, PhD 25 , Thomas Münzel, MD 40 , Anne Newman, MD, MPH 76 , Ben A. Oostra, PhD 77 ,<lb/> Igor Rudan, MD, PhD, MPH 68,72 , Alan R. Shuldiner, MD 18,78 , Harold Snieder, PhD 19 ,<lb/> Cornelia M. van Duijn, PhD 4,5 , Uwe Völker, PhD 21 , Alan F. Wright, PhD 16 , H.-Erich<lb/></docAuthor>
+	</byline>
+
+	Address for Correspondence:
+	<byline>
+	<docAuthor>Joanne M. Murabito, MD ScM,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Framingham Heart Study,</affiliation>
+	</byline>
+
+	<address>73 Mount Wayte Ave, Suite 2, Framingham,<lb/> MA 01701</address>
+
+	, Tel: 
+	<phone>(508) 935-3400</phone>, 
+	Fax: (508) 626-1262,
+	<email>murabito@bu.edu</email>. 
+
+	<byline>
+	<docAuthor>Florian Kronenberg, MD, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Division of Genetic<lb/> Epidemiology, Innsbruck Medical University,</affiliation>
+	</byline>
+
+	<address>Schöpfstr. 41, 6020 Innsbruck, Austria</address>
+
+	, Tel: <phone>+43-512-9003-70560</phone>, 
+	Fax:<lb/> +43-512-9003-73560,
+	<email>Florian.Kronenberg@i-med.ac.at.<lb/></email>
+
+	* these authors contributed equally to this work<lb/> Conflict of Interest Disclosures: None<lb/> NIH Public Access<lb/> 
+
+	<note type="doctype">Author Manuscript<lb/></note>
+	
+	<title level="j">Circ Cardiovasc Genet.</title> 
+
+	<note type="doctype">Author manuscript</note>; 
+
+	available in PMC 
+	<date>2013 February 1.<lb/></date>
+
+	Published in final edited form as:<lb/>
+	<reference>Circ Cardiovasc Genet. 2012 February 1; 5(1): 100-112.</reference>
+
+	<idno>doi:10.1161/CIRCGENETICS.111.961292</idno>.<lb/>
+
+	NIH-PA 
+	<note type="doctype">Author Manuscript<lb/></note> NIH-PA 
+	<note type="doctype">Author Manuscript<lb/></note> NIH-PA 
+	<note type="doctype">Author Manuscript<lb/></note>
+
+	<byline>
+	<docAuthor>Wichmann, MD, PhD 79 , James F. Wilson, DPhil 68 , Jacqueline C.M. Witteman, PhD 4,5 ,<lb/> Yongmei Liu, MD, PhD 20,* , Caroline Hayward, PhD 16,* , Ingrid B. Borecki, PhD 7,* , Andreas<lb/> Ziegler, PhD 10,* , Kari E. North, PhD 13,80,* , L. Adrienne Cupples, PhD 1,3,* , and Florian<lb/> Kronenberg, MD 9,*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 NHLBI&apos;s Framingham Heart Study,</affiliation>
+	</byline>
+
+	<address>Framingham</address>
+
+	<byline>
+	<affiliation>2 Dept of Med, Section of Gen Internal Med, BU<lb/> School of Med 3 Dept of Biostatistics, BU,</affiliation>
+	</byline>
+
+	<address>Boston, MA</address>
+
+	<byline>
+	<affiliation>4 Dept of Epidemiology, Erasmus Univ Med<lb/> Ctr 5 Netherlands Genomics Initiative (NGI)-Sponsored Netherlands Consortium for Hlthy Aging<lb/> (NCHA) &amp; Ctr for Med Systems Biology,</affiliation>
+	</byline>
+
+	<address>Rotterdam, the Netherlands</address>
+
+	<byline>
+	<affiliation>6 Dept of Epidemiology,<lb/> Emory Univ School of Public Hlth,</affiliation>
+	</byline>
+
+	<address>Atlanta, GA</address>
+
+	<byline>
+	<affiliation>7 Statistical Genomics, Dept of Genetics,<lb/> Washington Univ School of Med,</affiliation>
+	</byline>
+
+	<address>St. Louis, MO</address>
+
+	<byline>
+	<affiliation>8 Dept of Atherosclerosis &amp; Vascular Med, BCM,<lb/> </affiliation>
+	</byline>
+
+	<address>Houston, TX</address>
+
+	<byline>
+	<affiliation>9 Genetic Epidemiology, Dept of Med Genetics, Molecular &amp; Clin Pharmacology,<lb/> Innsbruck Med Univ,</affiliation>
+	</byline>
+
+	<address>Innsbruck, Austria</address>
+
+	<byline>
+	<affiliation>10 Institut für Med Biometrie &amp; Statistik, Univ zu Lübeck,<lb/> Universitätsklinikum Schleswig-Holstein, </affiliation>
+	</byline>
+
+	<address>Lübeck, Germany</address>
+
+	<byline>
+	<affiliation>11 Cardiovascular Hlth Rsrch Unit,<lb/> Dept of Med, Univ of Washington,</affiliation>
+	</byline>
+
+	<address>Seattle, WA</address>
+
+	<byline>
+	<affiliation>12 Dept of Molecular Physiology &amp; Biophysics, The<lb/> Ctr for Human Genetics Rsrch, Vanderbilt Univ,</affiliation>
+	</byline>
+
+	<address>Nashville, TN</address>
+
+	<byline>
+	<affiliation>13 Dept of Epidemiology, UNC<lb/> Gillings School of Global Public Hlth, The Univ of North Carolina,</affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC</address>
+
+	<byline>
+	<affiliation>14 Dept of Clin<lb/> Biochemistry, Rigshospitalet, Copenhagen Univ Hosp,</affiliation>
+	</byline>
+
+	<address>Copenhagen, Denmark</address>
+
+	<byline>
+	<affiliation>15 Dept of Gen<lb/> Internal Med, Vascular Med, Radboud Univ Nijmegen Med Ctr,</affiliation>
+	</byline>
+
+	<address>Nijmegen, The Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>16 MRC Human Genetics Unit, Inst of Genetics &amp; Molecular Med, Western Gen Hosp, </affiliation>
+	</byline>
+
+	<address>Edinburgh,<lb/> Scotland, UK</address>
+
+	<byline>
+	<affiliation>17 Dept of Neurology, Innsbruck Med Univ,</affiliation>
+	</byline> 
+
+	<address>Innsbruck, Austria</address> 
+
+	<byline>
+	<affiliation>18 Endocrinology, Dept<lb/> of Med, Univ of Maryland School of Med,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD</address>
+
+	<byline>
+	<affiliation>19 Unit of Gen Epidemiology &amp;<lb/> Bioinformatics, Dept of Epidemiology, Univ Med Ctr Groningen, Univ of Groningen,</affiliation>
+	</byline>
+
+	<address>Groningen,<lb/> The Netherlands</address>
+
+	<byline>
+	<affiliation>20 Dept of Epidemiology &amp; Prevention, Wake Forest Univ School of Med,<lb/></affiliation>
+	</byline>
+
+	<address>Winston-Salem, NC</address>
+
+	<byline>
+	<affiliation>21 Interfaculty Inst for Genetics &amp; Functional Genomics, Ernst-Moritz-Arndt-<lb/>Univ Greifswald,</affiliation>
+	</byline>
+
+	<address>Greifswald, Germany</address>
+
+	<byline>
+	<affiliation>22 Dept of Cardiology, Univ Med Ctr Groningen, Univ of<lb/> Groningen,</affiliation>
+	</byline>
+
+	<address>Groningen, The Netherlands</address>
+
+	<byline>
+	<affiliation>23 Dept of Genetics, Univ Med Ctr Groningen, Univ of<lb/> Groningen,</affiliation>
+	</byline>
+
+	<address>Groningen, The Netherlands</address>
+
+	<byline>
+	<affiliation>24 HudsonAlpha Inst for Biotechnology,</affiliation>
+	</byline>
+
+	<address>Huntsville, AL<lb/></address>
+
+	<byline>
+	<affiliation>25 Genetics of Complex Traits, Peninsula College of Med &amp; Dentistry, Univ of Exeter,</affiliation>
+	</byline>
+
+	<address>UK </address>
+
+	<byline>
+	<affiliation>26 Dept of<lb/> Family &amp; Preventive Med, UC San Diego,</affiliation>
+	</byline>
+
+	Preventive Med, <address>La Jolla, CA</address>
+
+	<byline>
+	<affiliation>27 Dept of Biostatistics,<lb/> Univ of Washington,</affiliation>
+	</byline>
+
+	<address>Seattle, WA</address>
+
+	<byline>
+	<affiliation>28 Dept of Cardiology, Heart &amp; Lungs, Univ Med Ctr Utrecht,<lb/></affiliation>
+	</byline>
+
+	<address>Utrecht, The Netherlands</address>
+
+	<byline>
+	<affiliation>29 Julius Ctr for Hlth Sciences &amp; Primary Care, Univ Med Ctr,</affiliation>
+	</byline>
+
+	<address>Utrecht,<lb/> The Netherlands</address>
+
+	<byline>
+	<affiliation>30 Dept of Med Genetics, Biomedical Genetics, Univ Med Ctr,</affiliation>
+	</byline>
+
+	<address>Utrecht, The<lb/> Netherlands</address>
+
+	<byline>
+	<affiliation>31 Geriatric Rehabilitation Unit, Azienda Sanitaria di Firenze, </affiliation>
+	</byline>
+
+	<address>Florence, Italy</address>
+
+	<byline>
+	<affiliation>32 Univ of<lb/> Texas Hlth Science Ctr at Houston, Dept of Epidemiology, Human Genetics &amp; Environmental<lb/> Sciences,</affiliation>
+	</byline>
+
+	<address>Houston, TX</address>
+
+	<byline>
+	<affiliation>33 Dept of Pharmacology, Univ of Split,</affiliation>
+	</byline>
+
+	<address>Croatia</address>
+
+	<byline>
+	<affiliation>34 The Ctr for Human<lb/> Genetics Rsrch, Vanderbilt Univ,</affiliation>
+	</byline>
+
+	<address>Nashville, TN</address>
+
+	<byline>
+	<affiliation>35 Dept of Biostatistics, UNC-CH,</affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC<lb/></address>
+
+	<byline>
+	<affiliation>36 Dept of Endocrinology &amp; Epidemiology, Biostatistics &amp; HTA, Radboud Univ Nijmegen Med Ctr,<lb/></affiliation>
+	</byline>
+
+	<address>Nijmegen, The Netherlands</address>
+
+	<byline>
+	<affiliation>37 Dept of Lab Med, Konventhospital Barmherzige Brueder Linz, </affiliation>
+	</byline>
+
+	<address>Linz,<lb/> Austria </address>
+
+	<byline>
+	<affiliation>38 Sticht Ctr on Aging, Wake Forest School of Med,</affiliation>
+	</byline>
+
+	<address>Winston-Salem, NC </address>
+
+	<byline>
+	<affiliation>39 Dept of Internal<lb/> Med B-Cardiology, Angiology &amp; Pneumology &amp; Intensive Care Med, Univ Med,</affiliation>
+	</byline> 
+
+	<address>Greifswald </address>
+
+	<byline>
+	<affiliation>40 Dept<lb/> of Med 2, Univ Med Ctr Mainz, Johannes Gutenberg-Univ</affiliation>
+	</byline>
+
+	<address>Mainz, Germany </address>
+
+	<byline>
+	<affiliation>41 Longitudinal Studies<lb/> Section, Clinical Rsrch Branch, Nat Inst on Aging, NIH,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD</address>
+
+	<byline>
+	<affiliation>42 Epidemiology &amp;<lb/> Community Hlth, School of Public Hlth, Univ of Minnesota,</affiliation>
+	</byline>
+
+	<address>Minneapolis, MN</address>
+
+	<byline>
+	<affiliation>43 Dept of Vascular<lb/> Surgery, Innsbruck Med Univ,</affiliation>
+	</byline>
+
+	<address>Innsbruck, Austria</address>
+
+	<byline>
+	<affiliation>44 Dept of Epidemiology, Biostatistics &amp; HTA,<lb/> Radboud Univ Nijmegen Med Ctr,</affiliation>
+	</byline>
+
+	<address>Nijmegen, The Netherlands</address>
+
+	<byline>
+	<affiliation>45 Dept of Public Hlth, University of<lb/> Split School of Med,</affiliation>
+	</byline>
+
+	<address>Croatia</address>
+
+	<byline>
+	<affiliation>46 Cardiovascular Diseases &amp; the Gonda Vascular Ctr, Mayo Clinic,<lb/></affiliation>
+	</byline>
+
+	<address>Rochester, MN</address>
+
+	<byline>
+	<affiliation>47 Med Genetics Inst, Cedars-Sinai Med Ctr, </affiliation>
+	</byline>
+
+	<address>Los Angeles, CA</address>
+
+	<byline>
+	<affiliation>48 Inst for<lb/> Community Med, Univ Med</affiliation>
+	</byline> 
+
+	<address>Greifswald, Germany </address>
+
+	<byline>
+	<affiliation>49 Dept of Biostatistics, Wake Forest Univ<lb/> School of Med,</affiliation>
+	</byline>
+
+	<address>Winston-Salem, NC</address>
+
+	<byline>
+	<affiliation>50 Inst of Epidemiology II, Helmholtz Zentrum München,<lb/> German Rsrch Ctr for Environmental Hlth (GmbH), </affiliation>
+	</byline>
+
+	<address>Neuherberg, Germany </address>
+
+	<byline>
+	<affiliation>51 Dept of Epidemiology<lb/> &amp; Public Hlth, Peninsula College of Med &amp; Dentistry, Univ of Exeter, </affiliation>
+	</byline>
+
+	<address>UK </address>
+	
+	<byline>
+	<affiliation>52 Perelman School of<lb/></affiliation>
+	</byline>
+
+	Murabito et al.<lb/>
+
+	<page>Page 2<lb/></page>
+
+	<title level="j">Circ Cardiovasc Genet.</title> 
+
+	<note type="doctype">Author manuscript;</note> 
+
+	available in PMC 
+	<date>2013 February 1</date>.<lb/>
+
+	NIH-PA <note type="doctype">Author Manuscript<lb/></note> 
+	NIH-PA <note type="doctype">Author Manuscript<lb/></note> 
+	NIH-PA <note type="doctype">Author Manuscript<lb/> </note>
+
+	<byline>
+	<affiliation>Med at the Univ of Pennsylvania, Cardiovascular Division, Vascular Med Section, </affiliation>
+	</byline>
+
+	<address>Philadelphia,<lb/> PA</address>
+
+	<byline>
+	<affiliation>53 Dept of Internal Med, Univ Med Ctr Groningen, Univ of Groningen,</affiliation>
+	</byline>
+
+	<address>Groningen, Netherlands<lb/></address>
+
+	<byline>
+	<affiliation>54 Dept of Internal Med, Bruneck Hospital,</affiliation>
+	</byline>
+
+	<address>Bruneck, Italy </address>
+
+	<byline>
+	<affiliation>55 Mount Sinai Med Ctr, </affiliation>
+	</byline>
+
+	<address>New York, NY<lb/></address>
+
+	<byline>
+	<affiliation>56 Nat Heart, Lung, &amp; Blood Inst, Intramural Rsrch,</affiliation>
+	</byline>
+
+	<address>Bethesda, MD</address>
+
+	<byline>
+	<affiliation>57 Dept of Med, Columbia Univ,<lb/></affiliation>
+	</byline>
+
+	<address>New York, NY</address>
+
+	<byline>
+	<affiliation>58 Dept of Psychiatry/EMGO Inst, VU Univ Med Ctr,</affiliation>
+	</byline> 
+
+	<address>Amsterdam</address> 
+
+	<byline>
+	<affiliation>59 Dept of<lb/> Psychiatry, Univ Med Ctr Groningen, Univ of Groningen,</affiliation>
+	</byline> 
+
+	<address>Groningen </address>
+
+	<byline>
+	<affiliation>60 Dept of Psychiatry, Leiden<lb/> Univ Med Ctr,</affiliation>
+	</byline>
+
+	<address>Leiden, The Netherlands</address>
+
+	<byline>
+	<affiliation>61 Inst of Clin Chem &amp; Lab Med, Univ Med,</affiliation>
+	</byline>
+
+	<address>Greifswald,<lb/> Germany</address>
+
+	<byline>
+	<affiliation>62 Cardiovascular Hlth Rsrch Unit, Depts of Med, Epidemiology &amp; Hlth Services, Univ of<lb/> Washington</affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>63 Group Hlth Rsrch Inst, Group Hlth Cooperative,</affiliation>
+	</byline>
+
+	<address>Seattle, WA</address>
+
+	<byline>
+	<affiliation>64 Dept of Internal<lb/> Med, Erasmus Univ Med Ctr,</affiliation>
+	</byline>
+
+	<address>Rotterdam, The Netherlands</address>
+
+	<byline>
+	<affiliation>65 UCLA,</affiliation>
+	</byline> 
+
+	<address>Los Angeles, CA</address>
+
+	<byline>
+	<affiliation>66 Hietzing<lb/> Hosp, 3rd Med Dept of Metabolic Diseases &amp; Nephrology,</affiliation>
+	</byline>
+
+	<address>Vienna, Austria</address>
+
+	<byline>
+	<affiliation>67 Clinical Rsrch<lb/> Branch, Nat Inst on Aging,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD</address>
+
+	<byline>
+	<affiliation>68 Ctr for Pop Hlth Sciences, Univ of Edinburgh,<lb/></affiliation>
+	</byline>
+
+	<address>Edinburgh, Scotland</address>
+
+	<byline>
+	<affiliation>69 Ctr for Thrombosis &amp; Hemostasis, Univ Med Ctr Mainz, Johannes<lb/> Gutenberg-Univ</affiliation>
+	</byline> 
+
+	<address>Mainz </address>
+
+	<byline>
+	<affiliation>70 Clinic for General &amp; Interventional Cardiology, Univ Heart Ctr Hamburg,<lb/></affiliation>
+	</byline>
+
+	<address>Hamburg, Germany</address>
+
+	<byline>
+	<affiliation>71 Dept of Biology, Univ of Split</affiliation>
+	</byline> 
+
+	<byline>
+	<affiliation>72 Andrija Stampar School of Public Health,<lb/> Med School, Univ of Zagreb,</affiliation>
+	</byline> 
+
+	<address>Croatia </address>
+
+	<byline>
+	<affiliation>73 Dept of Med, Stanford Univ School of Med,</affiliation>
+	</byline>
+
+	<address>Stanford, CA<lb/></address>
+
+	<byline>
+	<affiliation>74 Dept of Internal Med, Wake Forest Univ School of Med,</affiliation>
+	</byline>
+
+	<address>Winston-Salem, NC</address>
+
+	<byline>
+	<affiliation>75 Dept of<lb/> Epidemiology, Univ of Michigan School of Public Hlth,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, MI</address>
+
+	<byline>
+	<affiliation>76 Dept of Epidemiology,<lb/> Graduate School of Public Hlth, Univ of Pittsburgh,</affiliation>
+	</byline>
+
+	<address>PA</address>
+
+	<byline>
+	<affiliation>77 Dept of Clinical Genetics, Erasmus Med<lb/> Ctr, </affiliation>
+	</byline>
+
+	<address>Rotterdam, The Netherlands</address>
+
+	<byline>
+	<affiliation>78 Geriatric Rsrch &amp; Edu Clinical Ctr, VA Med Ctr,</affiliation>
+	</byline>
+
+	<address>Baltimore, MD<lb/></address>
+
+	<byline>
+	<affiliation>79 Inst of Epidemiology I, Helmholtz Zentrum München, German Rsrch Ctr for Environmental Hlth<lb/> (GmbH),</affiliation>
+	</byline>
+
+	<address>Neuherberg, Germany</address>
+
+	<byline>
+	<affiliation>80 Carolina Ctr for Genome Sciences, School of Public Hlth, UNC-<lb/>CH,</affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC</address>
+
+	
+
+		</front>
+	</text>
+</tei>

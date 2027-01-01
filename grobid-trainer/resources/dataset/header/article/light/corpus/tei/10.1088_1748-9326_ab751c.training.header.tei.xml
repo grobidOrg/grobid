@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1088_1748-9326_ab751c"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Environ. Res. Lett. 15 (2020) 034047<lb/></reference>
+
+	<idno>https://doi.org/10.1088/1748-9326/ab751c</idno>
+
+	<note type="doctype">LETTER<lb/></note>
+
+	<docTitle>
+	<titlePart>Evaluation of sea salt aerosols in climate systems: global climate<lb/> modeling and observation-based analyses *<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Yi-Chun Chen 1,5 , Jui-Lin F Li 2 , Wei-Liang Lee 1 , David J Diner 2 , Michael J Garay 2 , Jonathan H Jiang 2 ,<lb/> Yi-Hui Wang 3 , Jia-Yuh Yu 4 and Olga V Kalashnikova 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Research Center for Environmental Changes, Academia Sinica,</affiliation>
+	</byline>
+
+	<address>Taipei, Taiwan<lb/></address>
+
+	<byline>
+	<affiliation>2 Jet Propulsion Laboratory, California Institute of Technology</affiliation>,
+	</byline>
+
+	<address>Pasadena, CA, United States of America<lb/></address>
+
+	<byline>
+	<affiliation>3 California Polytechnic State University,</affiliation>
+	</byline>
+
+	<address>San Luis Obispo, United States of America<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Atmospheric Sciences, National Central University,</affiliation>
+	</byline>
+
+	<address>Taoyuan City, Taiwan<lb/></address>
+
+	5 Author to whom any correspondence should be addressed.<lb/> E-mail:
+
+	<email>yichunchen@gate.sinica.edu.tw<lb/></email>
+
+	Keywords:
+	<keyword>global climate modeling, aerosols, sea salt, falling ice radiative effects<lb/></keyword>
+
+
+	Supplementary material for this article is available online<lb/>
+
+	
+
+	<note type="doctype">OPEN ACCESS</note>
+
+	<note type="submission">
+	RECEIVED<lb/>
+	11 August 2019
+
+	REVISED<lb/>
+	30 January 2020<lb/>
+
+	ACCEPTED FOR PUBLICATION<lb/>
+	11 February 2020
+	</note>
+
+	PUBLISHED<lb/>
+	<date>5 March 2020<lb/></date>
+
+	<note type="copyright">Original content from this<lb/> work may be used under<lb/> the terms of the Creative<lb/> Commons Attribution 4.0<lb/> licence.<lb/> Any further distribution of<lb/> this work must maintain<lb/> attribution to the<lb/> author(s) and the title of<lb/> the work, journal citation<lb/> and DOI.<lb/></note>
+
+	* <note type="availability">The data that support the findings of this study are available from<lb/> the corresponding author upon reasonable request.<lb/></note>
+
+	<note type="copyright">© 2020 The Author(s). Published by IOP Publishing Ltd</note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1309.7222"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Continuous compliance: a proxy-based<lb/> monitoring framework<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Julien VEDANI * † ‡<lb/> Fabien RAMAHAROBANDRO * §<lb/></docAuthor>
+	</byline>
+
+	<date>September 26, 2013</date>
+
+	
+
+	Key words 
+	<keyword>Solvency II, ORSA, continuous compliance, parametric proxy, Least<lb/> Squares Monte Carlo, Curve Fitting.<lb/></keyword>
+
+	<byline>
+	<affiliation>* Milliman Paris,</affiliation>
+	</byline>
+
+	<address>14 rue Pergolèse, 75116 Paris, France<lb/></address> 
+
+	<byline>
+	<affiliation>† Université Claude Bernard Lyon 1, ISFA,</affiliation>
+	</byline> 
+
+	<address>50 Avenue Tony Garnier, F-69007 Lyon, France<lb/></address>
+
+	‡ Email:
+	<email>julien.vedani@etu.univ-lyon1.fr<lb/></email>
+
+	§ Email:
+	<email>fabien.ramaharobandro@milliman.com<lb/></email>
+
+	<idno>arXiv:1309.7222v1 [q-fin.RM]</idno> 
+	<date>27 Sep 2013</date>
+
+		</front>
+	</text>
+</tei>

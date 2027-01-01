@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_170._tr1138"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>What Tasks Can Be Performed with an Uncalibrated<lb/> Stereo Vision System?<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. P. Hespanha, Z. Dodds, G. D. Hager, and A. S. Morse<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Center for Computational Vision and Control<lb/> Yale University<lb/> </affiliation>
+	</byline>
+
+	<address>New Haven, CT, 06520<lb/></address>
+
+	E-mail: 
+	<email>(gregory.hager, joao.hespanha, zachary.dodds, as.morse)@yale.edu</email> 
+
+	
+
+	<note type="funding">This research was supported by the National Science Foundation, the Army Research O ce, and the<lb/> Air Force O ce of Scienti c Research</note>
+		</front>
+	</text>
+</tei>

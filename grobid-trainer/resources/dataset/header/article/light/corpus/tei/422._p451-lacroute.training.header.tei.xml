@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_422._p451-lacroute"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<meeting>COMPUTER GRAPHICS Proceedings, Annual Conference Series, 1994<lb/></meeting>
+
+	9 4<lb/>
+
+	<docTitle>
+	<titlePart>Fast Volume Rendering Using a Shear-Warp Factorization<lb/> of the Viewing Transformation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Philippe Lacroute<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Systems Laboratory<lb/> Stanford University<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Marc Levoy<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Science Department<lb/> Stanford University<lb/></affiliation>
+	</byline>
+
+	/&quot;
+
+	
+
+	<keyword>CR Categories: 1.3.7 [Computer Graphics]: Three-Dimensional<lb/> Graphics and Realism; 1.3.3 [Computer Graphics]: Picture/Image<lb/> Generation--Display Algorithms.<lb/></keyword>
+
+	Additional Keywords:
+	<keyword>Volume rendering, Coherence, Scientific<lb/> visualization, Medical imaging.<lb/></keyword>
+
+	Authors&apos; Address:
+	<byline>
+	<affiliation>Center for Integrated Systems, Stanford University,<lb/></affiliation>
+	</byline>
+
+	<address>Stanford, CA 94305-4070<lb/></address>
+
+	E-mail:
+	<email>lacroute@weevil.stanford.edu</email>
+
+	,
+	<email>levoy@cs.stanford.edu<lb/></email>
+
+	Word Wide Web:
+	<ptr type="web">http://www-graphics.stanford.edu/<lb/></ptr>
+
+	<note type="copyright">Permission to copy without fee all or part of this material is granted<lb/> provided that the copies are not made or distributed for direct<lb/> commercial advantage, the ACM copyright notice and the title of the<lb/> publication and its date appear, and notice is given that copying is by<lb/> permission of the Association for Computing Machinery. To copy<lb/> otherwise, or to republish, requires a fee and/or specific permission.<lb/> © 1994<lb/></note>
+
+	ACM-0-89791-667-0/94/007/0451<lb/> $01,50
+		</front>
+	</text>
+</tei>

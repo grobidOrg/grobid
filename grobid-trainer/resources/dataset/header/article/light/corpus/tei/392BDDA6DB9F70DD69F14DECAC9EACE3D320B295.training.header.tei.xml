@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_392BDDA6DB9F70DD69F14DECAC9EACE3D320B295"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Styles of Problem Solving in Suicidal Individuals<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Israel Orbach, PhD, Hanna Bar-Joseph, PhD, and<lb/> Nirit Dror, MA<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Bar-Ilan University<lb/></affiliation>
+	</byline>
+
+	 
+
+	Requests for reprints should be sent to 
+
+	<byline>
+	<docAuthor>Israel Orbach, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Psychology, Bar-<lb/>Ilan University,</affiliation>
+	</byline>
+
+	<address>Ramat-Gan 52100, Israel.</address>
+
+	<page>56<lb/></page>
+
+	<reference>Suicide and Life-Threatening Behavior, Vol. 20(1), Spring 1990<lb/></reference>
+
+	<note type="copyright">0 1990 The American Association of Suicidology</note>
+		</front>
+	</text>
+</tei>

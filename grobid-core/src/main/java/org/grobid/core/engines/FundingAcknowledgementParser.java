@@ -1,4 +1,27 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.engines;
+
+import static org.grobid.core.document.xml.XmlBuilderUtils.teiElement;
+import static org.grobid.core.engines.label.TaggingLabels.*;
+import static org.grobid.core.layout.VectorGraphicBoxCalculator.mergeBoxes;
+
+import java.io.IOException;
+import java.util.*;
+import java.util.stream.Collectors;
 
 import com.google.common.collect.Iterables;
 import nu.xom.*;
@@ -7,11 +30,14 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.MutablePair;
 import org.apache.commons.lang3.tuple.MutableTriple;
 import org.apache.commons.lang3.tuple.Pair;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.grobid.core.GrobidModel;
 import org.grobid.core.GrobidModels;
-import org.grobid.core.data.AnnotatedXMLElement;
 import org.grobid.core.analyzers.GrobidAnalyzer;
 import org.grobid.core.data.*;
+import org.grobid.core.data.AnnotatedXMLElement;
 import org.grobid.core.document.xml.XmlBuilderUtils;
 import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.engines.label.TaggingLabel;
@@ -22,18 +48,8 @@ import org.grobid.core.layout.BoundingBox;
 import org.grobid.core.layout.LayoutToken;
 import org.grobid.core.tokenization.TaggingTokenCluster;
 import org.grobid.core.tokenization.TaggingTokenClusteror;
-import org.grobid.core.utilities.UnicodeUtil;
 import org.grobid.core.utilities.*;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.io.IOException;
-import java.util.*;
-import java.util.stream.Collectors;
-
-import static org.grobid.core.document.xml.XmlBuilderUtils.teiElement;
-import static org.grobid.core.engines.label.TaggingLabels.*;
-import static org.grobid.core.layout.VectorGraphicBoxCalculator.mergeBoxes;
+import org.grobid.core.utilities.UnicodeUtil;
 
 public class FundingAcknowledgementParser extends AbstractParser {
 
@@ -47,14 +63,16 @@ public class FundingAcknowledgementParser extends AbstractParser {
         super(model);
     }
 
-    private MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> processing(List<LayoutToken> tokenizationFunding, GrobidAnalysisConfig config) {
+    private MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> processing(
+            List<LayoutToken> tokenizationFunding,
+            GrobidAnalysisConfig config) {
         if (CollectionUtils.isEmpty(tokenizationFunding)) {
             return null;
         }
         String res;
         try {
             String featureVector = FeaturesVectorFunding.addFeatures(tokenizationFunding, null);
-            res = label(featureVector);
+            res = labelAndCapture(featureVector, config);
 
         } catch (Exception e) {
             throw new GrobidException("CRF labeling with table model fails.", e);
@@ -71,38 +89,38 @@ public class FundingAcknowledgementParser extends AbstractParser {
      * Tokenization is done with the default Grobid analyzer triggered by the identified language.
      *
      **/
-    public MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> processing(String text,
-                                                                                                   GrobidAnalysisConfig config) {
+    public MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> processing(
+            String text,
+            GrobidAnalysisConfig config) {
         text = UnicodeUtil.normaliseText(text);
-//        List<LayoutToken> tokenizationFunding = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text);
-//        MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> results = processing(tokenizationFunding, config);
-//        MutableTriple<List<Funding>, List<Person>, List<Affiliation>> entities = MutableTriple.of(results.getRight().getFundings(), results.getRight().getPersons(), results.getRight().getAffiliations());
-//        List<AnnotatedXMLElement> annotations = results.getLeft();
+        //        List<LayoutToken> tokenizationFunding = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text);
+        //        MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> results = processing(tokenizationFunding, config);
+        //        MutableTriple<List<Funding>, List<Person>, List<Affiliation>> entities = MutableTriple.of(results.getRight().getFundings(), results.getRight().getPersons(), results.getRight().getAffiliations());
+        //        List<AnnotatedXMLElement> annotations = results.getLeft();
 
         Element outputParagraph = teiElement("p");
         outputParagraph.appendChild(text);
 
         if (config.isWithSentenceSegmentation()) {
-            List<OffsetPosition> theSentences =
-                SentenceUtilities.getInstance().runSentenceDetection(text);
+            List<OffsetPosition> theSentences = SentenceUtilities.getInstance().runSentenceDetection(text);
 
             // update the xml paragraph element
             int pos = 0;
             int posInSentence = 0;
-            for(int i=0; i<theSentences.size(); i++) {
+            for (int i = 0; i < theSentences.size(); i++) {
                 pos = theSentences.get(i).start;
                 posInSentence = 0;
                 Element sentenceElement = teiElement("s");
 
-                if (pos+posInSentence <= theSentences.get(i).end) {
-                    String localTextChunk = text.substring(pos+posInSentence, theSentences.get(i).end);
+                if (pos + posInSentence <= theSentences.get(i).end) {
+                    String localTextChunk = text.substring(pos + posInSentence, theSentences.get(i).end);
                     localTextChunk = XmlBuilderUtils.stripNonValidXMLCharacters(localTextChunk);
                     sentenceElement.appendChild(localTextChunk);
                     outputParagraph.appendChild(sentenceElement);
                 }
             }
 
-            for(int i=outputParagraph.getChildCount()-1; i>=0; i--) {
+            for (int i = outputParagraph.getChildCount() - 1; i >= 0; i--) {
                 Node theNode = outputParagraph.getChild(i);
                 if (theNode instanceof Text) {
                     outputParagraph.removeChild(theNode);
@@ -121,10 +139,13 @@ public class FundingAcknowledgementParser extends AbstractParser {
      * This method takes in input a tokenized text, a set of annotations and a root element and attach a list of nodes
      * under the root where the text is combined with the annotations
      */
-    protected static Element injectedAnnotationsInNode(List<LayoutToken> tokenizationFunding, List<Pair<OffsetPosition, Element>> annotations, Element rootElement) {
+    protected static Element injectedAnnotationsInNode(
+            List<LayoutToken> tokenizationFunding,
+            List<Pair<OffsetPosition, Element>> annotations,
+            Element rootElement) {
 
         int pos = 0;
-        for(Pair<OffsetPosition, Element> annotation: annotations) {
+        for (Pair<OffsetPosition, Element> annotation : annotations) {
             OffsetPosition annotationPosition = annotation.getLeft();
             Element annotationContentElement = annotation.getRight();
 
@@ -161,10 +182,11 @@ public class FundingAcknowledgementParser extends AbstractParser {
      *
      * Tokenization is done with the default Grobid analyzer triggered by the identified language.
      **/
-    public MutablePair<Element, MutableTriple<List<Funding>,List<Person>,List<Affiliation>>> processingXmlFragment(String tei,
-                               GrobidAnalysisConfig config) {
+    public MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> processingXmlFragment(
+            String tei,
+            GrobidAnalysisConfig config) {
         Builder parser = new Builder();
-        MutablePair<Element, MutableTriple<List<Funding>,List<Person>,List<Affiliation>>> globalResult = null;
+        MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> globalResult = null;
         try {
             tei = tei.replace(" xmlns=\"http://www.tei-c.org/ns/1.0\"", "");
 
@@ -177,12 +199,14 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
             boolean sentenceSegmentation = config.isWithSentenceSegmentation();
 
-            for(Node paragraph : paragraphs) {
+            for (Node paragraph : paragraphs) {
                 String paragraphText = paragraph.getValue();
                 GrobidAnalyzer analyzer = GrobidAnalyzer.getInstance();
                 List<LayoutToken> tokenizationFunding = analyzer.tokenizeWithLayoutToken(paragraphText);
 
-                MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> localResult = processing(tokenizationFunding, config);
+                MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> localResult = processing(
+                        tokenizationFunding,
+                        config);
 
                 if (localResult == null || CollectionUtils.isEmpty(localResult.left)) {
                     continue;
@@ -191,13 +215,16 @@ public class FundingAcknowledgementParser extends AbstractParser {
                 FundingAcknowledgmentParse localEntities = localResult.right;
 
                 List<OffsetPosition> annotationsPositionTokens = annotations.stream()
-                    .map(AnnotatedXMLElement::getOffsetPosition)
-                    .collect(Collectors.toList());
+                        .map(AnnotatedXMLElement::getOffsetPosition)
+                        .collect(Collectors.toList());
 
-                List<OffsetPosition> annotationsPositionText = TextUtilities.matchTokenAndString(tokenizationFunding, paragraphText, annotationsPositionTokens);
+                List<OffsetPosition> annotationsPositionText = TextUtilities
+                        .matchTokenAndString(tokenizationFunding, paragraphText, annotationsPositionTokens);
                 List<AnnotatedXMLElement> annotationsWithPosRefToText = new ArrayList<>();
                 for (int i = 0; i < annotationsPositionText.size(); i++) {
-                    annotationsWithPosRefToText.add(new AnnotatedXMLElement(annotations.get(i).getAnnotationNode(), annotationsPositionText.get(i)));
+                    annotationsWithPosRefToText.add(
+                            new AnnotatedXMLElement(annotations.get(i).getAnnotationNode(),
+                                    annotationsPositionText.get(i)));
                 }
 
                 annotations = annotationsWithPosRefToText;
@@ -205,9 +232,10 @@ public class FundingAcknowledgementParser extends AbstractParser {
                 if (sentenceSegmentation) {
                     Nodes sentences = paragraph.query(".//s");
 
-                    if(sentences.size() == 0) {
+                    if (sentences.size() == 0) {
                         // Overly careful - we should never end up here.
-                        LOGGER.warn("While the configuration claim that paragraphs must be segmented, we did not find any sentence. ");
+                        LOGGER.warn(
+                                "While the configuration claim that paragraphs must be segmented, we did not find any sentence. ");
                         updateParagraphNodeWithAnnotations(paragraph, annotations);
                     }
                     mergeSentencesFallingOnAnnotations(sentences, annotations, config);
@@ -218,20 +246,30 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
                 // update extracted entities
                 if (globalResult == null) {
-                    globalResult = MutablePair.of(rootElementStatement, MutableTriple.of(localEntities.getFundings(), localEntities.getPersons(), localEntities.getAffiliations()));
+                    globalResult = MutablePair.of(
+                            rootElementStatement,
+                            MutableTriple.of(
+                                    localEntities.getFundings(),
+                                    localEntities.getPersons(),
+                                    localEntities.getAffiliations()));
                 } else {
                     // concatenate members of the local results to the global ones
-                    globalResult = aggregateResults(MutableTriple.of(localEntities.getFundings(), localEntities.getPersons(), localEntities.getAffiliations()), globalResult);
+                    globalResult = aggregateResults(
+                            MutableTriple.of(
+                                    localEntities.getFundings(),
+                                    localEntities.getPersons(),
+                                    localEntities.getAffiliations()),
+                            globalResult);
                 }
 
             }
 
             //System.out.println(globalResult.getLeft().toXML());
-        } catch(ValidityException exp) {
+        } catch (ValidityException exp) {
             LOGGER.warn("Invalid TEI fragment from funding/acknowledgement section", exp);
-        } catch(ParsingException exp) {
+        } catch (ParsingException exp) {
             LOGGER.warn("Parsing error of the TEI fragment from funding/acknowledgement section", exp);
-        } catch(IOException exp) {
+        } catch (IOException exp) {
             LOGGER.warn("Input TEI fragment invalid from funding/acknowledgement section", exp);
         }
 
@@ -244,30 +282,35 @@ public class FundingAcknowledgementParser extends AbstractParser {
      * calculated from the plain text.
      * <b>This method modify the sentences in input</b>
      */
-    private static Nodes mergeSentencesFallingOnAnnotations(Nodes sentences, List<AnnotatedXMLElement> annotations, GrobidAnalysisConfig config) {
+    private static Nodes mergeSentencesFallingOnAnnotations(
+            Nodes sentences,
+            List<AnnotatedXMLElement> annotations,
+            GrobidAnalysisConfig config) {
         // We merge the sentences (including their coordinates) for which the annotations
         // are falling in between two of them or they will be lost later.
 
         List<OffsetPosition> sentencePositions = getOffsetPositionsFromNodes(sentences);
 
         // We obtain the corrected coordinates that don't fall over the annotations
-        List<OffsetPosition> correctedOffsetPositions = SentenceUtilities.correctSentencePositions(sentencePositions, annotations
-            .stream()
-            .map(AnnotatedXMLElement::getOffsetPosition)
-            .collect(Collectors.toList()));
+        List<OffsetPosition> correctedOffsetPositions = SentenceUtilities.correctSentencePositions(
+                sentencePositions,
+                annotations
+                        .stream()
+                        .map(AnnotatedXMLElement::getOffsetPosition)
+                        .collect(Collectors.toList()));
 
         List<Integer> toRemove = new ArrayList<>();
         for (OffsetPosition correctedOffsetPosition : correctedOffsetPositions) {
             List<OffsetPosition> originalSentences = sentencePositions.stream()
-                .filter(a -> a.start >= correctedOffsetPosition.start && a.end <= correctedOffsetPosition.end)
-                .collect(Collectors.toList());
+                    .filter(a -> a.start >= correctedOffsetPosition.start && a.end <= correctedOffsetPosition.end)
+                    .collect(Collectors.toList());
 
             // if for each "corrected sentences offset" there are more than one original sentence that
             // falls into it, it means we need to merge
             if (originalSentences.size() > 1) {
                 List<Integer> toMerge = originalSentences.stream()
-                    .map(sentencePositions::indexOf)
-                    .collect(Collectors.toList());
+                        .map(sentencePositions::indexOf)
+                        .collect(Collectors.toList());
 
                 Element destination = (Element) sentences.get(toMerge.get(0));
                 boolean needToMergeCoordinates = config.isGenerateTeiCoordinates("s");
@@ -276,12 +319,16 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
                 if (needToMergeCoordinates) {
                     destCoordinates = destination.getAttribute("coords");
-                    String coordinates = destCoordinates.getValue();
-                    boundingBoxes = Arrays.stream(coordinates.split(";"))
-                        .filter(StringUtils::isNotBlank)
-                        .map(BoundingBox::fromString)
-                        .collect(Collectors.toList());
-                    destination.removeAttribute(destCoordinates);
+                    // a sentence may have no coordinates when none of its tokens carry
+                    // bounding boxes (e.g. certain segmenter splits); guard against it
+                    if (destCoordinates != null) {
+                        String coordinates = destCoordinates.getValue();
+                        boundingBoxes = Arrays.stream(coordinates.split(";"))
+                                .filter(StringUtils::isNotBlank)
+                                .map(BoundingBox::fromString)
+                                .collect(Collectors.toList());
+                        destination.removeAttribute(destCoordinates);
+                    }
                 }
 
                 for (int i = 1; i < toMerge.size(); i++) {
@@ -291,21 +338,28 @@ public class FundingAcknowledgementParser extends AbstractParser {
                     // Merge coordinates
                     if (needToMergeCoordinates) {
                         Attribute coords = ((Element) sentenceToMerge).getAttribute("coords");
-                        String coordinates = coords.getValue();
-                        boundingBoxes.addAll(Arrays.stream(coordinates.split(";"))
-                            .filter(StringUtils::isNotBlank)
-                            .map(BoundingBox::fromString)
-                            .collect(Collectors.toList()));
+                        // skip sentences that carry no coordinates instead of failing with a NPE
+                        if (coords != null) {
+                            String coordinates = coords.getValue();
+                            boundingBoxes.addAll(
+                                    Arrays.stream(coordinates.split(";"))
+                                            .filter(StringUtils::isNotBlank)
+                                            .map(BoundingBox::fromString)
+                                            .collect(Collectors.toList()));
+                        }
 
                         // Group by page, then merge
                         List<BoundingBox> postMergeBoxes = new ArrayList<>();
-                        Map<Integer, List<BoundingBox>> boundingBoxesByPage = boundingBoxes.stream().collect(Collectors.groupingBy(BoundingBox::getPage));
-                        for(Map.Entry<Integer, List<BoundingBox>> boxesByPages : boundingBoxesByPage.entrySet()) {
+                        Map<Integer, List<BoundingBox>> boundingBoxesByPage = boundingBoxes.stream()
+                                .collect(Collectors.groupingBy(BoundingBox::getPage));
+                        for (Map.Entry<Integer, List<BoundingBox>> boxesByPages : boundingBoxesByPage.entrySet()) {
                             List<BoundingBox> mergedBoundingBoxes = mergeBoxes(boxesByPages.getValue());
                             postMergeBoxes.addAll(mergedBoundingBoxes);
                         }
 
-                        String coordsAsString = String.join(";", postMergeBoxes.stream().map(BoundingBox::toString).collect(Collectors.toList()));
+                        String coordsAsString = String.join(
+                                ";",
+                                postMergeBoxes.stream().map(BoundingBox::toString).collect(Collectors.toList()));
                         Attribute newCoords = new Attribute("coords", coordsAsString);
                         destination.addAttribute(newCoords);
                     }
@@ -320,14 +374,14 @@ public class FundingAcknowledgementParser extends AbstractParser {
                             first = false;
                             Node lastNodeDestination = destination.getChild(destination.getChildCount() - 1);
                             previous = lastNodeDestination;
-//                                        if (lastNodeDestination instanceof Text) {
-//                                            ((Text) lastNodeDestination).setValue(((Text) lastNodeDestination).getValue() + " ");
-//                                            previous = lastNodeDestination;
-//                                        } else {
-//                                            Text newSpace = new Text(" ");
-//                                            destination.appendChild(newSpace);
-//                                            previous = newSpace;
-//                                        }
+                            //                                        if (lastNodeDestination instanceof Text) {
+                            //                                            ((Text) lastNodeDestination).setValue(((Text) lastNodeDestination).getValue() + " ");
+                            //                                            previous = lastNodeDestination;
+                            //                                        } else {
+                            //                                            Text newSpace = new Text(" ");
+                            //                                            destination.appendChild(newSpace);
+                            //                                            previous = newSpace;
+                            //                                        }
                         }
 
                         if (previous instanceof Text && child instanceof Text) {
@@ -345,8 +399,8 @@ public class FundingAcknowledgementParser extends AbstractParser {
             }
         }
         toRemove.stream()
-            .sorted(Comparator.reverseOrder())
-            .forEach(sentences::remove);
+                .sorted(Comparator.reverseOrder())
+                .forEach(sentences::remove);
 
         return sentences;
     }
@@ -372,8 +426,10 @@ public class FundingAcknowledgementParser extends AbstractParser {
                 String text = currentNode.getValue();
                 int finalPos = pos;
                 List<AnnotatedXMLElement> annotationsInThisChunk = annotations.stream()
-                    .filter(a -> a.getOffsetPosition().start >= finalPos && a.getOffsetPosition().end <= finalPos + text.length())
-                    .collect(Collectors.toList());
+                        .filter(
+                                a -> a.getOffsetPosition().start >= finalPos
+                                        && a.getOffsetPosition().end <= finalPos + text.length())
+                        .collect(Collectors.toList());
 
                 if (CollectionUtils.isNotEmpty(annotationsInThisChunk)) {
                     List<Node> nodes = getNodesAnnotationsInTextNode(currentNode, annotationsInThisChunk, pos);
@@ -391,7 +447,7 @@ public class FundingAcknowledgementParser extends AbstractParser {
         for (int i = 0; i < paragraph.getChildCount(); i++) {
             paragraph.getChild(i).detach();
         }
-        for (Node node: newChildren) {
+        for (Node node : newChildren) {
             node.detach();
             ((Element) paragraph).appendChild(node);
         }
@@ -410,8 +466,10 @@ public class FundingAcknowledgementParser extends AbstractParser {
                     String text = currentNode.getValue();
                     int finalPos = pos;
                     List<AnnotatedXMLElement> annotationsInThisChunk = annotations.stream()
-                        .filter(a -> a.getOffsetPosition().start >= finalPos && a.getOffsetPosition().end <= finalPos + text.length())
-                        .collect(Collectors.toList());
+                            .filter(
+                                    a -> a.getOffsetPosition().start >= finalPos
+                                            && a.getOffsetPosition().end <= finalPos + text.length())
+                            .collect(Collectors.toList());
 
                     if (CollectionUtils.isNotEmpty(annotationsInThisChunk)) {
                         List<Node> nodes = getNodesAnnotationsInTextNode(currentNode, annotationsInThisChunk, pos);
@@ -425,13 +483,13 @@ public class FundingAcknowledgementParser extends AbstractParser {
                     pos += currentNode.getValue().length();
                 } /*else {
                     System.out.println(currentNode);
-                }*/
+                  }*/
             }
 
             for (int i = 0; i < sentence.getChildCount(); i++) {
                 sentence.getChild(i).detach();
             }
-            for (Node node: newChildren) {
+            for (Node node : newChildren) {
                 node.detach();
                 ((Element) sentence).appendChild(node);
             }
@@ -453,7 +511,10 @@ public class FundingAcknowledgementParser extends AbstractParser {
      * The sentence offset allow to calculate the position relative to the sentence of annotations that
      * have been calculated in relation with the paragraph.
      */
-    protected static List<Node> getNodesAnnotationsInTextNode(Node targetNode, List<AnnotatedXMLElement> annotations, int sentenceOffset) {
+    protected static List<Node> getNodesAnnotationsInTextNode(
+            Node targetNode,
+            List<AnnotatedXMLElement> annotations,
+            int sentenceOffset) {
         String text = targetNode.getValue();
 
         List<Node> outputNodes = new ArrayList<>();
@@ -465,9 +526,9 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
             String before = text.substring(pos, annotationPosition.start - sentenceOffset);
 
-//            if (StringUtils.isNotEmpty(before) && before.startsWith(" ")) {
-//                outputNodes.add(new Text(" "));
-//            }
+            //            if (StringUtils.isNotEmpty(before) && before.startsWith(" ")) {
+            //                outputNodes.add(new Text(" "));
+            //            }
 
             outputNodes.add(new Text(before));
             pos = annotationPosition.end - sentenceOffset;
@@ -476,17 +537,19 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
         String remaining = text.substring(pos);
 
-//        if (StringUtils.isNotEmpty(remaining) && remaining.startsWith(" ")) {
-//            outputNodes.add(new Text(" "));
-//        }
+        //        if (StringUtils.isNotEmpty(remaining) && remaining.startsWith(" ")) {
+        //            outputNodes.add(new Text(" "));
+        //        }
 
         outputNodes.add(new Text(remaining));
 
         return outputNodes;
     }
 
-    private static MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> aggregateResults(MutableTriple<List<Funding>, List<Person>, List<Affiliation>> localEntities, MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> globalResult) {
-        MutableTriple<List<Funding>,List<Person>,List<Affiliation>> globalEntities = globalResult.getRight();
+    private static MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> aggregateResults(
+            MutableTriple<List<Funding>, List<Person>, List<Affiliation>> localEntities,
+            MutablePair<Element, MutableTriple<List<Funding>, List<Person>, List<Affiliation>>> globalResult) {
+        MutableTriple<List<Funding>, List<Person>, List<Affiliation>> globalEntities = globalResult.getRight();
 
         List<Funding> localFundings = localEntities.getLeft();
         List<Funding> globalFundings = globalEntities.getLeft();
@@ -508,7 +571,8 @@ public class FundingAcknowledgementParser extends AbstractParser {
         return globalResult;
     }
 
-    protected static Pair<List<String>, List<OffsetPosition>> extractSentencesAndPositionsFromParagraphElement(Element paragraphElement) {
+    protected static Pair<List<String>, List<OffsetPosition>> extractSentencesAndPositionsFromParagraphElement(
+            Element paragraphElement) {
         int offset = 0;
         List<OffsetPosition> sentenceOffsetPositions = new ArrayList<>();
 
@@ -524,11 +588,10 @@ public class FundingAcknowledgementParser extends AbstractParser {
         return Pair.of(sentencesAsString, sentenceOffsetPositions);
     }
 
-
     /**
      * The processing here is called from the header and/or full text parser in cascade
      * when one of these higher-level model detect a "funding" section, or in case
-     * no funding section is found, when a acknolwedgements section is detected.
+     * no funding section is found, when a acknowledgements section is detected.
      *
      * Independently from the place this parser is called, it process the input sequence
      * of layout tokens in a context free manner.
@@ -542,7 +605,9 @@ public class FundingAcknowledgementParser extends AbstractParser {
      * extracted normalized entities. These entities are referenced by the inline
      * annotations with the usual @target attribute pointing to xml:id.
      */
-    protected MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> getExtractionResult(List<LayoutToken> tokensParagraph, String labellingResult) {
+    protected MutablePair<List<AnnotatedXMLElement>, FundingAcknowledgmentParse> getExtractionResult(
+            List<LayoutToken> tokensParagraph,
+            String labellingResult) {
         List<Funding> fundings = new ArrayList<>();
         List<Person> persons = new ArrayList<>();
         List<Affiliation> affiliations = new ArrayList<>();
@@ -563,7 +628,8 @@ public class FundingAcknowledgementParser extends AbstractParser {
         Affiliation affiliation = new Affiliation();
         Affiliation institution = new Affiliation();
 
-        TaggingTokenClusteror clusteror = new TaggingTokenClusteror(GrobidModels.FUNDING_ACKNOWLEDGEMENT, labellingResult, tokensParagraph);
+        TaggingTokenClusteror clusteror = new TaggingTokenClusteror(GrobidModels.FUNDING_ACKNOWLEDGEMENT,
+                labellingResult, tokensParagraph);
         List<TaggingTokenCluster> clusters = clusteror.cluster();
         TaggingLabel previousLabel = null;
 
@@ -580,8 +646,8 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
             boolean spaceBefore = false;
             if (posTokenization > 0
-                && tokensParagraph.size()>=posTokenization
-                && tokensParagraph.get(posTokenization-1).getText().equals(" ")) {
+                    && tokensParagraph.size() >= posTokenization
+                    && tokensParagraph.get(posTokenization - 1).getText().equals(" ")) {
                 spaceBefore = true;
             }
 
@@ -750,8 +816,8 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
                 // possibly copy funder from previous funding object (case of "factorization" of grant numbers)
                 if (previousFounding != null &&
-                    previousFounding.getGrantNumber() != null &&
-                    clusterContent.length() == previousFounding.getGrantNumber().length()) {
+                        previousFounding.getGrantNumber() != null &&
+                        clusterContent.length() == previousFounding.getGrantNumber().length()) {
                     funding.setFunder(previousFounding.getFunder());
                 }
 
@@ -830,7 +896,7 @@ public class FundingAcknowledgementParser extends AbstractParser {
             affiliations.addAll(institutions);
         }
 
-        for(Funding localFunding : fundings) {
+        for (Funding localFunding : fundings) {
             localFunding.inferAcronyms();
         }
 
@@ -846,8 +912,9 @@ public class FundingAcknowledgementParser extends AbstractParser {
     /**
      * The training data creation is called from the full text training creation in cascade.
      */
-    public Pair<String, String> createTrainingData(List<LayoutToken> tokenizations,
-                                                   String id) {
+    public Pair<String, String> createTrainingData(
+            List<LayoutToken> tokenizations,
+            String id) {
         String res = null;
         String featureVector = null;
         try {
@@ -876,7 +943,7 @@ public class FundingAcknowledgementParser extends AbstractParser {
                 if (tokenizations.get(tokPtr2).getText().equals(" ")) {
                     addSpace = true;
                 } else if (tokenizations.get(tokPtr2).getText().equals("\n") ||
-                        tokenizations.get(tokPtr).getText().equals("\r")) {
+                        tokenizations.get(tokPtr2).getText().equals("\r")) {
                     addSpace = true;
                 } else {
                     break;
@@ -912,8 +979,14 @@ public class FundingAcknowledgementParser extends AbstractParser {
                                     // we return to the initial position
                                     tokPtr = tokPtr - 3;
                                     tokenizationToken = tokenizations.get(tokPtr).getText();
-                                    LOGGER.error("Implementation error, tokens out of sync: " +
-                                            tokenizationToken + " != " + tok + ", at position " + tokPtr);
+                                    LOGGER.error(
+                                            "Implementation error, tokens out of sync: "
+                                                    +
+                                                    tokenizationToken
+                                                    + " != "
+                                                    + tok
+                                                    + ", at position "
+                                                    + tokPtr);
                                 }
                             }
                         }
@@ -995,18 +1068,26 @@ public class FundingAcknowledgementParser extends AbstractParser {
 
     public String getTEIHeader(String id) {
         StringBuilder sb = new StringBuilder();
-        sb.append("<tei>\n" +
-                "    <teiHeader>\n" +
-                "        <fileDesc xml:id=\"_" + id + "\"/>\n" +
-                "    </teiHeader>\n" +
-                "    <text xml:lang=\"en\">\n");
+        sb.append(
+                "<tei>\n"
+                        +
+                        "    <teiHeader>\n"
+                        +
+                        "        <fileDesc xml:id=\""
+                        + TextUtilities.sanitizeXmlId(id)
+                        + "\"/>\n"
+                        +
+                        "    </teiHeader>\n"
+                        +
+                        "    <text xml:lang=\"en\">\n");
         return sb.toString();
     }
 
-    private boolean testClosingTag(StringBuilder buffer,
-                                   String currentTag,
-                                   String lastTag,
-                                   boolean addSpace) {
+    private boolean testClosingTag(
+            StringBuilder buffer,
+            String currentTag,
+            String lastTag,
+            boolean addSpace) {
         boolean res = false;
         if (!currentTag.equals(lastTag)) {
             res = true;
@@ -1014,7 +1095,7 @@ public class FundingAcknowledgementParser extends AbstractParser {
             if (lastTag.equals("<funderFull>")) {
                 if (addSpace)
                     buffer.append(" ");
-                buffer.append("<funderFull>\n");
+                buffer.append("</funderFull>\n");
             } else if (lastTag.equals("<funderAbbrv>")) {
                 if (addSpace)
                     buffer.append(" ");
@@ -1035,20 +1116,21 @@ public class FundingAcknowledgementParser extends AbstractParser {
                 if (addSpace)
                     buffer.append(" ");
                 buffer.append("</url>\n");
-            }else {
+            } else {
                 res = false;
             }
         }
         return res;
     }
 
-    private String writeField(String currentTag,
-                              String lastTag,
-                              String token,
-                              String field,
-                              String outField,
-                              boolean addSpace,
-                              int nbIndent) {
+    private String writeField(
+            String currentTag,
+            String lastTag,
+            String token,
+            String field,
+            String outField,
+            boolean addSpace,
+            int nbIndent) {
         String result = null;
         if (currentTag.endsWith(field)) {
             /*if (currentTag.endsWith("<other>") || currentTag.endsWith("<content>")) {

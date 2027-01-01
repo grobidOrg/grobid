@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000030-orginal"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Please cite this article in press as:
+	<reference>Miranda, F.F., et al., Biosens. Bioelectron. (2011),</reference>
+
+	<idno>doi:10.1016/j.bios.2011.04.030<lb/></idno>
+
+	<note type="doctype">ARTICLE IN PRESS<lb/></note>
+
+	G Model<lb/> BIOS-4466; No. of Pages 7<lb/> Biosensors and Bioelectronics xxx (2011) xxx-xxx<lb/> Contents lists available at ScienceDirect<lb/> 
+
+	<title level="j">Biosensors and Bioelectronics<lb/></title> 
+
+	j o u r n a l h o m e p a g e : w w w . e l s e v i e r . c o m / l o c a t e / b i o s<lb/>
+
+	<docTitle>
+	<titlePart>Reagentless fluorescent biosensors from artificial families of antigen binding proteins<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Frederico F. Miranda a,b,1 , Elodie Brient-Litzler a,b,1 , Nora Zidane a,b ,<lb/> Frédéric Pecorari c,d , Hugues Bedouelle a,b, *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Institut Pasteur, Department of Infection and Epidemiology, Unit of Molecular Prevention and Therapy of Human Diseases,</affiliation>
+	</byline>
+
+	<address>25 rue Docteur Roux, 75724 Paris Cedex 15, France<lb/></address>
+
+	<byline>
+	<affiliation>b CNRS URA3012,</affiliation>
+	</byline>
+
+	<address>25 rue Docteur Roux, 75724 Paris Cedex 15, France<lb/></address>
+
+	<byline>
+	<affiliation>c CNRS UMR6204, Biotechnology, Biocatalysis and Bioregulation,</affiliation>
+	</byline>
+
+	<address>2 rue de la Houssinière, BP 92208, 44322 Nantes Cedex 3, France<lb/></address>
+
+	<byline>
+	<affiliation>d Université de Nantes, Faculté des Sciences et des Techniques,</affiliation>
+	</byline>
+
+	<address>2 rue de la Houssinière, BP 92208, 44322 Nantes Cedex 3, France<lb/></address>
+
+	a r t i c l e i n f o<lb/> Article history:<lb/>
+
+	<note type="submission">Received 9 February 2011<lb/> Received in revised form 14 April 2011<lb/> Accepted 15 April 2011<lb/></note>
+
+	Available online xxx<lb/> 
+
+	Keywords:<lb/>
+	<keyword>Antibody<lb/> Antigen<lb/> Binding protein<lb/> Biosensor<lb/> Fluorescence<lb/> Solvatochromic fluorophore<lb/></keyword>
+
+	
+
+	<note type="copyright">© 2011 Elsevier B.V. All rights reserved.<lb/></note>
+
+	<byline>
+	<affiliation>* Corresponding author at: Institut Pasteur, CNRS URA3012,</affiliation>
+	</byline>
+
+	<address>25 rue Docteur Roux,<lb/> 75724 Paris Cedex 15, France.</address>
+
+	Tel.: <phone>+33 1 45688379</phone>; fax: +33 1 40613533.<lb/> E-mail address:
+	<email>hugues.bedouelle@pasteur.fr</email>
+
+	(
+	<byline>
+	<docAuthor>H. Bedouelle</docAuthor>
+	</byline>
+	).<lb/> 1 These authors contributed equally to this work.
+		</front>
+	</text>
+</tei>

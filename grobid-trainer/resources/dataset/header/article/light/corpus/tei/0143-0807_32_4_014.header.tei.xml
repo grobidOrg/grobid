@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_0143-0807_32_4_014"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+		<publisher>IOP PUBLISHING</publisher>
+
+        <title level="j">EUROPEAN JOURNAL OF PHYSICS<lb/></title>
+		<reference>Eur. J. Phys. 32 (2011) 1007–1018</reference>
+
+		<idno>doi:10.1088/0143-0807/32/4/014<lb/></idno>
+
+		<docTitle>
+		<titlePart>Euler strut: a mechanical analogy<lb/> for dynamics in the vicinity of a<lb/> critical point<lb/></titlePart>
+		</docTitle>
+
+		<byline>
+		<docAuthor>Jaka Bobnar 1 , Katarina Susman 2 , V Adrian Parsegian 3 ,<lb/> Peter R Rand 4 , MojcaČepič<lb/> 2,5 and Rudolf Podgornik 1,5<lb/></docAuthor>
+		</byline>
+
+		<byline>
+		<affiliation>1 Department of Physics, Faculty of Mathematics and Physics, University of Ljubljana,<lb/></affiliation>
+		</byline>
+
+		<address>SI-1000 Ljubljana, Slovenia<lb/></address>
+
+		<byline>
+		<affiliation>2 Faculty of Education, University of Ljubljana,</affiliation>
+		</byline>
+
+		<address>SI-1000 Ljubljana, Slovenia<lb/></address>
+
+		<byline>
+		<affiliation>3 Department of Physics, University of Massachusetts,</affiliation>
+		</byline>
+
+		<address>Amherst, MA 01003, USA<lb/></address>
+
+		<byline>
+		<affiliation>4 </affiliation>
+		</byline>
+
+		<address>1278 Line 2 RR No 6 Niagara-on-the-Lake, Ontario L0S1J0, Canada<lb/></address>
+
+		<byline>
+		<affiliation>5 Department of Theoretical Physics, J Stefan Institute,</affiliation>
+		</byline>
+
+		<address>SI-1000 Ljubljana, Slovenia<lb/></address>
+
+		<note type="submission">Received 31 March 2011, in final form 15 April 2011<lb/></note>
+
+		Published
+		<date>24 May 2011<lb/></date>
+
+		Online at
+		<ptr type="web">stacks.iop.org/EJP/32/1007<lb/></ptr>
+
+		
+
+		</front>
+	</text>
+</tei>

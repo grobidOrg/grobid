@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_18-1708.00469"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Pattern Recognition Approach to Transistor Array Parameter Variance<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Luciano da F. Costa, 1 Filipi N. Silva, 1 and Cesar H. Comin 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 São Carlos Institute of Physics, University of São Paulo,</affiliation>
+	</byline>
+
+	<address>São Carlos, SP, Brazil<lb/></address>
+
+	
+
+	<idno>arXiv:1708.00469v1 [physics.ins-det]</idno>
+	
+	<date>1 Aug 2017</date>
+
+		</front>
+	</text>
+</tei>

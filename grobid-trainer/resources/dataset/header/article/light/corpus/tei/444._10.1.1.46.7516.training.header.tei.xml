@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_444._10.1.1.46.7516"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Observations on Cognitive Judgments<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>David McAllester<lb/></docAuthor>
+	</byline>
+
+	<email>dam@ai.mit.edu</email>
+
+	
+
+	This report describes research done at the 
+
+	<byline>
+	<affiliation>Arti cial Intelligence Laboratory of the Massachusetts<lb/> Institute of Technology. </affiliation>
+	</byline>
+
+	<note type="funding">Support for the work described in this paper was provided in part by<lb/> Misubishi Electric Research Laboratories, Inc. Support for the laboratory&apos;s arti cial intelligence<lb/> research is provided in part by the Advanced Research Projects Agency of the Department of<lb/> Defense under O ce of Naval Research contract N00014-85-K-0124.<lb/></note>
+
+	This paper appeared in <meeting>AAAI-91</meeting>. 
+
+	A postscript electronic source for this paper can be found in<lb/> ftp.ai.mit.edu:/pub/dam/aaai91a.ps. A bibtex reference can be found in ftp.ai.mit.edu:/pub/dam/dam.bib.
+
+		</front>
+	</text>
+</tei>

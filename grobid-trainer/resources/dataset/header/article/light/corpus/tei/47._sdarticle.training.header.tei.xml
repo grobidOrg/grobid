@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_47._sdarticle"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Journal of Visual Languages and Computing<lb/> (1992) 3, 221-236<lb/></reference>
+
+	<docTitle>
+	<titlePart>Hypertextual Concurrent Control of a Lisp Kernel<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>I&apos;. DAVID STO-ITS*$ AND RICHARD FURUTA-@<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>&apos;*Department of Computer and Information<lb/> Sciences, University of Florida,</affiliation>
+	</byline>
+
+	<address>Gainesville, Florida<lb/> 32611, U.S.A. </address>
+
+	and 
+
+	<byline>
+	<affiliation>fDepartment<lb/> of Computer Science and Institute for Advanced Computer<lb/> Studies, University of Maryland,<lb/></affiliation>
+	</byline>
+
+	<address>College Park, Maryland 20742, U.S.A.<lb/></address>
+
+	<note type="submission">Received 16 December 1991 and accepted 14 February 1992<lb/></note>
+
+	
+
+		</front>
+	</text>
+</tei>

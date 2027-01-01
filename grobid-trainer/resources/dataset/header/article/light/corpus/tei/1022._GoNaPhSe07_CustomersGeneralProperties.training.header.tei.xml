@@ -1,0 +1,57 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1022._GoNaPhSe07_CustomersGeneralProperties"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Discrete Choices under Social Influence:<lb/> Generic Properties<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mirta B. Gordon (1), Jean-Pierre Nadal (2,3),<lb/> Denis Phan (4,5), Viktoriya Semeshenko (1)<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>(1) Laboratoire Techniques de l&apos;Ingénierie Médicale et de la Complexité<lb/> (TIMC-IMAG, UMR 5525 CNRS-UJF), Université Joseph Fourier, </affiliation>
+	</byline> 
+
+	<address>Grenoble<lb/></address>
+
+	<byline>
+	<affiliation>(2) Centre d&apos;Analyse et Mathématique Sociales (CAMS, UMR 8557 CNRS-EHESS),<lb/> Ecole des Hautes Etudes en Sciences Sociales, <lb/></affiliation>
+	</byline>
+
+	<address>Paris</address>
+
+	<byline>
+	<affiliation>(3) Laboratoire de Physique Statistique (LPS, UMR 8550 CNRS-ENS-Paris 6-Paris 7),<lb/> Ecole Normale Supérieure, </affiliation>
+	</byline>
+
+	<address>Paris<lb/></address>
+
+	<byline>
+	<affiliation>(4) Centre de Recherche en Economie et Management<lb/> (CREM, UMR 6211 CNRS-Université de Caen-Université de Rennes 1), Université de Rennes 1<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>(5) Groupe d&apos;Etude des Méthodes de l&apos;Analyse Sociologique<lb/> (GEMAS, UMR 8598 CNRS-Université Paris Sorbonne -Paris IV),</affiliation>
+	</byline>
+
+	<address>Paris<lb/></address>
+
+	<date>March 7, 2007</date>
+
+	
+
+	<page>1<lb/> </page>
+
+	<idno>halshs-00135405, version 1</idno> -
+	
+	<date>7 Mar 2007<lb/></date>
+
+		</front>
+	</text>
+</tei>

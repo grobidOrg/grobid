@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.08739v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<docTitle>
+	<titlePart>CONTINUITY-DISCRIMINATION CONVOLUTIONAL NEURAL NETWORK<lb/> FOR VISUAL OBJECT TRACKING<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Shen Li †,<lb/> Bingpeng Ma<lb/> Hong Chang † Shiguang Shan †,<lb/> Xilin Chen †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>† Key Lab of Intelligent Information Processing of Chinese Academy of Sciences (CAS),<lb/> Institute of Computing Technology, CAS,</affiliation>
+	</byline>
+
+	<address>Bejing, 100190, China.<lb/></address>
+
+	<byline>
+	<affiliation>School of Computer and Control Engineering,<lb/> University of Chinese Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Beijing 100049, China.<lb/></address>
+
+	<email>{shen.li, bingpeng.ma, hong.chang, shiguang.shan, xilin.chen}@vipl.ict.ac.cn</email>
+
+	
+
+	Index Terms-
+	<keyword>Visual object tracking, temporal appear-<lb/>ance continuity, object-centroid discrimination<lb/></keyword>
+
+	978-1-5386-1737-3/18/$31.00 
+
+	<note type="copyright">©2018 IEEE<lb/></note>
+	
+	<idno>arXiv:2104.08739v1 [cs.CV]</idno>
+
+	<date>18 Apr 2021</date>
+
+		</front>
+	</text>
+</tei>

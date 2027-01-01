@@ -1,0 +1,32 @@
+<tei>
+	<teiHeader>
+	<fileDesc xml:id="_307"/>
+	</teiHeader>
+
+	<text xml:lang="en">
+	<front>
+	
+		<docTitle>
+			<titlePart type="main">Projections: A Preliminary Performance Tool for Charm <lb/></titlePart>
+		</docTitle>
+
+		<byline><docAuthor>Amitabh B. Sinha Laxmikant V. Kal e <lb/></docAuthor></byline>
+
+		<byline>
+		<!-- check: two-column layout, the lines of the two affiliations and addresses are interleaved -->
+		<affiliation>Department of Computer Science<lb/> Department of Computer Science<lb/> University of Illinois<lb/> University of Illinois<lb/></affiliation>
+		</byline>
+
+		<address>Urbana, IL 61801<lb/> Urbana, IL 61801<lb/></address>
+
+		email: 
+		<email>sinha@cs.uiuc.edu </email>
+
+		email:  
+		<email>kale@cs.uiuc.edu <lb/></email>
+
+		
+
+	</front>
+	</text>
+</tei>

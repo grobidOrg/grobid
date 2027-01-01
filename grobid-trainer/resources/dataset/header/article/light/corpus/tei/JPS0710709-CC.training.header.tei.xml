@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JPS0710709-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0112448v1 [cond-mat.supr-con]</idno>
+
+	<date>25 Dec 2001<lb/></date>
+
+	<docTitle>
+	<titlePart>Quasiparticle Excitation in the Superconducting Pyrochlore<lb/> Cd 2 Re 2 O 7 Probed by Muon Spin Rotation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ryosuke Kadono * , Wataru Higemoto, Akihiro Koda, Yu Kawasaki 1 , Masashi<lb/> Hanawa 2 , and Zenji Hiroi 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute of Materials Structure Science, High Energy Accelerator Research Organization (KEK),<lb/></affiliation>
+	</byline>
+
+	<address>Tsukuba, Ibaraki 305-0801<lb/></address>
+
+	<byline>
+	<affiliation>1 Graduate School of Engineering Science, Osaka University,</affiliation>
+	</byline>
+
+	<address>Toyonaka, Osaka 560-8531<lb/></address>
+
+	<byline>
+	<affiliation>2 Institute for Solid State Physics, University of Tokyo,</affiliation>
+	</byline>
+
+	<address>Kashiwa, Chiba 277-8581<lb/></address>
+
+	(
+	<note type="submission">Received September 12, 2001</note>
+
+	) 
+
+	<byline>
+	<affiliation>* Also at School of Mathematical and Physical Science, The Graduate University for Advanced Studies</affiliation>
+	</byline>
+
+		</front>
+	</text>
+</tei>

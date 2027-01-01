@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_W09-1403"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Proceedings of the Workshop on BioNLP: Shared Task, pages 19-27,<lb/> Boulder, Colorado, June 2009.</reference>
+
+	<note type="copyright">c 2009 Association for Computational Linguistics<lb/></note>
+
+	<docTitle>
+	<titlePart>Event Extraction from Trimmed Dependency Graphs<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ekaterina Buyko, Erik Faessler, Joachim Wermter and Udo Hahn<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Jena University Language &amp; Information Engineering (JULIE) Lab<lb/> Friedrich-Schiller-Universität Jena<lb/></affiliation>
+	</byline>
+
+	<address>Fürstengraben 30, 07743 Jena, Germany<lb/></address>
+
+	<email>{ekaterina.buyko|erik.faessler|joachim.wermter|udo.hahn}@uni-jena.de</email>
+
+	
+
+		</front>
+	</text>
+</tei>

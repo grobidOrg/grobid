@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_142._10.1.1.51.4789"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	To Appear: 
+	<meeting>Proc. IEEE ICC&apos;96 Conference, Dallas, June 1996.<lb/></meeting>
+
+	<docTitle>
+	<titlePart>A Bandwidth Control Scheme for Connectionless ATM<lb/> Tra c with Multiple Tra c Classes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J org Liebeherr y<lb/> Ian F. Akyildiz z<lb/> Debapriya Sarkar ?<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>y Computer Science Department, University of Virginia,</affiliation>
+	</byline>
+
+	<address>Charlottesville, VA 22903.<lb/></address>
+
+	<byline>
+	<affiliation>z School of ECE, Georgia Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Atlanta, GA 30332.<lb/></address>
+
+	<byline>
+	<affiliation>? Hughes Network Systems, Hughes Network Systems,</affiliation>
+	</byline>
+
+	<address>Germantown, MD 20876.</address>
+
+	
+
+		</front>
+	</text>
+</tei>

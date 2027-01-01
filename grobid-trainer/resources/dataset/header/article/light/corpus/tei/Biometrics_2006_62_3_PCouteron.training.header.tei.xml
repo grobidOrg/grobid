@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Biometrics_2006_62_3_PCouteron"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<title level="j">Biometrics<lb/></title>
+	<idno>DOI: 10.1111/j.1541-0420.2005.00497.x<lb/></idno>
+
+	<docTitle>
+	<titlePart>Orthonormal Transform to Decompose the Variance<lb/> of a Life-History Trait Across a Phylogenetic Tree<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S. Ollier, 1, * P. Couteron, 2 and D. Chessel 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 UMR CNRS 5558, Laboratoire de Biométrie et Biologie Evolutive, Université Claude Bernard Lyon 1,<lb/></affiliation>
+	</byline>
+
+	<address>69 622 Villeurbanne Cedex, France<lb/></address>
+
+	<byline>
+	<affiliation>2 ENGREF/UMR AMAP,</affiliation>
+	</byline>
+
+	<address>Boulevard de la Lironde, TA40/PS2, 34 398 Montpellier Cedex 05, France<lb/></address>
+
+	* email:
+	<email>ollier@biomserv.univ-lyon1.fr<lb/></email>
+
+	
+
+	Key words:
+	<keyword>Life history trait; Orthogram; Orthonormal transform; Phylogenetic tree; Variance decompo-<lb/>sition.</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1111._sdarticle"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Computer Methods and Programs in Biomedicine (2005) 77, 129-139<lb/></reference>
+
+	<docTitle>
+	<titlePart>Robust tests for the multivariate Behrens-Fisher problem<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lisa M. Lix a, * , H.J. Keselman b , Aynslie M. Hinds a<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Department of Community Health Sciences, Faculty of Medicine, University of Manitoba,</affiliation>
+	</byline>
+
+	<address>408-727<lb/> McDermot Avenue, Winnipeg, Man., Canada R3E 3P5<lb/></address>
+
+	<byline>
+	<affiliation>b Department of Psychology, University of Manitoba,</affiliation>
+	</byline>
+
+	<address>Winnipeg, Man., Canada R3T 2N2<lb/></address>
+
+	<note type="submission">Received 2 December 2003 ; received in revised form 9 July 2004; accepted 9 September 2004</note>
+
+	KEYWORDS<lb/>
+	<keyword>Multivariate;<lb/> Mean equality;<lb/> Two-group design;<lb/> Robust estimation; Covariance heterogeneity<lb/> </keyword>
+
+	
+
+	<note type="copyright">© 2004 Elsevier Ireland Ltd. All rights reserved.<lb/></note>
+
+	* Corresponding author. Tel.: <phone>+1 204 9757799</phone>;<lb/> fax: +1 204 7893910.<lb/> E-mail address:
+	<email>lisa lix@cpe.umanitoba.ca</email>
+	(
+	<byline>
+	<docAuthor>L.M. Lix</docAuthor>
+	</byline>
+	).<lb/>
+	
+	0169-2607/$ -see front matter
+	<note type="copyright">© 2004 Elsevier Ireland Ltd. All rights reserved.<lb/></note>
+
+	<idno>doi:10.1016/j.cmpb.2004.09.002</idno>
+
+		</front>
+	</text>
+</tei>

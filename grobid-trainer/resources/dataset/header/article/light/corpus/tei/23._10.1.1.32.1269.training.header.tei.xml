@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_23._10.1.1.32.1269"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Neuronal Goals: E cient Coding and Coincidence Detection<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Nathan Intrator<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>School of Mathematical Sciences<lb/> Tel Aviv University<lb/></affiliation>
+	</byline>
+
+	<email>nin@cns.brown.edu<lb/></email>
+
+	
+
+	Key words:
+	<keyword>Sparse coding, Non-Gaussian distributions, BCM Theory, Minimal Entropy</keyword>
+
+		</front>
+	</text>
+</tei>

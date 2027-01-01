@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_550._10.1.1.47.7508"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="submission">Submitted to the Future Generation Computer Systems special issue on Data Mining.<lb/></note>
+
+	<docTitle>
+	<titlePart>Using Neural Networks for Data Mining<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mark W. Craven<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>School of Computer Science<lb/> Carnegie Mellon University<lb/></affiliation>
+	</byline>
+
+	<address>Pittsburgh, PA 15213-3891<lb/></address>
+
+	<email>mark.craven@cs.cmu.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Jude W. Shavlik<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Sciences Department<lb/> University of Wisconsin-Madison<lb/></affiliation>
+	</byline>
+
+	<address>Madison, WI 53706-1685<lb/></address>
+
+	<email>shavlik@cs.wisc.edu</email>
+
+	
+
+	Keywords:
+	<keyword>machine learning, neural networks, rule extraction, comprehensible<lb/> models, decision trees, perceptrons</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1129._PEER_stage2_10.10880022-37274328285401"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Apparent vanishing of ferroelectricity in nanostructured<lb/> BiScO 3 -PbTiO 3<lb/> </titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>H. Amorín, R. Jiménez, J. Ricote, T. Hungría, A. Castro and M. Algueró<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Instituto de Ciencia de Materiales de Madrid, CSIC.</affiliation>
+	</byline>
+
+	<address>Cantoblanco, 28049 Madrid, Spain</address>
+
+	
+
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	<date>13 May 2010</date>
+
+		</front>
+	</text>
+</tei>

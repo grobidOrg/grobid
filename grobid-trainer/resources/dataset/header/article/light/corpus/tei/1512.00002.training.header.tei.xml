@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1512.00002"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>CTA telescopes as deep-space<lb/> lasercom ground receivers<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Alberto Carrasco-Casado<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Space Communication Systems Laboratory<lb/> National Institute of Information and Communications Technology<lb/></affiliation>
+	</byline>
+
+	<address>4-2-1 Nukui-Kitamachi, Koganei, Tokyo 184-8795, Japan<lb/></address>
+
+	<email>alberto@nict.go.jp<lb/></email>
+
+	<byline>
+	<docAuthor>José Manuel Sánchez-Pena, Ricardo Vergaz<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Electronic Technology Department, Carlos III University of Madrid<lb/></affiliation>
+	</byline>
+
+	<address>Av. de la Universidad 30, Madrid 28911, Spain<lb/></address>
+
+	
+
+	Keywords-
+	<keyword>Free-space optical communication; Deep-space<lb/> communication; Cherenkov telescopes</keyword>
+
+		</front>
+	</text>
+</tei>

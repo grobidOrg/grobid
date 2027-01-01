@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_281._download"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>PARTIAL SHAPE MATCHING USING GENETIC ALGORITHMS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ender Ozcan and Chilukuri K. Mohan<lb/></docAuthor>
+	</byline>
+
+	
+	<email>eozcan/mohan@top.cis.syr.edu<lb/></email>
+
+	2-120 
+	<byline>
+	<affiliation>Center for Science and Technology,<lb/>Department of Electrical Engineering and Computer Science,<lb/> Syracuse University,</affiliation>
+	</byline>
+
+	<address>Syracuse, NY 13244-4100, U.S.A.<lb/></address>
+
+	<phone>315-443-2322</phone>
+
+	/(fax) 1122 
+	
+
+	Key words :
+	<keyword>Partial Shape Matching, Genetic Algorithms, Attributed Strings, Pattern Recognition.<lb/></keyword>
+
+	PARTIAL SHAPE MATCHING USING GENETIC ALGORITHMS
+		</front>
+	</text>
+</tei>

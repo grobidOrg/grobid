@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1025._PhyRevD77-024028"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Numerical simulations of oscillating soliton stars: Excited states in spherical symmetry and<lb/> ground state evolutions in 3D<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jayashree Balakrishna, 1 Ruxandra Bondarescu, 2 Gregory Daues, 3 and Mihai Bondarescu 4,5<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Harris-Stowe State University,</affiliation>
+	</byline>
+
+	<address>St. Louis, Missouri, USA<lb/></address>
+
+	<byline>
+	<affiliation>2 Cornell University,</affiliation>
+	</byline>
+
+	<address>Ithaca, New York, USA</address>
+
+	<byline>
+	<affiliation>3<lb/> National Center for Supercomputing Applications,</affiliation>
+	</byline>
+
+	<address>Urbana, Illinois, USA<lb/></address>
+
+	<byline>
+	<affiliation>4 Max Planck Institut für Gravitationsphysik, Albert Einstein Institut,</affiliation>
+	</byline>
+
+	<address>Golm, Germany</address>
+
+	<byline>
+	<affiliation>5<lb/> California Institute of Technology,</affiliation>
+	</byline>
+
+	<address>California, USA<lb/></address>
+
+	(
+	<note type="submission">Received 17 October 2007;</note>
+
+	published
+	<date>16 January 2008</date>
+	)<lb/>
+
+	
+
+	<idno>DOI: 10.1103/PhysRevD.77.024028<lb/></idno>
+
+	<keyword>PACS numbers: 04.25.Dÿ, 04.30.Db, 95.35.+d<lb/></keyword> 
+
+	<reference>PHYSICAL REVIEW D 77, 024028 (2008)<lb/></reference>
+
+	1550-7998= 2008=77(2)=024028(12)<lb/> 
+
+	<page>024028-1<lb/></page>
+
+	<note type="copyright">© 2008 The American Physical Society<lb/></note>
+
+		</front>
+	</text>
+</tei>

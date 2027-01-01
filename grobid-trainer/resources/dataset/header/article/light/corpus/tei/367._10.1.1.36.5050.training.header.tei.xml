@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_367._10.1.1.36.5050"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Comparative Study of Three Paradigms for Object<lb/> Recognition -Bayesian Statistics, Neural Networks and<lb/> Expert Systems.<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. K. Aggarwal, Joydeep Ghosh, Dinesh Nair and Ismail Taha<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer and Vision Research Center<lb/> The University of Texas at Austin,</affiliation>
+	</byline>
+
+	<address>Austin, TX, USA<lb/></address>
+
+	email:
+	<email>aggarwaljk@mail.utexas.edu</email>
+
+	
+
+	<note type="funding">This work was supported by the Army Research O ce under Contracts DAAH 049510494 and DAAH<lb/> 0494G0417.</note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1011._abiteboul2006querying-short"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Querying and Updating Probabilistic<lb/> Information in XML<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Serge Abiteboul and Pierre Senellart<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>INRIA Futurs &amp; LRI, Université Paris-Sud,</affiliation>
+	</byline>
+
+	<address>France<lb/></address>
+
+	<email>serge.abiteboul@inria.fr</email>
+
+	,
+	<email>pierre@senellart.com<lb/></email>
+
+	
+
+	<note type="funding">This work was developed in the framework of the RNTL Project WebContent.<lb/></note>
+
+	<reference>Y. Ioannidis et al. (Eds.): EDBT 2006, LNCS 3896, pp. 1059-1068, 2006.<lb/></reference>
+
+	<note type="copyright">c Springer-Verlag Berlin Heidelberg 2006</note>
+
+		</front>
+	</text>
+</tei>

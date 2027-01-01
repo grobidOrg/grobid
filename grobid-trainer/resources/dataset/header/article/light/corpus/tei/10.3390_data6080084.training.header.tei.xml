@@ -1,0 +1,71 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.3390_data6080084"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<title level="j">data<lb/></title>
+
+	<note type="doctype">Data Descriptor<lb/></note>
+
+	<docTitle>
+	<titlePart>The Automatic Detection of Dataset Names in Scientific Articles<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jenny Heddes, Pim Meerdink, Miguel Pieters and Maarten Marx *<lb/></docAuthor>
+	</byline>
+
+	Citation:
+	<reference>Heddes, J.; Meerdink, P.;<lb/> Pieters, M.; Marx, M. The Automatic<lb/> Detection of Dataset Names<lb/> in Scientific Articles. Data 2021, 6, 84.<lb/></reference>
+
+	<idno>https://doi.org/10.3390/data6080084<lb/></idno>
+
+	Academic Editor:
+	<editor>Craig A. Knoblock<lb/></editor>
+
+	<note type="submission">Received: 16 June 2021<lb/> Accepted: 28 July 2021<lb/></note>
+
+	Published:
+	<date>4 August 2021<lb/></date>
+
+	Publisher&apos;s Note: MDPI stays neutral<lb/> with regard to jurisdictional claims in<lb/> published maps and institutional affil-<lb/>iations.<lb/>
+	
+	Copyright:
+	<note type="copyright">© 2021 by the authors.<lb/> Licensee MDPI, Basel, Switzerland.<lb/> This article is an open access article<lb/> distributed under the terms and<lb/> conditions of the Creative Commons<lb/> Attribution (CC BY) license (https://<lb/> creativecommons.org/licenses/by/<lb/> 4.0/).<lb/></note>
+
+	<byline>
+	<affiliation>Informatics Institute, Faculty of Science, University of Amsterdam,</affiliation>
+	</byline>
+
+	<address>Science Park 908,<lb/> 1098 XH Amsterdam, The Netherlands;</address>
+
+	<email>jenny.heddes@student.uva.nl</email>
+
+	(J.H.);<lb/>
+	<email>pim.meerdink@student.uva.nl</email>
+
+	(P.M.);
+	<email>miguel.pieters@student.uva.nl</email>
+
+	(M.P.)<lb/> * Correspondence:
+	<email>maartenmarx@uva.nl<lb/></email>
+
+	
+
+	Dataset:
+	<note type="availability">https://github.com/xjaeh/ner_dataset_recognition<lb/></note>
+
+	Dataset License:
+	<note type="copyright">This work is licensed under a Creative Commons Attribution 4.0 International<lb/> License CC BY 4.0.<lb/></note>
+
+	Keywords:
+	<keyword>dataset extraction; scientific information extraction; named entity recognition; BERT; SciBERT<lb/></keyword>
+
+	<reference>Data 2021, 6, 84.</reference> <idno>https://doi.org/10.3390/data6080084</idno><lb/> <ptr type="web">https://www.mdpi.com/journal/data</ptr>
+
+		</front>
+	</text>
+</tei>

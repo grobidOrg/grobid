@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1010._Parallel_alignment_of_structured_documents_-_Romary___Bonhomme"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	11. Parallel alignment of structured documents 
+
+	<page>1<lb/></page>
+	
+	<note type="doctype">Chapter</note> 11<lb/>
+
+	<docTitle>
+	<titlePart>Parallel alignment of structured documents<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Laurent Romary, Patrice Bonhomme<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire Loria,</affiliation>
+	</byline>
+
+	<address>France<lb/></address>
+
+	Keywords:
+	<keyword>SGML, structured documents, multi-level alignment.<lb/></keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

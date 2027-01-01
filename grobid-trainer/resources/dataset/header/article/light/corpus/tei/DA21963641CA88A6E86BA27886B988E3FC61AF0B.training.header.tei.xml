@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_DA21963641CA88A6E86BA27886B988E3FC61AF0B"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Analysis of factors predictive of survival based<lb/> on 49 patients with systemic Wegener&apos;s<lb/> granulomatosis and prospective follow-up<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>A. Mahr, T. Girard, R. Agher 1 and L. Guillevin<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Service de Me Âdecine Interne, Ho Ãpital Avicenne, Universite Â Paris-Nord,<lb/></affiliation>
+	</byline>
+
+	<address>125, route de Stalingrad, 93009 Bobigny Cedex</address> and
+
+	<byline>
+	<affiliation>1 Service des Maladies<lb/> Infectieuses et Tropicales, Ho Ãpital Pitie Â-Salpe Âtrie Áre,</affiliation>
+	</byline>
+
+	<address>47±83, boulevard de<lb/> l&apos;Ho Ãpital, 75651 Paris Cedex 13, France</address>
+
+	
+
+	KEY WORDS:
+	<keyword>Wegener&apos;s granulomatosis, Prognostic factors.<lb/></keyword>
+
+	Correspondence to:
+	<byline>
+	<docAuthor>L. Guillevin,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Service de Me Âdecine Interne,<lb/> Ho Ã pital Avicenne,</affiliation>
+	</byline>
+
+	<address>125, route de Stalingrad, 93009 Bobigny Cedex,<lb/> France.<lb/></address>
+
+	<note type="submission">Submitted 5 May 2000; revised version accepted 14 November 2000.<lb/></note>
+
+	<reference>Rheumatology 2001;40:492±498<lb/></reference>
+
+	<note type="copyright">ß 2001 British Society for Rheumatology</note>
+
+	<page>492</page>
+
+		</front>
+	</text>
+</tei>

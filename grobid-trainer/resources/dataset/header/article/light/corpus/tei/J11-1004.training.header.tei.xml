@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_J11-1004"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>An Investigation of Interruptions and<lb/> Resumptions in Multi-Tasking Dialogues<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Fan Yang *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Nuance Communications, Inc.<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Peter A. Heeman<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Oregon Health &amp; Science University<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Andrew L. Kun<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of New Hampshire<lb/></affiliation>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>* Nuance Communications, Inc.,</affiliation>
+	</byline>
+
+	<address>505 First Ave. South, Suite 700, Seattle, WA 98104.<lb/></address>
+
+	E-mail:
+	<email>fan.yang@nuance.com</email>.<lb/>
+
+	Submission
+	<note type="submission">received: 26 July 2009; revised submission received: 22 July 2010; accepted for publication:<lb/> 13 October 2010.<lb/></note>
+
+	<note type="copyright">© 2011 Association for Computational Linguistics<lb/></note>
+
+	<reference>Computational Linguistics<lb/> Volume 37, Number 1</reference>
+		</front>
+	</text>
+</tei>

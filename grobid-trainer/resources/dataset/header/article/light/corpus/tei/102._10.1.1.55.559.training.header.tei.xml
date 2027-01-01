@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_102._10.1.1.55.559"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>THE COMPLEXITY OF COMPUTING<lb/> MAXIMAL WORD FUNCTIONS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Eric Allender, Danilo Bruschi<lb/> and Giovanni Pighizzini<lb/></docAuthor>
+	</byline>
+
+	
+
+	Subject classi cations. 
+	<keyword>68Q15,68Q25,68Q45.</keyword>
+
+		</front>
+	</text>
+</tei>

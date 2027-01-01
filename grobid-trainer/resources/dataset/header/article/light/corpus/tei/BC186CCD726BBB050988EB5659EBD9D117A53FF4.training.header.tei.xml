@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_BC186CCD726BBB050988EB5659EBD9D117A53FF4"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Cavernous Angiomas of the<lb/> Cauda Equina: Case Report and<lb/> Review of the Literature<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Bryan J. Duke, M.D., A. Stewart Levy, M.D., and Kevin O. Lillehei, M.D.<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Division of Neurosurgery, University of Colorado Health Sciences Center,</affiliation>
+	</byline>
+
+	<address>Denver, Colorado<lb/></address>
+
+	<reference>Duke BJ, Levy AS, Lillehei KO. Cavernous angiomas of the cauda<lb/> equina: case report and review of the literature. Surg Neurol<lb/> 1998;50:442-5.</reference>
+
+	
+
+	<note type="copyright">© 1998 by Elsevier Science Inc.<lb/></note>
+
+	KEY WORDS<lb/>
+	<keyword>Cavernous angioma, cauda equina, cavernoma.<lb/></keyword>
+
+	Address reprint requests to:
+	<byline>
+	<docAuthor>Dr. Kevin O. Lillehei,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Colo-<lb/>rado Health Sciences Center,</affiliation>
+	</byline>
+
+	<address>4200 E. Ninth Avenue, Box C307, Denver, CO<lb/> 80262.<lb/></address>
+
+	<note type="submission">Received December 13, 1996; accepted June 4, 1997.<lb/></note>
+
+	0090-3019/98/$19.00<lb/>
+	<note type="copyright">© 1998 by Elsevier Science Inc.<lb/></note>
+
+	<idno>PII S0090-3019(97)00354-6<lb/></idno>
+
+	655 Avenue of the Americas, New York, NY 10010
+		</front>
+	</text>
+</tei>

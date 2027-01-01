@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_195.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Biostatistics (2003), 4, 2, pp. 195-206<lb/></reference>
+
+	Printed in Great Britain<lb/>
+	<docTitle>
+	<titlePart>A multivariate family-based association test using<lb/> generalized estimating equations: FBAT-GEE<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>CHRISTOPH LANGE *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Biostatistics, Harvard School of Public Health,</affiliation>
+	</byline>
+
+	<address>655 Huntington Avenue, Boston, MA<lb/> 02115, USA<lb/></address>
+
+	<email>clange@hsph.harvard.edu<lb/></email>
+
+	<byline>
+	<docAuthor>EDWIN K. SILVERMAN<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Channing Laboratory, Brigham and Women&apos;s Hospital, Harvard Medical School,</affiliation>
+	</byline>
+
+	<address>181 Longwood<lb/> Avenue, Boston, MA 02115, USA<lb/></address>
+
+	<byline>
+	<docAuthor>XIN XU<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Program of Population Genetics, Harvard School of Public Health,</affiliation>
+	</byline>
+
+	<address>655 Huntington Avenue, Boston,<lb/> MA 02115, USA<lb/></address>
+
+	<byline>
+	<docAuthor>SCOTT T. WEISS<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Channing Laboratory, Brigham and Women&apos;s Hospital, Harvard Medical School,</affiliation>
+	</byline>
+
+	<address>181 Longwood<lb/> Avenue, Boston, MA 02115, USA<lb/></address>
+
+	<byline>
+	<docAuthor>NAN M. LAIRD<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Biostatistics, Harvard School of Public Health,</affiliation>
+	</byline>
+
+	<address>655 Huntington Avenue, Boston, MA<lb/> 02115, USA<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>Family-based association tests (FBATs); GEE; Genetic association tests; Multivariate phenotypes.<lb/></keyword>
+
+	* To whom correspondence should be addressed<lb/>
+	<note type="copyright">c Oxford University Press (2003)<lb/></note>
+
+	at European Patent Office on May 27, 2011<lb/> biostatistics.oxfordjournals.org<lb/> Downloaded from
+		</front>
+	</text>
+</tei>

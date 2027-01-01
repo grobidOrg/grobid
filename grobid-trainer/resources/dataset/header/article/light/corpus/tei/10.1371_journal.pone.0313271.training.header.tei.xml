@@ -1,0 +1,148 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title level="a">Unknown Title</title>
+      <respStmt>
+        <persName xml:id="kazuyo">Kazuyo</persName>
+        <resp>Annotator</resp>
+      </respStmt>
+    </titleStmt>
+    <editionStmt>
+      <edition>
+        <date when="2025-12-04T11:32:38.785Z">12/4/2025 11:32:38 AM</date>
+        <title>corrections</title>
+      </edition>
+    </editionStmt>
+    <publicationStmt>
+      <publisher/>
+      <availability>
+        <licence target="https://creativecommons.org/licenses/by/4.0/"/>
+      </availability>
+      <date type="publication"/>
+      <idno type="DOI"/>
+    </publicationStmt>
+    <sourceDesc>
+      <bibl>. (). Unknown Title. , (), . DOI: None</bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <appInfo>
+      <application version="1.0" ident="pdf-tei-editor" type="editor">
+        <ref target="https://github.com/mpilhlt/pdf-tei-editor"/>
+      </application>
+      <application version="0.8.3-SNAPSHOT" ident="GROBID" when="2025-12-04T11:32:26.943859Z" type="extractor">
+        <desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+        <label type="revision">4ae14a7</label>
+        <label type="flavor">default</label>
+        <label type="variant-id">grobid.training.header</label>
+        <ref target="https://github.com/kermitt2/grobid"/>
+      </application>
+    </appInfo>
+  </encodingDesc>
+  <revisionDesc>
+    <change when="2025-12-04T11:32:26.943859Z" status="draft">
+      <desc>Generated with createTraining API</desc>
+    </change>
+  </revisionDesc>
+</teiHeader>
+  <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Predictors of mortality among inpatients in<lb/> COVID-19 treatment centers in the city of<lb/> Butembo, North Kivu, Democratic Republic of Congo<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Pierre Z. Akilimali ID<lb/> 1,2<lb/> *, Dynah M. Kayembe 2 , Norbert M. Muhindo 3,4 , Nguyen<lb/> Toan Tran ID<lb/> 5,6<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Patrick Kayembe Research Center, Kinshasa School of Public Health, University of Kinshasa,</affiliation>
+	</byline>
+
+	<address>Kinshasa,<lb/> Congo,</address>
+
+	<byline>
+	<affiliation>2 Department of Nutrition, Kinshasa School of Public Health, University of Kinshasa,</affiliation>
+	</byline>
+
+	<address>Kinshasa,<lb/> Congo,</address>
+
+	<byline>
+	<affiliation>3 Assistant at the Official University of Ruwenzori in Butembo,</affiliation>
+	</byline>
+
+	<address>Butembo, North Kivu, Congo,</address>
+
+	<byline>
+	<affiliation>4 Head<lb/> of Manguredjipa Health Zone,</affiliation>
+	</byline>
+
+	<address>Butembo, Nord Kivu, Congo,</address>
+
+	<byline>
+	<affiliation>5 Australian Centre for Public and Population<lb/> Health Research, Faculty of Health, University of Technology Sydney,</affiliation>
+	</byline>
+
+	<address>Sydney, NSW, Australia,</address>
+
+	<byline>
+	<affiliation>6 Faculty of<lb/> Medicine, University of Geneva,</affiliation>
+	</byline>
+
+	<address>Genève, Switzerland<lb/></address>
+
+	*
+	<email>pierretulanefp@gmail.com</email>
+
+	
+
+	<title level="j">PLOS GLOBAL PUBLIC HEALTH<lb/></title>
+	<reference>PLOS Global Public Health | https://doi.org/10.1371/journal.pgph.0002020 January 24, 2024<lb/></reference>
+
+	<page>1 / 14<lb/></page>
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Akilimali PZ, Kayembe DM, Muhindo NM,<lb/> Tran NT (2024) Predictors of mortality among<lb/> inpatients in COVID-19 treatment centers in the city<lb/> of Butembo, North Kivu, Democratic Republic of<lb/> Congo. PLOS Glob Public Health 4(1): e0002020.<lb/></reference>
+
+	<idno>https://doi.org/10.1371/journal.pgph.0002020<lb/></idno>
+
+	Editor:
+	<editor>Julio Croda,</editor>
+
+	<byline>
+	<affiliation>Fundacao Oswaldo Cruz,</affiliation>
+	</byline>
+
+	<address>BRAZIL<lb/></address>
+
+	<note type="submission">Received: February 2, 2023<lb/> Accepted: December 11, 2023<lb/></note>
+
+	Published:
+	<date>January 24, 2024<lb/></date>
+
+	Peer Review History: PLOS recognizes the<lb/> benefits of transparency in the peer review<lb/> process; therefore, we enable the publication of<lb/> all of the content of peer review and author<lb/> responses alongside final, published articles. The<lb/> editorial history of this article is available here:<lb/>
+	<idno>https://doi.org/10.1371/journal.pgph.0002020<lb/></idno>
+
+	Copyright:
+	<note type="copyright">© 2024 Akilimali et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">Data is open in OSF:<lb/> https://osf.io/qevm4 Here is the citation: Tran, N. T.<lb/> (2023, December 20). Predictors of Mortality<lb/> among Inpatients in COVID-19 Treatment Centers<lb/> in the City of Butembo, North Kivu, Democratic<lb/> Republic of Congo. Retrieved from osf.io/qevm4.<lb/></note>
+
+	Funding:
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+	<note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+
+		</front>
+	</text>
+
+</TEI>

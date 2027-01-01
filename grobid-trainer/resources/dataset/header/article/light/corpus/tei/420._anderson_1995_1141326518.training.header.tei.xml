@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_420._anderson_1995_1141326518"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Segregating Planners and Their Environments<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Scott D. Anderson<lb/> Paul R. Cohen<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Experimental Knowledge Systems Laboratory<lb/> Computer Science Department, LGRC<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst MA 01003-4610<lb/></address>
+
+	<email>fanderson,coheng@cs.umass.edu<lb/></email>
+
+	To bepublished in the proceedings of the<lb/> 
+	<meeting>Spring Symposium on Integrated Planning Applications</meeting> 
+
+	
+
+		</front>
+	</text>
+</tei>

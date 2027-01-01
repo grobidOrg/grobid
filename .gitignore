@@ -2,6 +2,7 @@
 target
 bin
 grobid-home/tmp
+grobid-home/lib/**/libjep.*
 .DS_Store
 Thumbs.db
 .project
@@ -89,3 +90,4 @@ Dockerfile.dataseer
 Dockerfile.software
 Dockerfile.datastet
 .run
+**/**/*pycache*

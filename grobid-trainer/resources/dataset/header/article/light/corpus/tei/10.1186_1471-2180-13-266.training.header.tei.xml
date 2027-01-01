@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1186_1471-2180-13-266"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H A R T I C L E<lb/></note>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>Escherichia coli YmdB regulates biofilm formation<lb/> independently of its role as an RNase III modulator<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Taeyeon Kim 1 † , Juyeon Lee 1,2 † and Kwang-sun Kim 1,3*</docAuthor>
+	</byline>
+
+	
+
+	Keywords:
+	<keyword>Ribonuclease III (RNase III), Microarray, Biofilm, Trans-acting regulator, Escherichia coli<lb/></keyword>
+
+	* Correspondence:
+	<email>sunny06@kribb.re.kr</email>
+
+	†<lb/> Equal contributors
+	<byline>
+	<affiliation>1<lb/> Superbacteria Research Center, Korea Research Institute of Bioscience and<lb/> Biotechnology (KRIBB),</affiliation>
+	</byline>
+
+	<address>125 Gwahak-ro, Yuseong-gu, Daejeon 305-806, Korea</address>
+
+	<byline>
+	<affiliation>3<lb/> Department of Biosystems and Bioengineering, University of Science and<lb/> Technology,</affiliation>
+	</byline>
+
+	<address>217 Gajung-ro, Yuseong-gu, Daejeon 305-350, Korea<lb/></address>
+
+	Full list of author information is available at the end of the article<lb/>
+
+	<note type="copyright">© 2013 Kim et al.; licensee BioMed Central Ltd. This is an open access article distributed under the terms of the Creative<lb/> Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>Kim et al. BMC Microbiology 2013, 13:266<lb/> http://www.biomedcentral.com/1471-2180/13/266<lb/></reference>
+
+	Author details
+	<byline>
+	<affiliation>1<lb/> Superbacteria Research Center, Korea Research Institute of Bioscience and<lb/> Biotechnology (KRIBB),</affiliation>
+	</byline>
+
+	<address>125 Gwahak-ro, Yuseong-gu, Daejeon 305-806, Korea.</address>
+
+	<byline>
+	<affiliation>2<lb/> Department of Molecular Biology, Chonbuk National University,</affiliation>
+	</byline>
+
+	<address>567<lb/> Baekje-daero, Deokjin-gu, Jeonju-si, Jeollabuk-do 561-756, Korea.</address>
+
+	<byline>
+	<affiliation>3<lb/> Department of Biosystems and Bioengineering, University of Science and<lb/> Technology,</affiliation>
+	</byline>
+
+	<address>217 Gajung-ro, Yuseong-gu, Daejeon 305-350, Korea.<lb/></address>
+
+	<note type="submission">Received: 1 June 2013 Accepted: 21 November 2013<lb/></note>
+
+	Published:
+	<date>24 November 2013<lb/></date>
+
+	<idno>doi:10.1186/1471-2180-13-266<lb/></idno>
+
+	Cite this article as:
+	<reference>Kim et al.: Escherichia coli YmdB regulates biofilm<lb/> formation independently of its role as an RNase III modulator. BMC<lb/> Microbiology 2013 13:266.</reference>
+
+		</front>
+	</text>
+</tei>

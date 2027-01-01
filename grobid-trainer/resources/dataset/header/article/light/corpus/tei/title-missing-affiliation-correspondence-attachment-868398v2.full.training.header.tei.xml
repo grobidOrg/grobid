@@ -1,0 +1,65 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_title-missing-affiliation-correspondence-attachment-868398v2.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+    <lb/>
+	Title: 
+	<docTitle>
+	<titlePart>Anesthetic agents affect urodynamic parameters and anesthetic depth at doses necessary<lb/> to facilitate preclinical testing in felines<lb/> </titlePart>
+	</docTitle>
+
+	Authors:
+	<byline>
+	<docAuthor>Jiajie Jessica Xu 1,2 , Zuha Yousuf 2,3 , Zhonghua Ouyang 2,3 , Eric Kennedy 2,3 , Patrick A.<lb/> Lester 1 , Tara Martin 1 , *Tim M. Bruns 2,3<lb/></docAuthor>
+	</byline>
+
+	Affiliations:<lb/>
+	<byline>
+	<affiliation>1. Unit for Laboratory Animal Medicine, University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, MI<lb/></address>
+
+	<byline>
+	<affiliation>2. Biointerfaces Institute, University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, MI<lb/></address>
+
+	<byline>
+	<affiliation>3. Biomedical Engineering Department, University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann Arbor, MI<lb/></address>
+
+	*Corresponding Author:<lb/>
+	<byline>
+	<docAuthor>Tim M. Bruns<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Biomedical Engineering<lb/> University of Michigan<lb/></affiliation>
+	</byline>
+
+	<address>2800 Plymouth Road<lb/> NCRC B10-A169<lb/> Ann Arbor, MI, 48109, USA<lb/></address>
+
+	.<lb/> 
+
+	<note type="copyright">CC-BY-NC-ND 4.0 International license<lb/> is made available under a<lb/> The copyright holder for this preprint (which was not peer-reviewed) is the author/funder.</note> 
+
+	It<lb/> .<lb/>
+	
+	<idno>https://doi.org/10.1101/868398<lb/></idno>
+	doi:<lb/> bioRxiv preprint<lb/> 
+
+	
+
+	Key words:
+	<keyword>anesthesia, bladder, cats, urodynamics</keyword>
+
+		</front>
+	</text>
+</tei>

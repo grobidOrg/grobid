@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_117._10.1.1.51.4453"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>DTP: An E cient Transport Protocol<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dheeraj Sanghi and Ashok K. Agrawala<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science, University of Maryland,</affiliation>
+	</byline>
+
+	<address>College Park,<lb/> MD 20742, USA</address>
+
+	
+
+	Keyword Codes: 
+	<keyword>C.2.2<lb/> </keyword>
+
+	Keywords:
+	<keyword>Computer-Communication Networks, Network Protocols<lb/></keyword>
+
+	<note type="funding">This work is supported in part by Rome Labs and DARPA under contract F30602-90-C-0010 to<lb/> UMIACS at the University of Maryland. The views, opinions, and/or ndings contained in this report<lb/> are those of the author(s) and should not be interpreted as representing the o cial policies, either<lb/> expressed or implied, of the Defense Advanced Research Projects Agency, RL, or the U.S. Government.<lb/> Computer facilities were provided in part by NSF grant CCR-8811954.</note>
+		</front>
+	</text>
+</tei>

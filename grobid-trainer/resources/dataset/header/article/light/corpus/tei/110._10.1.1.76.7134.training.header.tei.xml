@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_110._10.1.1.76.7134"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Intra-Option Learning about Temporally Abstract Actions<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Richard S. Sutton<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003-4610<lb/></address>
+
+	<email>rich@cs.umass.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Doina Precup<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003-4610<lb/></address>
+
+	<email>dprecup@cs.umass.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Satinder Singh<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Colorado<lb/></affiliation>
+	</byline>
+
+	<address>Boulder, CO 80309-0430<lb/></address>
+
+	<email>baveja@cs.colorado.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

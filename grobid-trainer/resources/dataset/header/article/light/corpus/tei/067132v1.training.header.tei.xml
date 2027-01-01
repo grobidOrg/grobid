@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_067132v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>One tagger, many uses<lb/></titlePart>
+	</docTitle>
+
+	<docTitle>
+	<titlePart>Illustrating the power of ontologies in dictionary-based named entity recognition<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lars Juhl Jensen<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Novo Nordisk Foundation Center for Protein Research<lb/> Faculty of Health and Medical Sciences, University of Copenhagen<lb/></affiliation>
+	</byline>
+
+	<address>Copenhagen, Denmark<lb/></address>
+
+	<email>lars.juhl.jensen@cpr.ku.dk<lb/></email>
+
+	
+
+	Keywords-
+	<keyword>named entity recognition; software; dictionaries;<lb/></keyword>
+
+	<note type="funding">This work was in part funded by the Novo Nordisk Foundation<lb/> (NNF14CC0001) and the National Institutes of Health (U54 CA189205-01).</note>
+	
+		</front>
+	</text>
+</tei>

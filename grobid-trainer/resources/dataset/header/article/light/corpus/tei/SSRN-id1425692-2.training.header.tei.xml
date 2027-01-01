@@ -1,0 +1,60 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SSRN-id1425692-2"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Electronic copy available at:
+	<ptr type="web">http://ssrn.com/abstract=1425692<lb/></ptr>
+
+	<page> -1 -<lb/></page>
+
+	<docTitle>
+	<titlePart>Beyond institutional repositories<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Laurent Romary</docAuthor>,
+	</byline>
+
+	<byline>
+	<affiliation>INRIA-Gemo &amp; Humboldt Universität zu Berlin (Institut für<lb/> Deutsche Sprache und Linguistik)<lb/></affiliation>
+	</byline>
+
+	<address>Dorotheenstrasse 24, D-10117 Berlin -</address>
+
+	<ptr type="web">http://www.linguistik.hu-berlin.de/<lb/></ptr>
+
+	<byline>
+	<docAuthor>Chris Armbruster</docAuthor>,
+	</byline>
+
+	<byline>
+	<affiliation>Max Planck Society (Max Planck Digital Library)<lb/></affiliation>
+	</byline>
+
+	<address>Invalidenstrasse 35, D-10115 Berlin</address>
+
+	<ptr type="web"> -www.mpdl.mpg.de<lb/></ptr>
+
+	Executive Director,
+
+	<byline>
+	<affiliation>Research Network 1989</affiliation>
+	</byline>
+
+	<ptr type="web">-www.cee-socialscience.net/1989</ptr>
+
+	
+
+	Keywords<lb/>
+	<keyword>Scientific information, publication repositories, institutional repositories, digital<lb/> libraries, research infrastructure, deposit mandate, interoperability, open access<lb/></keyword>
+
+	Electronic copy available at:
+	<ptr type="web">http://ssrn.com/abstract=1425692</ptr>
+
+		</front>
+	</text>
+</tei>

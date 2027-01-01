@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_C02-1051"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Automatic Linguistic Analysis for Language Teachers:<lb/> The Case of Zeros<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>MITSUKO YAMURA-TAKEI<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Graduate School of Information Sciences<lb/> Hiroshima City University<lb/></affiliation>
+	</byline>
+
+	<address>3-4-1 Ozuka-higashi, Asaminami-ku,<lb/> Hiroshima, JAPAN 731-3194<lb/></address>
+
+	<email>yamuram@nlp.its.hiroshima-cu.ac.jp<lb/></email>
+
+	<byline>
+	<docAuthor>MIHO FUJIWARA<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Japanese and Chinese<lb/> Willamette University<lb/></affiliation>
+	</byline>
+
+	<address>900 State Street, Salem,<lb/> OR. USA 97301<lb/></address>
+
+	<email>mfujiwar@willamette.edu<lb/></email>
+
+	<byline>
+	<docAuthor>MAKOTO YOSHIE<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Graduate School of Information Sciences<lb/> Hiroshima City University<lb/></affiliation>
+	</byline>
+
+	<email>yoshie@nlp.its.hiroshima-cu.ac.jp<lb/></email>
+
+	<byline>
+	<docAuthor>TERUAKI AIZAWA<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Faculty of Information Sciences<lb/> Hiroshima City University<lb/></affiliation>
+	</byline>
+
+	<email>aizawa@its.hiroshima-cu.ac.jp</email>
+
+	
+
+		</front>
+	</text>
+</tei>

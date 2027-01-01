@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_fermeture"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Empirical Natural Closure Relation for Short Fiber<lb/> Suspension Models<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>E. Prulière 1 , A. Ammar 1* , F. Chinesta 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Laboratoire de Rhéologie, INPG, UJF, CNRS (UMR 5520)<lb/></affiliation>
+	</byline>
+
+	<address>1301 rue de la piscine, BP 53 Domaine universitaire<lb/> 38041 Grenoble Cedex 9, France<lb/></address>
+
+	<email>pruliere@ujf-grenoble.fr</email><lb/> * <email>Amine.Ammar@ujf-grenoble.fr</email>
+
+	(corresponding author)<lb/>
+
+	<byline>
+	<affiliation>2 LMSP UMR 8106 CNRS-ENSAM-ESEM<lb/></affiliation>
+	</byline>
+
+	<address>151 Boulevard de l&apos;Hôpital, F-75013 Paris, France<lb/></address>
+
+	<email>francisco.chinesta@paris.ensam.fr<lb/></email>
+
+	
+
+	KEYWORDS:
+	<keyword>Short fiber suspensions; Closure relations; Numerical modeling; Model reduction;<lb/> Karhunen-Loève decomposition </keyword>
+
+	<note type="doctype">Manuscript</note>
+
+		</front>
+	</text>
+</tei>

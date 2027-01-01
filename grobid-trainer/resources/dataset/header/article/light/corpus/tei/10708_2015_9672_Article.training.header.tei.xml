@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10708_2015_9672_Article"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Using an integrated approach to assess the sediment quality of an Mediterranean<lb/> lagoon, the Bizerte lagoon (Tunisia)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Badreddine Barhoumi 1,2,* , Anis Elbarhoumi II 3 , Christelle Clérandeau Sr. 2 , Abdulla M.<lb/> Al-Rawabdeh 4 , Atef Atyaoui 3,5 , Soufiane de Touil 1 , Mohamed Ridha Driss 1 , Jérôme<lb/> Cachot 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Laboratory of Heteroatom Organic Chemistry, Department of Chemistry, Faculty of Sciences<lb/> of Bizerte, University of Carthage, </affiliation>
+	</byline>
+
+	<address>Four Fountains Road, 7021 Jarzouna, Tunisia</address> 
+	Tel.: 
+	<phone>+216<lb/> 22 199 496 </phone>
+	* e-mail: 
+	<email>barhoumibadredine@yahoo.fr<lb/></email> 
+
+	<byline>
+	<affiliation>2 University of Bordeaux, UMR CNRS EPOC 5805, </affiliation>
+	</byline>
+
+	<address>10 N Two Pier Avenue, 33405 Talence<lb/> Cedex, France<lb/></address> 
+
+	<byline>
+	<affiliation>3 Department of Earth Sciences, Faculty of Sciences of Bizerte, University of Carthage,</affiliation>
+	</byline>
+
+	<address>Four<lb/> Fountains Road, 7021 Jarzouna, Tunisia<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Geomatics Engineering, University of Calgary,</affiliation>
+	</byline>
+
+	<address>Twelve North Street, Calgary,<lb/> Canada<lb/></address>
+
+	<byline>
+	<affiliation>5 Delhi University, </affiliation>
+	</byline>
+
+	<address>Nine Horses Street, New Delhi, India<lb/></address>
+
+	6 URL:
+	<ptr type="web">http://www.natureview.com<lb/></ptr>
+
+	
+
+	Keywords:
+	<keyword>marine lagoon, surface sediments, metals, organic pollutants, toxicity assays</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_123._10.1.1.22.2861"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Relative Importance of<lb/> Concurrent Writers and Weak Consistency Models<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Pete Keleher<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> University of Maryland<lb/></affiliation>
+	</byline>
+
+	<address>College Park, MD 20742-3255<lb/></address>
+
+	<email>keleher@cs.umd.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

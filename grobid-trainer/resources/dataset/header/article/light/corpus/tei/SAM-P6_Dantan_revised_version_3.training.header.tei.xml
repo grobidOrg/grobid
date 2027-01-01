@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SAM-P6_Dantan_revised_version_3"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Geometrical Specification Model for Gear -<lb/>Expression, Metrology and Analysis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J.Y. Dantan<lb/> 1 , J. Bruyere<lb/> 1 , C. Baudouin<lb/> 1 , L. Mathieu<lb/> 2 (1),<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Laboratoire de Génie Industriel et Production Mécanique -<lb/>Ecole Nationale Supérieure d&apos;Arts et Métiers,</affiliation>
+	</byline>
+
+	<address>Metz, France<lb/></address>
+
+	<byline>
+	<affiliation>2 Laboratoire Universitaire de Recherche en Production Automatisée<lb/> Ecole Normale Supérieure,</affiliation>
+	</byline>
+
+	<address>Cachan, France<lb/></address>
+
+	
+
+	Keywords:<lb/>
+	<keyword>Tolerancing Model, Functional Metrology, Gear<lb/></keyword>
+
+	<reference>Annals of the CIRP Vol. 56/1/2007</reference>
+
+		</front>
+	</text>
+</tei>

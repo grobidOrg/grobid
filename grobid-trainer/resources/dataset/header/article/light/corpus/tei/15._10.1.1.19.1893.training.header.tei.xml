@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_15._10.1.1.19.1893"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Integrating Topological and Metric Maps for Mobile Robot Navigation:<lb/> A Statistical Approach<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Sebastian Thrun 1 , Steffen Gutmann 2 , Dieter Fox 3 , Wolfram Burgard 3 , and Benjamin J. Kuipers 4<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Computer Science Department<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>2 Institut für Informatik<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>3 Institut für Informatik III </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>4 Computer Science Department<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>Carnegie Mellon University<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>Universität Freiburg<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>University of Bonn<lb/> </affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>University of Texas at Austin<lb/></affiliation>
+	</byline>
+
+	<address>Pittsburgh, PA 15213<lb/></address> 
+
+	<address>D-79110 Freiburg, Germany</address> <address>D-53117 Bonn, Germany<lb/></address>
+
+	<address>Austin, TX 78712<lb/></address>
+
+	<note type="submission">submitted to AAAI-98</note>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -50,8 +50,10 @@
 	<editor>Weixiong Zhang,</editor>
 
 	<byline>
-	<affiliation>Washington University in Saint Louis, United States of America<lb/></affiliation>
+	<affiliation>Washington University in Saint Louis,</affiliation>
 	</byline>
+
+	<address>United States of America<lb/></address>
 
 	<note type="submission">Received February 5, 2009; Accepted July 16, 2009;</note>
 
@@ -64,7 +66,8 @@
 	Funding: 
 	<note type="funding">This work was supported by the Scottish Government Rural and Environment Research and Analysis Directorate (RERAD) [SCR/908/03, SCR/842/04]. JS<lb/> and PF were also supported by the European Union [COST C05.0103 to JS] and the Swiss National Science Foundation [3100A0-116075/1 to PF, 3100A0-112370/1<lb/> to JS]. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.<lb/></note> 
 
-	Competing Interests: The authors have declared that no competing interests exist.<lb/>
+	Competing interests:
+    <note type="conflict">The authors have declared that no competing interests exist.<lb/></note>
 
 	* E-mail:
 	<email>lpritc@scri.ac.uk</email>

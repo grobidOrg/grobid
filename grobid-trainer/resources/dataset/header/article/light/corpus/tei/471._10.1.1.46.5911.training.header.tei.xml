@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_471._10.1.1.46.5911"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Crooked Functions, Bent Functions, and Distance<lb/> Regular Graphs<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>T.D. Bending<lb/> D. Fon-Der-Flaass<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>School of Mathematical Sciences,<lb/> Queen Mary and Westfield College,</affiliation>
+	</byline>
+
+	<address>London E1 4NS, U.K.<lb/></address>
+
+	<email>T.Bending@mdx.ac.uk<lb/></email> <email>d.g.flaass@writeme.com<lb/></email>
+
+	<note type="submission">Submitted: March 25, 1998; Accepted: June 30, 1998.<lb/></note>
+
+	<keyword>1991 Mathematical Subject Classification: 05E30, 05B20<lb/></keyword>
+
+	
+
+	<reference>the electronic journal of combinatorics 5 (1998), #R34</reference>
+
+		</front>
+	</text>
+</tei>

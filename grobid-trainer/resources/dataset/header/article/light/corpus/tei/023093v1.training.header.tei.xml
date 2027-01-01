@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_023093v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Nicrophorus vespilloides genome and methylome, a beetle with complex social behavior</titlePart>
+	</docTitle>
+
+	1 2<lb/>
+
+	<byline>
+	<docAuthor>Christopher B. Cunningham 1,* , Lexiang Ji 2 , R. Axel W. Wiberg 3 , Jennifer Shelton 4 , Elizabeth C. McKinney 1 ,</docAuthor> 3<lb/>
+	</byline>
+
+	<byline>
+	<docAuthor>Darren J. Parker 3 , Richard B. Meagher 1 , Kyle M. Benowitz 1 , Eileen M. Roy-Zokan 1 , Michael G. Ritchie 3 ,</docAuthor> 4<lb/>
+	</byline>
+
+	<byline>
+	<docAuthor>Susan J. Brown 4 , Robert J. Schmitz 1 , Allen J. Moore 1,*</docAuthor>
+	</byline>
+
+	5 6<lb/>
+
+	Affiliations: 7 8<lb/>
+	<byline>
+	<affiliation>1 Department of Genetics, University of Georgia,</affiliation>
+	</byline>
+
+	<address>Athens, Georgia, USA</address>
+    <!-- line numbers, may be removed nowadays -->
+    9 10<lb/>
+
+	<byline>
+	<affiliation>2 Institute of Bioinformatics, University of Georgia,</affiliation>
+	</byline>
+
+	<address>Athens, Georgia, USA</address>
+
+    11 12<lb/>
+	<byline>
+	<affiliation>3 Centre for Biological Diversity, School of Biology, University of St. Andrews</affiliation>,
+	</byline>
+
+	<address>Fife, KY16 9TH, UK.</address>
+
+	13 14<lb/>
+	<byline>
+	<affiliation>4 Division of Biology &amp; Bioinformatics Center &amp; Arthropod Genomics Center, Kansas State University,</affiliation>
+	</byline>
+
+	15<lb/>
+	<address>Manhattan, Kansas, USA</address>
+
+	16 17<lb/> *Corresponding Authors:
+	<byline>
+	<docAuthor>CB Cunningham</docAuthor>
+	</byline>
+	(
+	<email>cbc83@uga.edu</email>
+
+	) and
+	<byline>
+	<docAuthor>AJ Moore</docAuthor>
+	</byline>
+	(
+	<email>ajmoore@uga.edu</email>
+
+	) 18 19<lb/> Running Title: Burying Beetle Genome 20 2 21  23<lb/>  24<lb/>  25<lb/>  26<lb/>  27<lb/>  28<lb/>  29<lb/>  30<lb/>  31<lb/>  32<lb/>  33<lb/>  34<lb/>  35<lb/> 
+
+	36 37<lb/>
+
+		</front>
+	</text>
+</tei>

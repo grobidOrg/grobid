@@ -1,0 +1,95 @@
+		<biblStruct coords="1,50.00,90.00,400.00,60.00;2,50.00,30.00,400.00,12.50" status="consolidated" source="crossref" xml:lang="en" xml:id="b7">
+			<analytic>
+				<title level="a" type="main" coords="1,50.00,90.00,240.00,10.00">Deep learning for &quot;reference&quot; extraction: a comparison of &lt;CRF&gt; &amp; neural models</title>
+		<author role="corresp">
+			<persName coords="1,50.00,110.00,140.00,10.00"><roleName>Dr</roleName><forename type="first">Alice</forename><forename type="middle">B.</forename><surname>Martin</surname><genName>Jr</genName></persName>
+			<email>alice.martin@example.org</email>
+			<idno type="ORCID">0000-0002-1825-0097</idno>
+			<affiliation key="aff0" coords="1,50.00,130.00,190.00,10.00">
+				<note type="raw_affiliation"><label>1</label> Department of Computer Science, Machine Learning Lab, University of Nowhere, 1 Main Street, 75005 Paris, France</note>
+				<orgName type="department">Department of Computer Science</orgName>
+				<orgName type="laboratory">Machine Learning Lab</orgName>
+				<orgName type="institution">University of Nowhere</orgName>
+				<address>
+					<addrLine>1 Main Street</addrLine>
+					<postCode>75005</postCode>
+					<settlement>Paris</settlement>
+					<region>Île-de-France</region>
+					<country key="FR">France</country>
+				</address>
+			</affiliation>
+		</author>
+		<author>
+			<persName coords="1,220.00,110.00,90.00,10.00"><forename type="first">Wei</forename><surname>Zhang</surname></persName>
+			<affiliation key="aff0" coords="1,50.00,130.00,190.00,10.00">
+				<note type="raw_affiliation"><label>1</label> Department of Computer Science, Machine Learning Lab, University of Nowhere, 1 Main Street, 75005 Paris, France</note>
+				<orgName type="department">Department of Computer Science</orgName>
+				<orgName type="laboratory">Machine Learning Lab</orgName>
+				<orgName type="institution">University of Nowhere</orgName>
+				<address>
+					<addrLine>1 Main Street</addrLine>
+					<postCode>75005</postCode>
+					<settlement>Paris</settlement>
+					<region>Île-de-France</region>
+					<country key="FR">France</country>
+				</address>
+			</affiliation>
+			<affiliation key="aff1" coords="1,50.00,150.00,140.00,10.00">
+				<note type="raw_affiliation">Institute of Elsewhere, Academy of Sciences &amp; Arts, PO Box 12, Wakanda</note>
+				<orgName type="department" key="dep1">Department of Physics</orgName>
+				<orgName type="department" key="dep2">Department of Chemistry</orgName>
+				<orgName type="laboratory" key="lab1">Laboratory A</orgName>
+				<orgName type="laboratory" key="lab2">Laboratory B</orgName>
+				<orgName type="institution" key="instit1">Institute of Elsewhere</orgName>
+				<orgName type="institution" key="instit2">Academy of Sciences &amp; Arts</orgName>
+				<address>
+					<postBox>PO Box 12</postBox>
+					<country>Wakanda</country>
+				</address>
+			</affiliation>
+		</author>
+		<author>
+			<persName><surname>O'Neil</surname></persName>
+		</author>
+		<author>
+			<affiliation key="aff2" coords="1,50.00,170.00,140.00,10.00">
+				<note type="raw_affiliation">Unattached Research Center, Boston, MA, USA</note>
+				<orgName type="institution">Unattached Research Center</orgName>
+				<address>
+					<settlement>Boston</settlement>
+					<region>MA</region>
+					<country key="US">USA</country>
+				</address>
+			</affiliation>
+		</author>
+				<idno type="DOI">10.1234/jmlr.2021.0042</idno>
+				<idno type="HALid">hal-01234567</idno>
+				<idno type="arXiv">arXiv:2101.01234v2</idno>
+				<idno type="PMID">12345678</idno>
+				<idno type="PMCID">PMC7654321</idno>
+				<idno type="PII">S0000-0000(21)00042-X</idno>
+				<idno type="ark">ark:/12345/abc-def</idno>
+				<idno type="istexId">ABCDEF0123456789ABCDEF0123456789ABCDEF01</idno>
+				<idno>Report 42</idno>
+				<ptr type="open-access" target="https://example.org/oa/paper.pdf?version=1&amp;format=pdf" />
+				<ptr target="https://example.org/paper" />
+			</analytic>
+			<monogr>
+				<title level="j" coords="2,50.00,30.00,240.00,10.00">Journal of Machine Learning Research</title>
+				<title level="j" type="abbrev">J. Mach. Learn. Res.</title>
+				<idno type="ISSN">1532-4435</idno>
+				<idno type="ISSNe">1533-7928</idno>
+				<imprint>
+					<biblScope unit="volume">22</biblScope>
+					<biblScope unit="issue">3</biblScope>
+					<biblScope unit="page" from="123" to="145" />
+					<date type="published" when="2021-03-15">15 March 2021</date>
+					<publisher>Microtome Publishing</publisher>
+					<pubPlace>Brookline, MA</pubPlace>
+				</imprint>
+			</monogr>
+			<note>Corrected version</note>
+			<keywords>machine learning, citation parsing, conditional random fields</keywords>
+			<div type="abstract">We compare several models for the extraction of &quot;bibliographical&quot; references &amp; show that x &lt; y.</div>
+			<note type="raw_reference">A. B. Martin, W. Zhang, O&apos;Neil. Deep learning for &quot;reference&quot; extraction: a comparison of &lt;CRF&gt; &amp; neural models. J. Mach. Learn. Res. 22(3), 123-145, 2021.</note>
+		</biblStruct>

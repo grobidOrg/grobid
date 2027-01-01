@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1116._PEER_stage2_10.10880022-37274326264001"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	MAGNONICS<lb/> 
+
+	<page>Page 1 of 21</page> 
+
+	<docTitle>
+	<titlePart>MAGNONICS<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>V. V. Kruglyak 1 , S. O. Demokritov 2 , and D. Grundler 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 School of Physics, University of Exeter,</affiliation>
+	</byline>
+
+	<address>Stocker Road, Exeter, EX4 4QL,<lb/> United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>2 Institut für Angewandte Physik, Westfälische Wilhelms-Universität Münster,<lb/></affiliation>
+	</byline>
+
+	<address>Corrensstrasse 2-4, 48149 Münster, Germany<lb/></address>
+
+	<byline>
+	<affiliation>3 Physik-Department E10, Technische Universität München,</affiliation>
+	</byline>
+
+	<address>James-Franck-Strasse,<lb/> D-85747 Garching, Germany</address>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_007054v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Assessing the prevalence of mycoplasma contamination in cell culture via a survey of<lb/> NCBI&apos;s RNA-seq archive<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Anthony O. Olarerin-George 1 , John B. Hogenesch 1**<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Pharmacology and the Institute for Translational Medicine and Therapeutics,<lb/> Perelman School of Medicine at the University of Pennsylvania,</affiliation>
+	</byline>
+
+	<address>Philadelphia, PA<lb/></address>
+
+	**To whom correspondence should be addressed. Email:
+	<email>hogenesc@mail.med.upenn.edu<lb/></email>
+
+	Running Title: Mycoplasma contamination in RNA-Seq data<lb/>
+
+	Keywords:
+	<keyword>Mycoplasma, RNA-Seq, contamination</keyword>
+
+	2  
+
+		</front>
+	</text>
+</tei>

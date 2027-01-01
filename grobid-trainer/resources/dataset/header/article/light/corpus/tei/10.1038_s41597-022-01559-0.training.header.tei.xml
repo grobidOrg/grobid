@@ -1,0 +1,104 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1038_s41597-022-01559-0"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<reference>Scientific Data |<lb/> (2022) 9:451 |</reference>
+
+	<idno>https://doi.org/10.1038/s41597-022-01559-0<lb/></idno>
+
+	<ptr type="web">www.nature.com/scientificdata<lb/></ptr>
+
+	<docTitle>
+	<titlePart>the role of plant functional groups<lb/> mediating climate impacts on<lb/> carbon and biodiversity of alpine grasslands<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Vigdis Vandvik 1,2 ✉ , Inge H. J. Althuizen 1,2,3 , Francesca Jaroszynska 1,4 , Linn C. Krüger 1 ,<lb/> Hanna Lee 2,3,5 , Deborah E. Goldberg 6 , Kari Klanderud 7 , Siri L. Olsen 7,8 , Richard J. Telford 1,2 ,<lb/> Silje A. H. Östman 1 , Sara Busca 1 , Ingrid J. Dahle 1 , Dagmar D. Egelkraut 1,2 , Sonya R. Geange 1,2 ,<lb/> Ragnhild Gya 1,2 , Josh S. Lynn 1,2 , Eric Meineri 1,9 , Sherry Young 10 &amp; Aud H. Halbritter 1,2<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>1 Department of Biological Sciences, University of Bergen,</affiliation>
+	</byline>
+
+	<address>Bergen, norway.</address>
+
+	<byline>
+	<affiliation>2 Bjerknes centre for climate Research,<lb/> University of Bergen,</affiliation>
+	</byline>
+
+	<address>Bergen, norway.</address>
+
+	<byline>
+	<affiliation>3 norwegian Research centre, Bjerknes centre for climate Research,</affiliation>
+	</byline>
+
+	<address>Bergen,<lb/> norway.</address>
+
+	<byline>
+	<affiliation>4 Office Français de la Biodiversité,</affiliation>
+	</byline>
+
+	<address>Pérols, France.</address>
+
+	<byline>
+	<affiliation>5 Department of Biology, norwegian University of Science<lb/> and technology,</affiliation>
+	</byline>
+
+	<address>trondheim, norway.</address>
+
+	<byline>
+	<affiliation>6 Department of ecology and evolutionary Biology, University of Michigan,</affiliation>
+	</byline>
+
+	<address>Ann<lb/> Arbor, Mi, USA.</address>
+
+	<byline>
+	<affiliation>7 faculty of environmental Sciences and natural Resource Management, norwegian University of Life<lb/> Sciences,</affiliation>
+	</byline>
+
+	<address>Ås, norway.</address>
+
+	<byline>
+	<affiliation>8 norwegian institute for nature Research,</affiliation>
+	</byline>
+
+	<address>Oslo, norway.</address>
+
+	<byline>
+	<affiliation>9 Aix Marseille Univ, Avignon Univ,<lb/> cnRS, iRD, iMBe, </affiliation>
+	</byline>
+
+	<address>Marseille, france.</address>
+
+	<byline>
+	<affiliation>10 Simon fraser University,</affiliation>
+	</byline>
+
+	<address>Vancouver, canada.</address>
+
+	✉ e-mail:
+	<email>vigdis.vandvik@uib.no<lb/></email>
+
+	<note type="doctype">DATA DESCRI TOR<lb/></note>
+
+	<note type="doctype">O EN<lb/></note>
+
+	<note type="submission">Received: 21 December 2021; Accepted: 12 July 2022;<lb/></note>
+
+	Published: xx xx xxxx<lb/> additional information<lb/> Correspondence and requests for materials should be addressed to V.V.<lb/>
+
+	Reprints and permissions information is available at www.nature.com/reprints.<lb/> Publisher&apos;s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and<lb/> institutional affiliations.<lb/>
+
+	<note type="copyright">Open Access This article is licensed under a Creative Commons Attribution 4.0 International<lb/> License, which permits use, sharing, adaptation, distribution and reproduction in any medium or<lb/> format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Cre-<lb/>ative Commons license, and indicate if changes were made. The images or other third party material in this<lb/> article are included in the article&apos;s Creative Commons license, unless indicated otherwise in a credit line to the<lb/> material. If material is not included in the article&apos;s Creative Commons license and your intended use is not per-<lb/>mitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the<lb/> copyright holder. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.<lb/> © The Author(s) 2022</note>
+
+		</front>
+	</text>
+</tei>

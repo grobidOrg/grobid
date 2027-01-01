@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0709_4433"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0709.4433v1 [hep-ex]</idno>
+
+	<date>27 Sep 2007<lb/></date>
+
+	<docTitle>
+	<titlePart>Isolated Leptons and Missing P T at HERA<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>David M. South<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Universität Dortmund, Experimentelle Physik V, </affiliation>
+	</byline>
+
+	<address>44221 Dortmund, Germany<lb/></address>
+
+	E-mail:
+	<email>david.south@desy.de<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

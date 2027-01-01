@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_719708v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+
+	Face-hand interactions revealed by afferent inhibition<lb/> 
+
+	<docTitle>
+	<titlePart>Electrocutaneous stimulation to the face inhibits motor evoked<lb/> potentials in the hand: face-hand interactions revealed by afferent inhibition<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Bia L. Ramalho 1,2,#,* , Julien Moly 1,2 , Estelle Raffin 3 , Sylvain Harquel 3 ,<lb/> Alessandro Farnè 1,2,4 , Karen T. Reilly 1,2,*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1. ImpAct team, Lyon Neuroscience Research Center, INSERM U1028, CRNS-<lb/>UMR5292,</affiliation>
+	</byline>
+
+	<address>Bron, France.<lb/></address>
+
+	<byline>
+	<affiliation>2. Lyon 1 University,</affiliation>
+	</byline>
+
+	<address>Lyon, France.<lb/></address>
+
+	<byline>
+	<affiliation>3. University Grenoble Alpes, Grenoble Institute of Neuroscience, INSERM<lb/> U1216,</affiliation>
+	</byline>
+
+	<address>Grenoble, France.<lb/></address>
+
+	<byline>
+	<affiliation>4. Hospices Civils de Lyon, Neuro-immersion,</affiliation>
+	</byline>
+
+	<address>Bron, France.<lb/></address>
+
+	<byline>
+	<affiliation># Current Address: Laboratory of Neurobiology II, Institute of Biophysics Carlos<lb/> Chagas Filho, Federal University of Rio de Janeiro,</affiliation>
+	</byline>
+
+	<address>Rio de Janeiro, Brazil.<lb/></address>
+
+	*Corresponding authors<lb/> E-mail :
+	<email>ramalhobsl@biof.ufrj.br</email>
+
+	(BR) and
+	<email>karen.reilly@inserm.fr</email>
+
+	(KR) 2 
+
+		</front>
+	</text>
+</tei>

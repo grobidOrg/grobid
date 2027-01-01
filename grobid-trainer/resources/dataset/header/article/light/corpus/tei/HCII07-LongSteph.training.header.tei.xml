@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_HCII07-LongSteph"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Computer-supported creativity:<lb/> Evaluation of a tabletop mind-map application<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Stéphanie Buisine 1 , Guillaume Besacier 2 , Marianne Najm 1 ,<lb/> Améziane Aoussat 1 , and Frédéric Vernier 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 ENSAM-LCPI,</affiliation>
+	</byline>
+
+	<address>151 boulevard de l Hôpital, 75013 Paris, FRANCE<lb/></address>
+
+	Corresponding author:
+	<email>stephanie.buisine@paris.ensam.fr<lb/></email>
+
+	<byline>
+	<affiliation>2 LIMSI-CNRS,</affiliation>
+	</byline>
+
+	<address>BP 133, 91403 Orsay Cedex, FRANCE<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>Creativity, Mind-map, Tabletop device.</keyword>
+
+		</front>
+	</text>
+</tei>

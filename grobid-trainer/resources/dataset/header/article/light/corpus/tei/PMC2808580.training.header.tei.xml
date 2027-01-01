@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC2808580"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<byline>
+	<docAuthor>Dong-Jin Oh, Kwang-Jae Lee<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Internal Medicine, College of Medicine,<lb/> Chung-Ang University,</affiliation>
+	</byline>
+
+	<address>Seoul, Korea<lb/></address>
+
+	Address for correspondence<lb/>
+	<byline>
+	<docAuthor>Dong-Jin Oh, M.D.<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Internal Medicine, Chung-Ang University<lb/> Hospital, College of Medicine, Chung-Ang University<lb/></affiliation>
+	</byline>
+
+	<address>224-1 Heukseok-dong, Dongjak-gu, Seoul 156-070,<lb/> Korea<lb/></address>
+
+	Tel : <phone>+82.2-6299-1402</phone>, Fax : +82.2-6299-2626<lb/> E-mail :
+	<email>intmdoh@hanmail.net<lb/></email>
+
+	<note type="funding">*This study was financially supported by a Chung-Ang<lb/> University Research Grant, 2004.</note>
+
+	<page>70<lb/></page>
+
+	<reference>J Korean Med Sci 2005; 20: 70-4<lb/></reference>
+
+	<idno>ISSN 1011-8934<lb/></idno>
+
+	<note type="copyright">Copyright � The Korean Academy<lb/> of Medical Sciences<lb/></note>
+	
+	<docTitle>
+	<titlePart>The Relation Between Hypoalbuminemia and Compliance and<lb/> Intima-media Thickness of Carotid Artery in Continuous Ambulatory<lb/> Peritoneal Dialysis Patients<lb/></titlePart>
+	</docTitle>
+
+	
+
+	Key Words :
+	<keyword>Peritoneal Dialysis, Continuous Ambulatory; Artery; Compliance; Albumins<lb/></keyword>
+
+	<note type="submission">Received : 29 July 2004<lb/> Accepted : 30 August 2004</note>
+
+		</front>
+	</text>
+</tei>

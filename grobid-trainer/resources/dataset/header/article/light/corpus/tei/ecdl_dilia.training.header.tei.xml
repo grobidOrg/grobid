@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_ecdl_dilia"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>DiLiA -The Digital Library Assistant<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kathrin Eichler, Holmer Hemsen, Günter Neumann, Norbert Reithinger, Sven<lb/> Schmeier, Kinga Schumacher, and Inessa Seifert<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>DFKI GmbH,</affiliation>
+	</byline>
+
+	<address>Alt-Moabit 91c, 10559 Berlin, Germany<lb/></address>
+
+	<email>firstname.lastname@dfki.de</email>
+
+	,<lb/> 
+
+	DFKI home page:
+	<ptr type="web">http://www.dfki.de<lb/></ptr>
+
+	DiLiA home page: 
+	<ptr type="web">http://dilia.b.dfki.de/<lb/></ptr> 
+
+	
+
+		</front>
+	</text>
+</tei>

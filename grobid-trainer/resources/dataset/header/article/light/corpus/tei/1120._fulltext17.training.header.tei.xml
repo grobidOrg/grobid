@@ -1,0 +1,61 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1120._fulltext17"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>DOI: 10.1002/zaac.200700503<lb/></idno>
+
+	<docTitle>
+	<titlePart>Two-Dimensional Monovalent Copper Halide Coordination Polymers<lb/> Incorporating Anti-Conformation 3,3Ј-Bipyridine<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Lindsey L. Johnston a , Andrew J. Ursini a , Nathan P. Oien a , Matthew P. Desciak b , Randy S. Rarig, Jr. c ,<lb/> Jon Zubieta c , and Robert L. LaDuca a, *<lb/></docAuthor>
+	</byline>
+
+    <!-- how to handle affiliations broken by the address? -->
+	<byline>
+	<affiliation>a East Lansing MI / USA, Michigan State University, Lyman Briggs College and Department of Chemistry<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>b Wilkes-Barre, PA / USA, King&apos;s College, Department of Chemistry and Physics<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>c Syracuse, NY / USA, Syracuse University, Department of Chemistry<lb/></affiliation>
+	</byline>
+
+	<note type="submission">Received November 6 th , 2007.<lb/></note>
+
+	
+
+	<byline>
+	<docAuthor>* Prof. Robert L. LaDuca<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Lyman Briggs College and Department of Chemistry<lb/> Michigan State University<lb/></affiliation>
+	</byline>
+
+	<address>East Lansing MI 48825 / USA<lb/></address>
+
+	E-mail:
+	<email>laduca@msu.edu<lb/></email>
+
+	<reference>Z. Anorg. Allg. Chem. 2008, 634, 887Ϫ891<lb/></reference>
+
+	<note type="copyright">© 2008 WILEY-VCH Verlag GmbH &amp; Co. KGaA, Weinheim</note> <page>887<lb/></page>
+
+	
+
+	Keywords:
+	<keyword>Hydrothermal synthesis; Copper; Halides; Coordination<lb/> polymer; Bipyridine; Supramolecular interactions<lb/></keyword>
+
+	Scheme 1 Conformations of 3,3Ј-bpy.
+		</front>
+	</text>
+</tei>

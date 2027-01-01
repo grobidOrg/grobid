@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Tarrade_11262"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<meeting>12TH INTERNATIONAL SYMPOSIUM ON FLOW VISUALIZATION<lb/> September 10-14, 2006, German Aerospace Center (DLR), Göttingen, Germany<lb/></meeting>
+
+	<docTitle>
+	<titlePart>AN EXPERIMENTAL STUDY OF TURBULENT FLOW IN<lb/> VERTICAL SLOT FISHWAYS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Laurent Tarrade*, Alain Texier*, Laurent David*, Gérard Pineau*, Michel Larinier**<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>*LEA,</affiliation>
+	</byline>
+
+	<address>téléport 2, boulevard Curie, BP 30179, 86962 Futuroscope Chasseneuil<lb/></address>
+
+	<byline>
+	<affiliation>**IMFT,</affiliation>
+	</byline> 
+
+	<address>allée du professeur Camille Soula, 31400 Toulouse<lb/></address>
+
+	Keywords:
+	<keyword>vertical slot fishway, turbulent flow, recirculation, shear layer, jet</keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

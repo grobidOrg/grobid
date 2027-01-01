@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1114._PEER_stage2_10.10880022-37274324245301"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Reflection Anisotropy Spectra of Polydimethylsiloxane under<lb/> a range of mechanically applied stress<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>T Farrell 1 , C I Smith 1 , A L Schofield 1 , R L Williams 2 and P Weightman 1*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Physics, University of Liverpool,</affiliation>
+	</byline>
+
+	<address>Liverpool, L69 7ZE, UK<lb/></address>
+
+	<byline>
+	<affiliation>2 School of Clinical Sciences, University of Liverpool,</affiliation>
+	</byline>
+
+	<address>L69 3GA, UK<lb/></address>
+
+	*Corresponding Author 
+
+	PACS<lb/> 
+
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	<date>30 April 2010</date>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_ims"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Intrinsic Motivation Systems for Autonomous<lb/> Mental Development<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Pierre-Yves Oudeyer, Frédéric Kaplan, Verena V. Hafner<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Sony Computer Science Lab,</affiliation>
+	</byline>
+
+	<address>Paris<lb/> 6 rue Amyot 75005 Paris<lb/></address>
+
+	<email>{oudeyer, kaplan, hafner}@csl.sony.fr<lb/></email>
+
+	<ptr type="web">http://www.csl.sony.fr</ptr>
+
+	
+
+	Keywords:
+	<keyword>intrinsic motivation, curiosity, values, development, learn-<lb/>ing, autonomy, epigenetic robotics, behaviour, developmental trajectory,<lb/> complexity, active learning.</keyword>
+
+		</front>
+	</text>
+</tei>

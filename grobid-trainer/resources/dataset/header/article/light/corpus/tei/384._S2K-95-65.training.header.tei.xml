@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_384._S2K-95-65"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<docTitle>
+	<titlePart>BigSur:<lb/> ASystem For the Management of Earth Science Data<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Paul Brown<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>EECS Department<lb/> University of California,</affiliation>
+	</byline>
+
+	<address>Berkeley<lb/></address>
+
+	<byline>
+	<docAuthor>Michael Stonebraker<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>EECS Department<lb/> University of California,</affiliation>
+	</byline>
+
+	<address>Berkeley</address>
+
+	
+
+		</front>
+	</text>
+</tei>

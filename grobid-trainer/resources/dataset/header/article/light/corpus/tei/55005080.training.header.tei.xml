@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55005080"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Structured Principal Component Analysis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kristin M. Branson and Sameer Agarwal<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science and Engineering<lb/> University of California, San Diego<lb/></affiliation>
+	</byline>
+
+	<address>La Jolla, CA 92193-0114</address>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0809_2886"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0809.2886v3 [hep-ex]</idno>
+
+	<date>4 Nov 2008<lb/></date>
+
+	<docTitle>
+	<titlePart>CP parameters of the B systems from Tevatron<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S. Burdin a</docAuthor>
+	</byline> 
+
+	on behalf of 
+
+	<note type="group">CDF and DØ collaborations<lb/></note>
+	
+	<byline>
+	<affiliation>a University of Liverpool<lb/></affiliation>
+	</byline>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,89 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="afp1085-lopezA-CC-BY"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Mining Software Entities in Scientific Literature:<lb/> Document-level NER<lb/> for an Extremely Imbalance and Large-scale Task<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Patrice Lopez<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>science-miner<lb/></affiliation>
+	</byline>
+
+	<address>France<lb/></address>
+
+	<email>patrice.lopez@science-miner.com<lb/></email>
+
+	<byline>
+	<docAuthor>Caifan Du<lb/> Johanna Cohoon<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Texas at Austin</affiliation>
+	</byline>
+
+	<address>USA<lb/></address>
+
+	<byline>
+	<docAuthor>Karthik Ram<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Berkeley Institute for Data Science</affiliation>
+	</byline>
+
+	<address>USA<lb/></address>
+
+	<byline>
+	<docAuthor>James Howison<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Texas at Austin</affiliation>
+	</byline>
+
+	<address>USA</address>
+
+	
+
+	<keyword>CCS CONCEPTS<lb/>• Computing methodologies → Information extraction; • Ap-<lb/>plied computing → Document analysis.<lb/></keyword>
+
+	<note type="copyright">Permission to make digital or hard copies of part or all of this work for personal or<lb/> classroom use is granted without fee provided that copies are not made or distributed<lb/> for profit or commercial advantage and that copies bear this notice and the full citation<lb/> on the first page. Copyrights for third-party components of this work must be honored.<lb/> For all other uses, contact the owner/author(s).<lb/></note>
+
+	<meeting>CIKM &apos;21, November 1-5, 2021, Virtual Event, QLD, Australia<lb/></meeting>
+
+	<note type="copyright">© 2021 Copyright held by the owner/author(s).<lb/></note>
+
+	<idno>ACM ISBN 978-1-4503-8446-9/21/11.<lb/></idno>
+
+	<idno>https://doi.org/10.1145/3459637.3481936</idno>
+
+	KEYWORDS<lb/>
+	<keyword>Software; Scientific Literature; Entity Recognition; Entity Disam-<lb/>biguation; Document Analysis<lb/></keyword>
+
+	ACM Reference Format:<lb/>
+	<reference>Patrice Lopez, Caifan Du, Johanna Cohoon, Karthik Ram, and James Howi-<lb/>son. 2021. Mining Software Entities in Scientific Literature: Document-level<lb/> NER for an Extremely Imbalance and Large-scale Task. In Proceedings of the<lb/> 30th ACM International Conference on Information and Knowledge Manage-<lb/>ment (CIKM &apos;21), November 1-5, 2021, Virtual Event, QLD, Australia. ACM,<lb/> New York, NY, USA, 10 pages.</reference>
+
+	<idno>https://doi.org/10.1145/3459637.3481936<lb/></idno>
+
+	<note type="copyright">This work is licensed under a Creative Commons Attribution International 4.0 License.<lb/></note>
+
+	<meeting>CIKM &apos;21, November 1-5, 2021, Virtual Event, Australia.<lb/></meeting>
+
+	<note type="copyright">© 2021 Copyright is held by the owner/author(s).<lb/></note>
+
+	<idno>ACM ISBN 978-1-4503-8446-9/21/11.<lb/></idno>
+
+	<idno>https://doi.org/10.1145/3459637.3481936</idno>
+
+		</front>
+	</text>
+</tei>

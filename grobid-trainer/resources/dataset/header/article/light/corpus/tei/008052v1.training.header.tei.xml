@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_008052v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Title: 
+
+	<docTitle>
+	<titlePart>Transposable elements contribute to activation of maize genes in response to<lb/> abiotic stress<lb/></titlePart>
+	</docTitle> 
+
+	Running title: TEs contribute to stress-responsive gene expression !<lb/> 
+
+	Authors:
+	<byline>
+	<docAuthor>Irina Makarevitch 1,2 , Amanda J. Waters 2 , Patrick T. West 2 , Michelle C. Stitzer 3 ,<lb/> Jeffrey Ross-Ibarra 3 , Nathan M. Springer 2 * !<lb/></docAuthor>
+	</byline>
+
+	Affiliations:<lb/>
+	<byline>
+	<affiliation>1 Department of Biology, Hamline University,</affiliation>
+	</byline>
+
+	<address>Saint Paul, MN USA<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Plant Biology, University of Minnesota,</affiliation>
+	</byline>
+
+	<address>Saint Paul, MN USA<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Plant Sciences, University of California-Davis,</affiliation>
+	</byline>
+
+	<address>Davis, CA USA.<lb/></address>
+
+	*Correspondence to:
+	<email>springer@umn.edu<lb/></email>
+
+	! ! ! 1<lb/> ! ! ! 
+
+	  
+
+	! 2<lb/> 
+
+	
+
+	! <lb/>
+
+		</front>
+	</text>
+</tei>

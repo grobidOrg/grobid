@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JPS0730819-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>New Pyrochlore Oxide Superconductor RbOs 2 O 6<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Shigeki Yonezawa*, Yuji Muraoka, Yoshitaka Matsushita and Zenji Hiroi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Solid State Physics, University of Tokyo,</affiliation>
+	</byline>
+
+	<address>Kashiwa, Chiba 277-8581<lb/></address>
+
+	
+
+	KEYWORDS: 
+	<keyword>superconductivity, pyrochlore oxide<lb/></keyword>
+
+	*E-mail address:
+	<email>yonezawa@issp.u-tokyo.ac.jp</email>
+
+		</front>
+	</text>
+</tei>

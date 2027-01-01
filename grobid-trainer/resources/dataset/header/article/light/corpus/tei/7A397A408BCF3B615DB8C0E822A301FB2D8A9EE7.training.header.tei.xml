@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_7A397A408BCF3B615DB8C0E822A301FB2D8A9EE7"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Age and Socialization Effects on the<lb/> Development of Social Comparison Motives and<lb/> Normative Ability Assessment in Kibbutz and<lb/> Urban Children<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ruth Butler and Nurit Ruzany<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Hebrew University of Jerusalem<lb/> </affiliation>
+	</byline>
+
+	<reference>BUTLER, RUTH, and RUZANY, NUHIT. Age and Socialization Effects on the Development of Social<lb/> Comparison Motives and Normative Ability Assessment in Kibbutz and Urban Children. CHILD<lb/> DEVELOPMENT, 1993, 64, 532-543.</reference>
+
+	
+
+	[<reference>Child Development, 1993, 64, 532-543.</reference>
+	<note type="copyright">© 1993 by the Society for Research in Child Development, Inc.<lb/> All rights reserved.</note>
+
+	0009-3920/93/6402-0013$01.00]
+		</front>
+	</text>
+</tei>

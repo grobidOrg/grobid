@@ -1,47 +1,269 @@
-name: Build and push a full docker image
+name: Build and push the full docker images
+
+# Three full images (DeLFT + PyTorch), from Dockerfile.delft with a different TORCH_BUILD:
+#   <version>-full-cpu        TORCH_BUILD=cpu    linux/amd64 + linux/arm64
+#   <version>-full-gpu        TORCH_BUILD=cu128  linux/amd64 (Turing and newer GPUs)
+#                                                + linux/arm64 (Ampere and newer: GH200, GB200, DGX Spark...)
+#   <version>-full-gpu-cu126  TORCH_BUILD=cu126  linux/amd64 (also pre-Turing GPUs: V100, P100)
+# <version>-full stays as an alias of <version>-full-gpu.
 
 on:
   workflow_dispatch:
     inputs:
-      custom_tag:
+      version_tag:
         type: string
-        description: Docker image tag
+        description: "Tag prefix: the images are pushed as <prefix>-full-cpu, -full-gpu, -full-gpu-cu126 and -full (e.g. 0.9.1, or latest)"
         required: true
-        default: "latest-full"
+        default: "latest"
+      push_latest:
+        type: boolean
+        description: "Also push the latest-full* tags (turn off for a test build)"
+        required: true
+        default: true
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up JDK 17
-      uses: actions/setup-java@v4
+    - uses: actions/checkout@v7.0.1
       with:
-        java-version: '17.0.10+7'
+        persist-credentials: false
+        fetch-tags: true
+        fetch-depth: 0
+    - name: Set up JDK 21
+      uses: actions/setup-java@v6.3.0
+      with:
+        java-version: '21'
         distribution: 'temurin'
-        cache: 'gradle'
+    - uses: gradle/actions/setup-gradle@v6.5.0
     - name: Build with Gradle
       run: ./gradlew build -x test
 
-  docker-build-full:
+  # One job per variant and platform, each on a native runner (building the arm64 image
+  # under QEMU would take hours), pushed by digest and merged into the tags by docker-merge
+  # below. Each leg has its own registry cache ref: the cu128/amd64 and cpu/arm64 legs keep
+  # the refs the single full image used (`buildcache`, `buildcache-arm64`), which hold the
+  # same builds.
+  docker-build:
     needs: [ build ]
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - torch: cpu
+            arch: amd64
+            runner: ubuntu-latest
+            cache_ref: lfoppiano/grobid:buildcache-cpu
+          - torch: cpu
+            arch: arm64
+            runner: ubuntu-24.04-arm
+            cache_ref: lfoppiano/grobid:buildcache-arm64
+          - torch: cu128
+            arch: amd64
+            runner: ubuntu-latest
+            cache_ref: lfoppiano/grobid:buildcache
+          - torch: cu128
+            arch: arm64
+            runner: ubuntu-24.04-arm
+            cache_ref: lfoppiano/grobid:buildcache-arm64-cu128
+          - torch: cu126
+            arch: amd64
+            runner: ubuntu-latest
+            cache_ref: lfoppiano/grobid:buildcache-cu126
+    runs-on: ${{ matrix.runner }}
 
     steps:
       - name: Create more disk space
-        run: sudo rm -rf /usr/share/dotnet && sudo rm -rf /opt/ghc && sudo rm -rf "/usr/local/share/boost" && sudo rm -rf "$AGENT_TOOLSDIRECTORY"
-      - uses: actions/checkout@v4
-      - name: Build and push
-        id: docker_build
-        uses: mr-smithers-excellent/docker-build-push@v5
+        run: |
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf "/usr/local/share/boost"
+          sudo rm -rf "$AGENT_TOOLSDIRECTORY"
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-tags: true
+          fetch-depth: 0
+      - name: Compute GROBID version
+        id: version
+        run: |
+          git fetch --tags --force
+          echo "value=$(git describe --tags --always --first-parent)" >> "$GITHUB_OUTPUT"
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME_LFOPPIANO }}
           password: ${{ secrets.DOCKERHUB_TOKEN_LFOPPIANO }}
-          image: lfoppiano/grobid
-          registry: docker.io
-          pushImage: true
-          tags: latest-full, ${{ github.event.inputs.custom_tag}}
-          dockerfile: Dockerfile.delft
-      - name: Image digest
-        run: echo ${{ steps.docker_build.outputs.digest }}
+      # The image push and the build cache export are two separate steps on purpose.
+      # With mode=max the cache export of this image is several GB (torch/CUDA wheels,
+      # embeddings lmdb) and takes far longer than the image push itself. Done in the
+      # same step, the image would already be on Docker Hub while the step, the digest
+      # and the summary all stay pending until the export ends. Splitting them makes
+      # the pushed image visible as soon as it is tagged; the cache export then runs
+      # afterwards and, whatever happens to it, never fails the job.
+      - name: Build and push by digest
+        id: docker_build
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: .
+          file: Dockerfile.delft
+          platforms: linux/${{ matrix.arch }}
+          build-args: |
+            GROBID_VERSION=${{ steps.version.outputs.value }}
+            TORCH_BUILD=${{ matrix.torch }}
+          outputs: type=image,name=lfoppiano/grobid,push-by-digest=true,name-canonical=true,push=true
+          # Registry cache rather than type=gha. The GitHub Actions cache is capped at
+          # 10GB per repository with LRU eviction, and mode=max on this image exports far
+          # more than that -- the torch/CUDA wheels alone are ~5GB and the embeddings lmdb
+          # ~2GB -- so entries were being evicted between runs and the "cached" layers
+          # rebuilt anyway. Docker Hub has no such ceiling, and the push happens over the
+          # login already done above.
+          cache-from: type=registry,ref=${{ matrix.cache_ref }}
+      # Matrix legs cannot set distinct job outputs, so each digest goes through an
+      # artifact that docker-merge collects.
+      - name: Export digest
+        env:
+          DIGEST: ${{ steps.docker_build.outputs.digest }}
+        run: |
+          echo "${DIGEST}"
+          mkdir -p "${RUNNER_TEMP}/digests"
+          touch "${RUNNER_TEMP}/digests/${DIGEST#sha256:}"
+      - name: Upload digest
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: digest-${{ matrix.torch }}-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+      # Same build inputs as above, so every layer is a hit in the builder's local
+      # cache and this step only exports them to the registry cache. `type=cacheonly`
+      # keeps it from producing (and pushing) a second image.
+      #
+      # continue-on-error and ignore-error together keep a failed or slow cache export
+      # from failing a job whose image is already published.
+      - name: Export build cache
+        id: cache_export
+        continue-on-error: true
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: .
+          file: Dockerfile.delft
+          platforms: linux/${{ matrix.arch }}
+          build-args: |
+            GROBID_VERSION=${{ steps.version.outputs.value }}
+            TORCH_BUILD=${{ matrix.torch }}
+          outputs: type=cacheonly
+          cache-from: type=registry,ref=${{ matrix.cache_ref }}
+          cache-to: type=registry,ref=${{ matrix.cache_ref }},mode=max,ignore-error=true
+      - name: Build cache summary
+        env:
+          TORCH: ${{ matrix.torch }}
+          ARCH: ${{ matrix.arch }}
+          CACHE_REF: ${{ matrix.cache_ref }}
+          CACHE_OUTCOME: ${{ steps.cache_export.outcome }}
+        run: |
+          {
+            echo "## 📦 Build Cache (${TORCH}, ${ARCH})"
+            if [ "$CACHE_OUTCOME" = "success" ]; then
+              echo "Registry build cache \`${CACHE_REF}\` updated."
+            else
+              echo "Registry build cache export did not complete (outcome: \`${CACHE_OUTCOME}\`). The image is published regardless."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  docker-merge:
+    needs: [ docker-build ]
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Download digests
+        uses: actions/download-artifact@v8.0.2
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4.4.1
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME_LFOPPIANO }}
+          password: ${{ secrets.DOCKERHUB_TOKEN_LFOPPIANO }}
+      # One manifest per variant, from the digests of its legs (one artifact directory per
+      # leg: digest-<torch>-<arch>). <prefix>-full is an alias of <prefix>-full-gpu.
+      - name: Create and push the manifests
+        working-directory: ${{ runner.temp }}/digests
+        env:
+          VERSION_TAG: ${{ github.event.inputs.version_tag }}
+          PUSH_LATEST: ${{ github.event.inputs.push_latest }}
+        run: |
+          set -euo pipefail
+          prefixes=("${VERSION_TAG}")
+          if [ "${PUSH_LATEST}" = "true" ] && [ "${VERSION_TAG}" != "latest" ]; then
+            prefixes+=("latest")
+          fi
+
+          # create_manifest <torch build> <tag suffix>...
+          create_manifest() {
+            local torch="$1"; shift
+            local sources=() tags=() d f prefix suffix
+            for d in digest-"${torch}"-*; do
+              for f in "$d"/*; do sources+=("lfoppiano/grobid@sha256:$(basename "$f")"); done
+            done
+            if [ "${#sources[@]}" -eq 0 ]; then
+              echo "::error::No digest for TORCH_BUILD=${torch}"
+              exit 1
+            fi
+            for prefix in "${prefixes[@]}"; do
+              for suffix in "$@"; do tags+=(-t "lfoppiano/grobid:${prefix}-${suffix}"); done
+            done
+            echo "TORCH_BUILD=${torch}: ${tags[*]} <- ${sources[*]}"
+            docker buildx imagetools create "${tags[@]}" "${sources[@]}"
+          }
+
+          create_manifest cpu full-cpu
+          create_manifest cu128 full-gpu full
+          create_manifest cu126 full-gpu-cu126
+      - name: Inspect images
+        env:
+          VERSION_TAG: ${{ github.event.inputs.version_tag }}
+        run: |
+          for suffix in full-cpu full-gpu full-gpu-cu126 full; do
+            echo "::group::lfoppiano/grobid:${VERSION_TAG}-${suffix}"
+            docker buildx imagetools inspect "lfoppiano/grobid:${VERSION_TAG}-${suffix}"
+            echo "::endgroup::"
+          done
+      - name: Docker Image Summary
+        env:
+          VERSION_TAG: ${{ github.event.inputs.version_tag }}
+          PUSH_LATEST: ${{ github.event.inputs.push_latest }}
+        run: |
+          prefixes="${VERSION_TAG}"
+          if [ "${PUSH_LATEST}" = "true" ] && [ "${VERSION_TAG}" != "latest" ]; then
+            prefixes="${prefixes} latest"
+          fi
+          {
+            echo "## 🐳 Docker Images Uploaded Successfully"
+            echo ""
+            echo "**Registry:** docker.io, **image:** lfoppiano/grobid, full builds with DeLFT models"
+            echo ""
+            echo "| Tag | PyTorch build | Platforms |"
+            echo "|-----|---------------|-----------|"
+            for prefix in ${prefixes}; do
+              echo "| \`${prefix}-full-cpu\` | CPU only | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full-gpu\` | CUDA 12.8 (amd64: Turing and newer, arm64: Ampere and newer) | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full\` | alias of \`${prefix}-full-gpu\` | linux/amd64, linux/arm64 |"
+              echo "| \`${prefix}-full-gpu-cu126\` | CUDA 12.6 (also V100, P100) | linux/amd64 |"
+            done
+            echo ""
+            echo "**Usage:**"
+            echo '```bash'
+            echo "docker pull lfoppiano/grobid:${VERSION_TAG}-full-gpu"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

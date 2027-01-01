@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1038._Charreau-EPSL-2009"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Neogene Xiyu Formation, a diachronous prograding gravel wedge at<lb/> front of the Tianshan: Climatic and tectonic implications<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Julien Charreau a, b, , Charles Gumiaux c, , Jean-Philippe Avouac a, 1, , Romain Augier c, 2 ,<lb/> Yan Chen c, 2, , Laurie Barrier d, 3, , Stuart Gilder e , Stéphane Dominguez f, 4, , Nicolas<lb/> Charles c, 2 and Qingchen Wang g,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a<lb/> Tectonics Observatory, California Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Mail Code 100-23, Pasadena CA<lb/> 91125, USA<lb/></address>
+
+	<byline>
+	<affiliation>b Centre de Recherche Pétrographique et Géochimique,</affiliation>
+	</byline>
+
+	<address>15 rue Notre Dame des Pauvres,<lb/> 54501 Vandoeuvre lès Nancy, France</address>
+
+	<byline>
+	<affiliation>c<lb/> Université d&apos;Orléans, CNRS/INSU, Université François Rabelais -Tours, Institut des<lb/> Sciences de la Terre d&apos;Orléans -UMR 6113, </affiliation>
+	</byline>
+
+	<address>Campus Géosciences, 1A, rue de la Férollerie,<lb/> 45071 Orléans Cedex 2, France<lb/></address>
+
+	<byline>
+	<affiliation>d Institut de Physique du Globe de Paris,</affiliation>
+	</byline>
+
+	<address>4 place Jussieu, 75252 Paris Cedex 05 France</address>
+
+	<byline>
+	<affiliation>e<lb/> Ludwig Maximilians University, Department of Earth and Environmental Sciences,<lb/> Geophysics Section, </affiliation>
+	</byline>
+
+	<address>Theresienstrasse 41, 80333 Munich, Germany<lb/></address>
+
+	<byline>
+	<affiliation>f Laboratoire Dynamique de la Lithosphère; UMR CNRS/UMII 5573,</affiliation>
+	</byline>
+
+	<address>Bâtiment 22 [cc. 60]<lb/> Place Bataillon, 34095 Montpellier Cedex, France<lb/></address>
+
+	<byline>
+	<affiliation>g State Key Laboratory of Lithospheric Evolution, Institute of Geology and Geophysics,<lb/> Chinese Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Beijing 100029, China</address>
+
+	
+
+	Keywords:
+	<keyword>Xiyu Formation; magnetostratigraphy; Tianshan; gravel wedge progradation;<lb/> shortening rates<lb/></keyword>
+
+		</front>
+	</text>
+</tei>

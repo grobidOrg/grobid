@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1478-3975_8_4_046002"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>IOP PUBLISHING<lb/> </publisher>
+
+	<title level="j">PHYSICAL BIOLOGY<lb/></title>
+	
+	<reference>Phys. Biol. 8 (2011) 046002 (9pp)<lb/></reference>
+
+	<idno>doi:10.1088/1478-3975/8/4/046002<lb/></idno>
+
+	<docTitle>
+	<titlePart>The effect of interactions on the cellular<lb/> uptake of nanoparticles<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Abhishek Chaudhuri 1,2 , Giuseppe Battaglia 1 and Ramin Golestanian 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Biomedical Science, University of Sheffield,</affiliation>
+	</byline>
+
+	<address>Western Bank, Sheffield S10 2TN, UK<lb/></address>
+
+	<byline>
+	<affiliation>2 The Rudolf Peierls Centre for Theoretical Physics, University of Oxford,</affiliation>
+	</byline>
+
+	<address>1 Keble Road,<lb/> Oxford OX1 3NP, UK<lb/></address>
+
+	E-mail:
+	<email>a.chaudhuri1@physics.ox.ac.uk<lb/></email>
+
+	<note type="submission">Received 13 January 2011<lb/> Accepted for publication 28 March 2011<lb/></note>
+
+	Published
+	<date>20 April 2011<lb/></date>
+
+	Online at
+	<ptr type="web">stacks.iop.org/PhysBio/8/046002<lb/></ptr>
+
+	
+
+	1478-3975/11/046002+09$33.00 1<lb/>
+	<note type="copyright">© 2011 IOP Publishing Ltd</note>
+
+	Printed in the UK<lb/> Phys. Biol. 8 (2011) 046002<lb/> A Chaudhuri et al receptors<lb/> ligand−coated nanoparticle<lb/> (b)<lb/> (a)
+		</front>
+	</text>
+</tei>

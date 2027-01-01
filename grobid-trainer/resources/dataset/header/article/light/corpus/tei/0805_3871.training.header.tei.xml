@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0805_3871"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0805.3871v1 [hep-ex]</idno>
+
+	<date>26 May 2008<lb/></date>
+
+	<docTitle>
+	<titlePart>Measurement of charm and bottom production in<lb/> p+p collisions at<lb/> √<lb/> s = 200 GeV at RHIC-PHENIX<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Yuhei Morino</docAuthor>
+	</byline>
+
+	for the
+
+	<note type="group">PHENIX Collaboration<lb/></note>
+
+	<byline>
+	<affiliation>Center for Nuclear Study, Graduate School of Science, University of Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>7-3-1, Hongo, Bunkyo, Tokyo 113-0033, Japan<lb/></address>
+
+	E-mail:
+	<email>y.morino@cns.s.u-tokyo.ac.jp<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

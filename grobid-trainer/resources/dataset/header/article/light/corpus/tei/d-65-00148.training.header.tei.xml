@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_d-65-00148"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">research papers<lb/></note>
+
+	<page>148</page>
+
+	<idno>doi:10.1107/S090744490804362X<lb/></idno>
+
+	<reference>Acta Cryst. (2009). D65, 148-155<lb/> Acta Crystallographica Section D<lb/> Biological Crystallography<lb/></reference>
+
+	<idno>ISSN 0907-4449<lb/></idno>
+
+	<docTitle>
+	<titlePart>Structure validation in chemical crystallography<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Anthony L. Spek<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Utrecht University, Bijvoet Center for<lb/> Biomolecular Research,</affiliation>
+	</byline>
+
+	<address>Padualaan 8,<lb/> 3584 CH Utrecht, The Netherlands<lb/></address>
+
+	Correspondence e-mail:
+	<email>a.l.spek@uu.nl<lb/></email>
+
+	
+
+	<note type="submission">Received 28 July 2008<lb/> Accepted 22 December 2008<lb/> </note>
+
+	research papers<lb/>
+	Acta Cryst. (2009). D65, 148-155<lb/>
+	Spek Structure validation 149<lb/> 
+	research papers<lb/>
+	Acta Cryst. (2009). D65, 148-155<lb/> 
+	Spek Structure validation 155
+
+		</front>
+	</text>
+</tei>

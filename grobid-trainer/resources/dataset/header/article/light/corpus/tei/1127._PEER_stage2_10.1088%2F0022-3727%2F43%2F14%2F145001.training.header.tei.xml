@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1127._PEER_stage2_10.10880022-37274314145001"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Multipeak ferromagnetic resonance behaviour tailored by<lb/> magnetoelastic coupling in FeSiB/CoNi layered microwires<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>J. Torrejón, G. A. Badini-Confalonieri and M. Vázquez<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Materials Science Institute of Madrid, CSIC. </affiliation>
+	</byline>
+
+	<address>28049 Madrid, Spain<lb/></address>
+
+	Correspondence should be addressed to
+	<byline>
+	<docAuthor>Jacob Torrejón.<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Materials Science, CSIC.</affiliation>
+	</byline>
+
+	<address>28049 Madrid. Spain<lb/></address>
+
+	E-mail:
+	<email>jtorrejon@icmm.csic.es<lb/></email>
+
+	phone: <phone>0034-913349000</phone>.<lb/> Confidential: not for distribution.
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+
+	<date>20 February 2010<lb/></date>
+
+	Multipeak FMR_FeSiB/CoNi microwires<lb/>
+
+	<page>Page 2 of 15<lb/></page> 
+
+	
+
+	<keyword>PACS: 75.60.Ch, 75.60.Ej, 75.60.JkNp<lb/></keyword>
+
+	KeyWords:
+	<keyword>Multipeak Ferromagnetic Resonance; Biphase magnetic microwires;<lb/> Magnetoelastic coupling.</keyword>
+
+		</front>
+	</text>
+</tei>

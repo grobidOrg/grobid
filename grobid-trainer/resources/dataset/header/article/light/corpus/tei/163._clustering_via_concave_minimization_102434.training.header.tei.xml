@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_163._clustering_via_concave_minimization_102434"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Clustering via Concave Minimization<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>P. S. Bradley and O. L. Mangasarian<lb/> W. N. Street<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Sciences Department<lb/></affiliation>
+	</byline> 
+
+	<byline>
+	<affiliation>Computer Science Department<lb/></affiliation>
+	</byline> 
+
+	<byline>
+	<affiliation>University of Wisconsin<lb/></affiliation>
+	</byline> 
+
+	<byline>
+	<affiliation>Oklahoma State University<lb/></affiliation>
+	</byline>
+
+	<address>1210 West Dayton Street<lb/></address>
+
+	<address>205 Mathematical Sciences<lb/></address>
+
+	<address>Madison, WI 53706<lb/></address>
+
+	<address>Stillwater, OK 74078<lb/></address>
+
+	email:
+	<email>paulb@cs.wisc.edu</email>
+
+	,
+	<email>olvi@cs.wisc.edu</email>
+
+	email:
+	<email>nstreet@cs.okstate.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

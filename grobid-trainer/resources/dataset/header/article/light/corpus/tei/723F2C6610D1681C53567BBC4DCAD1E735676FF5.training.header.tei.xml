@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_723F2C6610D1681C53567BBC4DCAD1E735676FF5"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Population-Based Study of Hemoglobin,<lb/> Race, and Mortality in Elderly Persons<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>XinQi Dong, 1 Carlos Mendes de Leon, 1 Andrew Artz, 2 YuXiao Tang, 3<lb/> Raj Shah, 4 and Denis Evans 1</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1<lb/> Rush Institute for Healthy Aging, Rush University Medical Center,</affiliation>
+	</byline>
+
+	<address>Chicago, Illinois.<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Medicine, University of Chicago,</affiliation>
+	</byline>
+
+	<address>Illinois.<lb/></address>
+
+	<byline>
+	<affiliation>3 PATH, Inc.,</affiliation>
+	</byline>
+
+	<address>Seattle, Washington.<lb/></address>
+
+	<byline>
+	<affiliation>4 Rush Alzheimer&apos;s Disease Center, Rush University Medical Center,</affiliation>
+	</byline>
+
+	<address>Chicago, Illinois.<lb/></address>
+
+	
+
+	Key Words:
+	<keyword>Hemoglobin-Anemia-Race-Mortality-Population-based study.</keyword>
+
+	<page>873<lb/></page>
+
+	<title level="j">Journal of Gerontology: MEDICAL SCIENCES<lb/> </title>
+
+	<note type="copyright">Copyright 2008 by The Gerontological Society of America<lb/> </note>
+
+	<reference>2008, Vol. 63A, No. 8, 873-878</reference>
+
+	CORRESPONDENCE<lb/> Address correspondence to
+	<byline>
+	<docAuthor>XinQi Dong, MD,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Rush University Medical<lb/> Center,</affiliation>
+	</byline>
+
+	<address>710 South Paulina St., Suite 430, Chicago, IL 60612.</address>
+
+	E-mail:<lb/>
+	<email>xinqi_dong@rush.edu<lb/></email>
+
+	<note type="submission">Received April 16, 2007<lb/> Accepted December 11, 2007<lb/></note>
+
+	Decision Editor:
+	<editor>Luigi Ferrucci, MD, PhD</editor>
+
+		</front>
+	</text>
+</tei>

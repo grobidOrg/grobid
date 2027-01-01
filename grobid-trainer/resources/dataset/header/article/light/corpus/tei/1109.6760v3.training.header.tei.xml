@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1109.6760v3"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Deriving the number of jobs in proximity services from the number of inhabitants<lb/> in French rural municipalities<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Maxime Lenormand, 1 Sylvie Huet, 1 and Guillaume Deffuant 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 IRSTEA, LISC, </affiliation>
+	</byline>
+
+	<address>24 avenue des Landais, 63172 AUBIERE, France<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

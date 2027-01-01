@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1100._PEER_stage2_10.10880022-3727437075205"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Time resolved optical emission spectroscopy of an<lb/> HPPMS coating process<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S Theiß 1 , N Bibinov 2 , N Bagcivan 1 , M Ewering 1 , P Awakowicz 2<lb/> and K Bobzin 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Surface Engineering Institute, RWTH Aachen University,</affiliation>
+	</byline>
+
+	<address>Augustinerbach 4-22,<lb/> D-52062 Aachen, Germany<lb/></address>
+
+	<byline>
+	<affiliation>2 Institute for Electrical Engineering and Plasma Technology, Ruhr-Universität<lb/> Bochum,</affiliation>
+	</byline>
+
+	<address>D-44780 Bochum, Germany<lb/></address>
+
+	E-mail:
+	<email>theiss@iot.rwth-aachen.de<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>HPPMS, HIPIMS, OES, optical emission spectroscopy, absolute calibrated<lb/> </keyword>
+
+	<note type="submission">Submitted to: J. Phys. D: Appl. Phys.</note>
+
+		</front>
+	</text>
+</tei>

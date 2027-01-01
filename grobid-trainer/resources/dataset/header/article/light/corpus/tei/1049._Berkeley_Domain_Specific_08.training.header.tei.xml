@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1049._Berkeley_Domain_Specific_08"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Back to Basics -Again -for Domain Specific Retrieval<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ray R. Larson<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>School of Information<lb/> University of California,</affiliation>
+	</byline>
+
+	<address>Berkeley, USA<lb/></address>
+
+	<email>ray@sims.berkeley.edu</email>
+
+	
+
+	Categories and Subject Descriptors<lb/> 
+	<keyword>H.3 [Information Storage and Retrieval]: H.3.1 Content Analysis and Indexing; H.3.3 Infor-<lb/>mation Search and Retrieval<lb/></keyword>
+
+	General Terms<lb/> 
+	<keyword>Algorithms, Performance, Measurement</keyword>
+
+	Keywords<lb/>
+	<keyword>Cheshire II, Logistic Regression, Entry Vocabulary Indexes</keyword>
+
+		</front>
+	</text>
+</tei>

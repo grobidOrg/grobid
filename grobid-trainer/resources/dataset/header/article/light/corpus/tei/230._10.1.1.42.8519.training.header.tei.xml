@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_230._10.1.1.42.8519"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Real-Time Reliable Multicast Using Proactive Forward Error Correction<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dan Rubenstein, Jim Kurose, and Don Towsley<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Science Department<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003<lb/></address>
+
+	<email>fdrubenst, kurose, towsleyg@cs.umass.edu<lb/></email>
+
+	<note type="doctype">Technical Report</note>
+	98-19<lb/> 
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/></affiliation>
+	</byline> 
+
+	<date>March 1998<lb/></date>
+
+	
+
+		</front>
+	</text>
+</tei>

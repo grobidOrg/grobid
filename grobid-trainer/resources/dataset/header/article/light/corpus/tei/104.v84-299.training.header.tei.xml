@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_104.v84-299"/>
+	</teiHeader>
+	<text xml:lang="fr">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Etude par activation collisionnelle des ions [C4H70] + provenant des ions penténols et<lb/> méthylcetones [CsHi0O]&apos; + métastables<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>G. BOUCHOUX ET Y. HOPPILLIARD<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire<lb/> de Synthèse Organique,<lb/> Ecole Polytechnique,<lb/> </affiliation>
+	</byline>
+
+	<address>91128 Palaiseau Cedex, France</address>
+
+	ET<lb/>
+	<byline>
+	<docAuthor>R. FLAMMANG, A. MAQUESTIAU ET P. MEYRANT<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire<lb/> de Chimie Organique,<lb/> Université de l&apos;Etat,</affiliation>
+	</byline>
+
+	<address>19, avenue Maistriau,<lb/> 7000 Mons, Belgique<lb/></address>
+
+	<note type="submission">Reçu le 22 juin 1983&apos;<lb/></note>
+
+	<reference>G. BOUCHOUX, Y. HOPPILLIARD, R. FLAMMANG, A. MAQUESTIAU et P. MEYRANT. Can. J. Chem. 62, 1740 (1984).<lb/></reference>
+
+	
+
+	<reference>G. BOUCHOUX, Y. HOPPILLIARD, R. FLAMMANG, A. MAQUESTIAU, and P. MEYRANT. Can. J. Chem. 62, 1740 (1984).<lb/></reference>
+	
+	
+
+	<note type="submission">&apos;Revision reçue le 9 février 1984.</note>
+
+		</front>
+	</text>
+</tei>

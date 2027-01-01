@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_386._10.1.1.16.4861"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>The Use of Description Logics in KBSE systems<lb/></titlePart>
+	</docTitle>
+
+	<note type="doctype">Survey Paper<lb/></note>
+
+	<byline>
+	<docAuthor>Premkumar T. Devanbu &amp; Mark A. Jones<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Arti cial Intelligence Principles Research Department<lb/> AT&amp;T Bell Laboratories<lb/></affiliation>
+	</byline>
+
+	<email>fprem,jonesg@research.att.com<lb/></email>
+
+	<address>Murray Hill, NJ 07063<lb/></address>
+	
+	<date>February 9, 1994</date>
+
+	
+
+		</front>
+	</text>
+</tei>

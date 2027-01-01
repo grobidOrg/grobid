@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_243.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Multivariate-activity mining for molecular quasi-species<lb/> in a glutathione transferase mutant library<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Sanela Kurtovic 1 , Arna Runarsdottir 1 , Lars O. Emrén 2 ,<lb/> Anna-Karin Larsson and Bengt Mannervik 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Biochemistry and Organic Chemistry, Uppsala University,<lb/></affiliation>
+	</byline>
+
+	<address>BMC, Box 576, SE-75123 Uppsala, Sweden<lb/></address>
+
+	1 Authors contributed equally to the work.<lb/>
+	
+	2 Previously Lars O. Hansson.<lb/>
+
+	3 To whom correspondence should be addressed.<lb/> E-mail:
+	<email>Bengt.Mannervik@biorg.uu.se<lb/></email>
+
+	
+
+	Keywords: 
+	<keywords>directed evolution/DNA shuffling/glutathione<lb/> transferase/library/multivariate analysis<lb/></keywords> 
+
+	<note type="copyright"># The Author 2007. Published by Oxford University Press. All rights reserved.<lb/> For Permissions, please e-mail: journals.permissions@oxfordjournals.org<lb/></note>
+
+	<reference>Protein Engineering, Design &amp; Selection vol. 20 no. 5 pp. 243-256, 2007<lb/></reference>
+
+	Published online 
+	<date>April 27, 2007</date> 
+
+	<idno>doi:10.1093/protein/gzm017<lb/></idno>
+
+	<note type="submission">Received March 12, 2007; revised March 12, 2007;<lb/> accepted March 14, 2007<lb/></note>
+
+	Edited by 
+	<editor>Frances Arnold<lb/></editor>
+
+	S.Kurtovic et al.
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_354._10.1.1.44.6280"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Neural Net for Determining Structural<lb/> Similarity of Recursive Programs<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kristina Sch adler, Ute Schmid, Hendrik L ubben, Bernd<lb/> Machenschalk<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Subject group \Methods of Arti cial Intelligence&quot;<lb/> Institute for Applied Computer Science, Technische Universit at<lb/> Berlin<lb/> </affiliation>
+	</byline>
+
+	email: <email>schaedle,schmid,compuman,herold@cs.tu-berlin.de<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_P98-2207"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Keyword Extraction using Term-Domain Interdependence for<lb/> Dictation of Radio News<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Yoshimi Suzuki<lb/> Fumiyo Fukumoto<lb/> Yoshihiro Sekiguchi<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. of Computer Science and Media Engineering<lb/> Yamanashi University<lb/></affiliation>
+	</byline>
+
+	<address>4-3-11 Takeda, Kofu 400 Japan<lb/></address>
+
+	<email>{ysuzuki@suwa, fukumot o@skyo, sokiguti©saiko}, osi. yamanashi, ac. jp</email>
+
+	
+
+		</front>
+	</text>
+</tei>

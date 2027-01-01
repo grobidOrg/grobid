@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1002._0908.0036"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0908.0036v1 [astro-ph.CO]</idno>
+
+	<date>1 Aug 2009<lb/></date>
+
+	<note type="submission">Accepted for publication in the Astrophysical Journal<lb/></note>
+	 
+	Preprint typeset using L A T E X style emulateapj v. 10/09/06<lb/>
+
+	<docTitle>
+	<titlePart>ISOTROPIC MID-INFRARED EMISSION FROM THE CENTRAL 100 PC OF ACTIVE GALAXIES<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>N. A. Levenson 1,2 , J. T. Radomski 2 , C. Packham 3 , R. E. Mason 4 , J. J. Schaefer 3 , and C. M. Telesco 3<lb/></docAuthor>
+	</byline>
+
+	
+
+	Subject headings: 
+	<keyword>galaxies: active -galaxies: Seyfert -infrared: galaxies<lb/></keyword>
+
+	<byline>
+	<affiliation>1 Department of Physics and Astronomy, University of Ken-<lb/>tucky,</affiliation>
+	</byline>
+
+	<address>Lexington, KY 40506;</address>
+
+	<email>nlevenson@gemini.edu<lb/></email>
+
+	<byline>
+	<affiliation>2 Gemini Observatory,</affiliation>
+	</byline>
+
+	<address>Casilla 603, La Serena, Chile; </address>
+
+	<email>jradom-<lb/>ski@gemini.edu<lb/></email>
+
+	<byline>
+	<affiliation>3 Department of Astronomy, University of Florida,</affiliation>
+	</byline>
+
+	<address>211 Bryant<lb/> Space Science Center, P.O. Box 112055, Gainesville, FL<lb/> 32611;</address>
+
+	<email>packham@astro.ufl.edu</email>
+
+	;
+	<email>justin.schaefer@seakr.com</email>
+
+	; 
+	<email>tele-<lb/>sco@astro.ufl.edu<lb/></email>
+
+	<byline>
+	<affiliation>4 Gemini Observatory,</affiliation>
+	</byline>
+
+	<address>670 N. A&apos;ohoku Place, Hilo, HI 96720;<lb/></address>
+
+	<email>rmason@gemini.edu</email>
+
+		</front>
+	</text>
+</tei>

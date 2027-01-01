@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1118._fulltext15"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>DOI: 10.1002/zaac.200700543<lb/></idno>
+
+	<docTitle>
+	<titlePart>Synthesis and X-ray Structures of the Polycyclic Dimers<lb/> {[PhB(μ-NtBu) 2 AsN(tBu)H]LiI} 2 and [PhB(μ-NtBu) 2 AsN(tBu)Li] 2<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jari Konu and Tristram Chivers*<lb/></docAuthor>
+	</byline>
+
+	<address>Calgary AB / Canada, </address>
+
+	<byline>
+	<affiliation>University of Calgary, Department of Chemistry<lb/></affiliation>
+	</byline>
+
+	<note type="submission">Received October 5 th , 2007; accepted December 15 th , 2007.<lb/></note>
+
+	
+
+	<byline>
+	<docAuthor>* Prof. Dr. T. Chivers<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Chemistry<lb/> University of Calgary<lb/></affiliation>
+	</byline>
+
+	<address>2500 University Drive N.W.<lb/> Calgary, Alberta T2N 1N4 / Canada<lb/></address>
+
+	Fax: (ϩ)1-403-289-9488<lb/> E-mail:
+	<email>chivers@ucalgary.ca<lb/></email>
+
+	<reference>Z. Anorg. Allg. Chem. 2008, 634, 875Ϫ879<lb/></reference> 
+
+	<note type="copyright">© 2008 WILEY-VCH Verlag GmbH &amp; Co. KGaA, Weinheim</note> <page>875<lb/></page>
+
+	
+
+	Keywords:
+	<keyword>Arsenic; Boraamidinate; Lithium; Polycyclic com-<lb/>pounds; Crystal structures</keyword>
+
+		</front>
+	</text>
+</tei>

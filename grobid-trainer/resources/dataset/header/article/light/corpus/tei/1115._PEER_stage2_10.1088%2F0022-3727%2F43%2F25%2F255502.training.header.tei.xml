@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1115._PEER_stage2_10.10880022-37274325255502"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Optically stimulated phosphorescence in quartz over the<lb/> millisecond to second time scale: insights into the role of<lb/> shallow traps in delaying luminescent recombination<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>C. Ankjaergaard * , M. Jain<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Radiation Research Division, Risø National Laboratory for Sustainable Energy,<lb/> Technical University of Denmark,</affiliation>
+	</byline>
+
+	<address>DK-4000 Roskilde, Denmark.<lb/></address>
+
+	*Corresponding author; email:
+	<email>christina.ankjaergaard@gmail.com</email>
+
+	; Telephone: <phone>+45<lb/> 4677 4920</phone> 
+
+	
+
+	KEYWORDS<lb/> 
+	Confidential: not for distribution. 
+	<note type="submission">Submitted to IOP Publishing for peer review</note>
+	<date>28 April 2010<lb/></date>
+
+	<keyword>Quartz, Optically Stimulated Luminescence (OSL), Time-Resolved OSL (TR-OSL),<lb/> Optically Stimulated Phosphorescence (OSP), Delayed OSL (DOSL), Photo-<lb/>Transferred Thermoluminescence (PTTL), 110 o C TL trap, kinetic model<lb/> Luminescence.<lb/></keyword>
+
+		</front>
+	</text>
+</tei>

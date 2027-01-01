@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_5AA154940A0F762AC1DFC9DE01A2CFBEE68C9662"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">L E T T E R S<lb/></note>
+
+	<reference>NATURE CELL BIOLOGY VOLUME 8 | NUMBER 9 | SEPTEMBER 2006 971<lb/></reference>
+
+	<docTitle>
+	<titlePart>The Legionella pneumophila effector protein DrrA is a<lb/> Rab1 guanine nucleotide-exchange factor<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Takahiro Murata 1,4 , Anna Delprato 2 , Alyssa Ingmundson 1 , Derek K. Toomre 3 , David G. Lambright 2<lb/> and Craig R. Roy 1,5<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>1 Section of Microbial Pathogenesis, Yale University School of Medicine, Boyer Center for Molecular Medicine,</affiliation>
+	</byline>
+
+	<address>295 Congress Avenue, New Haven, CT 06536, USA.<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Molecular Medicine, UMASS Medical School Two Biotech,</affiliation>
+	</byline>
+
+	<address>373 Plantation Street, Worcester, MA 01605, USA.</address>
+
+	<byline>
+	<affiliation>3 Department of Cell Biology, Yale<lb/> University School of Medicine, Boyer Center for Molecular Medicine,</affiliation>
+	</byline>
+
+	<address>295 Congress Avenue, New Haven, CT 06536, USA.</address>
+
+	<byline>
+	<affiliation>4 Current address: Department of Pediatrics,<lb/> Mizonokuchi Hospital, Teikyo University School of Medicine,</affiliation>
+	</byline>
+
+	<address>3-8-3 Mizonokuchi, Takatsuku, Kawasaki 213-8507, Japan.<lb/></address>
+
+	5 Correspondence should be addressed to C.R.R. (e-mail:
+	<email>craig.roy@yale.edu</email>
+
+	)<lb/>
+	<note type="submission">Received 5 June 2006; accepted 10 July 2006;</note>
+
+	published online
+	<date>13 August 2006</date>
+	;
+	<idno>DOI: 10.1038/ncb1463<lb/></idno>
+
+	<note type="copyright">Nature Publishing Group ©2006</note>
+
+		</front>
+	</text>
+</tei>

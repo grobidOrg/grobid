@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_113._10.1.1.48.2588"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Issues in Design-to-time Real-time Scheduling<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Alan Garvey<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> Pacific Lutheran University<lb/></affiliation>
+	</byline>
+
+	<address>Tacoma, WA 98447<lb/></address>
+
+	Email:
+	<email>garveyaj@plu.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Victor Lesser<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Science Department<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003<lb/></address>
+
+	Email:
+	<email>lesser@cs.umass.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_8FFF0449402583F7702BE9F201ADABD08FE303F2"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<title level="j">EUROPHYSICS LETTERS<lb/></title>
+
+	<date>15 November 1997<lb/></date>
+
+	<reference>Europhys. Lett., 40 (4), pp. 363-368 (1997)<lb/></reference>
+
+	<docTitle>
+	<titlePart>Photo-ionization of the helium atom close to the<lb/> double-ionization threshold: Towards the Ericson regime<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>B. Grémaud and D. Delande<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire Kastler-Brossel, Université Pierre et Marie Curie<lb/> </affiliation>
+	</byline>
+
+	<address>4 Place Jussieu, 75005 Paris, France<lb/></address>
+
+	(
+	<note type="submission">received 21 July 1997; accepted in final form 1 October 1997</note>
+	)<lb/>
+	
+	<keyword>PACS. 05.45+b -Theory and models of chaotic systems.<lb/> PACS. 31.15Ar -Ab initio calculations.<lb/> PACS. 32.80Fb -Photoionization of atoms and ions.<lb/></keyword>
+
+	
+
+		</front>
+	</text>
+</tei>

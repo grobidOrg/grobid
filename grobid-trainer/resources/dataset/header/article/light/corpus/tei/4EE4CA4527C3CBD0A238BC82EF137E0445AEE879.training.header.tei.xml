@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_4EE4CA4527C3CBD0A238BC82EF137E0445AEE879"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Systematic functional analysis<lb/> of the Caenorhabditis elegans<lb/> genome using RNAi<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Ravi S. Kamath* †, Andrew G. Fraser* † §, Yan Dong*, Gino Poulin*, Richard Durbin ‡, Monica Gotta* §, Alexander Kanapink, Nathalie Le Bot*,<lb/> Sergio Moreno*{, Marc Sohrmann ‡ §, David P. Welchman*, Peder Zipperlen* &amp; Julie Ahringer*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>* Wellcome Trust/Cancer Research UK Institute and Department of Genetics, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Tennis Court Road, Cambridge CB2 1QR, UK<lb/></address>
+
+	<byline>
+	<affiliation>‡ Wellcome Trust Sanger Institute,</affiliation>
+	</byline>
+
+	<address>Hinxton, Cambridge CB10 1SA, UK<lb/></address>
+
+	<byline>
+	<affiliation>k EMBL-European Bioinformatics Institute, </affiliation>
+	</byline>
+
+	<address>Wellcome Trust Genome Campus, Hinxton, Cambridge CB10 1SD, UK<lb/></address>
+
+	<byline>
+	<affiliation>{ Centro de Investigacion del Cancer, CSIC / Univ. Salamanca, </affiliation>
+	</byline>
+
+	<address>Campus Miguel de Unamuno, 37007 Salamanca, Spain<lb/></address>
+
+	† These authors contributed equally to this work<lb/> ...........................................................................................................................................................................................................................<lb/>
+
+	
+
+	<byline>
+	<affiliation>§ Present addresses: Wellcome Trust Sanger Institute,</affiliation>
+	</byline> 
+
+	<address>Hinxton, Cambridge CB10 1SA, UK</address> 
+
+	(A.G.F.);<lb/> 
+
+	<byline>
+	<affiliation>Institute of Biochemistry ETH Hoenggerberg,</affiliation>
+	</byline> 
+
+	<address>8093-Zurich, Switzerland</address> 
+
+	(M.G., M.S.).. 
+
+	<note type="doctype">articles<lb/></note> 
+
+	<reference>NATURE | VOL 421 | 16 JANUARY 2003 | www.nature.com/nature<lb/> </reference>
+
+	<page>231<lb/></page>
+
+	<note type="copyright">© 2003 Nature Publishing Group<lb/></note>
+
+	<note type="submission">Received 2 July; accepted 29 October 2002</note>
+	;
+	<idno>doi:10.1038/nature01278</idno>.
+
+		</front>
+	</text>
+</tei>

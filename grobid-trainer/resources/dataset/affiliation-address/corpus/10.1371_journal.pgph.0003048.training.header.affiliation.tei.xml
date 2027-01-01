@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tei xml:space="preserve" xmlns="http://www.tei-c.org/ns/1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+	<teiHeader>
+		<fileDesc>
+			<sourceDesc>
+				<biblStruct>
+					<analytic>
+						<author>
+
+						<affiliation>
+							<marker>1</marker>
+							<orgName type="department">Department of Zoology and Environmental Biology</orgName>,
+							<orgName type="institution">University of Nigeria</orgName>,
+							<address>
+								<settlement>Nsukka</settlement>,
+								<country>Nigeria</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>2</marker>
+							<orgName type="department">Department of<lb/> Science Laboratory Technology</orgName>,
+							<orgName type="institution">Federal Polytechnic</orgName>,
+							<address>
+								<settlement>Idah</settlement>,
+								<region>Kogi State</region>,
+								<country>Nigeria</country>,
+							</address>
+						</affiliation>
+						<affiliation>
+							<marker>3</marker>
+							<orgName type="department">Department of<lb/> Microbiology</orgName>,
+							<orgName type="institution">University of Nigeria</orgName>,
+							<address>
+								<settlement>Nsukka</settlement>,
+								<country>Nigeria</country>
+							<lb/>
+							</address>
+                        </affiliation>
+                        <affiliation>
+							<orgName type="institution">Cheikh Anta Diop University</orgName>:<lb/> <orgName type="institution">Universite Cheikh Anta Diop</orgName>,
+							<address>
+								<country>SENEGAL</country>
+							</address>
+						</affiliation>
+
+						</author>
+					</analytic>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+	</teiHeader>
+</tei>

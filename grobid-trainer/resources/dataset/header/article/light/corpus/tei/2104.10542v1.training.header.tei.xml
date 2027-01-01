@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.10542v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+
+	<note type="doctype">Tutorial:<lb/> </note>
+
+	<docTitle>
+	<titlePart>Designing Distributed Software in mCRL2<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Jan Friso Groote</docAuthor>
+	</byline>
+	[<idno type="orcid">0000−0003−2196−6587</idno>] and
+	<byline>
+	<docAuthor>Jeroen J.A.<lb/> Keiren</docAuthor>
+	</byline>
+	[<idno type="orcid">0000−0002−5772−9527</idno>]<lb/>
+
+	<byline>
+	<affiliation>Department of Mathematics and Computer Science,<lb/> Eindhoven University of Technology,</affiliation>
+	</byline>
+
+	<address>The Netherlands<lb/></address>
+
+	<email>{J.F.Groote,J.J.A.Keiren}@tue.nl<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>Model checking • Parallel software • Distributed software •<lb/> mCRL2 toolset • Counterexamples<lb/></keyword>
+
+	<idno>arXiv:2104.10542v1 [cs.LO]</idno>
+
+	<date>21 Apr 2021</date>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_zlj5197"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Accrual Experience of National Cancer Institute<lb/> Cooperative Group Phase III Trials Activated<lb/> From 2000 to 2007<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Edward L. Korn, Boris Freidlin, Margaret Mooney, and Jeffrey S. Abrams<lb/></docAuthor>
+	</byline>
+
+	From the 
+	<byline>
+	<affiliation>Biometric Research Branch,<lb/> Clinical Investigations Branch, and<lb/> Cancer Therapy Evaluation Program,<lb/> National Cancer Institute,</affiliation>
+	</byline>
+
+	<address>Bethesda, MD.<lb/></address>
+
+	<note type="submission">Submitted July 7, 2010; accepted<lb/> September 7, 2010;</note>
+
+	published online<lb/> ahead of print at www.jco.org on<lb/>
+	<date>November 8, 2010</date>
+
+	.<lb/> Authors&apos; disclosures of potential con-<lb/>flicts of interest and author contribu-<lb/>tions are found at the end of this<lb/> article.<lb/> Corresponding author:
+	<byline>
+	<docAuthor>Edward L. Korn,<lb/>PhD, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Biometric Research Branch,<lb/> EPN-8129, National Cancer Institute,<lb/></affiliation>
+	</byline>
+
+	<address>Bethesda, MD 20892;</address>
+
+	e-mail:
+	<email>korne@<lb/> ctep.nci.nih.gov.<lb/></email>
+
+	Published by the <publisher>American Society of<lb/> Clinical Oncology</publisher><lb/> 0732-183X/10/2835-5197/$20.00<lb/>
+	<idno>DOI: 10.1200/JCO.2010.31.5382<lb/></idno>
+
+	
+
+	<reference>J Clin Oncol 28:5197-5201.</reference>
+
+	Published by the <publisher>American Society of Clinical Oncology</publisher><lb/> 
+	
+		</front>
+	</text>
+</tei>

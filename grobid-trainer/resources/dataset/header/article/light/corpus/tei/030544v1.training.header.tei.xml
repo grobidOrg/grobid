@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_030544v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	Title<lb/>
+	<docTitle>
+	<titlePart>Sub-tomogram averaging in RELION</titlePart>
+	</docTitle>
+
+    Authors<lb/>
+	<byline>
+	<docAuthor>Tanmay A.M. Bharat* &amp; Sjors H.W. Scheres*</docAuthor>
+	</byline>
+
+    Affiliations<lb/>
+	<byline>
+	<affiliation>Structural Studies Division, MRC Laboratory of Molecular Biology,</affiliation>
+	</byline>
+
+	<address>Cambridge CB2 0QH,<lb/> United Kingdom<lb/></address>
+
+	* Correspondence to:
+	<email>tbharat@mrc-lmb.cam.ac.uk</email>
+
+	or
+	<email>scheres@mrc-lmb.cam.ac.uk</email>
+
+	
+
+    <!-- garbage from body -->
+    Recently, we introduced a new image processing approach to sub-tomogram averaging (Bharat<lb/> et al., 2015) that is based on regularized likelihood optimization in the RELION program
+
+		</front>
+	</text>
+</tei>

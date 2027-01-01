@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1083._g-346675-spe"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Open problems in theory of nuclear open quantum systems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>N. Michel 1 , W. Nazarewicz 2−4 , J. Oko lowicz 5 and M.<lb/> P loszajczak 6<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Physics, Post Office Box 35 (YFL), FI-40014 University of<lb/> Jyväskylä,</affiliation>
+	</byline>
+
+	<address>Finland<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Physics and Astronomy, University of Tennessee,</affiliation>
+	</byline>
+
+	<address>Knoxville,<lb/> Tennessee 37996, USA<lb/></address>
+
+	<byline>
+	<affiliation>3 Physics Division, Oak Ridge National Laboratory,</affiliation>
+	</byline>
+
+	<address>Oak Ridge, Tennessee 37831,<lb/> USA<lb/></address>
+
+	<byline>
+	<affiliation>4 Institute of Theoretical Physics, University of Warsaw,</affiliation>
+	</byline>
+
+	<address>ul. Hoża 69, PL-00-681<lb/> Warsaw, Poland<lb/></address>
+
+	<byline>
+	<affiliation>5 Institute of Nuclear Physics, Polish Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Radzikowskiego 152,<lb/> PL-31342 Kraków, Poland<lb/></address>
+
+	<byline>
+	<affiliation>6 Grand Accélérateur National d&apos;Ions Lourds (GANIL), CEA/DSM -CNRS/IN2P3,<lb/></affiliation>
+	</byline>
+
+	<address>BP 55027, F-14076 Caen Cedex, France<lb/></address>
+
+	E-mail:
+	<email>witek@utk.edu</email>
+
+	,
+	<email>ploszajczak@ganil.fr<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,49 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_43D211D7062C9EB6387EA885AC228CB7E346DD2A"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Appl. Magn. Reson. 7, 495-506 (1994)<lb/></reference>
+
+	<title level="j">Applied<lb/> Magnetic Resonance<lb/> </title>
+
+	<note type="copyright">f 91 Springer-Verlag 1994<lb/></note> 
+
+	Prlnted in Austria<lb/>
+
+	<docTitle>
+	<titlePart>Electron Spin Relaxation of Some Alkane Cation Radicals as<lb/> an Indicator of Dynamics Between the Distorted Structures<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>K. Toriyama and M. Okazaki<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Industrial Rcscarch Institutr</affiliation>
+	</byline>
+
+	<address>Nagoya, Japan<lb/></address>
+
+	<note type="submission">Received June 6, 1994<lb/></note>
+
+	
+
+	Author&apos;s address:
+
+	<byline>
+	<docAuthor>Dr. Kazumi Toriyama, </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Industrial Research Institute</affiliation>
+	</byline>
+
+	<address>Nagoya Hirate, Kita,<lb/> Nagoya 462, Japan</address>
+
+		</front>
+	</text>
+</tei>

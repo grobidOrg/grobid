@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_180._fulltext"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>An Evolving Algebra Abstract Machine<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Giuseppe Del Castillo 1, Igor Durdanovid 2, Uwe Glgsser 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Heinz Nixdorf Institut, Universits<lb/> Paderborn,</affiliation>
+	</byline>
+
+	<address>Fiirstenallee 11,<lb/> 33102 Paderborn, Germany,</address>
+
+	<email>{giusp,glaesser}@uni-paderborn.de<lb/></email>
+
+	<byline>
+	<affiliation>2 FB Mathematik-Informatik, Universits<lb/> Paderborn,</affiliation>
+	</byline>
+
+	<address>Warburger Str. 100,<lb/> 33098 Paderborn, Germany,</address>
+
+	<email>igor@uni-paderborn.de<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_351841v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+
+	<docTitle>
+	<titlePart>Attenuation of obesity and related metabolic disorders by the<lb/> individual or combination treatment with IL-2/anti-IL-2 complex<lb/> and hyperbaric oxygen<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Eun-Jeong Choi 1 ¶ , Hyung-Ran Kim 1 ¶ , Jeong-Hae Kie 2 , Byung-In Moon 3* ,<lb/> and Ju-Young Seoh 1*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Microbiology and 3 Surgery, Ewha Womans University<lb/> Graduate School of Medicine,</affiliation>
+	</byline>
+
+	<address>Seoul, Korea;</address>
+
+	<byline>
+	<affiliation>2 Pathology, National Health<lb/> Insurance Cooperation Ilsan Hospital,</affiliation>
+	</byline>
+
+	<address>Koyang, Korea<lb/></address>
+
+	¶ These authors contributed equally to this work<lb/> *Shared Correspondence to<lb/>
+	<byline>
+	<docAuthor>Professor Ju-Young Seoh, MD, PhD<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Microbiology,<lb/> Ewha Womans University Graduate School of Medicine,<lb/></affiliation>
+	</byline>
+
+	<address>Anyangcheon-Ro 1071, Yangchon-Gu,<lb/> Seoul 07985, South Korea<lb/></address>
+
+	Tel: <phone>+ 82 2 2650 5738</phone> (Office), <phone>+ 82 10 7222 5738</phone> (Cell)<lb/> Fax: + 82 2 2650 5591<lb/> E-mail:
+	<email>jyseoh@ewha.ac.kr<lb/></email>
+
+	<byline>
+	<docAuthor>Professor Byung-In Moon, MD, PhD<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Surgery,<lb/> Ewha Womans University Graduate School of Medicine,<lb/></affiliation>
+	</byline>
+
+	<address>Anyangcheon-Ro 1071, Yangchon-Gu,<lb/> Seoul 07985, South Korea<lb/></address>
+
+	Tel: <phone>+ 82 2 2650 5102</phone> (Office), <phone>+ 82 10 8724 0687</phone> (Cell)<lb/> Fax: + 82 2 2650 5591<lb/> E-mail:
+	<email>mbit@ewha.ac.kr</email>
+
+	
+
+		</front>
+	</text>
+</tei>

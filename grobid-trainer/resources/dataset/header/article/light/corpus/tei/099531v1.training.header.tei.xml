@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_099531v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	TITLE:<lb/>
+	<docTitle>
+	<titlePart>Plant resistance to drought relies on early stomatal closure<lb/></titlePart>
+	</docTitle>
+
+	AUTHORS:<lb/>
+	<byline>
+	<docAuthor>Martin-StPaul N 1 , Delzon S 2 ; Cochard H 3<lb/></docAuthor>
+	</byline>
+
+	AFFILIATIONS:<lb/>
+	<byline>
+	<affiliation>1-URFM, INRA,</affiliation>
+	</byline>
+
+	<address>84000 Avignon, France<lb/></address>
+
+	<byline>
+	<affiliation>2-BIOGECO, INRA, Univ. Bordeaux,</affiliation>
+	</byline>
+
+	<address>33615 Pessac, France<lb/></address>
+
+	<byline>
+	<affiliation>3-PIAF, INRA, UCA,</affiliation>
+	</byline>
+
+	<address>63000 Clermont-Ferrand, France<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

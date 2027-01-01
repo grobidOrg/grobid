@@ -1,0 +1,97 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210153"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Maintenance of body weight is an important<lb/> determinant for the risk of ischemic stroke: A<lb/> nationwide population-based cohort study<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jung-Hwan Cho 1 ‡ , Eun-Jung Rhee 1 ‡ , Se Eun Park 1 , Hyemi Kwon 1 , Jin-Hyung Jung ID 2<lb/> ,<lb/> Kyung-Do Han 2 , Yong-Gyu Park 2 , Soon-Jib Yoo 3 , Yang-Hyun Kim 4☯ *, Won-<lb/>Young LeeID 1☯ *,</docAuthor>
+	</byline>
+
+	<note type="group">Taskforce Team of the Obesity Fact Sheet of the Korean Society for the<lb/> Study of Obesity ¶<lb/></note>
+
+	<byline>
+	<affiliation>1 Division of Endocrinology and Metabolism, Department of Internal Medicine, Kangbuk Samsung Hospital,<lb/></affiliation>
+	</byline>
+
+	<address>Seoul, Republic of Korea,</address>
+
+	<byline>
+	<affiliation>2 Department of Medical Statistics, Catholic University College of Medicine,</affiliation>
+	</byline>
+
+	<address>Seoul,<lb/> Republic of Korea,</address>
+
+	<byline>
+	<affiliation>3 Division of Endocrinology and Metabolism, Department of Internal Medicine, Bucheon<lb/> St. Mary&apos;s Hospital, College of Medicine, The Catholic University of Korea,</affiliation>
+	</byline>
+
+	<address>Bucheon, Republic of Korea,<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Family Medicine, Korea University Hospital, College of Medicine, Korea University,</affiliation>
+	</byline>
+
+	<address>Seoul,<lb/> Republic of Korea<lb/></address>
+
+	☯ These authors contributed equally to this work.<lb/> ‡ JHC and EJR contributed equally to this work as first authors.<lb/> ¶ The complete membership of the group can be found in the Acknowledgments.<lb/> *
+	<email>drlwy@hanmail.net</email>
+
+	(WYL);
+	<email>mrchir@naver.com</email>
+
+	(YHK) 
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210153 January 3, 2019<lb/></reference>
+
+	<page>1 / 13<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Cho J-H, Rhee E-J, Park SE, Kwon H,<lb/> Jung J-H, Han K-D, et al. (2019) Maintenance of<lb/> body weight is an important determinant for the<lb/> risk of ischemic stroke: A nationwide population-<lb/>based cohort study. PLoS ONE 14(1): e0210153.<lb/></reference>
+
+	<idno>https://doi.org/10.1371/journal.pone.0210153<lb/></idno>
+
+	Editor:
+	<editor>Sabine Rohrmann,</editor>
+
+	<byline>
+	<affiliation>University of Zurich,</affiliation>
+	</byline>
+
+	<address>SWITZERLAND<lb/></address>
+
+	<note type="submission">Received: February 15, 2018<lb/> Accepted: December 18, 2018<lb/></note>
+
+	Published:
+	<date>January 3, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Cho et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">The data underlying <lb/>our study are third party data. Data are available <lb/>from the NHIS Institutional Data Access/Ethics <lb/>Committee for researchers who meet the criteria <lb/>for access to confidential data. For information on <lb/>request data from the NHIS Institutional Data <lb/>Access/Ethics Committee, please see: https://nhiss. <lb/>nhis.or.kr/bd/ab/bdaba032eng.do. <lb/></note>
+
+	Funding:
+	<note type="funding">This research was supported by a grant<lb/> from the Korea Health Technology R&amp;D Project<lb/> through the Korea Health Industry Development<lb/></note>
+
+	
+
+	<note type="funding">Institute (KHIDI), funded by the Ministry of Health<lb/> &amp; Welfare, Republic of Korea (grant number:<lb/> HC16C2285) to SJY. The funders had no role in<lb/> study design, data collection and analysis, decision<lb/> to publish, or preparation of the manuscript.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

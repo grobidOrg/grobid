@@ -1,0 +1,56 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1033._whittlebdl"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>hal-00126489, version 1</idno> -
+	<date>25 Jan 2007<lb/></date>
+
+	<docTitle>
+	<titlePart>Uniform limit theorems for the integrated periodogram of weakly<lb/> dependent time series and their applications to Whittle&apos;s estimate<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jean-Marc Bardet a * , Paul Doukhan ab , José Rafael León c †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a SAMOS-MATISSE-CES, Université Paris I,</affiliation>
+	</byline>
+
+	<address>90 rue de Tolbiac, 75013 Paris, FRANCE<lb/></address>
+
+	<email>bardet@univ-paris1.fr<lb/></email>
+
+	<byline>
+	<affiliation>b LS-CREST,</affiliation>
+	</byline>
+
+	<address>Timbre J340, 3 avenue Pierre Larousse, 92240 Malakoff, FRANCE<lb/></address>
+
+	<email>doukhan@ensae.fr<lb/></email>
+
+	<byline>
+	<affiliation>c Universidad Central de Venezuela, Escuela de Matemática.<lb/> </affiliation>
+	</byline>
+
+	<address>Ap. 47197 Los Chaguaramos, Caracas 1041-A VENEZUELA<lb/></address>
+
+	<email>jleon@euler.ciens.ucv.ve</email>
+
+	
+
+	Key words:
+	<keyword>Periodogram, Weak dependence, Whittle estimate.<lb/></keyword>
+
+	<keyword>AMS Subject Classification: 60F17, 60F25, 62M09, 62M10, 62M15.<lb/></keyword>
+
+	Running title: Uniform limit theorems for the integrated periodogram and Whittle&apos;s estimate.<lb/> 
+
+	* Author for correspondence.<lb/> † <note type="funding">This author aknowledges the program ECOS-NORD of Fonacit, Venezuela, for its support.</note>
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_pcbi.1000473"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Microarray Comparative Genomic Hybridisation Analysis<lb/> Incorporating Genomic Organisation, and Application to<lb/> Enterobacterial Plant Pathogens<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Leighton Pritchard 1 *, Hui Liu 1 , Clare Booth 2 , Emma Douglas 1 , Patrice François 3 , Jacques Schrenzel 3 ,<lb/> Peter E. Hedley 2 , Paul R. J. Birch 1,4 , Ian K. Toth 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Plant Pathology Programme, SCRI, </affiliation>
+	</byline>
+
+	<address>Dundee, Scotland, United Kingdom, </address>
+
+	<byline>
+	<affiliation>2 Genetics Programme, SCRI,</affiliation>
+	</byline> 
+
+	<address>Dundee, Scotland, United Kingdom,</address>
+
+	<byline>
+	<affiliation>3 Genomic Research<lb/> Laboratory, Infectious Diseases Service, Geneva University Hospitals and the University of Geneva,</affiliation>
+	</byline>
+
+	<address>Geneva, Switzerland,</address>
+
+	<byline>
+	<affiliation>4 Division of Plant Science, College of Life<lb/> Sciences, University of Dundee at SCRI,</affiliation>
+	</byline>
+
+	<address>Dundee, Scotland, United Kingdom</address>
+
+	
+
+	Citation:
+	<reference>Pritchard L, Liu H, Booth C, Douglas E, François P, et al. (2009) Microarray Comparative Genomic Hybridisation Analysis Incorporating Genomic<lb/> Organisation, and Application to Enterobacterial Plant Pathogens. PLoS Comput Biol 5(8): e1000473.</reference>
+
+	<idno>doi:10.1371/journal.pcbi.1000473<lb/></idno>
+
+	Editor:
+	<editor>Weixiong Zhang,</editor>
+
+	<byline>
+	<affiliation>Washington University in Saint Louis,</affiliation>
+	</byline>
+
+	<address>United States of America<lb/></address>
+
+	<note type="submission">Received February 5, 2009; Accepted July 16, 2009;</note>
+
+	Published
+	<date>August 21, 2009<lb/></date>
+
+	Copyright:
+	<note type="copyright">ß 2009 Pritchard et al. This is an open-access article distributed under the terms of the Creative Commons Attribution License, which permits<lb/> unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.<lb/></note>
+
+	Funding: 
+	<note type="funding">This work was supported by the Scottish Government Rural and Environment Research and Analysis Directorate (RERAD) [SCR/908/03, SCR/842/04]. JS<lb/> and PF were also supported by the European Union [COST C05.0103 to JS] and the Swiss National Science Foundation [3100A0-116075/1 to PF, 3100A0-112370/1<lb/> to JS]. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.<lb/></note> 
+
+	Competing interests:
+    <note type="conflict">The authors have declared that no competing interests exist.<lb/></note>
+
+	* E-mail:
+	<email>lpritc@scri.ac.uk</email>
+
+	(LP);
+	<email>itoth@scri.ac.uk</email>
+
+	(IKT)<lb/> 
+
+	<reference>PLoS Computational Biology | www.ploscompbiol.org<lb/> August 2009 | Volume 5 | Issue 8 | e1000473</reference>
+
+		</front>
+	</text>
+</tei>

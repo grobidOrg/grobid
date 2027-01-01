@@ -1,0 +1,120 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0263302"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Tailor-made biochar systems: Interdisciplinary<lb/> evaluations of ecosystem services and farmer<lb/> livelihoods in tropical agro-ecosystems<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Severin-Luca Bellè ID 1<lb/> , Jean Riotte 2,3 , Norman Backhaus 1,4 , Muddu Sekhar 3,5 ,<lb/> Pascal Jouquet 3,6 , Samuel Abiven 7,8 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Geography, University of Zurich</affiliation>,
+	</byline>
+
+	<address>Zurich, Switzerland</address>,
+
+	<byline>
+	<affiliation>2 Ge ´osciences Environnement<lb/> Toulouse, Universite ´Paul-Sabatier, IRD, CNRS</affiliation>,
+	</byline>
+
+	<address>Toulouse, France</address>,
+
+	<byline>
+	<affiliation>3 Indo-French Cell for Water Science,<lb/> Indian Institute of Science</affiliation>,
+	</byline>
+
+	<address>Bangalore, Karnataka, India</address>,
+
+	<byline>
+	<affiliation>4 University Research Priority Programme (URPP)<lb/> Global Change and Biodiversity, University of Zurich</affiliation>,
+	</byline>
+
+	<address>Zurich, Switzerland</address>,
+
+	<byline>
+	<affiliation>5 Department of Civil Engineering,<lb/> Indian Institute of Science</affiliation>,
+	</byline>
+
+	<address>Bangalore, Karnataka, India</address>,
+
+	<byline>
+	<affiliation>6 Institut d&apos;e ´cologie et des Sciences de<lb/> l&apos;environnement, IESS-Paris UMR Sorbonne Universite ´, UPEC, CNRS, IRD, INRAe, FEST Team,</affiliation>
+	</byline>
+
+	<address>Bondy,<lb/> France,</address>
+
+	<byline>
+	<affiliation>7 De ´partement de Ge ´osciences, Laboratoire de Ge ´ologie, CNRS -E ´cole Normale Supe ´rieure, PSL<lb/> University Institut Pierre Simon Laplace</affiliation> ,
+	</byline>
+
+	<address>Paris, France</address>,
+
+	<byline>
+	<affiliation>8 CEREEP-Ecotron Ile De France, ENS, CNRS, PSL<lb/> University</affiliation>,
+	</byline>
+
+	<address>St-Pierre-lès-Nemours, France<lb/></address>
+
+	*
+	<email>abiven@biotite.ens.fr</email>
+
+	
+
+	<title level="j">PLOS ONE<lb/></title>
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0263302 January 28, 2022<lb/></reference>
+
+	<page>1 / 24<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Bellè S-L, Riotte J, Backhaus N, Sekhar<lb/> M, Jouquet P, Abiven S (2022) Tailor-made<lb/> biochar systems: Interdisciplinary evaluations of<lb/> ecosystem services and farmer livelihoods in<lb/> tropical agro-ecosystems. PLoS ONE 17(1):<lb/> e0263302</reference>.
+
+	<idno>https://doi.org/10.1371/journal.<lb/> pone.0263302<lb/></idno>
+
+	Editor:
+	<editor>Primo Proietti</editor>,
+
+	<byline>
+	<affiliation>Universita degli Studi di<lb/> Perugia</affiliation>,
+	</byline>
+
+	<address>ITALY<lb/></address>
+
+	<note type="submission">Received: July 27, 2021<lb/> Accepted: January 16, 2022<lb/></note>
+
+	Published:
+	<date>January 28, 2022<lb/></date>
+
+	Peer Review History: PLOS recognizes the<lb/> benefits of transparency in the peer review<lb/> process; therefore, we enable the publication of<lb/> all of the content of peer review and author<lb/> responses alongside final, published articles. The<lb/> editorial history of this article is available here:<lb/>
+
+	<idno>https://doi.org/10.1371/journal.pone.0263302<lb/></idno>
+
+	Copyright:
+	<note type="copyright">© 2022 Bellè et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All relevant data<lb/> available from Zenodo: DOI 10.5281/zenodo.<lb/> 5769577.<lb/></note>
+
+	Funding:
+	<note type="funding">This work was supported by the Swiss<lb/> National Science Foundation (https://www.snf.ch/<lb/> en) grant number 200021_178768 awarded to SA.<lb/> The funders had no role in study design, data<lb/> collection and analysis, decision to publish, or<lb/> preparation of the manuscript.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.<lb/></note>
+
+	<title level="j">PLOS ONE</title>
+		</front>
+	</text>
+</tei>

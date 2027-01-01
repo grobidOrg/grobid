@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_Duguet_12279"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Toward a computational and experimental model of a poly-epoxy surface<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Thomas Duguet * , Camille Bessaguet, Maëlenn Aufray, Jérôme Esvan, Cédric Charvillat,<lb/> Constantin Vahlas, Corinne Lacaze-Dufaure<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>CIRIMAT, CNRS -Université de Toulouse,</affiliation>
+	</byline>
+
+	<address>4, allée Emile Monso, BP-44362, 31030 Toulouse Cedex 4, France<lb/></address>
+
+	Keywords:<lb/>
+	<keyword>Epoxy<lb/> Amine<lb/> Surface science<lb/> AFM<lb/> XPS DFT<lb/></keyword>
+
+	
+
+	* Corresponding author. Tel.:
+	<phone>+33 05 34 32 34 39.<lb/></phone>
+
+	E-mail address:
+	<email>thomas.duguet@ensiacet.fr</email>
+
+	(
+	<byline>
+	<docAuthor>T. Duguet</docAuthor>
+	</byline>
+	).<lb/>
+
+	<idno>http://dx.doi.org/10.1016/j.apsusc.2014.10.096</idno>
+
+		</front>
+	</text>
+</tei>

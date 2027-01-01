@@ -1,0 +1,70 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_853911v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<page>1 of 27<lb/></page>
+
+	Willis, Kamphausen, et al. 2019<lb/>
+
+	<docTitle>
+	<titlePart>Restoration, dispersal and settlement of native European oyster (Ostrea<lb/> edulis) in energetic tidal areas.<lb/></titlePart>
+	</docTitle>
+
+	Running head: Oyster settlement models<lb/>
+
+	<date>23 rd November 2019<lb/></date>
+
+	<byline>
+	<docAuthor>Jay Willis 1* , Lisa Kamphausen 2 , Anthony Jensen 3 , Roger J.H. Herbert 4 , Elfed Jones 5<lb/></docAuthor>
+	</byline>
+
+    <!-- Keep it as it is -->
+	<byline>
+	<affiliation>1. Corresponding author. Turnpenny Horsfield Associates</affiliation>
+	</byline>
+
+	<address>UK</address>.
+	(
+	<email>jkwillis@gmail.com</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>2. Scottish Natural Heritage,</affiliation>
+	</byline>
+
+	<address>Inverness, IV3 8NW UK.<lb/></address>
+
+	<byline>
+	<affiliation>3. University of Southampton,</affiliation>
+	</byline>
+
+	<address>SO17 1BJ UK.<lb/></address>
+
+	<byline>
+	<affiliation>4. University of Bournemouth,</affiliation>
+	</byline>
+
+	<address>BH1 3LT UK.<lb/></address>
+
+	<byline>
+	<affiliation>5. HR Wallingford Ltd.</affiliation>
+	</byline>
+
+	<address>OX10 8BA UK.<lb/></address>
+
+	Word count 4984<lb/>
+
+	Willis, Kamphausen, et al. 2019
+
+	
+
+	Keywords<lb/>
+	<keyword>Benign invasion Connectivity<lb/> ELAM Eulerian Lagrangian Agent Based Model<lb/> Habitat restoration<lb/> PLD Pelagic larval duration<lb/> Range collapse<lb/> Spat fall</keyword>
+
+		</front>
+	</text>
+</tei>

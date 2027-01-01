@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_165._09"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>High-Bandwidth Address Translation<lb/> for Multiple-Issue Processors<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Todd M. Austin Gurindar S. Sohi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Computer Sciences Department<lb/> University of Wisconsin-Madison<lb/></affiliation>
+	</byline>
+
+	<address>1210 W. Dayton Street<lb/> Madison, WI 53706<lb/></address>
+
+	<email>faustin,sohig@cs.wisc.edu</email>
+
+	
+
+	Appears in: &quot;<meeting>Proceedings of the 23rd Annual International Symposium on Computer Architecture</meeting>&quot;
+		</front>
+	</text>
+</tei>

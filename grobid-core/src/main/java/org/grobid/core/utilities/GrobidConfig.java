@@ -1,9 +1,24 @@
+/*
+ * Copyright 2008-2026 GROBID contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package org.grobid.core.utilities;
 
 import java.util.List;
 
 /**
- * This class is a bean for the YAML configuation of the GROBID instance.  
+ * This class is a bean for the YAML configuration of the GROBID instance.
  *
  */
 public class GrobidConfig {
@@ -21,12 +36,12 @@ public class GrobidConfig {
 
         public String languageDetectorFactory;
         public String sentenceDetectorFactory;
-  
-        public int concurrency = 10;  
+
+        public int concurrency = 10;
         public int poolMaxWait = 1;
-        
-        public DelftParameters delft; 
-        public WapitiParameters wapiti; 
+
+        public DelftParameters delft;
+        public WapitiParameters wapiti;
         public List<ModelParameters> models;
     }
 
@@ -40,6 +55,11 @@ public class GrobidConfig {
         public String path;
         public int memoryLimitMb = 6096;
         public int timeoutSec = 60;
+        // drop glyphs lying entirely outside the current clip path (hidden text carried by
+        // embedded figure PDFs); the pdfalto binaries shipped in grobid-home support
+        // -discardClippedText, so this is on by default. Set to false when pointing
+        // grobid-home at a pdfalto build that predates the option.
+        public boolean discardClippedText = true;
     }
 
     public static class ConsolidationParameters {
@@ -51,6 +71,9 @@ public class GrobidConfig {
     public static class CrossrefParameters {
         public String mailto;
         public String token;
+        public int timeoutSec = 60;
+        public long minRequestIntervalMs = -1;
+        public boolean postValidation = true;
     }
 
     public static class HostParameters {
@@ -58,8 +81,9 @@ public class GrobidConfig {
         public String host;
         public int port;
         public String url;
+        public int timeoutSec = 60;
     }
-    
+
     public static class DelftParameters {
         /**
          * Generic parameters relative to the DeLFT engine
@@ -89,6 +113,8 @@ public class GrobidConfig {
          * Parameters relative to a specific DeLFT model (train and runtime)
          */
         public String architecture;
+        // suffix of the model directory, <model>-<architecture>-<suffix> (DeLFT --suffix)
+        public String suffix;
         public boolean useELMo = false;
         public String embeddings_name = "glove-840B";
         public String transformer;
@@ -105,9 +131,9 @@ public class GrobidConfig {
         public int batch_size = -1;
     }
 
-    public static class ModelParameters {   
-        public String name;   /* name of model */
-        public String engine; /* value wapiti or delft */ 
+    public static class ModelParameters {
+        public String name; /* name of model */
+        public String engine; /* value wapiti or delft */
 
         public WapitiModelParameters wapiti;
         public DelftModelParameters delft;

@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC4407179"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">M E E T I N G A B S T R A C T<lb/></note>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>Bronchial hyperreactivity induced by tropomyosins<lb/> from cockroach and shrimp: a mouse model to<lb/> study in vivo cross-reactivity<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Thalita Martins * , Marina Dias, Rafael Prado, Thamires Milani, Adriana S Moreno, Luana Maia, Vânia Bonato,<lb/> Simone Ramos, Marcos Borges, L Karla Arruda<lb/></docAuthor>
+	</byline>
+
+	From 
+	<meeting>3rd WAO International Scientific Conference (WISC) 2014<lb/> Rio de Janeiro, Brazil. 6-9 December 2014</meeting>
+
+	
+
+	Published:
+	<date>8 April 2015<lb/></date>
+
+	<idno>doi:10.1186/1939-4551-8-S1-A264<lb/></idno>
+
+	Cite this article as:
+	<reference>Martins et al.: Bronchial hyperreactivity induced by<lb/> tropomyosins from cockroach and shrimp: a mouse model to study in<lb/> vivo cross-reactivity. World Allergy Organization Journal 2015 8(Suppl 1):A264.<lb/></reference>
+
+	<note type="copyright">© 2015 Martins et al; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the Creative Commons<lb/> Attribution License (http://creativecommons.org/licenses/by/4.0), which permits unrestricted use, distribution, and reproduction in<lb/> any medium, provided the original work is properly cited. The Creative Commons Public Domain Dedication waiver (http://<lb/> creativecommons.org/publicdomain/zero/1.0/) applies to the data made available in this article, unless otherwise stated.</note>
+
+		</front>
+	</text>
+</tei>

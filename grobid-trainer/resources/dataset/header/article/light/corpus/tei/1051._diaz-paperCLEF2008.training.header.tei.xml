@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1051._diaz-paperCLEF2008"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>SINAI at ImageCLEFmed 2008<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>M.C. Díaz-Galiano, M.A. García-Cumbreras, M.T. Martín-Valdivia,<lb/> L.A. Ureña-López, A. Montejo-Ráez<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Jaén. Computer Science Department<lb/> Grupo Sistemas Inteligentes de Acceso a la Información<lb/> Campus Las Lagunillas,</affiliation>
+	</byline>
+
+	<address>Ed. A3, E-23071, Jaén, Spain<lb/></address>
+
+	<email>{mcdiaz,magc,maite,laurena,amontejo}@ujaen.es</email>
+
+	
+
+	Categories and Subject Descriptors<lb/> 
+	<keyword>H.3 [Information Storage and Retrieval]: H.3.1 Content Analysis and Indexing; H.3.3 Infor-<lb/>mation Search and Retrieval; H.3.4 Systems and Software</keyword>
+
+	Keywords<lb/>
+	<keyword>Visual and textual retrieval, Indexing, Ontologies, MeSH, UMLS</keyword>
+
+		</front>
+	</text>
+</tei>

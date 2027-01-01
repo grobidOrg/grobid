@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_080671v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<docTitle>
+	<titlePart>Extracellular peptidases in subsurface sediments of the White Oak River estuary, NC,<lb/> suggest microbial community adaptation to oxidize degraded organic matter<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Andrew D. Steen 1,* , Richard T. Kevorkian 2 , Jordan T. Bird 2 , Nina Dombrowski 3 ,<lb/> Brett J. Baker 3 , Shane M. Hagen 1,6 , Katherine H. Mulligan 1,4,7 , Jenna M. Schmidt 1 ,<lb/> Austen T. Webber 1,8 , Marc J. Alperin 5<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Department of Earth and Planetary Sciences, University of Tennessee,</affiliation>
+	</byline>
+
+	<address>Knoxville,<lb/> Tennessee, USA<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Microbiology, University of Tennessee,</affiliation>
+	</byline>
+
+	<address>Knoxville, Tennessee, USA<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Marine Science, University of Texas-Austin, Marine Science Institute,<lb/></affiliation>
+	</byline>
+
+	<address>Port Aransas, Texas, USA<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Biology, University of North Carolina at Chapel Hill,</affiliation>
+	</byline>
+
+	<address>Knoxville,<lb/> Tennessee, USA<lb/></address>
+
+	<byline>
+	<affiliation>5 Department of Marine Sciences, University of North Carolina at Chapel Hill,</affiliation>
+	</byline>
+
+	<address>USA<lb/></address>
+
+	<byline>
+	<affiliation>6 Present address: College of Medicine, University of Tennessee Health Science Center,<lb/></affiliation>
+	</byline>
+
+	<address>Memphis, Tennessee, USA<lb/></address>
+
+	<byline>
+	<affiliation>7 Present address: Brody School of Medicine, East Carolina University,</affiliation>
+	</byline>
+
+	<address>Greenville, North<lb/> Carolina, USA<lb/></address>
+
+	<byline>
+	<affiliation>8 Present address: Department of Biological Sciences, Louisiana State University,</affiliation>
+	</byline>
+
+	<address>Baton<lb/> Rouge, Louisiana, USA<lb/></address>
+
+	* Corresponding:
+	<email>asteen1@utk.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

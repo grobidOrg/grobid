@@ -1,0 +1,78 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_nihms743075"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>KnowSim: A Document Similarity Measure on Structured<lb/> Heterogeneous Information Networks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Chenguang Wang † , Yangqiu Song ‡ , Haoran Li † , Ming Zhang † , and Jiawei Han ‡<lb/></docAuthor>
+	</byline>
+
+
+	<byline>
+	<docAuthor>Chenguang Wang</docAuthor>
+	</byline>
+	:
+	<email>wangchenguang@pku.edu.cn</email>
+
+	;
+	<byline>
+	<docAuthor>Yangqiu Song</docAuthor>
+	</byline>
+	:
+	<email>yqsong@illinois.edu</email>
+
+	;
+	<byline>
+	<docAuthor>Haoran Li</docAuthor>
+	</byline>
+	:<lb/>
+	<email>lihaoran_2012@pku.edu.cn</email>
+
+	;
+	<byline>
+	<docAuthor>Ming Zhang</docAuthor>
+	</byline>
+	:
+	<email>mzhang_cs@pku.edu.cn</email>
+
+	;
+	<byline>
+	<docAuthor>Jiawei Han</docAuthor>
+	</byline>
+	:
+	<email>hanj@illinois.edu<lb/></email>
+
+	<byline>
+	<affiliation>† School of EECS, Peking University<lb/></affiliation> <affiliation>‡ Department of Computer Science, University of Illinois at Urbana-Champaign</affiliation>
+	</byline>
+
+	
+
+	HHS Public Access<lb/> 
+	<note type="doctype">Author manuscript<lb/></note>
+	<title level="j">Proc IEEE Int Conf Data Min</title>. 
+	<note type="doctype">Author manuscript</note>; 
+	available in PMC 
+	<date>2016 March 29</date>.<lb/>
+
+	Published in final edited form as:<lb/>
+	<reference>Proc IEEE Int Conf Data Min. 2015 November ; 2015: 1015-1020. </reference>
+
+	<idno>doi:10.1109/ICDM.2015.131</idno>.<lb/>
+
+	<note type="doctype">Author Manuscript<lb/></note> 
+	<note type="doctype">Author Manuscript<lb/></note> 
+	<note type="doctype">Author Manuscript<lb/></note> 
+	<note type="doctype">Author Manuscript<lb/></note> 
+
+
+		</front>
+	</text>
+</tei>

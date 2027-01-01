@@ -1,0 +1,91 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_069179v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Title:
+	<docTitle>
+	<titlePart>iELVis: An open source MATLAB toolbox for localizing and visualizing<lb/> human intracranial electrode data<lb/></titlePart>
+	</docTitle>
+
+	Authors:<lb/>
+	<byline>
+	<docAuthor>Groppe, David M. (1,2), Bickel, Stephan (3,4), Dykstra, Andrew R. (5), Wang,<lb/> Xiuyuan (6,7), Mégevand, Pierre (2,8), Mercier, Manuel R. (3,9,10), Lado, Fred<lb/> A. (3,10), Mehta, Ashesh D. (2)*, Honey, Christopher J. (1)*<lb/></docAuthor>
+	</byline>
+
+	*=equal senior authorship<lb/>
+
+	<byline>
+	<affiliation>1. Department of Psychology, University of Toronto,</affiliation>
+	</byline>
+
+	<address>Toronto, ON M5S SG3,<lb/> Canada<lb/></address>
+
+	<byline>
+	<affiliation>2. Department of Neurosurgery, Hofstra Northwell School of Medicine, and<lb/> Feinstein Institute for Medical Research,</affiliation>
+	</byline>
+
+	<address>Manhasset, NY 11030, USA<lb/></address>
+
+	<byline>
+	<affiliation>3. Department of Neurology, Montefiore Medical Center,</affiliation>
+	</byline>
+
+	<address>Bronx, NY 10467, USA<lb/></address>
+
+	<byline>
+	<affiliation>4. Department of Neurology, Stanford University,</affiliation>
+	</byline>
+
+	<address>Stanford, CA 94305, USA<lb/></address>
+
+	<byline>
+	<affiliation>5. Department of Neurology, Ruprecht-Karls-Universität Heidelberg,</affiliation>
+	</byline>
+
+	<address>69120<lb/> Heidelberg, Germany<lb/></address>
+
+	<byline>
+	<affiliation>6. Department of Neurology, New York University School of Medicine,</affiliation>
+	</byline>
+
+	<address>New<lb/> York, NY 10016, USA<lb/></address>
+
+	<byline>
+	<affiliation>7. Department of Radiology, New York University School of Medicine,</affiliation>
+	</byline>
+
+	<address>New<lb/> York, NY 10016, USA<lb/></address>
+
+	<byline>
+	<affiliation>8. Division of Neurology, Department of Clinical Neuroscience, Hôpitaux<lb/> Universitaires de Genève,</affiliation>
+	</byline>
+
+	<address>1211 Geneva, Switzerland<lb/></address>
+
+	<byline>
+	<affiliation>9. Centre de Recherche Cerveau et Cognition (CerCo), CNRS, UMR5549,<lb/></affiliation>
+	</byline>
+
+	<address>Pavillon Baudot CHU Purpan, BP 25202, 31052 Toulouse Cedex, France;<lb/></address>
+
+	<byline>
+	<affiliation>Université Paul Sabatier,</affiliation>
+	</byline>
+
+	<address>Toulouse, France<lb/></address>
+
+	<byline>
+	<affiliation>10. Department of Neuroscience, Albert Einstein College of Medicine,</affiliation>
+	</byline>
+
+	<address>Bronx, NY<lb/> 10461, USA</address>
+
+	
+
+		</front>
+	</text>
+</tei>

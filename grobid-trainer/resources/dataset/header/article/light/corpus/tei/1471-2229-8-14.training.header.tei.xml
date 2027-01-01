@@ -1,0 +1,141 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1471-2229-8-14"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<publisher>BioMed Central<lb/> </publisher>
+
+	<page>Page 1 of 8<lb/></page> 
+
+	(page number not for citation purposes)<lb/>
+	
+	<title level="j">BMC Plant Biology<lb/></title>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<note type="doctype">Research article<lb/></note>
+
+	<docTitle>
+	<titlePart>BAC libraries construction from the ancestral diploid genomes of<lb/> the allotetraploid cultivated peanut<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Patricia M Guimarães* †1 , Olivier Garsmeur †2 , Karina Proite †1,3 ,<lb/> Soraya CM Leal-Bertioli 1 , Guilhermo Seijo 4 , Christian Chaine 2 ,<lb/> David J Bertioli 5 and Angelique D&apos;Hont 2<lb/></docAuthor>
+	</byline>
+
+	Address:
+	<byline>
+	<affiliation>1 Biotechnology Unit, Embrapa Genetic Resources and Biotechnology,</affiliation>
+	</byline>
+
+	<address>Brasília, DF, Brazil,</address>
+
+	<byline>
+	<affiliation>2 Centre de Coopération International en<lb/> Recherche Agronomique pour le Developpement (CIRAD),</affiliation>
+	</byline>
+
+	<address>Montpellier, France,</address>
+
+	<byline>
+	<affiliation>3 Cell Biology Department, IB-University of Brasília (UnB),<lb/></affiliation>
+	</byline>
+
+	<address>Brasília, DF, Brazil,</address>
+
+	<byline>
+	<affiliation>4 Plant Cytogenetics and Evolution Laboratory, Instituto de Botánica del Nordeste,</affiliation>
+	</byline>
+
+	<address>Corrientes, Argentina and</address>
+
+	<byline>
+	<affiliation>5 Biotechnology<lb/> and Genomic Sciences Department, Campus II Catholic University of Brasília,</affiliation>
+	</byline>
+
+	<address>Brasília, DF, Brazil<lb/></address>
+
+	Email:
+	<byline>
+	<docAuthor>Patricia M Guimarães*</docAuthor>
+	</byline>
+	-
+	<email>messenbe@cenargen.embrapa.br</email>; 
+
+
+	<byline>
+	<docAuthor>Olivier Garsmeur</docAuthor>
+	</byline>
+	-
+	<email>olivier.garsmeur@cirad.fr</email>;<lb/> 
+
+
+	<byline>
+	<docAuthor>Karina Proite</docAuthor>
+	</byline>
+	-
+	<email>proite@gmail.com</email>; 
+
+
+	<byline>
+	<docAuthor>Soraya CM Leal-Bertioli</docAuthor>
+	</byline>
+	-
+	<email>soraya@cenargen.embrapa.br</email>; 
+
+
+	<byline>
+	<docAuthor>Guilhermo Seijo</docAuthor>
+	</byline>
+	-
+	<email>jgseijo@yahoo.com</email>;<lb/> 
+
+
+	<byline>
+	<docAuthor>Christian Chaine</docAuthor>
+	</byline>
+	-
+	<email>christian.chaine@cirad.fr</email>; 
+
+
+	<byline>
+	<docAuthor>David J Bertioli</docAuthor>
+	</byline>
+	-
+	<email>david@pos.ucb.br</email>; 
+
+
+	<byline>
+	<docAuthor>Angelique D&apos;Hont</docAuthor>
+	</byline>
+	-
+	<email>angelique.dhont@cirad.fr<lb/></email>
+
+	* Corresponding author 
+	†Equal contributors 
+
+	
+
+	Published:
+	<date>29 January 2008<lb/></date>
+
+	<reference>BMC Plant Biology 2008, 8:14</reference>
+
+	<idno>doi:10.1186/1471-2229-8-14<lb/></idno>
+
+	<note type="submission">Received: 30 August 2007<lb/> Accepted: 29 January 2008<lb/></note>
+
+	This article is available from:
+	<ptr type="web">http://www.biomedcentral.com/1471-2229/8/14<lb/></ptr>
+
+	<note type="copyright">© 2008 Guimarães et al; licensee BioMed Central Ltd.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0),<lb/> which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited.<lb/></note>
+
+	<reference>BMC Plant Biology 2008, 8:14<lb/></reference>
+	
+	<ptr type="web">http://www.biomedcentral.com/1471-2229/8/14</ptr>
+
+		</front>
+	</text>
+</tei>

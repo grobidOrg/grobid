@@ -1,0 +1,54 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1186_1471-2105-15-237"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">S O F T W A R E<lb/></note>
+
+	<note type="doctype">Open Access<lb/></note>
+
+	<docTitle>
+	<titlePart>Simulate_PCR for amplicon prediction and<lb/> annotation from multiplex, degenerate primers<lb/> and probes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Shea N Gardner * and Tom Slezak</docAuthor>
+	</byline>
+
+	
+
+	Keywords:
+	<keyword>PCR target prediction software, HIV 1, Coronaviridae, Multiplex PCR, Amplicon prediction, Degenerate<lb/> PCR, Consensus PCR<lb/></keyword>
+
+	* Correspondence:
+	<email>gardner26@llnl.gov<lb/></email>
+
+	<byline>
+	<affiliation>Computations/Global Security, Lawrence Livermore National Laboratory<lb/> (LLNL),</affiliation>
+	</byline>
+
+	<address>Livermore, CA 94550, USA<lb/></address>
+
+	<note type="copyright">© 2014 Gardner and Slezak; licensee BioMed Central Ltd. This is an Open Access article distributed under the terms of the<lb/> Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.0), which permits unrestricted use,<lb/> distribution, and reproduction in any medium, provided the original work is properly credited. The Creative Commons Public<lb/> Domain Dedication waiver (http://creativecommons.org/publicdomain/zero/1.0/) applies to the data made available in this<lb/> article, unless otherwise stated.<lb/></note>
+
+	<reference>Gardner and Slezak BMC Bioinformatics 2014, 15:237<lb/> http://www.biomedcentral.com/1471-2105/15/237<lb/></reference>
+
+	Auspices<lb/>
+	<note type="funding">This work performed under the auspices of the U.S. Department of Energy<lb/> by Lawrence Livermore National Laboratory under Contract DE-AC52-<lb/>07NA27344.<lb/></note>
+
+	<note type="submission">Received: 17 October 2013 Accepted: 24 June 2014<lb/></note>
+
+	Published:
+	<date>9 July 2014<lb/></date>
+
+	<idno>doi:10.1186/1471-2105-15-237<lb/></idno>
+
+	Cite this article as:
+	<reference>Gardner and Slezak: Simulate_PCR for amplicon<lb/> prediction and annotation from multiplex, degenerate primers and<lb/> probes. BMC Bioinformatics 2014 15:237.</reference>
+
+		</front>
+	</text>
+</tei>

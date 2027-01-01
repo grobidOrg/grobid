@@ -4,6 +4,199 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+- Parameter `flavor` for `/api/processReferences`, which selects the segmentation model as in `/api/processFulltextDocument` #1715
+- `GET /api/flavors` lists the flavors known to the service, each with the models that have a variant for it in `grobid-home` #1715
+- Skills for AI coding assistants, in the open Agent Skills format, under `.agents/skills/`, covering the recurring development tasks (build and tests, model training, end-to-end evaluation, training data, diagnosis of an extraction error, local Deep Learning set-up, measuring a change, adding a model or a flavor), see the [notes for developers](doc/Notes-grobid-developers.md#skills-for-coding-assistants)
+- BlingFire sentence segmentation rules customised for scientific and technical text, with one model per language (English, German and French) under `grobid-home/sentence-segmentation/blingfire/`: additional abbreviations ("Fig.", "Vol.", "Proc.", German and French abbreviations) and no break after a bullet or number starting a paragraph. With BlingFire selected, a missing model file is an error
+- Header `doi` field in the end-to-end evaluation of the full model. It is part of the header instance-level results, which are therefore not comparable with the benchmarks published before it was evaluated
+- arXiv corpus (`COMET_arxiv_1091`, authors and affiliations of arXiv preprints, test split of cometadata/arxiv-author-affiliations) in the end-to-end evaluation workflow, scored with the vendored author/affiliation scorer (`.github/scripts/evaluation/score_arxiv.py`) and selected with the label `corpus:arxiv`; the light flavors, which extract no affiliation, are scored on their authors only
+- Labels `flavor:article/light` and `flavor:article/light-ref` of the end-to-end evaluation workflow, which evaluate the light flavors of a pull request, each with its own report, comment and baseline
+- Input `glutton_url` of the end-to-end evaluation workflow: the biblio-glutton instance of a manual run with consolidation, taking precedence over the repository variable `GROBID_EVAL_GLUTTON_URL` and over the instance of `grobid-evaluation.yaml`; the instance used is written in the report
+- Three variants of the full Docker image, from `Dockerfile.delft` with the new `TORCH_BUILD` build argument: `{version}-full-gpu` (CUDA 12.8, linux/amd64 for Turing and newer GPUs and linux/arm64 for Ampere and newer, e.g. GH200, GB200, DGX Spark; `{version}-full` stays as its alias), `{version}-full-gpu-cu126` (CUDA 12.6, which also runs on pre-Turing GPUs such as V100 and P100, linux/amd64) and `{version}-full-cpu` (CPU-only PyTorch, without the CUDA libraries, linux/amd64 and linux/arm64)
+
+### Changed
+- Author-affiliation linking: an author that the markers leave without affiliation is no longer given the nearest affiliation, nor, without coordinates, the next one in order. Those links pointed to another author's affiliation in 4 cases out of 10, and several authors piled on the same affiliation. An affiliation left without author still goes to its nearest author, one author only, so authors of a header without usable markers can now stay without affiliation
+- Author-affiliation linking: an affiliation left without author is no longer given to its nearest author when that author already has an affiliation; it stays in the TEI without author. Such a leftover was another author's affiliation, or stray text such as a present address, in 4 cases out of 5
+- Header authors: when the author list is printed twice, on a repository cover page or the first page of a journal and then in the article, the list with more affiliation markers is kept instead of the first one. The first one is often without markers and, on a cover page, limited to the first authors, so affiliations were not linked and authors were missing
+- An unknown `flavor` is now rejected with a `400` error that lists the known flavors, instead of processing the document with the standard models. A known flavor without trained models still uses the standard models #1715
+- End-to-end evaluation, arXiv corpus: the affiliations are scored on their raw text (`jatsEval -PincludeRawAffiliations=1`, new option) instead of a string rebuilt from the structured fields, whose fixed order and dropped second institution or laboratory counted correct affiliations as both missed and wrong. The authors are matched on all their forenames in full, no longer reduced to an initial after the first ("Lynn Redding Carlson" was compared as "Lynn R Carlson" with the gold full name), with their suffix ("Jr", "III"), and whatever the order of the name parts, honorifics, notes in parentheses or spacing of the initials ("Sun Wenxiang", "Abramowicz, M.A.", "Dr. Marco Baldan", "RY Chiao" now match). The affiliation and combined scores of `COMET_arxiv_1091` rise by about 20 points, the author scores by a few points, and are not comparable with earlier runs
+- Updated pdfalto to 0.7.0. An accent drawn as a separate glyph (TeX OT1 and many Type 1 subsets) no longer splits its word: "Müller" was tokenised as "M" + "üller" and "François" as "Franc" + "¸ois", garbling author names on 79 of 7,500 ICML, arXiv and bioRxiv papers. Accents with no precomposed character (a hat over a Greek letter, a bar over a math symbol) are kept instead of dropped, and subscripts after an accented math symbol are now separate tokens. Line-number columns with sparse or accumulated numbering are recognised and removed, while footnote and reference numbers at the margin are kept (kermitt2/pdfalto#241). Every token of a superscript run that opens a line is now detected, not only the first, so the `<SP>` of multi-token affiliation markers and callouts (`1, 2, *`) lands after the whole run (kermitt2/pdfalto#252). The bundled xpdf moves to 4.06 (security fixes; a more robust font ascent heuristic gives a different `VPOS`/`HEIGHT` to some glyphs of math and symbol fonts, which can regroup a few blocks), and the bundled static libraries are updated. The command-line options GROBID passes are unchanged <!-- codespell:ignore ois -->
+
+### Changed
+- Deep Learning models now run on PyTorch: DeLFT 0.4.6 (TensorFlow 2.17) → DeLFT 1.3.0 (PyTorch 2.11), installed from PyPI with its `tensorflow-models` extra (`DELFT_VERSION` in `Dockerfile.delft`). TensorFlow is no longer needed; Python 3.10–3.13 is supported; GPU builds use CUDA 12.8, bundled with the PyTorch wheel.
+- The shipped DeLFT models, trained with DeLFT 0.4.x (`model_weights.hdf5`), are unchanged: DeLFT 1.x maps their weights onto PyTorch at load time (with `h5py`), with the same results as with TensorFlow. The same holds for custom models of DeLFT 0.4.x, except those using ELMo or the `BERT_CRF_CHAR*` architectures.
+- A DeLFT model is loaded from `grobid-home/models/<name>-<architecture>[-<suffix>]`, the suffix being set by the new optional `delft.suffix` model parameter (unset for the shipped models) and inherited by flavors. A missing model directory is now an error naming the directory.
+- Training a DeLFT model passes `--embedding` (`delft.embeddings_name`) and `--suffix` (`delft.suffix`, when set) to DeLFT, so that the trained model lands in the directory it is loaded from.
+- Full Docker image: PyTorch CPU thread pool set to 4 threads (`OMP_NUM_THREADS`/`MKL_NUM_THREADS`), JEP 4.3.2.
+
+### Fixed
+- An ORCID icon is now given to the author printed just before it on the same line, when this author has no ORCID yet. It was given to any name its link touched, even by a hair: a name of the line above, which also lost its last letters ("Fang" became "Fan"), or the author after the comma; an icon that touched no text was ignored
+- A list of authors printed again in the header (article page after a repository cover page, ORCID list, contact lines) was dropped with all it contained. It now completes the authors already found with what they do not have: ORCID, full forenames, title, suffix and, when it names most of the authors, affiliation markers
+- Training a flavor that has no model on disk yet (its first training) read the corpus of the standard model and replaced the standard model, without a message: the flavor is now always trained on its own corpus, into its own model. A flavor without corpus, or an unknown flavor name, is an error
+- A Python 3.13 environment was rejected when starting GROBID with DeLFT models, although documented as supported. The versions accepted are now those of DeLFT 1.x, 3.10 to 3.13
+- `grobid-home/scripts/install_jep_lib.sh` built JEP 4.0.2 while GROBID uses 4.3.2, and reported a success when the library could not be copied: it installs the version of `build.gradle` and stops on error
+- `compare_reports.py` compares two local evaluation runs with different report suffixes (new options `--suffix` and `--baseline-suffix`), and warns when no report has a baseline
+- A callout to an equation of which only the number was recognized had a `target` that does not exist in the TEI, such an equation not being written: the callout has no `target` anymore
+- An affiliation printed twice in the header (under the authors and again in a first-page footnote, for instance) was attached twice to the same author, or written a second time under an author without name: it is now kept once (the same text under two different markers is kept twice)
+- A biblio-glutton URL ending with a slash (`consolidation.glutton.url`) made every consolidation request fail, the lookup being sent to `//service/lookup`: the trailing slash is now ignored
+- BlingFire sentence segmentation: sentence positions are taken from BlingFire's offsets instead of searching its sentence strings in the text, which failed when a sentence contained a line break and then cut the last character of the sentence
+
+### Removed
+- `useELMo` for training, which DeLFT 1.x does not support.
+
+## [0.9.1] - 2026-08-04
+
+### Added
+- Training web API to list ongoing trainings and interrupt a running one, releasing the per-model lock #1483
+- Development/model debug API exposing the first-level models for inspecting intermediate results #1439
+- Push-based export of JVM/process runtime metrics over OTLP, complementing the Prometheus scrape endpoint #1479
+- `/metrics/prometheus` endpoint now serves the Prometheus exposition format with JVM/process metrics, plus Prometheus/Grafana setup docs #1473
+- Linking-aware `affiliation_linked` metric in the end-to-end HEADER evaluation #1493 #1467
+- Rootless Docker images (Kubernetes/OpenShift friendly) #1442
+- Fail fast at startup when the grobid-home path contains spaces and Wapiti is the configured engine #1481
+- Apache 2.0 licence headers in source files #1485
+- Documentation: community page #1447, PDF-TEI Editor reference #1448, and instructions for adding new model flavors #1465
+- CI: CodeQL analysis workflow #1475, dependabot updates for GitHub Actions #1494, and runs on forks without publishing credentials #1451
+
+### Changed
+- Updated pdfalto to 0.6.2. Notable for GROBID: deterministic output (an uninitialised read and a use-after-free made line/block grouping depend on heap contents, so the same PDF could yield different `<TextLine>`/`<TextBlock>` structure across runs), bounded peak memory on very large or vector-heavy documents, superscript citation/affiliation callouts separated from adjacent words (token boundary now driven by pdfalto's own superscript detection), and several text-extraction fixes. The command-line options GROBID passes are unchanged.
+- pdfalto is now given GROBID's configured temp directory (`grobid.temp`, by default `grobid-home/tmp`) through `TMPDIR`. Since 0.6.1 pdfalto streams large page DOMs to a scratch file to bound peak memory and picks its location from `TMPDIR`, falling back to `/tmp` — which is tmpfs in most containers, so spilling there leaves peak memory unchanged and risks ENOSPC.
+- Reworked author–affiliation linking into a dedicated, unit-tested `AuthorAffiliationAssigner` with a priority-based strategy #1467
+- Preserve extracted affiliations when header consolidation rewrites authors, via staged reconciliation #1488
+- Parallelized the end-to-end evaluation scoring phase (~20 min → ~2 min), with upfront setup verification in the Python script #1487
+- Rewrote sentence-segmentation re-alignment as a drift-free forward two-pointer alignment and made language detection thread-safe #1457
+- Language-sensitive tokenization in `PDFALTOSaxHandler` instead of always using the default analyzer #1480
+- Only one training per model at a time; a concurrent request for the same model returns 409 Conflict #1477
+- Unified training-data file generation between the web API and batch mode #1508
+- Lexicon: added `Lexicon.builder()` for optional eager gazetteer pre-loading (lazy stays the default); `getInstance()` is now deprecated #1440
+- Lexicon: added 4 missing ISO 3166-1 country codes (BQ, CW, SS, SX) and migrated AN to its ISO 3166-3 form ANHH
+- Documentation: expanded the end-to-end evaluation and configuration guides and recorded the `grobid-evaluation` dataset DOI #1419 #1430 #1501
+- Dependency updates: OpenNLP 1.9.4 → 2.5, Jetty, jackson 2.21.4, DeLFT 0.4.6; dropped unused dependencies #1449 #1469 #1423
+- Replaced Powermock with Mockito #1458
+- Adopted Spotless for code formatting #1384, rewrote overloaded methods #1401, and added codespell spell-checking #1365 #1450 #1478
+
+### Fixed
+- Handle the exit codes pdfalto 0.6.1 introduced. Code 5 reports that the ALTO was written correctly but page streaming was disabled mid-run, so peak memory was no longer bounded; both execution paths rejected any non-zero exit and would have discarded these successful conversions. It is now a logged warning. Codes 4 (ALTO write failed) and 98 (allocation failure) are reported as `PDFALTO_CONVERSION_FAILURE` instead of falling through to `BAD_INPUT_DATA`, which blamed the PDF for a pdfalto-side failure.
+- JVM shutdown deadlock when closing JEP Python interpreters: close now runs on the owning worker thread and is idempotent #1506
+- HTTP 500 from `processFulltextDocument` when two footnotes share the same superscript marker; such callouts now fall back to plain text #1472
+- TEI paragraph boundaries no longer collapse when a paragraph starts right after a trailing reference marker #1482
+- Invalid/unbalanced XML in generated training data across models #1470, and unclosed `<bibl>` before `<other>` in reference-segmenter training data #1466
+- `xml:id` values in generated training files are now valid NCNames #1508
+- NPE in reference-segmenter training-data generation after segmentation retraining #1490
+- Document language is detected for segmentation training data instead of hardcoding `xml:lang="en"` #1460
+- Textual year/month/day fields stay in sync with the normalized publication date for library callers and non-TEI output paths #1463
+- `TextUtilities.clean()` no longer folds the letters æ/Æ and œ/Œ to ASCII "ae"/"oe"; typographic ligature expansion (fi/fl/ff) is unchanged #1461
+- Guard against out-of-range page index in citation annotation, which surfaced as HTTP 500 on malformed PDFs #1459
+- Model selection with mixed DeLFT/Wapiti engines and flavor selections, with clearer logging when a flavor falls back to the base model #1455
+- Citations consisting only of non-breaking spaces now return 204 No Content instead of HTTP 500 #1407
+- biblio-glutton health probe in the evaluation configuration check now targets an existing endpoint (`/service/data`) instead of always reporting a healthy glutton as unreachable #1492
+- Block/segmentation desync warning now includes the page number and a text excerpt so occurrences can be located and reproduced #1471
+- `./gradlew install` #1427, git revision information #1433, and Docker image summary #1429
+
+### Security
+- Prevent command injection through crafted PDF file names in the non-server `pdfalto` path: the command is no longer interpolated into a `bash -c` string but passed as positional parameters and exec'd via `"$@"` (GHSA-mgxf-7mg7-qpmf) #1477
+- Stop leaking a JVM thread per request on the `/api/modelTraining` endpoint by shutting down the per-request executor (GHSA-g2r5-4c8r-c84f) #1477
+- Remove the vulnerable JLine telnet server module from the classpath by depending on `jline-terminal` only instead of the `org.jline:jline` uber-jar pulled in transitively by `progressbar` (GHSA-47qp-hqvx-6r3f, GHSA-2r2c-cx56-8933) #1469
+- Upgrade jackson (core, databind, afterburner, dataformat-yaml) to 2.21.4 to address CVE-2026-54513 (array-element type allowlist bypass in polymorphic type validation) #1469
+- Upgrade Apache OpenNLP to 2.5 (arbitrary class loading via model manifest) and Jetty (HTTP request smuggling via chunked extension quoted-string parsing) #1449
+- Harden `ZipUtils` against zip-slip: each entry's canonical output path is validated against the target directory before any write (flagged by CodeQL) #1486
+
+## [0.9.0] - 2026-04-07
+
+### Added
+- Conflict of interest and author contributions statement extraction in header and segmentation models #1319
+- Extract figures, tables and equations from back/annex sections #1215
+- Extract URLs from PDF annotations in fulltext #1315
+- Mark consolidated bibliographical references and header explicitly in TEI output #1313
+- Include middle name and format initials in BibTeX output #1356
+- Fetch ORCID from Crossref when not extracted by Grobid #1406
+- Timeout configuration for consolidation requests (separate glutton and Crossref timeout) #1340
+- Lingua as an alternative for language recognition #1239
+- Blingfire as an alternative sentence segmentation engine #1378
+- Native support for Linux ARM 64 architecture
+- Multi-architecture Docker builds with ARM64 support (pdfalto and wapiti binaries for Linux ARM 64)
+- Support for Python environment managers (virtualenv, conda) for DeLFT integration #1010
+- Added version and revision information in the web UI #1390
+- Added health status indicator with periodic updates in the web UI #1403
+- Added more explanation and links to documentation in the web UI #1391
+- More informative `/api/health` endpoint, failing early when models are partially initialised #1373
+- `-modelPath` CLI argument for training and eval-mode model loading #1383, #1389
+- Evaluation script for running end-to-end evaluation from the repository root
+- Enabled trivy security code scanning #1295
+- Updated Citation.cff and SWID metadata #1341
+
+### Changed
+- Revised and updated the Crossref integration, with better handling of API limits and errors, in collaboration with Crossref team #1398
+- Upgraded to JDK 21 and Gradle 9 #1321
+- Updated TensorFlow to 2.17 with Python 3.10-3.11 support #1188
+- Updated pdfalto to 0.6.0
+- Updated wapiti to 1.5.1
+- Updated JEP to 4.3.1 #1332
+- Updated DeLFT to > 0.4.1 in documentation and Dockerfiles #1400
+- Updated JRuby to 9.4.12.1 and pragmatic segmenter #1293
+- Updated Docker base images from deprecated openjdk to eclipse-temurin (21.0.10_7)
+- Updated Dropwizard to address Trivy vulnerability in Docker image
+- Updated grobid-lucene-analyzers #1346
+- Updated dependency versions in build.gradle #1377
+- Extensive model retraining: header, segmentation, fulltext, article-light, and article-light-ref models updated across CRF, BidLSTM_CRF_FEATURES, and BidLSTM_ChainCRF_FEATURES architectures
+- Significant expansion of training data for segmentation, fulltext, header, name, and affiliation-address models
+- Refactored training framework for clearer extensibility #1393
+- Updated benchmark results #1392
+- Removed obsolete and unused models #1367
+- Enhanced documentation structure and clarity for newcomers #1310, #1382
+- Return XML by default when no HTTP Accept header is provided #1405
+- CI speed-up #1374
+
+### Fixed
+- Figures, tables and equations identifier uniqueness and overlapping IDs in body and annex #1342
+- IndexOutOfBoundException in ORCID search by annotation #1369
+- Missing logic to correctly get conflicts and credits in the output TEI
+- BibTeX index bug #1409
+- Revision link format in the web UI #1404
+- German wordforms failing to load in the Lexicon #1362
+- Honour instance-level Wapiti params in `train()` #1383
+- Evaluation script now works from the repository root
+- Docker build crash caused by dynamic Python environment version fetching #1348
+- Dockerfile for ARM Linux #1395
+- Full Docker image build restored #1371
+- `preload_embeddings.py` crash when download directory doesn't exist
+- Security-oriented regex improvements #1366
+- Coveralls build and Gradle deprecations #1347
+- Numerous training data corrections across all models
+
+## [0.8.2] - 2025-05-11
+
+### Added
+- New model specialization/variants (flavors) mechanism #1151
+- Specialization/variant process for a lightweight processing that covers other types of scientific articles that are not following the general segmentation schema (e.g., corrections, editorial letters, etc.) #1202
+- Additional training data covering additional cases where the Data Availability statements are over multiple pages #1200
+- Added a flag that allows output the raw copyright information in TEI #1181
+- New docker container for running end-to-end evaluation #1255
+- New Grobid client in Go #1159
+- Make the start/end page for header processing customizable #282
+- Return configuration processing parameters in TEI XML response header #1274 
+
+### Changed
+- Update pdfalto recognition of non-standard fonts #1216
+- Revert text that does not belong to graphics as paragraphs instead of dropping it #1266
+- Updated Grobid lucene analyzers for CJK languages #1228
+
+### Fixed
+- Fix URL identification for certain edge cases #1190, #1191, #1185
+- Fix fulltext model training data #1107 
+- Fix header model training data #1128
+- Updated the docker image's packages to reduce the vulnerabilities #1173
+- Fixed a bug in the handling of badly formatted figures/tables #1207
+- Correct replacement in the filenames of the fulltext generated files #1204
+- Fixed full-text block start #1203
+- Fix affiliation missing when using DL affiliation-address model #1166
+- Fixed various security vulnerabilities #1125 #1123 #1205
+- Avoid NPE when iterating over annotations that might have null bounding Boxes #1194
+
+
 ## [0.8.1] - 2024-09-14
 
 ### Added
@@ -12,7 +205,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
  - Copyrights owner and licenses identification models #1078 
  - Add research infrastructure recognition for funding processing #1085
  - Add paragraphs coordinates in the TEI output #1068
- - Specify configuration file with DL models enabled for the full docker image #1117
+ - Specify the configuration file with DL models enabled for the full docker image #1117
  - Support for biblio-glutton 0.3 #1086
 
 ### Changed
@@ -72,7 +265,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 + Support for JDK beyond 1.11, tested up to Java 17, thanks to removal of dynamic native library loading after the start of the JVM
 + Incremental training (all models and ML engines), add this option in training command line and training web service (#971)
-+ Systematic benchmarking on two new sets: PLOS (1000 artilces) and eLife (984 articles)
++ Systematic benchmarking on two new sets: PLOS (1000 articles) and eLife (984 articles)
 + All end-to-end evaluation datasets are now available from the same place: https://zenodo.org/record/7708580
 + Option to output coordinates in notes and figure/table captions
 + Support for Mac ARM architecture (#975)
@@ -426,7 +619,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 + More robust synchronization of CRF sequence with PDF areas, resulting in improved bounding box calculations for locating annotations in the PDF documents.
 + Improved general robustness thanks to better token alignments.
 
-[Unreleased]: https://github.com/kermitt2/grobid/compare/0.7.0...HEAD
+[Unreleased]: https://github.com/kermitt2/grobid/compare/0.9.1...HEAD
+[0.9.1]: https://github.com/kermitt2/grobid/compare/0.9.0...0.9.1
+[0.9.0]: https://github.com/kermitt2/grobid/compare/0.8.2...0.9.0
+[0.8.2]: https://github.com/kermitt2/grobid/compare/0.8.1...0.8.2
+[0.8.1]: https://github.com/kermitt2/grobid/compare/0.8.0...0.8.1
+[0.8.0]: https://github.com/kermitt2/grobid/compare/0.7.2...0.8.0
+[0.7.2]: https://github.com/kermitt2/grobid/compare/0.7.1...0.7.2
+[0.7.1]: https://github.com/kermitt2/grobid/compare/0.7.0...0.7.1
 [0.7.0]: https://github.com/kermitt2/grobid/compare/0.6.2...0.7.0
 [0.6.2]: https://github.com/kermitt2/grobid/compare/0.6.1...0.6.2
 [0.6.1]: https://github.com/kermitt2/grobid/compare/0.6.0...0.6.1

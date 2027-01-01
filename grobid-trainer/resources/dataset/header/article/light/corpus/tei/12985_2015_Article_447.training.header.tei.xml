@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_12985_2015_Article_447"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">R E S E A R C H<lb/></note> 
+
+	<note type="doctype">Open Access<lb/></note>
+	
+	<docTitle>
+	<titlePart>Mechanisms downstream of reverse<lb/> transcription reduce serum levels of HBV<lb/> DNA but not of HBsAg in chronic hepatitis<lb/> B virus infection<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Simon B. Larsson * , Sebastian Malmström, Charles Hannoun, Gunnar Norkrans and Magnus Lindh</docAuthor>
+	</byline>
+
+	
+
+	Keywords:
+	<keyword>HBV DNA, HBsAg, cccDNA, Replication, pgRNA<lb/></keyword>
+
+	* Correspondence:
+	<email>simon.b.larsson@gu.se<lb/></email>
+
+	<byline>
+	<affiliation>Department of Infectious Diseases, Institute of Biomedicine, Sahlgrenska<lb/> Academy, University of Gothenburg,</affiliation>
+	</byline>
+
+	<address>Gothenburg, Sweden<lb/></address>
+
+	<note type="copyright">© 2015 Larsson et al. Open Access This article is distributed under the terms of the Creative Commons Attribution 4.0<lb/> International License (http://creativecommons.org/licenses/by/4.0/), which permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided you give appropriate credit to the original author(s) and the source, provide a link to<lb/> the Creative Commons license, and indicate if changes were made. The Creative Commons Public Domain Dedication waiver<lb/> (http://creativecommons.org/publicdomain/zero/1.0/) applies to the data made available in this article, unless otherwise stated.<lb/></note>
+
+	<reference>Larsson et al. Virology Journal (2015) 12:213<lb/></reference>
+
+	<idno>DOI 10.1186/s12985-015-0447-5<lb/></idno>
+
+	<reference>Larsson et al. Virology Journal (2015) 12:213<lb/></reference>
+
+	<note type="submission">Received: 30 October 2015 Accepted: 3 December 2015</note>
+
+		</front>
+	</text>
+</tei>

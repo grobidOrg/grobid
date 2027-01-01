@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_007583v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+    <note type="doctype">BIOINFORMATICS APPLICATIONS NOTE<lb/> </note>
+
+	<reference>Vol. 00 no. 00 2014<lb/> Pages 1-2<lb/></reference>
+
+	<docTitle>
+	<titlePart>UniqTag: Content-derived unique and stable identifiers<lb/> for gene annotation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Shaun Jackman 1,2, * , Joerg Bohlmann 3,4 and İnanc ¸Birol 1,5 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Genome Sciences Centre, British Columbia Cancer Agency,</affiliation>
+	</byline>
+
+	<address>Vancouver, BC, Canada<lb/></address>
+
+	<byline>
+	<affiliation>2 Graduate Program in Bioinformatics, University of British Columbia,</affiliation>
+	</byline>
+
+	<address>Vancouver, BC, Canada<lb/></address>
+
+	<byline>
+	<affiliation>3 Michael Smith Laboratories, University of British Columbia,</affiliation>
+	</byline>
+
+	<address>Vancouver, BC, Canada<lb/></address>
+
+	<byline>
+	<affiliation>4 Department of Forest Science, University of British Columbia,</affiliation>
+	</byline>
+
+	<address>Vancouver, BC, Canada<lb/></address>
+
+	<byline>
+	<affiliation>5 Department of Medical Genetics, University of British Columbia,</affiliation>
+	</byline>
+
+	<address>Vancouver, BC, Canada<lb/></address>
+
+	<note type="submission">Received on XXXXX; revised on XXXXX; accepted on XXXXX<lb/></note>
+
+	Associate Editor: XXXXXXX<lb/> 
+
+	Availability and implementation<lb/>
+	<note type="availability">The implementation of UniqTag is available at<lb/> https://github.com/sjackman/uniqtag<lb/> Supplementary data and code to reproduce it is available at<lb/> https://github.com/sjackman/uniqtag-paper<lb/> </note>
+
+	Contact<lb/>
+
+	<byline>
+	<docAuthor>Shaun Jackman</docAuthor>
+	</byline>
+
+	&lt;<email>sjackman@bcgsc.ca</email>&gt;<lb/>
+
+	<byline>
+	<docAuthor>Inanc Birol</docAuthor>
+	</byline>
+	&lt;<email>ibirol@bcgsc.ca</email>&gt;
+
+		</front>
+	</text>
+</tei>

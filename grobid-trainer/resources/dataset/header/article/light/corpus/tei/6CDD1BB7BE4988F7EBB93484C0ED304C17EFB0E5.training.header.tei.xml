@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_6CDD1BB7BE4988F7EBB93484C0ED304C17EFB0E5"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">L E T T E R S<lb/></note>
+
+	<reference>NATURE CELL BIOLOGY VOLUME 8 | NUMBER 6 | JUNE 2006<lb/></reference>
+
+	<docTitle>
+	<titlePart>The NuMA-related Mud protein binds Pins and<lb/> regulates spindle orientation in Drosophila neuroblasts<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Karsten H. Siller 1 , Clemens Cabernard 1 and Chris Q. Doe 1,2<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>1 Institute of Molecular Biology, Institute of Neuroscience, Howard Hughes Medical Institute, University of Oregon,</affiliation>
+	</byline>
+
+	<address>Eugene, OR 97403, USA.<lb/></address>
+
+	2 Correspondence should be addressed to C.Q.D. (e-mail:
+	<email>cdoe@uoregon.edu</email>
+
+	)<lb/>
+	<note type="submission">Received 20 March 2006; accepted 10 April 2006;</note>
+
+	published online
+	<date>30 April 2006</date>
+
+	;
+	<idno>DOI: 10.1038/ncb1412<lb/></idno>
+
+	<note type="copyright">Nature Publishing Group ©2006</note>
+
+		</front>
+	</text>
+</tei>

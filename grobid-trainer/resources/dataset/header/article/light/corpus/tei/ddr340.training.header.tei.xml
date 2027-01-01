@@ -1,0 +1,78 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_ddr340"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Large common deletions associate with<lb/> mortality at old age<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Maris Kuningas 1, * , Karol Estrada 2 , Yi-Hsiang Hsu 4,5 , Kannabiran Nandakumar 4 ,<lb/> André G. Uitterlinden 1,2,6 , Kathryn L. Lunetta 7 , Cornelia M. van Duijn 1,6 , David Karasik 4 ,<lb/> Albert Hofman 1,6 , Joanne Murabito 8,9 , Fernando Rivadeneira 2,6 , Douglas P. Kiel 4<lb/> and Henning Tiemeier 1,3,6</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1<lb/> Department of Epidemiology, 2 Department of Internal Medicine and 3 Department Psychiatry, Erasmus Medical<lb/> Center,</affiliation>
+	</byline>
+
+	<address>Rotterdam, CA 3000, The Netherlands</address>
+
+	<byline>
+	<affiliation>4 Hebrew Senior Life Institute for Aging Research and Harvard Medical<lb/> School,</affiliation>
+	</byline>
+
+	<address>Boston, MA 02131, USA,</address>
+
+	<byline>
+	<affiliation>5 Molecular and Integrative Physiological Sciences Program, Harvard School of<lb/> Public Health,</affiliation>
+	</byline>
+
+	<address>Boston, MA 02115, USA,</address>
+
+	<byline>
+	<affiliation>6 Netherlands Genomics Initiative (NGI)-sponsored Netherlands Consortium<lb/> for Healthy Aging (NCHA),</affiliation>
+	</byline>
+
+	<address>Leiden, RC 2300, The Netherlands,</address>
+
+	<byline>
+	<affiliation>7 Department of Biostatistics, Boston University School<lb/> of Public Health,</affiliation>
+	</byline>
+
+	<address>Boston, MA 02118, USA,</address>
+
+	<byline>
+	<affiliation>8 Sections of General Internal Medicine, Preventive Medicine, Cardiology<lb/> and Neurology, Department of Medicine, Boston University School of Medicine,</affiliation>
+	</byline>
+
+	<address>Boston, MA 02118, USA and</address>
+
+	<byline>
+	<affiliation>9 The<lb/> National Heart Lung and Blood Institute&apos;s Framingham Heart Study,</affiliation>
+	</byline>
+
+	<address>Framingham, MA 01702-5827, USA<lb/></address>
+
+	<note type="submission">Received February 15, 2011; Revised July 1, 2011; Accepted August 1, 2011<lb/></note>
+
+	
+
+	*<lb/> To whom correspondence should be addressed. Tel: 
+	<phone>+31 107043488</phone>; 
+	Fax: +31 107044657; Email:
+	<email>m.kuningas@erasmusmc.nl<lb/></email>
+
+	<note type="copyright"># The Author 2011. Published by Oxford University Press. All rights reserved.<lb/> For Permissions, please email: journals.permissions@oup.com<lb/></note>
+
+	<reference>Human Molecular Genetics, 2011, Vol. 20, No. 21<lb/> 4290-4296<lb/></reference>
+
+	<idno>doi:10.1093/hmg/ddr340<lb/></idno>
+
+	Advance Access published on 
+	<date>August 11, 2011</date>
+		</front>
+	</text>
+</tei>

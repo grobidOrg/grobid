@@ -17,10 +17,10 @@
 	</byline>
 
 	<byline>
-		<affiliation>1 Product Quality and Compliance,</affiliation>
+		<affiliation>1 Product Quality and Compliance, FHI 360,</affiliation>
 	</byline>
 
-	<address>FHI 360, Durham, NC, United States of America,</address>
+	<address>Durham, NC, United States of America,</address>
 
 	<byline>
 		<affiliation>2 United States Agency<lb/> for International Development,</affiliation>
@@ -82,12 +82,13 @@
 	<note type="copyright">This is an open access article, free of all<lb/> copyright, and may be freely reproduced,<lb/> distributed, transmitted, modified, built upon, or<lb/> otherwise used by anyone for any lawful purpose.<lb/> The work is made available under the Creative<lb/> Commons CC0 public domain dedication.<lb/></note>
 
 	Data Availability Statement:
-	<note type="availability>">All relevant data are<lb/> within the paper.<lb/></note>
+	<note type="availability">All relevant data are<lb/> within the paper.<lb/></note>
 	
 	Funding:
 	<note type="funding">This work was supported through USAID<lb/> funding Advancing Partners &amp; Communities (APC)<lb/> cooperative agreement number AID-OAA-A-12-<lb/>00047 (implemented by JSI Research &amp; Training<lb/> Institute, Inc., in partnership with FHI 360) and<lb/> Contract No. AID-OAA-C-15-00001, USAID Global<lb/> Health Supply Chain Quality Assurance Program<lb/> (implemented by FHI 360). USAID staff (indicated co-authors) contributed to study design, project <lb/>management, and manuscript preparation. <lb/></note>
 
-	Competing interests: The authors have declared <lb/>that no competing interests exist. Through APC <lb/>funding indicated in the financial disclosure, JSI <lb/>operated as a procurement agent for USAID&apos;s <lb/>program for providing public health commodities <lb/>and FHI 360 operated independently of JSI as <lb/>USAID&apos;s quality assurance provider. For this <lb/>research study, the samples obtained from the <lb/>Domincan Republic market and the quality <lb/>assurance testing were implemented for all <lb/>samples without influence from JSI. This <lb/>acknowledgement of JSI as the procurement agent <lb/>for USAID through APC funding does not alter our <lb/>adherence to PLOS ONE policies on sharing data <lb/>and materials. <lb/>
+	Competing interests:
+    <note type="conflict">The authors have declared <lb/>that no competing interests exist. Through APC <lb/>funding indicated in the financial disclosure, JSI <lb/>operated as a procurement agent for USAID&apos;s <lb/>program for providing public health commodities <lb/>and FHI 360 operated independently of JSI as <lb/>USAID&apos;s quality assurance provider. For this <lb/>research study, the samples obtained from the <lb/>Domincan Republic market and the quality <lb/>assurance testing were implemented for all <lb/>samples without influence from JSI. This <lb/>acknowledgement of JSI as the procurement agent <lb/>for USAID through APC funding does not alter our <lb/>adherence to PLOS ONE policies on sharing data <lb/>and materials. <lb/></note>
 
 		</front>
 	</text>

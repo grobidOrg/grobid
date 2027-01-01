@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_J90-2003"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>AN IMPLEMENTABLE SEMANTICS FOR COMPARATIVE<lb/> CONSTRUCTIONS 1<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Manny Rayner and Amelie Banks 2<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Swedish Institute of Compu~ter Science<lb/></affiliation>
+	</byline>
+
+	<address>Box 1263<lb/> S-164 28 KISTA Sweden<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

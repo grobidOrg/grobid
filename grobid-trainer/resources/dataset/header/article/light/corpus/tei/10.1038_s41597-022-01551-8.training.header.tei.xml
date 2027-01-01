@@ -1,0 +1,67 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1038_s41597-022-01551-8"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page>
+
+	<reference>Scientific Data |<lb/> (2022) 9:435 |</reference>
+
+	<idno>https://doi.org/10.1038/s41597-022-01551-8<lb/></idno>
+
+	<ptr type="web">www.nature.com/scientificdata<lb/></ptr>
+
+	<docTitle>
+	<titlePart>High-resolution Digital Surface<lb/> Model of the 2021 eruption deposit<lb/> of Cumbre Vieja volcano, La Palma, Spain<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Riccardo Civico 1 ✉ , tullio Ricci 1 , Piergiorgio Scarlato 1 , Jacopo taddeucci 1 ,<lb/> Daniele andronico 2 , Elisabetta Del Bello 1 , Luca D&apos;auria 3,4 , Pedro a. Hernández 3,4 &amp;<lb/> Nemesio M. Pérez 3,4<lb/></docAuthor>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>1 istituto nazionale di Geofisica e Vulcanologia,</affiliation>
+	</byline>
+
+	<address>Roma, italy.</address>
+
+	<byline>
+	<affiliation>2 istituto nazionale di Geofisica e Vulcanologia,<lb/> Osservatorio etneo,</affiliation>
+	</byline>
+
+	<address>catania, italy.</address>
+
+	<byline>
+	<affiliation>3 instituto Volcanológico de canarias (inVOLcAn),</affiliation>
+	</byline>
+
+	<address>San cristóbal de La Laguna,<lb/> tenerife, canary islands, Spain.</address>
+
+	<byline>
+	<affiliation>4 instituto tecnológico y de energías Renovables (iteR),</affiliation>
+	</byline>
+
+	<address>Granadilla de Abona,<lb/>tenerife, canary islands, Spain.</address>
+
+	✉ e-mail:
+	<email>riccardo.civico@ingv.it<lb/></email>
+
+	<note type="doctype">DATA DeSCrIPTOr</note>
+	<note type="doctype">OPeN<lb/></note>
+
+	<note type="submission">Received: 5 April 2022; Accepted: 11 July 2022;<lb/></note>
+
+	Published: xx xx xxxx<lb/> additional information<lb/> Correspondence and requests for materials should be addressed to R.C.<lb/>
+
+	Reprints and permissions information is available at www.nature.com/reprints.<lb/> Publisher&apos;s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and<lb/> institutional affiliations.<lb/>
+
+	<note type="copyright">Open Access This article is licensed under a Creative Commons Attribution 4.0 International<lb/> License, which permits use, sharing, adaptation, distribution and reproduction in any medium or<lb/> format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Cre-<lb/>ative Commons license, and indicate if changes were made. The images or other third party material in this<lb/> article are included in the article&apos;s Creative Commons license, unless indicated otherwise in a credit line to the<lb/> material. If material is not included in the article&apos;s Creative Commons license and your intended use is not per-<lb/>mitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the<lb/> copyright holder. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/.<lb/> © The Author(s) 2022</note>
+
+		</front>
+	</text>
+</tei>

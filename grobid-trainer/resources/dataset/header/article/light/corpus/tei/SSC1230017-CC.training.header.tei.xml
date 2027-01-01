@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_SSC1230017-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0102420v3 [cond-mat.supr-con]</idno>
+
+	<date>31 May 2001<lb/></date>
+
+	<docTitle>
+	<titlePart>Three-Dimensional Superconductivity in the Infinite-Layer Compound Sr 0.9 La 0.1 CuO 2<lb/> in Entire Region below T c<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mun-Seog Kim, C. U. Jung, J. Y. Kim, Jae-Hyuk Choi, and Sung-Ik Lee<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Creative Research Initiative Center for Superconductivity and Department of Physics, Pohang University of Science<lb/> and Technology,</affiliation>
+	</byline>
+
+	<address>Pohang 790-784, Republic of Korea<lb/></address>
+
+	<note type="submission">(October 31, 2018)</note><lb/>
+	
+
+		</front>
+	</text>
+</tei>

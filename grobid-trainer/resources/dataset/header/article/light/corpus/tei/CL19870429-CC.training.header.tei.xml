@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_CL19870429-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<reference>CHEMISTRY<lb/> LETTERS,<lb/> pp. 429-432,<lb/> 1987.</reference> 
+
+	<note type="copyright">(C)<lb/> 1987 The Chemical Society of Japan<lb/></note> 
+
+	<docTitle>
+	<titlePart>New<lb/> High<lb/> Temperature<lb/> Superconducting<lb/> Oxides.<lb/> (La1-xSrx)2<lb/></titlePart>
+	</docTitle> 
+
+	<byline>
+	<docAuthor>Kohji<lb/> KISHIO,*<lb/> Koichi<lb/> KITAZAWA,*<lb/> Shinsaku<lb/> KANBE, Isamu<lb/> YASUDA, Nobuyuki<lb/> SUGII,<lb/> Kazuo<lb/> FUEKI,*<lb/> and Shoji<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department<lb/> of<lb/> Industrial<lb/> Chemistry,<lb/> University<lb/> of<lb/> Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>Bunkyo-ku,<lb/> Tokyo 113<lb/></address>
+
+	<byline>
+	<affiliation>of<lb/> Applied<lb/> Physics,<lb/> University<lb/> of<lb/> Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>Bunkyo-ku,<lb/> Tokyo 113<lb/></address>
+
+	<byline>
+	<affiliation>Research<lb/> Institute,<lb/> University<lb/> of<lb/> Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>Bunkyo-ku,<lb/> Tokyo 113<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

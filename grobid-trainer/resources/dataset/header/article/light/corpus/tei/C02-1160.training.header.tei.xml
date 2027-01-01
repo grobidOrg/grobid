@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_C02-1160"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Modular MT with a learned bilingual dictionary: rapid deployment<lb/> of a new language pair<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Jessie Pinkham Martine Smets<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Microsoft Research<lb/> </affiliation>
+	</byline>
+
+	<address>One Microsoft Way<lb/> Redmond, WA 98052<lb/> </address>
+
+	<email>{jessiep martines}@microsoft.com</email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1097._PEER_stage2_10.10880954-3899379094036"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Strangeness production at (sub)threshold energies<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>N. Herrmann </docAuthor>
+	</byline>
+
+	(<note type="group">FOPI collaboration</note>)<lb/>
+
+	<byline>
+	<affiliation>Physikalisches Institut der Universität Heidelberg,<lb/></affiliation>
+	</byline>
+
+	<address>Philosophenweg 12, D-69120 Heidelberg, Germany<lb/></address>
+
+	E-mail:
+	<email>herrmann@physi.uni-heidelberg.de<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

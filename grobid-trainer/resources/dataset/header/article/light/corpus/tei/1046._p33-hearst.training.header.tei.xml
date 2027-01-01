@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1046._p33-hearst"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>TextTiling: Segmenting Text into<lb/> Multi-paragraph Subtopic Passages<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Marti A. Hearst*<lb/> </docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Xerox PARC<lb/></affiliation>
+	</byline>
+
+	
+
+	*
+	<address>3333 Coyote Hill Rd, Palo Alto, CA. 94304.</address>
+
+	E-mail:
+	<email>hearst@parc.xerox.com<lb/></email>
+
+	<note type="copyright">(~) 1997 Association for Computational Linguistics<lb/></note>
+	
+	<reference>Computational Linguistics<lb/> Volume 23, Number 1</reference>
+
+		</front>
+	</text>
+</tei>

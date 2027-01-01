@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_L089157004-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:cond-mat/0202251v2 [cond-mat.str-el]</idno>
+
+	<date>7 Oct 2002<lb/></date>
+
+	<docTitle>
+	<titlePart>Superconductivity and Quantum Criticality in CeCoIn 5<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>V. A. Sidorov, * M. Nicklas, P. G. Pagliuso, J. L. Sarrao, Y. Bang, A. V. Balatsky, and J. D. Thompson<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Los Alamos National Laboratory,</affiliation>
+	</byline>
+
+	<address>Los Alamos, NM 87545<lb/></address>
+
+	<note type="submission">(Dated: October 29, 2018 )<lb/></note>
+
+	
+
+	<keyword>PACS numbers: 74.70.Tx, 74.62.Fj, 75.30.Mb, 75.40.-s<lb/></keyword>
+
+	<byline>
+	<affiliation>* Permanent address: Institute for High Pressure Physics,<lb/> Russian Academy of Sciences,</affiliation>
+	</byline>
+
+	<address>Troitsk, Russia.</address>
+
+		</front>
+	</text>
+</tei>

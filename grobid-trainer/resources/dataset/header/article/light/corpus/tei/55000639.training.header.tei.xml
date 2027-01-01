@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000639"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Secure Passwords Through Enhanced Hashing<lb/></titlePart>
+	</docTitle> 
+
+	A <note type="doctype">thesis</note> submitted in partial fulfillment of the requirement<lb/> for the degree of Bachelor of Science with Honors in<lb/> Computer Science from 
+
+	<byline>
+	<affiliation>The College of William and Mary </affiliation>
+	</byline>
+
+	by<lb/>
+
+	<byline>
+	<docAuthor>Benjamin Strahs<lb/></docAuthor>
+	</byline>
+
+	Accepted for<lb/> (Honors, High Honors, Highest Honors)<lb/> 
+
+	Advisor: Dr. Haining Wang<lb/> Dr. Phil Kearns<lb/> Dr. Paul Davies<lb/> 
+
+	<address>Williamsburg, VA<lb/></address>
+
+	<date>April 17, 2009</date>
+
+	
+
+		</front>
+	</text>
+</tei>

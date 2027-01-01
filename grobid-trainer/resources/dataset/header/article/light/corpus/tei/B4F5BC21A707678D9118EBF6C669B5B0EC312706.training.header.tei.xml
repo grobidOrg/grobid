@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_B4F5BC21A707678D9118EBF6C669B5B0EC312706"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Does Neurotensin Mediate the Effects<lb/> of Antipsychotic Drugs?<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Becky Kinkead, Elisabeth B. Binder, and Charles B. Nemeroff<lb/></docAuthor>
+	</byline>
+
+	
+
+	<reference>Biol Psychiatry 1999;46:340 -351</reference>
+
+	<note type="copyright">© 1999 Society of Bi-<lb/>ological Psychiatry<lb/></note>
+
+	Key Words:
+	<keyword>Schizophrenia, clinical efficacy, extrapyra-<lb/>midal side effect<lb/></keyword>
+
+	From the
+	<byline>
+	<affiliation>Laboratory of Neuropsychopharmacology, Department of Psychiatry and<lb/> Behavioral Sciences, Emory University School of Medicine,</affiliation>
+	</byline>
+
+	<address>Atlanta, GA.<lb/></address>
+
+	Address reprint requests to
+	<byline>
+	<docAuthor>Charles B. Nemeroff, MD, Ph.D.,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of<lb/> Psychiatry and Behavioral Sciences, Emory University School of Medicine,<lb/> Woodruff Memorial Research Building,</affiliation>
+	</byline>
+
+	<address>1639 Pierce Drive, Suite 4000,<lb/> Atlanta, GA 30322.<lb/></address>
+
+	<note type="submission">Received December 7, 1998; revised March 9, 1999; accepted March 10, 1999.<lb/></note>
+
+	<note type="copyright">© 1999 Society of Biological Psychiatry<lb/></note>
+
+	0006-3223/99/$20.00<lb/>
+	<idno>PII S0006-3223(99)00070-0</idno>
+
+		</front>
+	</text>
+</tei>

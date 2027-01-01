@@ -17,6 +17,10 @@ grobid:
       # security for PDF parsing
       memoryLimitMb: 6096
       timeoutSec: 120
+      # drop glyphs lying entirely outside the current clip path: figures embedded as PDF
+      # frequently carry the invisible text of the page they were exported from, which is
+      # otherwise extracted as duplicated paragraphs and headings
+      discardClippedText: true
 
     # security relative to the PDF parsing result
     blocksMax: 200000
@@ -30,14 +34,24 @@ grobid:
     glutton:
       #url: "https://cloud.science-miner.com/glutton"
       url: "http://localhost:8080"
+      timeoutSec: 60
     crossref:
       mailto:
-      # to use crossref web API, you need normally to use it politely and to indicate an email address here, e.g.
-      #mailto: "toto@titi.tutu"
+      # NOTE! To use the Crossref web API, you need normally to use it politely
+      # and to indicate an email address here, e.g. mailto: "toto@titi.tutu"
       token:
       # to use Crossref metadata plus service (available by subscription)
       #token: "yourmysteriouscrossrefmetadataplusauthorizationtokentobeputhere"
-
+      timeoutSec: 60
+      # Minimum delay between consecutive CrossRef API requests (in milliseconds).
+      # Default: auto-computed from API tier (Plus=7ms/150req/s, Polite=100ms/10req/s, Public=200ms/5req/s).
+      # Set to a positive value to override the auto-computed rate limit.
+      #minRequestIntervalMs: 50
+      # Timeout for CrossRef API calls (in seconds) - USE with CARE!
+      # Whether to post-validate CrossRef results against the source metadata.
+      # Glutton always skips post-validation (it handles validation internally).
+      # For CrossRef, set to false to disable post-validation.
+      postValidation: true
   proxy:
     # proxy to be used when doing external call to the consolidation service
     host:
@@ -48,16 +62,18 @@ grobid:
   corsAllowedMethods: "OPTIONS,GET,PUT,POST,DELETE,HEAD"
   corsAllowedHeaders: "X-Requested-With,Content-Type,Accept,Origin"
 
-  # the actual implementation for language recognition to be used
+  # the actual implementation for language recognition to be used (Cybozu or Lingua)
   languageDetectorFactory: "org.grobid.core.lang.impl.CybozuLanguageDetectorFactory"
+  #languageDetectorFactory: "org.grobid.core.lang.impl.LinguaLanguageDetectorFactory"
 
-  # the actual implementation for optional sentence segmentation to be used (PragmaticSegmenter or OpenNLP)
+  # the actual implementation for optional sentence segmentation to be used (PragmaticSegmenter, OpenNLP or BlingFire)
   #sentenceDetectorFactory: "org.grobid.core.lang.impl.PragmaticSentenceDetectorFactory"
   sentenceDetectorFactory: "org.grobid.core.lang.impl.OpenNLPSentenceDetectorFactory"
+  #sentenceDetectorFactory: "org.grobid.core.lang.impl.BlingFireSentenceDetectorFactory"
 
   # maximum concurrency allowed to GROBID server for processing parallel requests - change it according to your CPU/GPU capacities
   # for a production server running only GROBID, set the value slightly above the available number of threads of the server
-  # to get best performance and security
+  # to get the best performance and security
   concurrency: 10
   # when the pool is full, for queries waiting for the availability of a Grobid engine, this is the maximum time wait to try
   # to get an engine (in seconds) - normally never change it
@@ -80,6 +96,26 @@ grobid:
     # for feature-engineered CRF, use "wapiti" and possible training parameters are window, epsilon and nbMaxIterations
     # for Deep Learning, use "delft" and select the target DL architecture (see DeLFT library), the training
     # parameters then depends on this selected DL architecture
+    # a DeLFT model is loaded from models/<name>-<architecture>[-<suffix>], delft.suffix being the
+    # --suffix given to DeLFT at training (unset for the shipped models, which have none)
+    #
+    # Flavor inheritance
+    # ------------------
+    # Flavor entries (whose name extends a base, e.g. "segmentation-article-light" for
+    # base "segmentation") inherit each field from the closest ancestor that sets it.
+    # To override a field for a specific flavor, set it explicitly on that flavor entry.
+    #
+    # This applies in particular to:
+    #   - engine:           if omitted, follows the base. Set it to override —
+    #                       e.g. a Wapiti-only flavor of a DeLFT base must set
+    #                       `engine: "wapiti"` (see header-sdo-ietf below).
+    #   - delft.architecture: if omitted, follows the base. Set it to pick a
+    #                       different DL architecture per flavor.
+    #
+    # The resolved engine for a flavor must match the model that exists on disk.
+    # If the resolved engine is DeLFT but no DL model directory is present (or vice
+    # versa for Wapiti), the system logs a "not available" message and falls back
+    # to the base model.
 
     - name: "segmentation"
       # at this time, must always be CRF wapiti, the input sequence size is too large for a Deep Learning implementation
@@ -93,7 +129,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
-        useELMo: false
         runtime:
           # parameters used at runtime/prediction
           max_sequence_length: 3000
@@ -102,6 +137,31 @@ grobid:
           # parameters used for training
           max_sequence_length: 3000
           batch_size: 10
+
+    - name: "segmentation-article-light"
+      # engine inherited from "segmentation"
+      wapiti:
+        # wapiti training parameters, they will be used at training time only
+        epsilon: 0.0000001
+        window: 50
+        nbMaxIterations: 2000
+
+    - name: "segmentation-article-light-ref"
+      # engine inherited from "segmentation"
+      wapiti:
+        # wapiti training parameters, they will be used at training time only
+        epsilon: 0.0000001
+        window: 50
+        nbMaxIterations: 2000
+
+    - name: "segmentation-sdo-ietf"
+      # explicit: only a Wapiti model is available for this flavor
+      engine: "wapiti"
+      wapiti:
+        # wapiti training parameters, they will be used at training time only
+        epsilon: 0.0000001
+        window: 50
+        nbMaxIterations: 2000
 
     - name: "fulltext"
       # at this time, must always be CRF wapiti, the input sequence size is too large for a Deep Learning implementation
@@ -124,7 +184,6 @@ grobid:
         # deep learning parameters
         architecture: "BidLSTM_ChainCRF_FEATURES"
         #transformer: "allenai/scibert_scivocab_cased"
-        useELMo: false
         runtime:
           # parameters used at runtime/prediction
           #max_sequence_length: 510
@@ -137,6 +196,31 @@ grobid:
           max_sequence_length: 3000
           batch_size: 9
 
+    - name: "header-article-light"
+      # engine inherited from "header"
+      wapiti:
+        # wapiti training parameters, they will be used at training time only
+        epsilon: 0.000001
+        window: 30
+        nbMaxIterations: 1500
+
+    - name: "header-article-light-ref"
+      # engine inherited from "header"
+      wapiti:
+        # wapiti training parameters, they will be used at training time only
+        epsilon: 0.000001
+        window: 30
+        nbMaxIterations: 1500
+
+    - name: "header-sdo-ietf"
+      # explicit: only a Wapiti model is available for this flavor
+      engine: "wapiti"
+      wapiti:
+        # wapiti training parameters, they will be used at training time only
+        epsilon: 0.000001
+        window: 30
+        nbMaxIterations: 1500
+
     - name: "reference-segmenter"
       #engine: "wapiti"
       engine: "delft"
@@ -147,7 +231,6 @@ grobid:
       delft:
         # deep learning parameters
         architecture: "BidLSTM_ChainCRF_FEATURES"
-        useELMo: false
         runtime:
           # parameters used at runtime/prediction (for this model, use same max_sequence_length as training)
           max_sequence_length: 3000
@@ -220,7 +303,6 @@ grobid:
         architecture: "BidLSTM_CRF_FEATURES"
         #architecture: "BERT_CRF"
         #transformer: "michiyasunaga/LinkBERT-base"
-        useELMo: false
         runtime:
           # parameters used at runtime/prediction
           max_sequence_length: 500
@@ -231,7 +313,8 @@ grobid:
           batch_size: 50
 
     - name: "patent-citation"
-      engine: "wapiti"
+      #engine: "wapiti"
+      engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only
         epsilon: 0.0001
@@ -262,7 +345,6 @@ grobid:
         architecture: "BidLSTM_CRF_FEATURES"
         #architecture: "BERT_CRF"
         #transformer: "michiyasunaga/LinkBERT-base"
-        useELMo: false
         runtime:
           # parameters used at runtime/prediction
           max_sequence_length: 800
@@ -301,6 +383,31 @@ grobid:
   #         and models not used will take some more memory (only in case of CRF), but server is immediatly warm and ready
   modelPreload: true
 
+  # for **service only**: push-based metrics export over OTLP (OpenTelemetry Protocol).
+  # This is the push counterpart to the pull-based Prometheus scrape endpoint at
+  # /metrics/prometheus on the admin connector. When enabled, the service periodically pushes
+  # the same series the scrape endpoint serves -- the application metrics (grobid_requests_total,
+  # grobid_request_duration_seconds, ...), the Dropwizard REST timers, and the JVM/process runtime
+  # metrics (heap, GC, threads, CPU) -- to an OTLP receiver: an OpenTelemetry Collector,
+  # Grafana Alloy/Agent, or a hosted backend such as Grafana Cloud, which Grafana then queries.
+  # Disabled by default.
+  otlp:
+    enabled: false
+    # OTLP receiver base endpoint. Match the port to the protocol: 4318 for http/protobuf, 4317 for
+    # grpc. For http/protobuf the "/v1/metrics" path is appended automatically if you omit it.
+    endpoint: "http://localhost:4318"
+    # "http/protobuf" (firewall-friendly default) or "grpc"
+    protocol: "http/protobuf"
+    # how often a batch of metrics is pushed, in seconds
+    intervalSeconds: 60
+    # per-export timeout in seconds; bounds how long one push may block on a slow/unreachable receiver
+    timeoutSeconds: 10
+    # how this instance is identified in dashboards (the service.name resource attribute)
+    serviceName: "grobid-service"
+    # extra headers on every OTLP request -- typically auth for a hosted backend, e.g. Grafana Cloud:
+    #headers:
+    #  Authorization: "Basic <base64 of instanceID:apiToken>"
+
 server:
   type: custom
   applicationConnectors:
@@ -323,7 +430,7 @@ logging:
     com.squarespace.jersey2.guice.JerseyGuiceUtils: "OFF"
   appenders:
     - type: console
-      threshold: WARN
+      threshold: INFO
       timeZone: UTC
       # uncomment to have the logs in json format
       #layout:

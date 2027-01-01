@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1109._PEER_stage2_10.10880954-38993710105104"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Search for the 2 + Excitation of the Hoyle State in<lb/> 12 C Using the 12 C( 12 C,3α) 12 C Reaction<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>T Muñoz-Britton 1 , M Freer 1 , N I Ashwood 1 , T A D Brown 2 ,<lb/> W N Catford 3 , N Curtis 1 , S P Fox 2 , B R Fulton 2 , C W Harlin 3 ,<lb/> A M Laird 2 , P Mumby-Croft 2 , A St. J Murphy 4 , P Papka 2 ,<lb/> D L Price 1 , K Vaughan 2 , D L Watson 2 and D C Weisser 5<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 School of Physics and Astronomy, University of Birmingham, </affiliation>
+	</byline>
+
+	<address>Edgbaston,<lb/> Birmingham, B15 2TT, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Physics, University of York,</affiliation>
+	</byline>
+
+	<address>Heslington, York, YO10 5DD, United<lb/> Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>3 Department of Physics, Faculty of Engineering &amp; Physical Sciences, University of<lb/> Surrey,</affiliation>
+	</byline>
+
+	<address>Guildford, GU2 7XH, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>3 School of Physics and Astronomy, The University of Edinburgh,</affiliation>
+	</byline>
+
+	<address>James Clerk<lb/> Maxwell Building, Mayfield Road, Edinburgh, EH9 3JZ, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>5 The Research School of Physics and Engineering, Building 60, The Australian<lb/> National University,</affiliation>
+	</byline>
+
+	<address>Canberra, ACT 0200, Australia<lb/></address>
+
+	
+
+	<keyword>PACS numbers: 21.10.-k, 23.60.+e, 27.20.+n</keyword>
+
+		</front>
+	</text>
+</tei>

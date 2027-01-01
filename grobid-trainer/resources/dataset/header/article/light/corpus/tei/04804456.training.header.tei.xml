@@ -1,0 +1,53 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_04804456"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Combined Fusion and Data Mining Framework for the Detection of Botnets<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Aggelos Kiayias, Justin Neumann and David Walluck<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science and Engineering<lb/> University of Connecticut<lb/></affiliation>
+	</byline>
+
+	<address>Storrs, CT 06269-2155<lb/></address>
+
+	Email:
+	<email>{aggelos,neumann,walluck}@cse.uconn.edu<lb/></email>
+
+	<byline>
+	<docAuthor>Owen McCusker<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Sonalysts, Inc.<lb/> </affiliation>
+	</byline>
+
+	<address>Waterford, CT 06385<lb/></address>
+
+	Email:
+	<email>mccusker@sonalysts.com</email>
+
+	
+
+	Keywords:
+	<keyword>botnets, crimeware, distributed threat, data<lb/> fusion, data mining, distributed detection model, pro-<lb/>file, hyperplane, network behavior analyzer, threat-<lb/>centricity.<lb/></keyword>
+
+	<meeting>Cybersecurity Applications &amp; Technology Conference For Homeland Security<lb/></meeting>
+
+	978-0-7695-3568-5/09 $25.00
+	<note type="copyright">© 2009 IEEE<lb/></note>
+
+	<idno>DOI 10.1109/CATCH.2009.9</idno>
+
+		</front>
+	</text>
+</tei>

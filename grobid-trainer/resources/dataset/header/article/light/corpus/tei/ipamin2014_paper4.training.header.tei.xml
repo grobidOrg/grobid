@@ -1,0 +1,34 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_ipamin2014_paper4"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Applications and Challenges of Text Mining with Patents<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hidir Aras, René Hackl-Sommer, Michael Schwantner and Mustafa Sofean<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>FIZ Karlsruhe<lb/></affiliation>
+	</byline>
+
+	<address>Hermann-von-Helmholtz-Platz 1, D-76344 Eggenstein-Leopoldshafen<lb/></address>
+
+	<email>firstname.lastname@fiz-karlsruhe.de</email>
+
+	
+
+	<note type="copyright">Copyright l&apos; 2014 for the individual papers by the papers&apos; authors. Copy-<lb/>ing permitted for private and academic purposes. This volume is published<lb/> and copyrighted by its editors.</note>
+
+	Published at Ceur-ws.org 
+	<reference>Proceedings of<lb/> the First International Workshop on Patent Mining and Its Applications<lb/> (IPAMIN) 2014. Hildesheim. Oct. 7th. 2014. At KONVENS&apos;14, Octo-<lb/>ber 8-10, 2014, Hildesheim, Germany.</reference>
+
+		</front>
+	</text>
+</tei>

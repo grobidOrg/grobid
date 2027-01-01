@@ -1,0 +1,50 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_0741-3335_53_8_082001"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+			
+			<publisher>IOP PUBLISHING</publisher>
+
+			<title level="j">PLASMA PHYSICS AND CONTROLLED FUSION<lb/> </title>
+
+			<reference>Plasma Phys. Control. Fusion 53 (2011) 082001 (7pp)<lb/></reference>
+
+			<idno>doi:10.1088/0741-3335/53/8/082001<lb/></idno>
+
+			<note type="doctype">BRIEF COMMUNICATION<lb/></note>
+
+			<docTitle>
+			<titlePart>A linear response model of the vertical<lb/> electromagnetic force on a vessel applicable<lb/> to ITER and future tokamaks<lb/></titlePart>
+			</docTitle>
+
+			<byline>
+			<docAuthor>S Miyamoto<lb/></docAuthor>
+			</byline>
+
+			<byline>
+			<affiliation>Naka Fusion Institute, Japan Atomic Energy Agency,</affiliation>
+			</byline>
+
+			<address>Naka, Ibaraki 311-0193, Japan<lb/></address>
+
+			E-mail: 
+			<email>miyamoto.seiji@jaea.go.jp<lb/></email>
+
+			<note type="submission">Received 7 February 2011, in final form 11 April 2011<lb/></note>
+
+			Published 
+			<date>19 May 2011<lb/></date>
+
+			Online at 
+			<ptr type="web">stacks.iop.org/PPCF/53/082001<lb/></ptr>
+
+			
+
+			(Some figures in this article are in colour only in the electronic version)<lb/>
+
+		</front>
+	</text>
+</tei>

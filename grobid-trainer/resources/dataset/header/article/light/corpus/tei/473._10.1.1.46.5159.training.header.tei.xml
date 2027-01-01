@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_473._10.1.1.46.5159"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>On the Maximum Tolerable Noise for<lb/> Reliable Computation by Formulas<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>William Evans*<lb/></docAuthor>
+	</byline>
+
+	<email>will@cs.arizona.edu<lb/></email>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> The University of Arizona<lb/></affiliation>
+	</byline>
+
+	<address>Tucson, AZ 85721-0077, USA<lb/></address>
+
+	<byline>
+	<docAuthor>Nicholas Pippenger**<lb/></docAuthor>
+	</byline>
+
+	<email>nicholas@cs.ubc.ca<lb/></email>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> The University of British Columbia<lb/></affiliation>
+	</byline>
+
+	<address>Vancouver, BC V6T 1Z4, Canada<lb/></address>
+
+	
+
+	<note type="funding">* This research was supported by an NSERC Canada International Fellowship.<lb/> ** This research was supported by an NSERC Research Grant.</note>
+
+		</front>
+	</text>
+</tei>

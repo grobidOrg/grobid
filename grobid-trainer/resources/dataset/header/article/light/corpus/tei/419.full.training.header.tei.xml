@@ -1,0 +1,63 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_419.full"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Biostatistics (2008), 9, 3, pp. 419-431<lb/></reference>
+
+	<idno>doi:10.1093/biostatistics/kxm041<lb/></idno>
+
+	Advance Access publication on
+	<date>December 3, 2007<lb/></date>
+
+	<docTitle>
+	<titlePart>Predicting renal graft failure using multivariate<lb/> longitudinal profiles<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>STEFFEN FIEUWS * , GEERT VERBEKE<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Biostatistical Centre, Katholieke Universiteit Leuven,</affiliation>
+	</byline>
+
+	<address>Leuven, Belgium<lb/></address>
+
+	<email>steffen.fieuws@med.kuleuven.be<lb/></email>
+
+	<byline>
+	<docAuthor>BART MAES<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Nephrology, H.-Hartziekenhuis,</affiliation>
+	</byline>
+
+	<address>Roeselare-Menen, Belgium<lb/></address>
+
+	<byline>
+	<docAuthor>YVES VANRENTERGHEM<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Nephrology, University Hospital Gasthuisberg,</affiliation>
+	</byline>
+
+	<address>Leuven, Belgium<lb/></address>
+
+	
+
+	Keywords:
+	<keyword>Discriminant analysis; High dimensional; Joint modeling; Longitudinal profiles; Multivariate mixed<lb/> models.<lb/></keyword>
+
+	* To whom correspondence should be addressed.<lb/>
+	<note type="copyright">c The Author 2007. Published by Oxford University Press. All rights reserved. For permissions, please e-mail: journals.permissions@oxfordjournals.org.<lb/></note>
+
+	at European Patent Office on May 27, 2011<lb/> biostatistics.oxfordjournals.org<lb/> Downloaded from
+		</front>
+	</text>
+</tei>

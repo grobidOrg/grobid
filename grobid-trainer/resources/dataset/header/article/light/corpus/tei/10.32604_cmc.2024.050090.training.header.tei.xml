@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="origin7031654628674630852"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">This work is licensed under a Creative Commons Attribution 4.0 International License,<lb/> which permits unrestricted use, distribution, and reproduction in any medium, provided the<lb/> original work is properly cited.<lb/></note>
+
+	<title level="j">Computer Modeling in<lb/> Engineering &amp; Sciences<lb/></title>
+
+	ech<lb/> T<lb/> Press Science<lb/>
+	<idno>DOI: 10.32604/cmes.2023.043322</idno>
+
+	<note type="doctype">ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Parametric Optimization of Wheel Spoke Structure for Drag Reduction of an<lb/> Ahmed Body<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Huihui Zhai 1 , Dongqi Jiao 2 and Haichao Zhou 2,*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institute of Electrical and Information Engineering, Zhenjiang College,</affiliation>
+	</byline>
+
+	<address>Zhenjiang, 212028, China<lb/></address>
+
+	<byline>
+	<affiliation>2 School of Automotive and Traffic Engineering, Jiangsu University,</affiliation>
+	</byline>
+
+	<address>Zhenjiang, 212013, China<lb/></address>
+
+	*Corresponding Author:
+	<byline>
+	<docAuthor>Haichao Zhou.</docAuthor>
+	</byline>
+
+	Email:
+	<email>haichaozhou999@163.com<lb/></email>
+
+	<note type="submission">Received: 29 June 2023 Accepted: 20 September 2023</note>
+
+	Published:
+	<date>30 December 2023</date>
+
+	
+
+	KEYWORDS<lb/>
+	<keyword>Ahmed body; wheel spoke design; parameter optimization; drag reduction; numerical simulation</keyword>
+
+		</front>
+	</text>
+</tei>

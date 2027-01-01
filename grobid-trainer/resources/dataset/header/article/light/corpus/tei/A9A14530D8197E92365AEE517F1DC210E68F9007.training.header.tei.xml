@@ -1,0 +1,73 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_A9A14530D8197E92365AEE517F1DC210E68F9007"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	Information in practice<lb/> 
+
+	<docTitle>
+	<titlePart>Effect of electronic health records in ambulatory care: retrospective,<lb/> serial, cross sectional study<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Terhilda Garrido, Laura Jamieson, Yvonne Zhou, Andrew Wiesenthal, Louise Liang</docAuthor>
+	</byline>
+
+	
+
+	<page>page 1 of 5<lb/></page>
+
+	<reference>BMJ VOLUME 330 5 MARCH 2005 bmj.com<lb/></reference>
+
+	(<note type="submission">Accepted 31 January 2005</note>)<lb/>
+
+	<reference>bmj.com 2005;330:581<lb/> </reference>
+
+	<byline>
+	<affiliation>Clinical Systems Planning and Consulting, Kaiser Permanente, </affiliation>
+	</byline>
+
+	<address>2101 Webster<lb/> Street, Oakland, CA 94612, USA<lb/> </address>
+	
+	<byline>
+	<docAuthor>Terhilda Garrido</docAuthor>
+	</byline> 
+	senior director<lb/> 
+	
+	<byline>
+	<docAuthor>Laura Jamieson</docAuthor>
+	</byline> 
+	senior business consultant<lb/> 
+	
+	<byline>
+	<docAuthor>Yvonne Zhou</docAuthor>
+	</byline> 
+	project manager<lb/> 
+	
+	<byline>
+	<docAuthor>Andrew Wiesenthal</docAuthor>
+	</byline> 
+	associate executive director, Permanente Federation<lb/> 
+	
+	<byline>
+	<docAuthor>Louise Liang</docAuthor>
+	</byline> 
+	senior vice president for quality and clinical systems support, 
+
+	<byline>
+	<affiliation>Kaiser<lb/> Foundation Health Plan<lb/></affiliation>
+	</byline>
+
+	Correspondence to:
+	<byline>
+	<docAuthor>T Garrido</docAuthor>
+	</byline>
+	
+	<email>terhilda.garrido@kp.org</email>
+
+		</front>
+	</text>
+</tei>

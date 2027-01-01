@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1016._10.1.1.1.7427"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Text verification in an automated system for<lb/> the extraction of bibliographic data<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>George R. Thoma, Glenn Ford, Daniel Le, Zhirong Li<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>National Library of Medicine<lb/></affiliation>
+	</byline>
+
+	<address>Bethesda, Maryland<lb/></address>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,28 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_119._CS-TR-3082"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A SERVER OF DISTRIBUTED DISK PAGES<lb/> USING A CONFIGURABLE SOFTWARE BUS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Charles Falkenberg, Paul Hagger and Steve Kelley<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Institute for Advanced Computer Studies and<lb/> The Department of Computer Science<lb/> University of Maryland<lb/></affiliation>
+	</byline>
+
+	<address>College Park, MD 20742</address>
+
+	
+
+	<note type="funding">With oversight by O ce of Naval Research, this research is supported by ARPA/SISTO in<lb/> conjunction with the Domain Speci c Software Architectures project.</note>
+		</front>
+	</text>
+</tei>

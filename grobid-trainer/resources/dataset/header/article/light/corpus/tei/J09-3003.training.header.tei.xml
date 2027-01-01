@@ -1,0 +1,66 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_J09-3003"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Recognizing Contextual Polarity:<lb/> An Exploration of Features for Phrase-Level<lb/> Sentiment Analysis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Theresa Wilson *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Edinburgh<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Janyce Wiebe * *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Pittsburgh<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<docAuthor>Paul Hoffmann * *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Pittsburgh<lb/></affiliation>
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>* School of Informatics,</affiliation>
+	</byline>
+
+	<address>Edinburgh EH8 9LW, U.K.</address>
+
+	E-mail:
+	<email>twilson@inf.ed.ac.uk.<lb/></email>
+
+	<byline>
+	<affiliation>* * Department of Computer Science,</affiliation>
+	</byline>
+
+	<address>Pittsburgh, PA 15260, USA.</address>
+
+	E-mail:
+	<email>{wiebe,hoffmanp}@cs.pitt.edu</email>.<lb/> 
+
+	Submission
+	<note type="submission">received: 14 November 2006; revised submission received: 8 March 2008; accepted for publication:<lb/> 16 April 2008.<lb/></note>
+
+	<note type="copyright">© 2009 Association for Computational Linguistics<lb/> </note>
+
+	<reference>Computational Linguistics<lb/> Volume 35, Number 3</reference>
+
+		</front>
+	</text>
+</tei>

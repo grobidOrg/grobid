@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_118._10.1.1.45.3116"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	TR-1923<lb/> 
+
+	<date>September 1987<lb/></date>
+
+	<docTitle>
+	<titlePart>Invariant Subspaces<lb/> and<lb/> Capital Punishment<lb/> (A Participatory Paper)<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>G. W. Stewart</docAuthor> 
+	</byline>
+
+	
+
+	<byline>
+	<affiliation>Department of Computer Science and Institute for Physical Science and Technology,<lb/> University of Maryland,</affiliation>
+	</byline>
+
+	<address>College Park, MD 20742.<lb/></address>
+
+	Invariant Subspaces<lb/> and<lb/> Capital Punishment<lb/> (A Participatory Paper)<lb/> 
+
+	<byline>
+	<docAuthor>G. W. Stewart</docAuthor> 
+	</byline>
+	
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_265"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A Taxonomy of Dynamic ATC Visualizations<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Christophe HURTER, Stéphane CONVERSY<lb/></docAuthor>
+	</byline>
+
+	
+
+	Index Terms-
+	<keyword>Information Visualization, taxonomy, graphical<lb/> coding.</keyword>
+
+		</front>
+	</text>
+</tei>

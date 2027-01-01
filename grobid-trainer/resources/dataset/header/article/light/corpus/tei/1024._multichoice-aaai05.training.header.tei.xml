@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1024._multichoice-aaai05"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Reducing labeling effort for structured prediction tasks<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Aron Culotta and Andrew McCallum<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Computer Science<lb/> 140 Governor&apos;s Drive<lb/> University of Massachusetts<lb/></affiliation>
+	</byline>
+
+	<address>Amherst, MA 01003-4601<lb/></address>
+
+	<email>{culotta, mccallum}@cs.umass.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_9694F31842E3AC19212E0B1C7EC13D546006BC53"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Community Mental Health Journal, Vol. 29, No. 5, October 1993<lb/></reference>
+
+	<docTitle>
+	<titlePart>A Comparison of Homeless<lb/> Men and Women: Different<lb/> Populations, Different Needs<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Carol S. North, M.D.<lb/> Elizabeth M. Smith, Ph.D.<lb/></docAuthor>
+	</byline>
+
+	
+
+	Address correspondence to
+	<byline>
+	<docAuthor>Carol S. North, M.D.,</docAuthor>
+	</byline>
+
+	Assistant Professor, 
+
+	<byline>
+	<affiliation>Department of Psychiatry,<lb/> Washington University School of Medicine,</affiliation>
+	</byline>
+
+	<address>4940 Children&apos;s Place, St. Louis, MO 63110.<lb/></address>
+
+	<byline>
+	<docAuthor>Elizabeth M. Smith, Ph.D.,</docAuthor>
+	</byline>
+
+	is an associate professor at the 
+
+	<byline>
+	<affiliation>Washington University School of<lb/> Medicine.<lb/> </affiliation>
+	</byline>
+
+	<note type="funding">This research was supported by National Institute on Alcohol Abuse and Alcoholism Grant<lb/> AA07549. The authors acknowledge Ms. Susan Bradford for assistance in data management and<lb/> Ms. Shirley Mazenko for secretarial assistance. </note>
+
+	<page>423<lb/></page>
+
+	<note type="copyright">9 1993 Human Sciences Press, Inc.</note>
+
+		</front>
+	</text>
+</tei>

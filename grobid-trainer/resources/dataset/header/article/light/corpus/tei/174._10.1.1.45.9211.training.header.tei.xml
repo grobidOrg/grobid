@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_174._10.1.1.45.9211"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Assessing Responses to Situated Cognition<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Tim Menzies<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. of Arti cal Intelligence, School of Computer Science and Engineering,<lb/> The University of New South Wales,</affiliation>
+	</byline>
+
+	<address>Sydney, Australia, 2052<lb/></address>
+
+	<email>timm@cse.unsw.edu.au</email>
+
+	;
+	<ptr type="web">http://www.cse.unsw.edu.au/ timm<lb/></ptr>
+
+	<date>September 17, 1996</date>
+
+	
+
+	<meeting>Proceedings of the AAAI sponsored Ban Knowledge Acquisition Workshop, November, 1996. </meeting>
+
+	Available from
+	<ptr type="web">http://<lb/> www.cse.unsw.edu.au/ timm/pub/ docs/papersonly.html</ptr>
+
+		</front>
+	</text>
+</tei>

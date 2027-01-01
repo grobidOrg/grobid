@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_04303570"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<lb/>
+
+	<docTitle>
+	<titlePart>Decentralized Fusion with Relative Measurements for<lb/> Delayed Sensor Networks *<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Quanbo Ge<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Electrical Automation<lb/> Shanghai Maritime University<lb/></affiliation>
+	</byline>
+
+	<address>Shanghai 200135, P.R.China<lb/></address>
+
+	<email>qqbt@hdu.edu.cn<lb/></email>
+
+	<byline>
+	<docAuthor>Chenglin Wen<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>College of Automation<lb/> Hangzhou Dianzi Universiy<lb/></affiliation>
+	</byline>
+
+	<address>Hangzhou, Zhejiang 310018, P.R.China<lb/></address>
+
+	<email>wencl@hdu.edu.cn<lb/></email>
+
+	
+	
+	Index Terms-
+	<keywords>wireless sensor networks, decentralized fusion,<lb/> time delay, relative measurements, recursive form.<lb/></keywords>
+
+	1-4244-0828-8/07/$20.00 
+
+	<note type="copyright">© 2007 IEEE.<lb/></note>
+
+	<meeting>Proceedings of the 2007 IEEE<lb/>International Conference on Mechatronics and Automation<lb/>August 5-8, 2007, Harbin, China</meeting>
+
+		</front>
+	</text>
+</tei>

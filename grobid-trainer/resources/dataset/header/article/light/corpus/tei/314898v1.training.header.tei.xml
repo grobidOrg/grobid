@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_314898v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+	<lb/>
+
+	<docTitle>
+	<titlePart>Prevalence of subclinical ketosis and production diseases in dairy cows in<lb/> Central and South America, Africa, Asia, Australia and New Zealand, and<lb/> Eastern Europe<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Nikolaus Brunner 1 , Stephan Groeger 1 , Jose Raposo 1 , Rupert M. Bruckmaier 2 , Josef J. Gross 2*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Bayer Animal Health GmbH,</affiliation>
+	</byline>
+
+	<address>Leverkusen, Germany<lb/></address>
+
+	<byline>
+	<affiliation>2 Veterinary Physiology, Vetsuisse Faculty, University of Bern,</affiliation>
+	</byline>
+
+	<address>Bern, Switzerland<lb/></address>
+
+	* Corresponding author<lb/> Email:
+	<email>josef.gross@vetsuisse.unibe.ch</email>
+
+	(JJG) 
+
+		</front>
+	</text>
+</tei>

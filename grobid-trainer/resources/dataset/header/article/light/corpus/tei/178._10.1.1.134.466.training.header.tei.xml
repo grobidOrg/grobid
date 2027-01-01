@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_178._10.1.1.134.466"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Proving Properties of Logic Programs by<lb/> Abstract Diagnosis<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Marco Comini 1 , Giorgio Levi 1 , Maria Chiara Meo 2 , and Giuliana Vitiello 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Dipartimento di Informatica, Università di Pisa,</affiliation>
+	</byline>
+
+	<address>Corso Italia 40, 56125 Pisa, Italy,<lb/></address>
+
+	<email>{ comini, levi }@di.unipi.it<lb/></email>
+
+	<byline>
+	<affiliation>2 Dipartimento di Matematica Pura ed Applicata, Università di L&apos;Aquila, </affiliation>
+	</byline>
+
+	<address>via Vetoio,<lb/> località Coppito, 67010 L&apos;Aquila, Italy,</address>
+
+	<email>meo@univaq.it<lb/></email>
+
+	<byline>
+	<affiliation>3 Dipartimento di Informatica ed Applicazioni, Università di Salerno,</affiliation>
+	</byline>
+
+	<address>Baronissi<lb/> (Salerno), Italy,</address>
+
+	<email>giuvit@dia.unisa.it<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>Logic Programming, Declarative diagnosis, Verification, Se-<lb/>mantics, Debugging</keyword>
+
+		</front>
+	</text>
+</tei>

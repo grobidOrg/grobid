@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_71.v85-432"/>
+	</teiHeader>
+	<text xml:lang="fr">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Réactivité du nucléophile azoture vis-à-vis de cations hétérocycliques aromatiques.<lb/> VIII. Réarrangement de [i-tétrazolo-irarts-benzalacétophénones<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>JEAN-CLAUDE CHERTON, MARC BAZINET, MARIE-MADELEINE BOLZE, MARC LANSON ET PAUL-LOUIS DESBENE<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratoire de chimie organique structurale, Université de Paris VI,</affiliation>
+	</byline>
+
+	<address>8, rue Cuvier, 75230 Paris Cédex, France<lb/></address>
+
+	<note type="submission">Reçu le 13 novembre 1984<lb/></note>
+
+	<reference>JEAN-CLAUDE CHERTON, MARC BAZINET, MARIE-MADELEINE BOLZE, MARC LANSON et PAUL-LOUIS DESBENE. Can. J.<lb/> Chem. 63, 2601 (1985).<lb/></reference>
+
+	
+
+	<reference>JEAN-CLAUDE CHERTON, MARC BAZINET, MARIE-MADELEINE BOLZE, MARC LANSON, and PAUL-LOUIS DESBENE. Can. J.<lb/>Chem. 63, 2601 (1985).<lb/> </reference>
+
+	
+
+		</front>
+	</text>
+</tei>

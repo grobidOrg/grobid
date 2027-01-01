@@ -1,0 +1,52 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_JAP0805169-CC"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Thermoelectric power studies on Nd 1.82؊x Sr x Ce 0.18 CuO y :xр0.18 superconductors<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Okram G. Singh a) and B. D. Padalia<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Physics, Indian Institute of Technology,</affiliation>
+	</byline>
+
+	<address>Powai, Bombay 400 076, India<lb/></address>
+
+	<byline>
+	<docAuthor>Om Prakash<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Metallurgical Engineering and Materials Science, Indian Institute of Technology, </affiliation>
+	</byline>
+
+	<address>Powai,<lb/> Bombay 400 076, India<lb/></address>
+
+	<byline>
+	<docAuthor>S. K. Agarwal and A. V. Narlikar b)<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Superconductivity Group, National Physical Laboratory,</affiliation>
+	</byline>
+
+	<address>New Delhi 110012, India<lb/></address>
+
+	<note type="submission">͑Received 21 March 1996; accepted for publication 15 July 1996͒<lb/></note>
+
+	
+
+	<note type="copyright">© 1996 American Institute of Physics.<lb/></note>
+
+	<idno>͓S0021-8979͑96͒06820-X͔</idno>
+		</front>
+	</text>
+</tei>

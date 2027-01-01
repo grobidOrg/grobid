@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.05243v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>On Unifying Misinformation Detection<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Nayeon Lee § * Belinda Z. Li ‡ † Sinong Wang †<lb/> Pascale Fung § Hao Ma † Wen-tau Yih † Madian Khabsa †<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>§ Hong Kong University of Science and Technology<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>† Facebook AI<lb/></affiliation>
+	</byline>
+
+	<byline>
+	<affiliation>‡ MIT CSAIL<lb/></affiliation>
+	</byline>
+
+	<email>nyleeaa@connect.ust.hk</email>
+
+	,
+	<email>mkhabsa@fb.com</email>
+
+	
+
+	* Work partially done while interning at Facebook AI.<lb/> † Work partially done while working at Facebook AI.<lb/>
+
+	<idno>arXiv:2104.05243v1 [cs.AI]</idno>
+
+	<date>12 Apr 2021</date>
+
+		</front>
+	</text>
+</tei>

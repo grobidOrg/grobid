@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_191._optimal_factory_scheduling_using_stochas_344811"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	In 
+	<meeting>Proceedings of the Twelfth Conference on Uncertainty in Artificial Intelligence (UAI-96),<lb/> Portland, OR, USA, August 1996<lb/></meeting>
+
+	<docTitle>
+	<titlePart>Optimal Factory Scheduling using Stochastic Dominance A*<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Peter R. Wurman and Michael P. Wellman<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Michigan<lb/> Arti cial Intelligence Laboratory<lb/></affiliation>
+	</byline>
+
+	<address>1101 Beal Avenue<lb/> Ann Arbor, MI, 48109-2110<lb/></address>
+
+	<email>fpwurman, wellmang@umich.edu</email>
+
+	
+
+		</front>
+	</text>
+</tei>

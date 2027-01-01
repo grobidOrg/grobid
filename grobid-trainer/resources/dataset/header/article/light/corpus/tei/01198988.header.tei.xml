@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_01198988"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<reference>Proceedings of the 5th International Conference on<lb/> Neural Information Processing (ICONIP&apos;02) , Vol. 4<lb/> L i p Wan&amp; J a p h C Rajapakre. Kunihiko Fukushima<lb/> $cmYuuog Lee. and Xm Yao (F~IO~SJ<lb/></reference>
+	
+	<docTitle>
+	<titlePart>FUSION ALONG TIME-DIMENSION TO INVESTIGATE ASPECTS<lb/> OF VISUAL PATTERN COMPLETION<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Homayoun Navabi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>University of Tarbiat-Modem</affiliation>
+	</byline>
+
+	<address>Tehran<lb/></address>
+
+	<email>navabi @lvcos.com<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

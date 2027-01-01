@@ -1,0 +1,111 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_zpe955"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>NIAID-Sponsored 2010 Guidelines for Managing Food<lb/> Allergy: Applications in the Pediatric Population</titlePart>
+	</docTitle>
+
+	
+
+	<reference>Pediatrics 2011;128:955-965<lb/></reference>
+
+	AUTHORS:
+	<byline>
+	<docAuthor>A. Wesley Burks, MD, a Stacie M. Jones, MD, b<lb/> Joshua A. Boyce, MD, c Scott H. Sicherer, MD, d Robert A.<lb/> Wood, MD, e Amal Assa&apos;ad, MD, f and Hugh A. Sampson,<lb/> MD d<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a Division of Allergy and Immunology, Department of Pediatrics,<lb/> Duke University Medical Center,</affiliation>
+	</byline>
+
+	<address>Durham, North Carolina;<lb/></address>
+
+	<byline>
+	<affiliation>b Division of Allergy and Immunology, Department of Pediatrics,<lb/> University of Arkansas for Medical Sciences and Arkansas<lb/> Children&apos;s Hospital,</affiliation>
+	</byline>
+
+	<address>Little Rock, Arkansas;</address>
+
+	<byline>
+	<affiliation>c Division of<lb/> Rheumatology, Immunology and Allergy, Brigham and Women&apos;s<lb/> Hospital and Department of Medicine, Harvard Medical School,<lb/></affiliation>
+	</byline>
+
+	<address>Boston, Massachusetts;</address>
+
+	<byline>
+	<affiliation>d Elliot and Roslyn Jaffe Food Allergy<lb/> Institute, Division of Allergy and Immunology, Department of<lb/> Pediatrics, Mount Sinai School of Medicine,</affiliation>
+	</byline>
+
+	<address>New York, New York;<lb/></address>
+
+	<byline>
+	<affiliation>e Division of Allergy and Immunology, Department of Pediatrics,<lb/> Johns Hopkins University Medical Center,</affiliation>
+	</byline>
+
+	<address>Baltimore, Maryland;<lb/></address>
+
+	and
+	<byline>
+	<affiliation>f Division of Allergy and Immunology, Cincinnati Children&apos;s<lb/> Hospital Medical Center, University of Cincinnati,</affiliation>
+	</byline>
+
+	<address>Cincinnati, Ohio<lb/></address>
+
+	KEY WORDS<lb/>
+	<keyword>food allergy, food hypersensitivity, infants, children, guidelines, anaphylaxis<lb/></keyword>
+
+	ABBREVIATIONS<lb/> NIAID-National Institute of Allergy and Infectious Diseases<lb/> IgE-immunoglobulin E<lb/>
+	DBPCFC-double-blind, placebo-controlled food challenge<lb/>
+
+    <note type="contribution">All the authors provided substantial contributions to the<lb/> conception of the manuscript and its drafting or revision, and all<lb/> the authors viewed and approved the manuscript before<lb/> submission.<lb/></note>
+
+    www.pediatrics.org/cgi/
+
+	<idno>doi/10.1542/peds.2011-0539<lb/></idno>
+
+	<idno>doi:10.1542/peds.2011-0539<lb/></idno>
+
+	<note type="submission">Accepted for publication Jun 1, 2011<lb/></note>
+
+	Address correspondence to
+	<byline>
+	<docAuthor>A.Wesley Burks, MD,</docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Duke University<lb/> Medical Center,</affiliation>
+	</byline>
+
+	<address>PO Box 2644 DUMC, Durham, NC 27710.</address>
+
+	E-mail:<lb/>
+	<email>wesley.burks@duke.edu<lb/></email>
+
+	<title level="j">>PEDIATRICS</title>
+	(
+	<idno>ISSN Numbers: Print, 0031-4005</idno>;
+	<idno>Online, 1098-4275</idno>
+	).<lb/>
+
+	<note type="copyright">Copyright © 2011 by the American Academy of Pediatrics<lb/></note>
+
+	<!-- check: financial disclosure labelled as conflict (speaker, advisory board, consultant relationships) -->
+	FINANCIAL DISCLOSURE:
+	<note type="conflict">Dr Jones has served as a speaker and <lb/>grant reviewer and has served on the medical advisory <lb/>committee for the Food Allergy and Anaphylaxis Network, has <lb/>received funding/grant support from Dyax Corp, the Food <lb/>Allergy and Anaphylaxis Network, the Food Allergy Initiative, <lb/>Mead Johnson, the National Peanut Board, and the National <lb/>Institutes of Health, and has served as a speaker and/or <lb/>consultant for Sanofi-Aventis and Abbott Laboratories; Dr Boyce <lb/>has served on the advisory board of GlaxoSmithKline, has <lb/>served as a consultant and/or speaker for Altana, <lb/>GlaxoSmithKline, and Merck, and has received funding/grant <lb/>support from the National Institutes of Health; Dr Sicherer has <lb/>served on an expert panel for Sunovion, has received funding/ <lb/>grant support from the Food Allergy and Anaphylaxis Network, <lb/>the Food Allergy Initiative, and the National Institutes of Health, <lb/>and is a consultant to the Food Allergy Initiative; Dr Wood has <lb/>served as a speaker/advisory board member for <lb/></note>
+
+	(Continued on last page) <lb/>
+
+	<note type="doctype">STATE-OF-THE-ART REVIEW ARTICLES<lb/></note>
+
+	<reference>PEDIATRICS Volume 128, Number 5, November 2011</reference>
+
+	<page>955<lb/></page>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,78 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210040"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Imported malaria in the UK, 2005 to 2016:<lb/> Estimates from primary care electronic<lb/> health records<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hamad Bastaki ID 1<lb/> *, Louise Marston 1 , Jackie Cassell 2 , Greta Rait 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Research Department of Primary Care and Population Health, University College London,</affiliation>
+	</byline>
+
+	<address>London, United<lb/> Kingdom,</address>
+
+	<byline>
+	<affiliation>2 Division of Primary Care and Public Health, Brighton and Sussex Medical School, University of<lb/> Brighton,</affiliation>
+	</byline>
+
+	<address>Brighton, United Kingdom<lb/></address>
+
+	*
+	<email>h.bastaki@ucl.ac.uk</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210040 December 31, 2018<lb/></reference>
+
+	<page>1 / 14<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Bastaki H, Marston L, Cassell J, Rait G<lb/> (2018) Imported malaria in the UK, 2005 to 2016:<lb/> Estimates from primary care electronic<lb/> health records. PLoS ONE 13(12): e0210040.<lb/></reference>
+
+	<idno>https://doi.org/10.1371/journal.pone.0210040<lb/></idno>
+
+	Editor:
+	<editor>Sreeram V. Ramagopalan,</editor>
+
+	<byline>
+	<affiliation>University of<lb/> Oxford,</affiliation>
+	</byline>
+
+	<address>UNITED KINGDOM<lb/></address>
+
+	<note type="submission">Received: November 5, 2018<lb/> Accepted: December 14, 2018<lb/></note>
+
+	Published:
+	<date>December 31, 2018<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2018 Bastaki et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">The authors have <lb/>obtained the data for this study from IQVIA through <lb/>a research license and do not own the dataset used <lb/>and do not have permission to share the data. <lb/>Access to THIN can be obtained through IQVIA by <lb/>applying for a research license. More information <lb/>on the availability of THIN data is available in the <lb/>following URL https://www.iqvia.com/locations/uk-<lb/>and-ireland/thin and permissions for data access <lb/>can be obtained through https://www.iqvia.com/ <lb/>contact/general. The authors accessed the data in <lb/>the same manner and had no special privileges to <lb/>the data. <lb/></note>
+
+	
+
+	Funding:
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1004._0908.0113"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0908.0113v1 [astro-ph.CO]</idno>
+
+	<date>2 Aug 2009<lb/></date>
+
+	<reference>Mon. Not. R. Astron. Soc. 000, 000-000 (0000)<lb/></reference>
+
+	Printed
+	<date>2 August 2009<lb/></date>
+
+	(MN L A T E X style file v2.2)<lb/>
+
+	<docTitle>
+	<titlePart>S-Z power spectrum produced by primordial magnetic fields<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Hiroyuki Tashiro 1 , and Naoshi Sugiyama 23<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Institut d&apos;Astrophysique Spatiale (IAS), Bâtiment 121, Université Paris-Sud 11, </affiliation>
+	</byline>
+
+	<address>Orsay, F-91405, France<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Physics and Astrophysics, Nagoya University,</affiliation>
+	</byline>
+
+	<address>Chikusa, Nagoya 464-8602, Japan<lb/></address>
+
+	<byline>
+	<affiliation>3 Institute for Physics and Mathematics of the Universe, University of Tokyo,<lb/></affiliation>
+	</byline>
+
+	<address>5-1-5 Kashiwa-no-Ha, Kashiwa, Chiba, 277-8582, Japan<lb/></address>
+
+	<date>2 August 2009</date>
+
+	
+
+	Key words:
+	<keyword>cosmology: theory -magnetic fields -large-scale structure of universe</keyword>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_185._10.1.1.50.4753"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Using MICE to Study Intelligent Dynamic Coordination<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Edmund H. Durfee and Thomas A. Montgomery<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Department of Electrical Engineering and Computer Science<lb/> University of Michigan<lb/></affiliation>
+	</byline>
+
+	<address>Ann Arbor, Michigan 48109<lb/></address>
+
+	<phone>(313) 936{1563<lb/></phone>
+
+	<email>durfee@caen.engin.umich.edu</email>
+
+	
+
+	<note type="funding">0 This research was sponsored, in part, by the University of Michigan under a Rackham Faculty Research<lb/> Grant, and by a Bell Northern Research Postgraduate Award.</note>
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_222554v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+	<lb/>
+
+	<docTitle>
+	<titlePart>Identification of key pathways and metabolic fingerprints<lb/> of longevity in C. elegans<lb/></titlePart>
+	</docTitle>
+	
+	<byline>
+	<docAuthor>Arwen W. Gao*, Reuben L. Smith*, Michel van Weeghel, Rashmi Kamble, Riekelt H. Houtkooper<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Laboratory Genetic Metabolic Diseases, Academic Medical Center,</affiliation>
+	</byline>
+
+	<address>1105 AZ Amsterdam,<lb/> The Netherlands.<lb/></address>
+
+	#Correspondence:
+	<email>r.h.houtkooper@amc.nl<lb/></email>
+
+	*Equal contribution<lb/> Manuscript statistics: 4713 words (excluding Abstract, Methods, References and Figure<lb/> Legends) 
+
+		</front>
+	</text>
+</tei>

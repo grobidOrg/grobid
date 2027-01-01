@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1098._PEER_stage2_10.10880022-3727434045003"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Current induced domain wall motion in Ni 80 Fe 20<lb/> nanowires with low depinning fields<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Grégory Malinowski 1 , Andreas Lörincz 1 , Stephen Krzyk 1 ,<lb/> Philipp Möhrke 1 , Daniel Bedau 1,3 , Olivier Boulle 1 , Jan<lb/> Rhensius 1,2 , Laura J. Heyderman 2 , Young Jin Cho 3 , Sunae Seo 3<lb/> and Mathias Kläui 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Fachbereich Physik, Universität Konstanz,</affiliation>
+	</byline>
+
+	<address>Universitätsstrasse 10, D-78457,<lb/> Germany.<lb/></address>
+
+	<byline>
+	<affiliation>2 Laboratory for Micro-and Nanotechnology, Paul Scherrer Institut,</affiliation>
+	</byline>
+
+	<address>CH-5232<lb/> Villigen PSI, Switzerland.<lb/></address>
+
+	<byline>
+	<affiliation>3 Samsung Electronics,</affiliation>
+	</byline>
+
+	<address>San 14-1 Nongseo-dong, Giheung-gu, Yongin-si, Gyeonggi-do,<lb/> Korea.<lb/></address>
+
+	E-mail:
+	<email>gregory.malinowski@uni-konstanz.de<lb/></email>
+
+	
+
+		</front>
+	</text>
+</tei>

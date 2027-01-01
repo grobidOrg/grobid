@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210122"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Mapping the global potential distributions of<lb/> two arboviral vectors Aedes aegypti and Ae.<lb/> albopictus under changing climate<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Mahmoud Kamal ID 1<lb/> *, Mohamed A. Kenawy 1 , Magda Hassan Rady 1 , Amany<lb/> Soliman Khaled 1,2 , Abdallah M. Samy 1 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Entomology Department, Faculty of Science, Ain Shams University,</affiliation>
+	</byline>
+
+	<address>Abbassia, Cairo, Egypt,</address>
+
+	<byline>
+	<affiliation>2 Research<lb/> and Training Center on Vectors of Diseases, Faculty of Science, Ain Shams University,</affiliation>
+	</byline>
+
+	<address>Abbassia, Cairo, Egypt<lb/></address>
+
+	*
+	<email>mkasu@sci.asu.edu.eg</email>
+
+	,
+	<email>mkasu2020@gmail.com</email>
+
+	(MK);
+	<email>samy@sci.asu.edu.eg</email>
+
+	(AMS) 
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210122 December 31, 2018<lb/></reference>
+
+	<page>1 / 21<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Kamal M, Kenawy MA, Rady MH, Khaled<lb/> AS, Samy AM (2018) Mapping the global potential<lb/> distributions of two arboviral vectors Aedes aegypti<lb/> and Ae. albopictus under changing climate. PLoS<lb/> ONE 13(12): e0210122.</reference>
+
+	<idno>https://doi.org/10.1371/<lb/> journal.pone.0210122<lb/></idno>
+
+	Editor:
+	<editor>Nagila Francinete Costa Secundino,<lb/></editor>
+	<byline>
+	<affiliation>Instituto de Pesquisas de Rene Rachou,</affiliation>
+	</byline>
+
+	<address>BRAZIL<lb/></address>
+
+	<note type="submission">Received: September 21, 2018<lb/> Accepted: December 17, 2018<lb/></note>
+
+	Published:
+	<date>December 31, 2018<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2018 Kamal et al. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All relevant data are <lb/>within the manuscript and its Supporting <lb/>Information files. GeoTIFF dataset for different <lb/>general circulation models are openly available via <lb/>Figshare repository, https://figshare.com/s/ <lb/>6b18c6ce273a3ecaaddc. <lb/></note>
+
+	Funding:
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.<lb/></note>
+
+	
+
+		</front>
+	</text>
+</tei>

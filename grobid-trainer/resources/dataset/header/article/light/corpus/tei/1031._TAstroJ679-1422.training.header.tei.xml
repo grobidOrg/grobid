@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1031._TAstroJ679-1422"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>SPIN DIAGRAMS FOR EQUAL-MASS BLACK HOLE BINARIES WITH ALIGNED SPINS<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Luciano Rezzolla, 1,2 Ernst Nils Dorband, 1 Christian Reisswig, 1 Peter Diener, 2,3<lb/> Denis Pollney, 1 Erik Schnetter, 2,3 and Béla Szilágyi 1<lb/></docAuthor>
+	</byline>
+
+	<note type="submission">Received 2007 August 29; accepted 2008 February 19<lb/></note>
+
+	 
+
+	Subject headingg s: 
+	<keywords>black hole physics -gravitational waves -relativity -stars: statistics<lb/> </keywords>
+
+	Online material: color figures A<lb/>
+
+	<byline>
+	<affiliation>1 Max-Planck-Institut für Gravitationsphysik, Albert-Einstein-Institut,</affiliation>
+	</byline>
+
+	<address>Potsdam-<lb/>Golm, Germany.<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Physics and Astronomy, Louisiana State University,</affiliation>
+	</byline>
+
+	<address>Baton<lb/> Rouge, LA.<lb/></address>
+
+	<byline>
+	<affiliation>3 Center for Computation and Technology, Louisiana State University,</affiliation>
+	</byline>
+
+	<address>Baton<lb/> Rouge, LA.<lb/></address>
+
+	4 Available at: http://www.cactuscode.org. 
+
+	<page>1422<lb/></page>
+	
+	<reference>The Astrophysical Journal, 679:1422Y1426, 2008 June 1<lb/></reference>
+
+	<note type="copyright"># 2008. The American Astronomical Society. All rights reserved.</note>
+
+	Printed in U.S.A.<lb/> No. 2, 2008
+		</front>
+	</text>
+</tei>

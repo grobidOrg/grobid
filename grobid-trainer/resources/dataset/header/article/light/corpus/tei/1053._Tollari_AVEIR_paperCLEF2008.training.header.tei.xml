@@ -1,0 +1,62 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1053._Tollari_AVEIR_paperCLEF2008"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Consortium AVEIR at ImageCLEFphoto 2008:<lb/> on the fusion of runs<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Sabrina Tollari 1 , Marcin Detyniecki 1 , Marin Ferecatu 2 , Hervé Glotin 3 , Philippe Mulhem 4 ,<lb/> Massih-Reza Amini 1 , Ali Fakeri-Tabrizi 1 , Patrick Gallinari 1 , Hichem Sahbi 2 , Zhong-Qiu Zhao 3<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Université Pierre et Marie Curie-Paris6, UMR CNRS 7606-LIP6,</affiliation>
+	</byline>
+
+	<address>Paris,</address>
+
+	<email>firstname.lastname@lip6.fr<lb/></email>
+
+	<byline>
+	<affiliation>2 TELECOM ParisTech, UMR CNRS 5141 LTCI, </affiliation>
+	</byline>
+
+	<address>Paris,</address>
+
+	<email>firstname.lastname@telecom-paristech.fr<lb/></email>
+
+	<byline>
+	<affiliation>3 Université du Sud Toulon-Var, UMR CNRS 6168 LSIS,</affiliation>
+	</byline>
+
+	<address>Toulon,</address>
+
+	<email>name@univ-tln.fr<lb/></email>
+
+	<byline>
+	<affiliation>4 Université Joseph Fourier, UMR CNRS 5217 LIG,</affiliation>
+	</byline>
+
+	<address>Grenoble,</address>
+
+	<email>firstname.lastname@imag.fr</email>
+
+	
+
+	Categories and Subject Descriptors<lb/>
+	<keyword>H.3 [Information Storage and Retrieval]: H.3.1 Content Analysis and Indexing; H.3.3 Infor-<lb/>mation Search and Retrieval; H.3.4 Systems and Software; H.3.7 Digital Libraries; H.2.3 [Database<lb/> Management]: Languages-Query Languages<lb/></keyword>
+
+	General Terms<lb/>
+	<keyword>Measurement, Performance, Experimentation</keyword> 
+
+	Keywords<lb/>
+	<keyword>Rank Fusion, Image Retrieval, Multimodal Information Retrieval</keyword>
+
+		</front>
+	</text>
+</tei>

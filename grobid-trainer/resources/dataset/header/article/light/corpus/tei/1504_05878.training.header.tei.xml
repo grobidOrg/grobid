@@ -1,0 +1,92 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1504_05878"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>Physics Letters B 747 (2015) 9-17<lb/></reference>
+
+	Contents lists available at ScienceDirect<lb/> 
+
+	<title level="j">Physics Letters B<lb/></title> 
+
+	www.elsevier.com/locate/physletb<lb/>
+	
+	<docTitle>
+	<titlePart>First determination of the CP content of D → π + π − π + π − and<lb/> updated determination of the CP contents ofD → π + π − π 0 and<lb/> D → K + K − π 0<lb/> 
+	</titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>S. Malde a , C. Thomas a , G. Wilkinson a,b, * , P. Naik c , C. Prouve c , J. Rademacker c , J. Libby d ,<lb/> M. Nayak d , T. Gershon e , R.A. Briere f<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>a University of Oxford,</affiliation>
+	</byline>
+
+	<address>Denys Wilkinson Building, Keble Road, OX1 3RH, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>b European Organisation for Nuclear Research (CERN),</affiliation>
+	</byline>
+
+	<address>CH-1211, Geneva 23, Switzerland<lb/></address>
+
+	<byline>
+	<affiliation>c University of Bristol,</affiliation>
+	</byline>
+
+	<address>Bristol, BS8 1TL, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>d Indian Institute of Technology Madras,</affiliation>
+	</byline>
+
+	<address>Chennai 600036, India<lb/></address>
+
+	<byline>
+	<affiliation>e University of Warwick,</affiliation>
+	</byline>
+
+	<address>Coventry, CV4 7AL, United Kingdom<lb/></address>
+
+	<byline>
+	<affiliation>f Carnegie Mellon University,</affiliation>
+	</byline>
+
+	<address>Pittsburgh, PA 15213, USA<lb/></address>
+
+	a r t i c l e i n f o<lb/> a b s t r a c t<lb/> Article history:<lb/>
+	<note type="submission">Received 25 April 2015<lb/> Accepted 17 May 2015<lb/></note>
+
+	Available online
+	<date>21 May 2015<lb/></date>
+
+	Editor:
+	<editor>L. Rolandi<lb/></editor>
+
+	Keywords:<lb/>
+	<keyword>Charm decay<lb/> Quantum correlations<lb/> CP violation<lb/></keyword>
+
+	
+
+	<note type="copyright">© 2015 The Authors. Published by Elsevier B.V. This is an open access article under the CC BY license<lb/> (http://creativecommons.org/licenses/by/4.0/). Funded by SCOAP 3 .<lb/></note>
+
+	decays D → π + π − π 0 and D → K + K − π 0 were performed, mak-<lb/>ing use of quantum-correlated D D decays coherently produced at<lb/> 
+
+	* Corresponding author.<lb/>
+
+	E-mail address:
+	<email>guy.wilkinson@cern.ch</email>
+
+	(
+	<byline>
+	<docAuthor>G. Wilkinson</docAuthor>
+	</byline>
+	).
+		</front>
+	</text>
+</tei>

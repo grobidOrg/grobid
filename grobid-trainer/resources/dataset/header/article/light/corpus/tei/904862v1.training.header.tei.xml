@@ -1,0 +1,95 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_904862v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Cell-type specific effects of genetic variation on chromatin accessibility during<lb/> human neuronal differentiation<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Dan Liang 1,2 , Angela L. Elwell 1,2 , Nil Aygün 1,2 , Michael J. Lafferty 1,2 , Oleh Krupa 1,2 , Kerry E. Cheek 1,2 ,<lb/> Kenan P. Courtney 1,2 , Marianna Yusupova 3,4,5 , Melanie E. Garrett 6 , Allison Ashley-Koch 6,7 , Gregory E.<lb/> Crawford 8,9 , Michael I. Love 1,10 , Luis de la Torre-Ubieta 3,4,5,11 , Daniel H. Geschwind 3,4,5,11 , Jason L.<lb/> Stein 1,2,12<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1) Department of Genetics, University of North Carolina at Chapel Hill,</affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC 27599, USA<lb/></address>
+
+	<byline>
+	<affiliation>2) UNC Neuroscience Center University of North Carolina at Chapel Hill,</affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC 27599, USA<lb/></address>
+
+	<byline>
+	<affiliation>3) Neurogenetics Program, Department of Neurology, David Geffen School of Medicine University of<lb/> California, Los Angeles,</affiliation>
+	</byline>
+
+	<address>Los Angeles, CA 90095, USA<lb/></address>
+
+	<byline>
+	<affiliation>4) Center for Autism Research and Treatment, Semel Institute, David Geffen School of Medicine<lb/> University of California, Los Angeles,</affiliation>
+	</byline>
+
+	<address>Los Angeles, CA 90095, USA<lb/></address>
+
+	<byline>
+	<affiliation>5) Department of Human Genetics, David Geffen School of Medicine University of California, Los<lb/> Angeles,</affiliation>
+	</byline>
+
+	<address>Los Angeles, CA 90095, USA<lb/></address>
+
+	<byline>
+	<affiliation>6) Duke Molecular Physiology Institute, Duke University,</affiliation>
+	</byline>
+
+	<address>Durham, NC 27701, USA<lb/></address>
+
+	<byline>
+	<affiliation>7) Department of Medicine, Duke University,</affiliation>
+	</byline>
+
+	<address>Durham, NC 27708, USA<lb/></address>
+
+	<byline>
+	<affiliation>8) Center for Genomic and Computational Biology, Duke University,</affiliation>
+	</byline>
+
+	<address>Durham, NC 27708, USA<lb/></address>
+
+	<byline>
+	<affiliation>9) Department of Pediatrics, Division of Medical Genetics, Duke University,</affiliation>
+	</byline>
+
+	<address>Durham, NC 27708, USA<lb/></address>
+
+	<byline>
+	<affiliation>10) Department of Biostatistics, University of North Carolina at Chapel Hill,</affiliation>
+	</byline>
+
+	<address>Chapel Hill, NC 27599, USA<lb/></address>
+
+	<byline>
+	<affiliation>11) Department of Psychiatry and Biobehavioral Sciences, Semel Institute, David Geffen School of<lb/> Medicine University of California, Los Angeles,</affiliation>
+	</byline>
+
+	<address>Los Angeles, CA 90095, USA<lb/></address>
+
+	12 ) Lead Contact:
+	<email>jason_stein@med.unc.edu</email>
+
+	 
+
+	Keywords 
+	<keyword>chromatin accessibility QTL, gene regulation, human neuronal differentiation,<lb/> neuropsychiatric disorders, GWAS, fine-mapping</keyword> 
+
+	
+
+		</front>
+	</text>
+</tei>

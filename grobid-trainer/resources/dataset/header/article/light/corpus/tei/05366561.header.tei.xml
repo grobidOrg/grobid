@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei>
+	<teiHeader>
+		<fileDesc xml:id="_05366561"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>A robot's navigation method based on information fusion<lb/> in dynamic unknown environment<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>MENG Wei<lb/> Han Xuedong<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<!-- check: two-column layout, the lines of the two affiliations are interleaved -->
+	<affiliation>Information school<lb/> 706 Institute<lb/> Beijing Forestry University<lb/></affiliation>
+	</byline>
+		
+	<byline>
+	<affiliation>China Aerospace Science and Industry Corporation<lb/></affiliation>
+	</byline>
+
+	<address>Beijing, China<lb/></address> <address>Beijing, China<lb/></address>
+
+	<email>mengw@263.net<lb/></email>
+
+	<email>xdhm@263.net<lb/></email>
+
+	
+		
+	KeyWords-
+	<keywords>autonomous robot ， sensor fusion ， obstacle<lb/> avoiding<lb/></keywords>
+	
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_38._10.1.1.17.2546"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Coordinated Resource Management<lb/> in a Replicated Object Server<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Sanjay Ghemawat<lb/> Robert Gruber<lb/> James O&apos;Toole<lb/> Liuba Shrira</docAuthor>
+	</byline>
+
+	
+
+	Authors&apos; addresses:
+	<email>sanjay@lcs.mit.edu</email>
+
+	,
+	<email>gruber@lcs.mit.edu</email>
+
+	,<lb/>
+	<email>otoole@lcs.mit.edu</email>
+
+	,
+	<email>liuba@lcs.mit.edu</email>
+
+	.
+
+	<byline>
+	<affiliation>Laboratory of Computer Science,<lb/> Massachusetts Institute of Technology,</affiliation>
+	</byline>
+
+	<address>545 Technology Square, Cam-<lb/>bridge, MA 02139.<lb/></address>
+
+	<note type="funding">This research was supported in part by the Advanced Research Projects<lb/> Agency of the Department of Defense, monitored by the Office of Naval<lb/> Research under contract N00014-91-J-4136, in part by the National Sci-<lb/>ence Foundation under Grant CCR-8822158, and in part by the Department<lb/> of the Army under Contract DABT63-92-C-0012.</note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_192377v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	(1) Overview<lb/> Title<lb/> 
+
+	<docTitle>
+	<titlePart>A random dot kinematogram for online visual psychophysics<lb/></titlePart>
+	</docTitle>
+
+	Paper Authors<lb/>
+	
+	<byline>
+	<docAuthor>1. Rajananda, Sivananda;<lb/> 2. Lau, Hakwan;<lb/> 3. Odegaard, Brian<lb/></docAuthor>
+	</byline>
+
+	Paper Author Roles and Affiliations<lb/> 1. Designed software; coded software; tested software; uploaded software to<lb/> GitHub &amp; CodePen; 
+	Affiliation: 
+	<byline>
+	<affiliation>University of California--Los Angeles<lb/></affiliation>
+	</byline>
+
+	2. Designed software<lb/> 
+	Affiliations:
+	<byline>
+	<affiliation>University of California--Los Angeles<lb/></affiliation> <affiliation>Brain Research Institute (UCLA)<lb/></affiliation> <affiliation>Hong Kong University<lb/></affiliation>
+	</byline>
+
+	3. Designed software; proofread code; tested software<lb/> 
+	Affiliations:
+	<byline>
+	<affiliation>University of California--Los Angeles</affiliation>
+	</byline>
+
+	
+
+	Keywords<lb/>
+	<keyword>Random dot kinematogram, random dot motion, moving dot stimulus, online<lb/> experiments, visual psychophysics, visual stimuli, JavaScript, jsPsych</keyword>
+
+		</front>
+	</text>
+</tei>

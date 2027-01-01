@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_01B8D45935364B9F960A9F46451732552091521E"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Genetically encoded optical indicators<lb/> for the analysis of neuronal circuits<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Thomas Knöpfel<lb/></docAuthor>
+	</byline>
+
+	
+
+	N E U R A L C I R C U I T S<lb/>
+
+	<byline>
+	<affiliation>RIKEN Brain Science Institute,<lb/></affiliation>
+	</byline>
+
+	<address>2-1 Hirosawa, Wako City,<lb/> Saitama 351-0198, Japan.<lb/></address>
+
+	e-mail:<lb/>
+	<email>tknopfel@knopfel-lab.net<lb/></email>
+
+	<idno>doi:10.1038/nrn3293<lb/></idno>
+
+	Published online<lb/>
+	<date>30 August 2012<lb/></date>
+
+	<note type="doctype">R E V I E W S<lb/></note>
+	
+	<reference>NATURE REVIEWS | NEUROSCIENCE<lb/> VOLUME 13 | OCTOBER 2012 | 687<lb/></reference>
+
+	<note type="copyright">© 2012 Macmillan Publishers Limited. All rights reserved</note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,59 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000999"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<reference>JOURNAL OF VIROLOGY, Dec. 2007, p. 12911-12917<lb/> Vol. 81, No. 23<lb/></reference>
+
+	0022-538X/07/$08.00ϩ0
+	<idno>doi:10.1128/JVI.01522-07<lb/></idno>
+
+	<note type="copyright">Copyright © 2007, American Society for Microbiology. All Rights Reserved.<lb/></note>
+
+	<docTitle>
+	<titlePart>Epitope Mapping of the Hemagglutinin Molecule of a Highly<lb/> Pathogenic H5N1 Influenza Virus by Using<lb/> Monoclonal Antibodies ᰔ<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Nikolai V. Kaverin, 1 Irina A. Rudneva, 1 Elena A. Govorkova, 1,2 Tatyana A. Timofeeva, 1<lb/> Aleksandr A. Shilov, 1 Konstantin S. Kochergin-Nikitsky, 1<lb/> Piotr S. Krylov, 1 and Robert G. Webster 2,3 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>D. I. Ivanovsky Institute of Virology,</affiliation>
+	</byline>
+
+	<address>123098 Moscow, Russia,</address>
+
+	<byline>
+	<affiliation>1 and Department of Infectious Diseases,<lb/> St. Jude Children&apos;s Research Hospital, 2 and Department of Pathology, University of Tennessee, 3<lb/></affiliation>
+	</byline>
+
+	<!-- check: ASM style, the superscript marker follows its affiliation (Russia,1 ... Hospital,2 ... Tennessee,3); the 1 belongs to the Ivanovsky institute but sits after its address -->
+	<address>Memphis, Tennessee 38105<lb/></address>
+
+	<note type="submission">Received 11 July 2007/Accepted 9 September 2007<lb/></note>
+
+	
+
+	<byline>
+	<affiliation>* Corresponding author. Mailing address: Department of Infectious<lb/> Diseases, St. Jude Children&apos;s Research Hospital,</affiliation>
+	</byline>
+
+	<address>332 North Lauder-<lb/>dale St., Memphis, TN 38105-2794.</address>
+
+	Phone: <phone>(901) 495-3400</phone>. Fax: (901)<lb/> 523-2622. E-mail:
+	<email>robert.webster@stjude.org</email>.<lb/> ᰔ
+
+	Published ahead of print on
+	<date>19 September 2007</date>.<lb/> 
+
+	<page>12912<lb/></page> 
+
+	KAVERIN ET AL.<lb/> J. VIROL.<lb/> 12914<lb/> KAVERIN ET AL.<lb/> J. VIROL.
+
+		</front>
+	</text>
+</tei>

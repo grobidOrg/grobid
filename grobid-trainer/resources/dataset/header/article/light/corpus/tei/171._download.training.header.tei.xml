@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_171._download"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="copyright">c IASTED/ACTA Press (Anaheim/Calgary/Zürich),</note>
+
+	<reference>pp. 144-148, Oct. 1996.</reference>
+
+	<idno>[ISBN: 0-88986-213-3]<lb/></idno>
+
+	<docTitle>
+	<titlePart>HPF and MPI Implementation of the NAS Parallel Benchmarks<lb/> Supported by Integrated Program Engineering Tools<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Christian Clémençon<lb/> Karsten M. Decker<lb/> Vaibhav R. Deshpande<lb/> Akiyoshi Endo<lb/> Josef Fritscher<lb/> Paulo A. R. Lorenzo<lb/> Norio Masuda<lb/> Andreas Müller<lb/> Roland Rühl<lb/> William Sawyer<lb/> Brian J. N. Wylie<lb/> Frank Zimmermann<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Centro Svizzero di Calcolo Scientifico (CSCS/SCSC) and<lb/> NEC European Supercomputer Systems, Swiss Branch<lb/></affiliation>
+	</byline>
+
+	<address>CH-6928 Manno, Switzerland<lb/></address>
+
+	<ptr type="web">http://www.cscs.ch/Official/Project CSCS-NEC.html<lb/></ptr>
+
+	
+
+	Keywords:
+	<keyword>HPF &amp; MPI parallelization; parallel program<lb/> engineering tools.</keyword>
+
+		</front>
+	</text>
+</tei>

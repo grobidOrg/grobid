@@ -1,0 +1,47 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_0709_2396"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<idno>arXiv:0709.2396v1 [hep-ex]</idno>
+
+	<date>14 Sep 2007<lb/></date>
+
+	January 13, 2019 22:59<lb/> 
+
+	WSPC -Proceedings
+
+	Trim Size: 9in x 6in jlab
+
+	<page>1<lb/></page> 
+
+	SLAC-PUB-12820<lb/> 
+
+	<docTitle>
+	<titlePart>e + e − Annihilations into Quasi-two-body Final States<lb/> at 10.58 GeV<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kai Yi<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Stanford Linear Accelerator Center<lb/></affiliation>
+	</byline>
+
+	<address>Menlo Park, California 94025, USA<lb/></address>
+
+	* E-mail:
+	<email>yik@slac.stanford.edu<lb/></email>
+
+	
+
+	Keywords:
+	<keyword>Exclusive; High momentum; C parity; Helicity amplitude.</keyword>
+
+		</front>
+	</text>
+</tei>

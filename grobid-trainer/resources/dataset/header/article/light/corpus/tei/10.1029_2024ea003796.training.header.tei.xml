@@ -1,0 +1,126 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title level="a">Statistical Methods for Interpreting Spatial and Temporal Heterogeneity of Martian Tropical Water Ice Informed by Properties of Crater Ejecta Types</title>
+      <author>
+        <persName>
+          <forename>Jamie D.</forename>
+          <surname>Riggs</surname>
+        </persName>
+      </author>
+      <author>
+        <persName>
+          <forename>Michelle R.</forename>
+          <surname>Kirchoff</surname>
+        </persName>
+      </author>
+      <respStmt>
+        <persName xml:id="lfoppiano">Luca</persName>
+        <resp>Annotator</resp>
+      </respStmt>
+    </titleStmt>
+    <editionStmt>
+      <edition>
+        <date when="2025-11-12T15:41:55.035078Z">12.11.2025 15:41:55</date>
+        <title>grobid.training.header [default]</title>
+        <idno type="fileref">10.1029$1$2024ea003796</idno>
+      </edition>
+    </editionStmt>
+    <publicationStmt>
+      <publisher>American Geophysical Union (AGU)</publisher>
+      <availability>
+        <licence target="https://creativecommons.org/licenses/by/4.0/"/>
+      </availability>
+      <date type="publication">2024</date>
+      <idno type="DOI">10.1029/2024ea003796</idno>
+    </publicationStmt>
+    <sourceDesc>
+      <bibl>Jamie D. Riggs, Michelle R. Kirchoff. (2024). Statistical Methods for Interpreting Spatial and Temporal Heterogeneity of Martian Tropical Water Ice Informed by Properties of Crater Ejecta Types. Earth and Space Science, 11(11), None. DOI: 10.1029/2024ea003796</bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <appInfo>
+      <application version="1.0" ident="pdf-tei-editor" type="editor">
+        <ref target="https://github.com/mpilhlt/pdf-tei-editor"/>
+      </application>
+      <application version="0.8.3-SNAPSHOT" ident="GROBID" when="2025-11-12T15:41:55.035078Z" type="extractor">
+        <desc>GROBID - A machine learning software for extracting information from scholarly documents</desc>
+        <label type="revision">4ae14a7</label>
+        <label type="flavor">default</label>
+        <label type="variant-id">grobid.training.header</label>
+        <ref target="https://github.com/kermitt2/grobid"/>
+      </application>
+    </appInfo>
+  </encodingDesc>
+  <revisionDesc>
+    <change when="2025-11-12T15:41:55.035078Z" status="draft">
+      <desc>Generated with createTraining API</desc>
+    </change>
+    <change when="2025-11-12T15:48:25.555Z" status="draft" who="#lfoppiano">
+      <desc>Corrections</desc>
+    </change>
+    <change when="2025-11-12T16:10:02.807Z" status="draft" who="#lfoppiano">
+      <desc>Corrections</desc>
+    </change>
+  </revisionDesc>
+</teiHeader>
+  <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Insights on the African Upper Mantle From Quasi-Love<lb/> Wave Scattering<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Thomas A. J. Merry 1,2<lb/> and Caroline M. Eakin 1<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Research School of Earth Sciences, Australian National University,</affiliation>
+	</byline>
+
+	<address>Canberra, ACT, Australia,</address>
+
+	<byline>
+	<affiliation>2 Now at Bullard<lb/> Laboratories, Department of Earth Sciences, University of Cambridge,</affiliation>
+	</byline>
+
+	<address>Cambridge, UK<lb/></address>
+
+	
+
+	
+
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<idno>10.1029/2023GC011385<lb/></idno>
+
+	
+
+	Supporting Information:<lb/> Supporting Information may be found in<lb/> the online version of this article.<lb/> Correspondence to:<lb/>
+	<byline>
+	<docAuthor>T. A. J. Merry,<lb/></docAuthor>
+	</byline>
+
+	<email>tm502@cam.ac.uk<lb/></email>
+
+	Citation:<lb/>
+	<reference>Merry, T. A. J., &amp; Eakin, C. M. (2024).<lb/> Insights on the African upper mantle from<lb/> Quasi-Love wave scattering.<lb/> Geochemistry, Geophysics, Geosystems,<lb/> 25, e2023GC011385.</reference>
+
+	<idno>https://doi.org/10.<lb/> 1029/2023GC011385<lb/></idno>
+
+	<note type="submission">Received 30 NOV 2023<lb/> Accepted 15 MAR 2024<lb/></note>
+
+	Author Contributions:<lb/> 
+	<note type="contribution">Conceptualization: Caroline M. Eakin<lb/> Formal analysis: Thomas A. J. Merry<lb/> Investigation: Thomas A. J. Merry<lb/> Methodology: Thomas A. J. Merry,<lb/> Caroline M. Eakin<lb/> Supervision: Caroline M. Eakin<lb/> Visualization: Thomas A. J. Merry<lb/> Writing -original draft: Thomas<lb/> A. J. Merry<lb/> Writing -review &amp; editing: Caroline<lb/> M. Eakin<lb/></note>
+
+	<note type="copyright">© 2024 The Authors. Geochemistry,<lb/> Geophysics, Geosystems published by<lb/> Wiley Periodicals LLC on behalf of<lb/> American Geophysical Union.<lb/> This is an open access article under the<lb/> terms of the Creative Commons<lb/> Attribution License, which permits use,<lb/> distribution and reproduction in any<lb/> medium, provided the original work is<lb/> properly cited.<lb/></note>
+
+	MERRY AND EAKIN<lb/>
+
+	<page>1 of 23</page>
+		</front>
+	</text>
+
+</TEI>

@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000621"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Innovative approach to local area precise<lb/> positioning using direct sequence spread spectrum<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>David W.A. Taylor and Peter N. Johnson<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>ENSCO, Inc.</affiliation>
+	</byline>
+
+	BIOGRAPHY<lb/>
+	<byline>
+	<docAuthor>David Taylor</docAuthor>
+	</byline>
+
+	is ENSCO&apos;s Director of Applied<lb/> Geophysics and Chief Scientist of the Advanced Projects<lb/> and Applications Division.<lb/> He holds the PhD in<lb/> Geophysics from Virginia Tech and is a Licensed<lb/> Professional Geologist.<lb/>
+	
+	<byline>
+	<docAuthor>Peter Johnson</docAuthor>
+	</byline>
+
+	is a Staff Engineer and lead program<lb/> engineer in ENSCO&apos;s Advanced Projects and<lb/> Applications Division. He has 18 years experience in<lb/> communications and embedded systems design and<lb/> development.
+
+	
+
+		</front>
+	</text>
+</tei>

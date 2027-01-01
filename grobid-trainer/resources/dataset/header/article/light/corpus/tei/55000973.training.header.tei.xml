@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_55000973"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>Unified Messaging using SIP and RTSP £<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Kundan Singh and Henning Schulzrinne<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>Dept. of Computer Science<lb/> Columbia University<lb/></affiliation>
+	</byline>
+
+	<address>New York, USA<lb/></address>
+
+	<email>kns10,hgs @cs.columbia.edu<lb/></email>
+
+	<date>October 11, 2000</date>
+
+	
+
+	<note type="funding">£ This work was supported by a grant from Sylantro Corp.</note>
+
+	An earlier version of this paper ap-<lb/>peared in the
+	<meeting>IP Telecom Services Workshop, Sept 2000, Atlanta, Georgia.</meeting>
+
+		</front>
+	</text>
+</tei>

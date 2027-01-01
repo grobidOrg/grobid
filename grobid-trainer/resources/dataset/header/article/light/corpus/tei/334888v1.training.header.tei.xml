@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_334888v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+
+	<page>1<lb/></page> 
+
+	Full title:<lb/> 
+
+	<docTitle>
+	<titlePart>Comparative evaluation of the Geenius TM HIV 1/2 Confirmatory Assay and the HIV-1 and HIV-<lb/>2 Western blots in the Japanese population<lb/></titlePart>
+	</docTitle>
+
+	Short title:<lb/> Comparison between the Geenius HIV 1/2 Confirmatory Assay and the HIV-1 and HIV-2<lb/> Western blots<lb/>
+	
+	<byline>
+	<docAuthor>Makiko Kondo 1 , Koji Sudo 2 , Takako Sano 1 , Takuya Kawahata 3 , Ichiro Itoda 4 , Shinya Iwamuro 5 ,<lb/> Yukihiro Yoshimura 6 , Natsuo Tachikawa 6 , Yoko Kojima 3 , Haruyo Mori 3 , Hiroshi Fujiwara 7 ,<lb/> Naoki Hasegawa 7 , Shingo Kato 2*<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Division of Microbiology, Kanagawa Prefectural Institute of Public Health,</affiliation>
+	</byline>
+
+	<address>Chigasaki,<lb/> Kanagawa, Japan<lb/></address>
+
+	<byline>
+	<affiliation>2 Department of Microbiology and Immunology, Keio University School of Medicine,</affiliation>
+	</byline>
+
+	<address>Shinjuku-<lb/>ku, Tokyo, Japan<lb/></address>
+
+	<byline>
+	<affiliation>3 Virology Section, Division of Microbiology, Osaka Institute of Public Health,</affiliation>
+	</byline>
+
+	<address>Osaka, Osaka, Japan<lb/></address>
+
+	<byline>
+	<affiliation>4 Shirakaba Clinic,</affiliation>
+	</byline>
+
+	<address>Shinjuku-ku, Tokyo, Japan<lb/></address>
+
+	<byline>
+	<affiliation>5 Atsugi City Hospital,</affiliation>
+	</byline>
+
+	<address>Atsugi, Kanagawa, Japan<lb/></address>
+
+	<byline>
+	<affiliation>6 Department of Infectious Diseases, Yokohama Municipal Citizen&apos;s Hospital,</affiliation>
+	</byline>
+
+	<address>Yokohama,<lb/> Kanagawa, Japan<lb/></address>
+
+	<byline>
+	<affiliation>7 Center for Infectious Diseases and Infection Control, Keio University Hospital,</affiliation>
+	</byline>
+
+	<address>Shinjuku-ku,<lb/> Tokyo, Japan<lb/></address>
+
+	* Corresponding author<lb/> E-mail:
+	<email>skato@a3.keio.jp</email>
+
+	(SK) 2 
+
+		</front>
+	</text>
+</tei>

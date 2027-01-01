@@ -1,0 +1,74 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_10.1371_journal.pone.0210169"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<note type="doctype">RESEARCH ARTICLE<lb/></note>
+
+	<docTitle>
+	<titlePart>Potential for physician communication to<lb/> build favorable medication beliefs among<lb/> older adults with hypertension: A cross-<lb/>sectional survey<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Song Hee Hong ID<lb/> 1,2 *<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 Social and Administrative Pharmacy, College of Pharmacy, Seoul National University,</affiliation>
+	</byline>
+
+	<address>Seoul, Korea,<lb/></address>
+
+	<byline>
+	<affiliation>2 Research Institute of Pharmaceutical Sciences, Seoul National University,</affiliation>
+	</byline>
+
+	<address>Seoul, Korea<lb/></address>
+
+	*
+	<email>songhhong@snu.ac.kr</email>
+
+	
+
+	<reference>PLOS ONE | https://doi.org/10.1371/journal.pone.0210169 January 7, 2019<lb/></reference>
+
+	<page>1 / 12<lb/></page>
+
+	a1111111111<lb/> a1111111111<lb/> a1111111111<lb/> a1111111111 a1111111111<lb/>
+	<note type="doctype">OPEN ACCESS<lb/></note>
+
+	Citation:
+	<reference>Hong SH (2019) Potential for physician<lb/> communication to build favorable medication<lb/> beliefs among older adults with hypertension: A<lb/> cross-sectional survey. PLoS ONE 14(1):<lb/> e0210169.</reference>
+
+	<idno>https://doi.org/10.1371/journal.<lb/> pone.0210169<lb/></idno>
+
+	Editor:
+	<editor>Christophe Leroyer,</editor>
+	
+	<byline>
+		<affiliation>Universite de Bretagne<lb/> Occidentale,</affiliation>
+	</byline>
+	<address>FRANCE<lb/></address>
+
+	<note type="submission">Received: May 9, 2018<lb/> Accepted: December 18, 2018<lb/></note>
+
+	Published:
+	<date>January 7, 2019<lb/></date>
+
+	Copyright:
+	<note type="copyright">© 2019 Song Hee Hong. This is an open<lb/> access article distributed under the terms of the<lb/> Creative Commons Attribution License, which<lb/> permits unrestricted use, distribution, and<lb/> reproduction in any medium, provided the original<lb/> author and source are credited.<lb/></note>
+
+	Data Availability Statement:
+	<note type="availability">All relevant data are <lb/>within the manuscript and its Supporting <lb/>Information files. <lb/></note>
+
+	Funding:
+	<note type="funding">The authors received no specific funding<lb/> for this work.<lb/></note>
+
+	Competing interests:
+    <note type="conflict">The authors have declared<lb/> that no competing interests exist.</note>
+		</front>
+	</text>
+</tei>

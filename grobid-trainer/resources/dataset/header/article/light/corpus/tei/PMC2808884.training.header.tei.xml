@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_PMC2808884"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>REBASE-a database for DNA restriction and<lb/> modification: enzymes, genes and genomes<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Richard J. Roberts*, Tamas Vincze, Janos Posfai and Dana Macelis<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>New England Biolabs, Inc.,</affiliation>
+	</byline>
+
+	<address>240 County Road, Ipswich, MA 01938, USA<lb/></address>
+
+	<note type="submission">Received September 14, 2009; Revised September 29, 2009; Accepted September 30, 2009</note>
+
+	
+
+	*To whom correspondence should be addressed. Tel: <phone>+1 978 380 7405</phone>; Fax: +1 978 380 7406; Email:
+	<email>roberts@neb.com<lb/></email>
+
+	<reference>D234-D236 Nucleic Acids Research, 2010, Vol. 38, Database issue<lb/></reference>
+
+	Published online
+	<date>21 October 2009<lb/></date>
+
+	<idno>doi:10.1093/nar/gkp874<lb/></idno>
+
+	<note type="copyright">ß The Author(s) 2009. Published by Oxford University Press.<lb/> This is an Open Access article distributed under the terms of the Creative Commons Attribution Non-Commercial License (http://creativecommons.org/licenses/<lb/> by-nc/2.5/uk/) which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.</note>
+
+		</front>
+	</text>
+</tei>

@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_130._10.1.1.31.8153"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<reference>Pages 61 to 70 of W. Daelemans, A. van den Bosch, and A. Weijters (Editors),<lb/> Workshop Notes of the ECML/MLnet Workshop on Empirical Learning of Natural<lb/> Language Processing Tasks, April 26, 1997, Prague, Czech Republic<lb/></reference>
+
+	<docTitle>
+	<titlePart>Automatic Phonetic Transcription of Words<lb/> Based On Sparse Data<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Maria Wolters (i) and Antal van den Bosch (ii)<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>(i) Institut f ur Kommunikationsforschung und Phonetik, Universit at Bonn<lb/> </affiliation>
+	</byline>
+
+	<address>Poppelsdorfer Allee 47, 53113 Bonn, Germany<lb/></address>
+
+	<email>mwo@asl1.ikp.uni-bonn.de<lb/></email>
+
+	<byline>
+	<affiliation>(ii) Department of Computer Science, Universiteit Maastricht<lb/></affiliation>
+	</byline>
+
+	<address>PO Box 616, 6200 MD Maastricht, The Netherlands<lb/></address>
+
+	<email>antal@cs.unimaas.nl</email>
+
+	 
+
+		</front>
+	</text>
+</tei>

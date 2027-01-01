@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_2104.07268v1"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	
+	<docTitle>
+	<titlePart>WEAKLY SUPERVISED VIDEO ANOMALY DETECTION VIA CENTER-GUIDED<lb/> DISCRIMINATIVE LEARNING<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Boyang Wan, Yuming Fang, Xue Xia, Jiajie Mei<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>School of Information Technology, Jiangxi University of Finance and Economics,</affiliation>
+	</byline>
+
+	<address>Nanchang, China</address>
+
+	
+
+	Index Terms-
+	<keyword>Anomaly detection, weak supervision,<lb/> multiple-instance learning, center loss<lb/></keyword>
+
+	978-1-7281-1331-9/20/$31.00 
+
+	<note type="copyright">©2020 IEEE<lb/></note>
+
+	<idno>arXiv:2104.07268v1 [cs.CV]</idno>
+
+	<date>15 Apr 2021</date>
+
+		</front>
+	</text>
+</tei>

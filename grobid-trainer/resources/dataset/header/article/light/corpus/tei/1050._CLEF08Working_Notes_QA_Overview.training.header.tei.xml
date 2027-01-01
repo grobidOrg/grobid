@@ -1,0 +1,136 @@
+<?xml version="1.0" ?>
+<tei xml:space="preserve">
+	<teiHeader>
+		<fileDesc xml:id="_1050._CLEF08Working_Notes_QA_Overview"/>
+	</teiHeader>
+	<text xml:lang="en">
+		<front>
+<lb/>
+	<docTitle>
+	<titlePart>OVERVIEW OF THE CLEF 2008<lb/> MULTILINGUAL QUESTION ANSWERING TRACK<lb/></titlePart>
+	</docTitle>
+
+	<byline>
+	<docAuthor>Pamela Forner 1 , Anselmo Peñas 2 , Eneko Agirre 3 , Iñaki Alegria 4 , Corina<lb/> Forăscu 5 , Nicolas Moreau 6 , Petya Osenova 7 , Prokopis Prokopidis 8 , Paulo Ro-<lb/>cha 9 , Bogdan Sacaleanu 10 , Richard Sutcliffe 11 , and Erik Tjong Kim Sang 12<lb/></docAuthor>
+	</byline>
+
+	<byline>
+	<affiliation>1 CELCT,</affiliation>
+	</byline>
+
+	<address>Trento, Italy</address>
+
+	(
+	<email>forner@celct.it</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>2 Departamento de Lenguajes y Sistemas Informáticos, UNED,</affiliation>
+	</byline>
+
+	<address>Madrid, Spain<lb/></address>
+
+	(
+	<email>anselmo@lsi.uned.es</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>3 Computer Science Department, University of Basque Country,</affiliation>
+	</byline>
+
+	<address>Spain</address>
+
+	(
+	<email>e.agirre@ehu.es</email>
+	)
+
+	<byline>
+	<affiliation>4<lb/> University of Basque Country,</affiliation>
+	</byline>
+
+	<address>Spain</address>
+
+	(
+	<email>i.alegria@ehu.es</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>5 UAIC and RACAI,</affiliation>
+	</byline>
+
+	<address>Romania</address>
+
+	(
+	<email>corinfor@info.uaic.ro</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>6 ELDA/ELRA,</affiliation>
+	</byline>
+
+	<address>Paris, France</address>
+
+	(
+	<email>moreau@elda.org</email>
+	)<lb/> 
+
+	<byline>
+	<affiliation>7 BTB,</affiliation>
+	</byline> 
+
+	<address>Bulgaria,</address> 
+	(
+	<email>petya@bultreebank.org</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>8 ILSP Greece, Athena Research Center</affiliation>
+	</byline>
+
+	(
+	<email>prokopis@ilsp.gr</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>9 Linguateca, DEI UC, </affiliation>
+	</byline>
+
+	<address>Portugal,</address>
+
+	(
+	<email>Paulo.Rocha@di.uminho.pt</email>
+	)<lb/> 
+
+	<byline>
+	<affiliation>10 DFKI,</affiliation>
+	</byline> 
+
+	<address>Germany,</address> 
+
+	(
+	<email>bogdan@dfki.de</email>
+	)<lb/>
+	
+	<byline>
+	<affiliation>11 DLTG, University of Limerick, </affiliation>
+	</byline>
+
+	<address>Ireland</address>
+
+	(
+	<email>richard.sutcliffe@ul.ie</email>
+	)<lb/>
+
+	<byline>
+	<affiliation>12 University of Groningen</affiliation>
+	</byline>
+
+	(
+	<email>e.f.tjong.kim.sang@rug.nl</email>
+	)<lb/> 
+
+	
+
+		</front>
+	</text>
+</tei>
