@@ -202,6 +202,7 @@ public class TEIFormatter {
         tei.append("</title>\n");
 
         if (CollectionUtils.isNotEmpty(fundings)) {
+            Funding.assignIdentifiers(fundings);
             Map<String, Funder> funderSignatures = new TreeMap<>();
             for (Funding funding : fundings) {
                 if (funding.getFunder() != null && funding.getFunder().getFullName() != null) {
@@ -213,7 +214,7 @@ public class TEIFormatter {
                 }
             }
 
-            Map<Funder, List<Funding>> fundingRelation = new HashMap<>();
+            Map<Funder, List<Funding>> fundingRelation = new LinkedHashMap<>();
             for (Funding funding : fundings) {
                 if (funding.getFunder() == null) {
                     List<Funding> localfundings = fundingRelation.get(Funder.EMPTY);
