@@ -47,8 +47,8 @@ import javax.xml.parsers.SAXParserFactory;
 import com.google.common.base.Function;
 import com.google.common.base.Joiner;
 import com.google.common.base.Predicate;
-import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Iterables;
+import com.google.common.collect.LinkedHashMultimap;
 import com.google.common.collect.LinkedListMultimap;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Multimap;
@@ -979,7 +979,7 @@ public class Document implements Serializable {
      * @return the modified figures
      */
     public List<org.apache.commons.lang3.tuple.Triple<Figure, Figure, List<List<LayoutToken>>>> assignGraphicObjectsToFigures() {
-        Multimap<Integer, Figure> figureMap = HashMultimap.create();
+        Multimap<Integer, Figure> figureMap = LinkedHashMultimap.create();
 
         for (Figure f : figures) {
             figureMap.put(f.getPage(), f);
