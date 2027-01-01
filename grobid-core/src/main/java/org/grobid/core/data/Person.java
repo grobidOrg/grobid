@@ -622,6 +622,51 @@ public class Person {
         return matched == shorter.size();
     }
 
+    /** True when the two persons have the same surname and the same forenames, case and accents apart. */
+    public static boolean hasSameName(Person a, Person b) {
+        return StringUtils.isNotBlank(a.getLastName())
+                && forenameTokens(a.getLastName()).equals(forenameTokens(b.getLastName()))
+                && forenameTokens(a).equals(forenameTokens(b));
+    }
+
+    /**
+     * Completes this person with another mention of the same person (see {@link #isSamePerson(Person, Person)}):
+     * the ORCID, title and suffix it does not have, and the forenames when the other mention has them in a
+     * longer form ("J." and "John", "John" and "John A."). What this person already has is kept.
+     */
+    public void completeWith(Person other) {
+        if (StringUtils.isBlank(orcid)) {
+            setORCID(other.getORCID());
+        }
+        if (StringUtils.isBlank(title)) {
+            setTitle(other.getTitle());
+        }
+        if (StringUtils.isBlank(suffix)) {
+            setSuffix(other.getSuffix());
+        }
+        if (isLongerForm(forenameTokens(other), forenameTokens(this))) {
+            firstName = other.getFirstName();
+            middleName = other.getMiddleName();
+        }
+    }
+
+    /** True when every token of the shorter form is in the longer one, in order, either equal or as an initial. */
+    private static boolean isLongerForm(List<String> longer, List<String> shorter) {
+        int matched = 0;
+        for (String token : longer) {
+            if (token.chars().noneMatch(Character::isLetter)) {
+                // a symbol taken for a part of the name
+                return false;
+            }
+            if (matched < shorter.size()
+                    && (token.equals(shorter.get(matched))
+                            || (shorter.get(matched).length() == 1 && token.startsWith(shorter.get(matched))))) {
+                matched++;
+            }
+        }
+        return matched == shorter.size() && !longer.equals(shorter);
+    }
+
     private static List<String> forenameTokens(Person person) {
         List<String> tokens = new ArrayList<>();
         for (String field : new String[]{person.getFirstName(), person.getMiddleName()}) {
