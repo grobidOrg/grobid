@@ -9,15 +9,15 @@ name: End-to-end evaluation
 #   The runs are without consolidation, so without biblio-glutton, unless the pull request
 #   also has the label `evaluation:glutton`.
 #   The corpora are selected with the labels `corpus:all`, `corpus:pubmed`, `corpus:biorxiv`,
-#   `corpus:plos`, `corpus:elife`, `corpus:arxiv`, `corpus:ore`, `corpus:scielo-preprints` and `corpus:scielo-br`: # codespell:ignore ore
+#   `corpus:plos`, `corpus:elife`, `corpus:arxiv`, `corpus:ore`, `corpus:scielo-preprints`, `corpus:scielo-br` and `corpus:llamore`: # codespell:ignore ore
 #   adding `evaluation:crf` or
 #   `evaluation:delft` evaluates the corpora labelled on the pull request (all of them if none
 #   is), adding a `corpus:*`
 #   label to a pull request that has one of them evaluates that corpus, and adding
 #   `evaluation:glutton` evaluates the labelled corpora again with biblio-glutton.
-#   The flavors are selected the same way with the labels `flavor:article/light` and
-#   `flavor:article/light-ref`: each one evaluates its flavor, with its own report; without
-#   them, the full models are evaluated.
+#   The flavors are selected the same way with the labels `flavor:article/light`,
+#   `flavor:article/light-ref` and `flavor:article/footnotes-refs`: each one evaluates its
+#   flavor, with its own report; without them, the full models are evaluated.
 #   Once the pull request has `evaluation:crf` or `evaluation:delft`, each push evaluates
 #   the labelled corpora again, except the pushes to a draft pull request and the pushes
 #   that only change the documentation; marking a draft ready for review evaluates it.
@@ -38,6 +38,13 @@ name: End-to-end evaluation
 # .github/scripts/evaluation/score_arxiv.py instead of jatsEval. It is in a private Hugging Face
 # dataset, read with the HF_TOKEN_COMET secret: the runs without it (pull requests from forks)
 # leave it out of `all`.
+#
+# The LLaMore corpus (references in the footnotes of law and humanities articles) is the one of
+# the flavor article/footnotes-refs: `all` is this corpus alone for that flavor, and every other
+# corpus for the others. Selected by name, it is evaluated with any flavor, e.g. to compare the
+# full models with the flavor. It is scored by .github/scripts/evaluation/score_footnotes.py, and
+# its PDFs are in a private Hugging Face dataset, read with the HF_TOKEN_LLAMORE secret: the
+# runs without it cannot evaluate it.
 
 on:
   workflow_dispatch:
@@ -48,14 +55,14 @@ on:
         options: [ crf, delft ]
         default: crf
       datasets:
-        description: Corpus to evaluate
+        description: 'Corpus to evaluate (all: LLaMore_5 for the flavor article/footnotes-refs, the other corpora for the others)'
         type: choice
-        options: [ all, PMC_sample_1943, biorxiv-10k-test-2000, PLOS_1000, eLife_984, COMET_arxiv_1091, ORE_94, SciELO-preprints_209, SciELO-BR_133 ]
+        options: [ all, PMC_sample_1943, biorxiv-10k-test-2000, PLOS_1000, eLife_984, COMET_arxiv_1091, ORE_94, SciELO-preprints_209, SciELO-BR_133, LLaMore_5 ]
         default: all
       flavor:
         description: Model flavor
         type: choice
-        options: [ none, article/light, article/light-ref ]
+        options: [ none, article/light, article/light-ref, article/footnotes-refs ]
         default: none
       consolidation:
         description: 'none: no consolidation, biblio-glutton is not needed - glutton: header consolidation with biblio-glutton'
@@ -203,6 +210,8 @@ jobs:
           VAR_GLUTTON_URL: ${{ vars.GROBID_EVAL_GLUTTON_URL }}
           # whether the private dataset of the arXiv corpus can be read
           HAS_ARXIV_TOKEN: ${{ secrets.HF_TOKEN_COMET != '' }}
+          # whether the private dataset of the PDFs of the LLaMore corpus can be read
+          HAS_LLAMORE_TOKEN: ${{ secrets.HF_TOKEN_LLAMORE != '' }}
         run: |
           # corpus:* label -> corpus directory in the dataset
           corpus_dataset() {
@@ -217,7 +226,9 @@ jobs:
               ore) echo ORE_94 ;; # codespell:ignore ore
               scielo-preprints) echo SciELO-preprints_209 ;;
               scielo-br) echo SciELO-BR_133 ;;
-              *) echo "::error::Unknown corpus label 'corpus:$1': use corpus:all, corpus:pubmed, corpus:biorxiv, corpus:plos, corpus:elife, corpus:arxiv, corpus:ore, corpus:scielo-preprints or corpus:scielo-br" >&2; return 1 ;; # codespell:ignore ore
+              # the footnotes of law and humanities articles
+              llamore) echo LLaMore_5 ;;
+              *) echo "::error::Unknown corpus label 'corpus:$1': use corpus:all, corpus:pubmed, corpus:biorxiv, corpus:plos, corpus:elife, corpus:arxiv, corpus:ore, corpus:scielo-preprints, corpus:scielo-br or corpus:llamore" >&2; return 1 ;; # codespell:ignore ore
             esac
           }
 
@@ -270,8 +281,8 @@ jobs:
           [ "${#FLAVORS[@]}" -eq 0 ] && FLAVORS=(none)
           for flavor in "${FLAVORS[@]}"; do
             case "${flavor}" in
-              none|article/light|article/light-ref) ;;
-              *) echo "::error::Unknown flavor label 'flavor:${flavor}': use flavor:article/light or flavor:article/light-ref"; exit 1 ;;
+              none|article/light|article/light-ref|article/footnotes-refs) ;;
+              *) echo "::error::Unknown flavor label 'flavor:${flavor}': use flavor:article/light, flavor:article/light-ref or flavor:article/footnotes-refs"; exit 1 ;;
             esac
           done
           SELECTED_JSON=$(printf '%s\n' "${SELECTED[@]}" | jq -Rsc 'split("\n") | map(select(. != ""))')
@@ -309,9 +320,9 @@ jobs:
           # Shards per corpus. A job is killed after 6 hours, and Deep Learning models on
           # a CPU runner are an order of magnitude slower than the CRF ones.
           if [ "${PROFILE}" = "delft" ]; then
-            DEFAULT_SHARDS='{"PMC_sample_1943": 4, "biorxiv-10k-test-2000": 4, "PLOS_1000": 2, "eLife_984": 2, "COMET_arxiv_1091": 2, "ORE_94": 1, "SciELO-preprints_209": 2, "SciELO-BR_133": 2}'
+            DEFAULT_SHARDS='{"PMC_sample_1943": 4, "biorxiv-10k-test-2000": 4, "PLOS_1000": 2, "eLife_984": 2, "COMET_arxiv_1091": 2, "ORE_94": 1, "SciELO-preprints_209": 2, "SciELO-BR_133": 2, "LLaMore_5": 1}'
           else
-            DEFAULT_SHARDS='{"PMC_sample_1943": 2, "biorxiv-10k-test-2000": 2, "PLOS_1000": 1, "eLife_984": 1, "COMET_arxiv_1091": 1, "ORE_94": 1, "SciELO-preprints_209": 1, "SciELO-BR_133": 1}'
+            DEFAULT_SHARDS='{"PMC_sample_1943": 2, "biorxiv-10k-test-2000": 2, "PLOS_1000": 1, "eLife_984": 1, "COMET_arxiv_1091": 1, "ORE_94": 1, "SciELO-preprints_209": 1, "SciELO-BR_133": 1, "LLaMore_5": 1}'
           fi
 
           # Without HF_TOKEN_COMET (pull requests from forks), the arXiv corpus cannot be downloaded:
@@ -326,6 +337,14 @@ jobs:
               echo "::notice::No HF_TOKEN_COMET secret in this run: the arXiv corpus, in a private dataset, is not evaluated"
             fi
             DEFAULT_SHARDS=$(jq -c 'del(.COMET_arxiv_1091)' <<< "${DEFAULT_SHARDS}")
+          fi
+          # the same for the PDFs of the LLaMore corpus, the only corpus of its flavor
+          if [ "${HAS_LLAMORE_TOKEN}" != "true" ]; then
+            if jq -e 'index("LLaMore_5")' <<< "${SELECTED_JSON}" > /dev/null \
+                || { jq -e 'index("all")' <<< "${SELECTED_JSON}" > /dev/null && [[ " ${FLAVORS[*]} " == *" article/footnotes-refs "* ]]; }; then
+              echo "::error::The PDFs of the LLaMore corpus are in a private Hugging Face dataset and this run has no HF_TOKEN_LLAMORE secret (a pull request from a fork has none): remove corpus:llamore or flavor:article/footnotes-refs, or run the workflow from a branch of ${GITHUB_REPOSITORY}."
+              exit 1
+            fi
           fi
 
           # One evaluation per flavor (the flavor is empty for the full models), each with its
@@ -342,17 +361,22 @@ jobs:
             jq -nc --arg flavor "${flavor}" --arg suffix "${suffix}" '{flavor: $flavor, suffix: $suffix}'
           done | jq -sc 'unique')
 
+          # Whether an evaluation covers a corpus: one selected by name always, one of `all` if it
+          # suits the flavor, LLaMore for article/footnotes-refs and the others for the others.
+          COVERS='def covers($dataset): . as $evaluation
+            | ($selected | index($dataset))
+              or (($selected | index("all")) and (($evaluation.flavor == "article/footnotes-refs") == ($dataset == "LLaMore_5")));'
+
           # the score jobs: every selected corpus for every evaluation
-          DATASETS_JSON=$(jq -c --argjson selected "${SELECTED_JSON}" --argjson evaluations "${EVALUATIONS_JSON}" '
+          DATASETS_JSON=$(jq -c --argjson selected "${SELECTED_JSON}" --argjson evaluations "${EVALUATIONS_JSON}" "${COVERS}"'
             keys_unsorted
-            | map(select(. as $dataset | $selected | index("all") or index($dataset)))
-            | [ .[] as $dataset | $evaluations[] | . + {dataset: $dataset} ]' <<< "${DEFAULT_SHARDS}")
+            | [ .[] as $dataset | $evaluations[] | select(covers($dataset)) | . + {dataset: $dataset} ]' <<< "${DEFAULT_SHARDS}")
           # the predict jobs: every shard of every selected corpus for every evaluation
-          SHARDS_JSON=$(jq -c --argjson selected "${SELECTED_JSON}" --arg shards "${SHARDS}" --argjson evaluations "${EVALUATIONS_JSON}" '
+          # the LLaMore corpus is never cut: its predict job scores it
+          SHARDS_JSON=$(jq -c --argjson selected "${SELECTED_JSON}" --arg shards "${SHARDS}" --argjson evaluations "${EVALUATIONS_JSON}" "${COVERS}"'
             to_entries
-            | map(select(.key as $dataset | $selected | index("all") or index($dataset)))
-            | [ .[] as $entry | (if $shards == "" then $entry.value else ($shards | tonumber) end) as $count
-                | range($count) as $shard | $evaluations[] | . + {dataset: $entry.key, shard: $shard, shards: $count} ]' <<< "${DEFAULT_SHARDS}")
+            | [ .[] as $entry | (if $shards == "" or $entry.key == "LLaMore_5" then $entry.value else ($shards | tonumber) end) as $count
+                | range($count) as $shard | $evaluations[] | select(covers($entry.key)) | . + {dataset: $entry.key, shard: $shard, shards: $count} ]' <<< "${DEFAULT_SHARDS}")
 
           {
             echo "profile=${PROFILE}"
@@ -489,8 +513,9 @@ jobs:
       - name: Download the corpus shard
         env:
           # raises the Hugging Face rate limits; HF_TOKEN_COMET also reads the private dataset of
-          # the arXiv corpus. Both are absent on fork pull requests.
-          HF_TOKEN: ${{ matrix.dataset == 'COMET_arxiv_1091' && secrets.HF_TOKEN_COMET || secrets.HF_TOKEN }}
+          # the arXiv corpus, and HF_TOKEN_LLAMORE the one of the PDFs of the LLaMore corpus.
+          # All are absent on fork pull requests.
+          HF_TOKEN: ${{ matrix.dataset == 'COMET_arxiv_1091' && secrets.HF_TOKEN_COMET || matrix.dataset == 'LLaMore_5' && secrets.HF_TOKEN_LLAMORE || secrets.HF_TOKEN }}
         run: |
           REPO="${EVAL_DATASET_REPO}"
           REVISION="${EVAL_DATASET_REVISION}"
@@ -537,6 +562,8 @@ jobs:
           [ "${CONSOLIDATION}" = "none" ] && ARGS+=(-PconsolidateHeader=0)
           # score_arxiv.py matches the affiliations on their raw text
           [ "${DATASET}" = "COMET_arxiv_1091" ] && ARGS+=(-PincludeRawAffiliations=1)
+          # score_footnotes.py matches the footnotes on their raw text
+          [ "${DATASET}" = "LLaMore_5" ] && ARGS+=(-PincludeRawCitations=1)
           ./gradlew --console=plain jatsEval "${ARGS[@]}" | tee predict.log
 
       - name: Collect the TEI
@@ -558,6 +585,18 @@ jobs:
             --argjson seconds "${SECONDS_SPENT:-0}" \
             '{dataset: $dataset, shard: $shard, pdf: $pdf, tei: $tei, seconds: $seconds}' \
             > "out/stats-${DATASET}-${SHARD}.json"
+          # The articles of the LLaMore corpus are not open access and the artifacts are public: the
+          # corpus is scored here, and only its report leaves this job.
+          if [ "${DATASET}" = "LLaMore_5" ]; then
+            python -m venv "${TOOLS_VENV}-score"
+            # pinned, so that the scores of two runs differ only by the TEI
+            "${TOOLS_VENV}-score/bin/pip" install --no-cache-dir llamore==0.2.0 lxml==6.2.1 numpy==2.4.6 pydantic==2.14.4 \
+              rapidfuzz==3.14.6 scipy==1.17.1
+            "${TOOLS_VENV}-score/bin/python" .github/scripts/evaluation/score_footnotes.py --data "data/${DATASET}" \
+              --output "out/report-${DATASET}.md"
+            tar -czf "out/tei-${DATASET}-${SHARD}.tar.gz" -C out "report-${DATASET}.md"
+            exit 0
+          fi
           # the TEI and the gold data, everything the score job needs: it does not download the
           # gold data again, which would double the requests to Hugging Face and their rate limits
           (cd data && find "${DATASET}" -type f ! -iname '*.pdf' -print0) \
@@ -601,15 +640,16 @@ jobs:
       DATASET: ${{ matrix.dataset }}
     steps:
       - uses: actions/checkout@v7
-      # jatsEval scores the JATS corpora, score_arxiv.py the arXiv corpus
+      # jatsEval scores the JATS corpora and score_arxiv.py the arXiv corpus; the LLaMore corpus is
+      # already scored, by score_footnotes.py in its predict job
       - name: Set up JDK
-        if: matrix.dataset != 'COMET_arxiv_1091'
+        if: matrix.dataset != 'COMET_arxiv_1091' && matrix.dataset != 'LLaMore_5'
         uses: actions/setup-java@v6.3.0
         with:
           java-version: '21'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v6
-        if: matrix.dataset != 'COMET_arxiv_1091'
+        if: matrix.dataset != 'COMET_arxiv_1091' && matrix.dataset != 'LLaMore_5'
         with:
           # only the summary of the report job is of interest
           add-job-summary: never
@@ -618,7 +658,7 @@ jobs:
       # artifact has expired downloads them itself.
       - name: Download the build dependencies
         id: gradle-dependencies
-        if: matrix.dataset != 'COMET_arxiv_1091'
+        if: matrix.dataset != 'COMET_arxiv_1091' && matrix.dataset != 'LLaMore_5'
         continue-on-error: true
         uses: actions/download-artifact@v8
         with:
@@ -648,6 +688,12 @@ jobs:
           for archive in tei/*.tar.gz; do
             tar -xzf "${archive}" -C data
           done
+          # scored by its predict job, which only hands over the report
+          if [ "${DATASET}" = "LLaMore_5" ]; then
+            mkdir -p reports
+            mv "data/report-${DATASET}.md" reports/
+            exit 0
+          fi
           echo "$(find "data/${DATASET}" -name '*.fulltext*.tei.xml' | wc -l) TEI to score"
           mkdir -p reports
 

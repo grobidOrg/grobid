@@ -12,7 +12,7 @@ For actual benchmarks, see the [Benchmarking page](benchmarks/Benchmarking.md). 
 
 ## Datasets
 
-The corpus used for the end-to-end evaluation of Grobid are all available in a single Hugging Face dataset: [https://huggingface.co/datasets/sciencialab/grobid-evaluation](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (DOI: [10.57967/hf/9553](https://doi.org/10.57967/hf/9553)), apart from the arXiv corpus and [the elifepathways corpora](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil), which are read from their own datasets. Some of these datasets have been further annotated to make the evaluation of certain sub-structures possible (in particular code and data availability sections & funding sections).
+The corpus used for the end-to-end evaluation of Grobid are all available in a single Hugging Face dataset: [https://huggingface.co/datasets/sciencialab/grobid-evaluation](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (DOI: [10.57967/hf/9553](https://doi.org/10.57967/hf/9553)), apart from the arXiv corpus, [the LLaMore corpus](#references-in-the-footnotes-the-llamore-corpus) and [the elifepathways corpora](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil), which are read from their own datasets. Some of these datasets have been further annotated to make the evaluation of certain sub-structures possible (in particular code and data availability sections & funding sections).
 
 *Previously, these datasets were archived on Zenodo at [https://zenodo.org/record/7708580](https://zenodo.org/record/7708580). The Hugging Face repository is now the canonical source.*
 
@@ -230,6 +230,26 @@ The scorer is the one of ScienciaLAB/grobid-affiliation-evaluation, copied under
 
 The affiliations are not scored on their structured fields (`orgName`, `address`): rebuilt into one string, their parts come in a fixed order (department, institution, laboratory, then the address) instead of the printed one, and a second institution or laboratory is lost, so that a correct affiliation would count as both missed and wrong. A TEI with an author affiliation without its raw text stops the scoring. Scores of the arXiv affiliations before this change (structured fields) are about 20 points lower and not comparable. The forenames after the first were also reduced to an initial before, and names written in another order or form ("Sun Wenxiang", "Abramowicz, M.A.", "Dr. Marco Baldan", "RY Chiao") did not match, which made about 5% of the correct authors fail to match.
 
+### References in the footnotes: the LLaMore corpus
+
+`LLaMore_5` evaluates the flavor `article/footnotes-refs`: five law and humanities articles whose references are in the footnotes, annotated for [LLaMore](https://github.com/mpilhlt/llamore). It is the corpus of the Hugging Face Space [sciencialab/grobid-footnote-eval](https://huggingface.co/spaces/sciencialab/grobid-footnote-eval): the gold is in the repository of the Space, and the PDFs, which cannot be redistributed, in the private dataset `Llamore/first_love`. `HF_TOKEN` must hold a token that can read this dataset.
+
+The PDFs are processed with `jatsEval` (it finds no JATS gold file and scores nothing), with the raw text of each reference in the TEI (`-PincludeRawCitations=1`), and the TEI is then scored with `.github/scripts/evaluation/score_footnotes.py`, which needs `llamore`, `lxml`, `numpy`, `scipy` and `rapidfuzz`:
+
+```bash
+> python .github/scripts/evaluation/fetch_dataset.py --dataset LLaMore_5 --output ABS_PATH_TO
+> ./gradlew jatsEval -Pp2t=ABS_PATH_TO/LLaMore_5 -Prun=1 -PconsolidateHeader=0 -PincludeRawCitations=1 -Pflavor=article/footnotes-refs
+> python .github/scripts/evaluation/score_footnotes.py --data ABS_PATH_TO/LLaMore_5 --output report-LLaMore_5.md --json footnotes-eval.json
+```
+
+The report gives the scores of the Space, whose scorer is copied under `.github/scripts/evaluation/footnotes/` (see its README):
+
+* `footnote`: the footnotes found, matched on their number and raw text;
+* `reference`: the references found within the matched footnotes;
+* the fields of all the references, and, in a second table, those of the matched references only.
+
+With five articles, one article changes the scores a lot: the report also gives the footnotes and the references found in each of them.
+
 An article without TEI counts as an article where GROBID found no author. The report has the layout of the `jatsEval` reports, and `--json` writes the matches of every article. `--authors-only` scores the authors alone and leaves the affiliations out of the report: the workflow passes it for the `article/light` and `article/light-ref` flavors, which do not extract affiliations.
 
 ### Multi-dataset runner script
@@ -303,6 +323,9 @@ A model flavor evaluates a different document shape from the full model, so it e
 | *(none — the full model)* | `title`, `authors`, `first_author`, `affiliation_linked`, `abstract`, `keywords`, `doi` | all structures | all fields |
 | `article/light` | `title`, `authors`, `first_author` | *not evaluated* | *not evaluated* |
 | `article/light-ref` | `title`, `authors`, `first_author` | *not evaluated* | all fields |
+| `article/footnotes-refs` | as the full model | all structures | all fields |
+
+The corpus of `article/footnotes-refs` is scored differently, see [the LLaMore corpus](#references-in-the-footnotes-the-llamore-corpus).
 
 The remaining flavors (`blank`, `sdo/3gpp`, `sdo/ietf`) are **not supported** by the end-to-end evaluation — there is no JATS/TEI gold corpus of that document shape — and are rejected with an explicit error rather than silently producing an empty report.
 
@@ -320,7 +343,7 @@ On a pull request, the corpora are selected with labels too:
 
 | Label | Corpus |
 |---|---|
-| `corpus:all` | all of them |
+| `corpus:all` | all of them, except `LLaMore_5`; `LLaMore_5` alone for the flavor `article/footnotes-refs` |
 | `corpus:pubmed` | `PMC_sample_1943` |
 | `corpus:biorxiv` | `biorxiv-10k-test-2000` |
 | `corpus:plos` | `PLOS_1000` |
@@ -329,12 +352,13 @@ On a pull request, the corpora are selected with labels too:
 | `corpus:ore` <!-- codespell:ignore ore --> | `ORE_94` |
 | `corpus:scielo-preprints` | `SciELO-preprints_209` |
 | `corpus:scielo-br` | `SciELO-BR_133` |
+| `corpus:llamore` | `LLaMore_5` |
 
-Adding `evaluation:crf` or `evaluation:delft` evaluates the corpora labelled on the pull request, or all of them if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.
+Adding `evaluation:crf` or `evaluation:delft` evaluates the corpora labelled on the pull request, or those of `corpus:all` if none is. Adding a `corpus:*` label to a pull request that already has one of these two labels evaluates that corpus alone, with the profile of that label (the pull request must then have only one of them). A `corpus:*` label added before them starts nothing: it only selects the corpora of the next run. The label `evaluation:glutton` works the same way: added to a pull request that has `evaluation:crf` or `evaluation:delft`, it evaluates the labelled corpora again with biblio-glutton; added before, it only switches the next runs to biblio-glutton.
 
-The [flavors](#flavors) are selected the same way, with the labels `flavor:article/light` and `flavor:article/light-ref`. Each flavor label evaluates its flavor over the labelled corpora, with its own report, comment and baseline; a pull request with both labels evaluates both flavors in the same run. Without a flavor label, the full models are evaluated. Adding a `flavor:*` label to a pull request that has `evaluation:crf` or `evaluation:delft` evaluates that flavor alone; added before, it only selects the flavors of the next runs.
+The [flavors](#flavors) are selected the same way, with the labels `flavor:article/light`, `flavor:article/light-ref` and `flavor:article/footnotes-refs`. Each flavor label evaluates its flavor over the labelled corpora, with its own report, comment and baseline; a pull request with several of these labels evaluates these flavors in the same run. Without a flavor label, the full models are evaluated. Adding a `flavor:*` label to a pull request that has `evaluation:crf` or `evaluation:delft` evaluates that flavor alone; added before, it only selects the flavors of the next runs.
 
-The arXiv corpus is in a private Hugging Face dataset, read with the repository secret `HF_TOKEN_COMET`, a Hugging Face token that can read `sciencialab/pdfs-arxiv-author-affiliations`. Pull requests from forks get no secret: their runs leave arXiv out of `corpus:all` (with a notice), and fail at once with `corpus:arxiv`.
+The arXiv corpus is in a private Hugging Face dataset, read with the repository secret `HF_TOKEN_COMET`, a Hugging Face token that can read `sciencialab/pdfs-arxiv-author-affiliations`. Pull requests from forks get no secret: their runs leave arXiv out of `corpus:all` (with a notice), and fail at once with `corpus:arxiv`. The PDFs of the LLaMore corpus are in the private dataset `Llamore/first_love`, read with the secret `HF_TOKEN_LLAMORE`; a run from a fork fails at once if it selects this corpus. As the artifacts of a run are public, this corpus is scored by its `predict` job, always a single one, and only the report is uploaded, not the TEI.
 
 Two profiles are available:
 
@@ -347,11 +371,11 @@ A manual run can also be restricted to one corpus, select a [flavor](#flavors), 
 
 The runners have 4 CPU, no GPU, and stop a job after 6 hours, so each corpus is cut into shards:
 
-1. `predict` — one job per shard downloads its articles from the [Hugging Face dataset](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (`sciencialab/pdfs-arxiv-author-affiliations` for arXiv, the [elifepathways datasets](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil) for their three corpora), runs the [pre-flight configuration check](#pre-flight-configuration-check) and processes the PDFs. The shards of a corpus are disjoint and the same on every run.
+1. `predict` — one job per shard downloads its articles from the [Hugging Face dataset](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (`sciencialab/pdfs-arxiv-author-affiliations` for arXiv, the Space and the private dataset of [the LLaMore corpus](#references-in-the-footnotes-the-llamore-corpus), the [elifepathways datasets](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil) for their three corpora), runs the [pre-flight configuration check](#pre-flight-configuration-check) and processes the PDFs. The shards of a corpus are disjoint and the same on every run.
 
-2. `score` — one job per corpus gathers the TEI and the gold data of all its shards and runs `jatsEval` with `-Prun=0` (`score_arxiv.py` for arXiv), so the report is computed over the whole corpus exactly as by a local run. A corpus is not scored if one of its shards failed.
+2. `score` — one job per corpus gathers the TEI and the gold data of all its shards and runs `jatsEval` with `-Prun=0` (`score_arxiv.py` for arXiv; LLaMore is already scored, by `score_footnotes.py` in its `predict` job), so the report is computed over the whole corpus exactly as by a local run. A corpus is not scored if one of its shards failed.
 
-3. `report` — the reports are compared with those of the latest successful run of the workflow on the default branch with the same profile, flavor and consolidation (named by its artifact, and checked against the overview inside it). The scores are written to the run summary and, for a pull request, posted as a comment. A comment holds at most 65,536 characters: when the scores are longer, they are posted as several comments (numbered in their title), each holding whole corpora, and a corpus whose full report alone exceeds a comment keeps only its table there. For each corpus, a table gives the micro-average F1 of the header, citation and fulltext per matching (for arXiv, the F1 of the authors, of the affiliations and of the authors with all their affiliations; the authors only for the light flavors), followed by the full report, collapsed, laid out as in the [benchmark pages](benchmarks/Benchmarking.md) (field-level precision, recall, F1 and support per section and matching, then the instance-level results and the citation contexts). Each score that moved is followed by its delta against the baseline, in brackets. The reports are also kept as the artifact `evaluation-reports-<profile>` (`evaluation-reports-<profile>-<flavor>` for a flavor, with `/` replaced by `_`) for 90 days: this artifact is the baseline of the later runs, so **run the workflow on the default branch to set or refresh the baseline**, with the same profile, flavor and consolidation. Without a baseline, the scores are reported without deltas.
+3. `report` — the reports are compared with those of the latest successful run of the workflow on the default branch with the same profile, flavor and consolidation (named by its artifact, and checked against the overview inside it). The scores are written to the run summary and, for a pull request, posted as a comment. A comment holds at most 65,536 characters: when the scores are longer, they are posted as several comments (numbered in their title), each holding whole corpora, and a corpus whose full report alone exceeds a comment keeps only its table there. For each corpus, a table gives the micro-average F1 of the header, citation and fulltext per matching (for arXiv, the F1 of the authors, of the affiliations and of the authors with all their affiliations; the authors only for the light flavors; for LLaMore, the F1 of the footnotes, of the references and of their fields), followed by the full report, collapsed, laid out as in the [benchmark pages](benchmarks/Benchmarking.md) (field-level precision, recall, F1 and support per section and matching, then the instance-level results and the citation contexts). Each score that moved is followed by its delta against the baseline, in brackets. The reports are also kept as the artifact `evaluation-reports-<profile>` (`evaluation-reports-<profile>-<flavor>` for a flavor, with `/` replaced by `_`) for 90 days: this artifact is the baseline of the later runs, so **run the workflow on the default branch to set or refresh the baseline**, with the same profile, flavor and consolidation. Without a baseline, the scores are reported without deltas.
 
 #### Consolidation and biblio-glutton
 

@@ -123,6 +123,10 @@ public class EvaluationFieldSelection {
                 new EvaluationFieldSelection(
                         LIGHT_HEADER, Collections.emptyList(), DEFAULT_CITATIONS));
 
+        // only the segmentation and the reference segmenter differ from the full model. The corpus
+        // of this flavor is not scored with these fields, but by score_footnotes.py.
+        byFlavor.put(GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS, DEFAULT);
+
         // GrobidModels.Flavor.BLANK, _3GPP and IETF are intentionally absent: there is no
         // JATS/TEI gold corpus of that document shape to evaluate against, so forFlavor() fails
         // loudly rather than silently scoring nothing.

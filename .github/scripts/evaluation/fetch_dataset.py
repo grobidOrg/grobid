@@ -21,10 +21,19 @@ are removed from the gold, because the PDF holds only the main article.
 
     fetch_dataset.py --dataset ORE_94 --output data
 
+The LLaMore corpus (footnotes of law and humanities articles, for the flavor article/footnotes-refs)
+is the one of the Space sciencialab/grobid-footnote-eval: its gold is in the repository of the Space,
+checked against its known checksums, and its PDFs, which cannot be redistributed, are in the private
+dataset Llamore/first_love: HF_TOKEN must hold a token that can read it (the workflow passes its
+secret HF_TOKEN_LLAMORE). --repo and --revision do not apply to it.
+
+    fetch_dataset.py --dataset LLaMore_5 --output data
+
 The files land under <output>/<dataset>/<article>/, the layout `jatsEval` expects.
 """
 
 import argparse
+import hashlib
 import os
 import random
 import re
@@ -35,6 +44,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 from huggingface_hub import HfApi, hf_hub_download
+from huggingface_hub.errors import RepositoryNotFoundError
 
 DEFAULT_REPO = "sciencialab/grobid-evaluation"
 # corpus directory -> (dataset, release tag, split directory) of the corpora published as parquet
@@ -46,6 +56,22 @@ PARQUET_CORPORA = {
     "SciELO-preprints_209": ("elifepathways/sciencebeam-dataset-scielo-preprints", "v3.0.0", "pdf-jats/test"),
     "SciELO-BR_133": ("elifepathways/sciencebeam-dataset-scielo-br", "v4.0.0", "pdf-jats/test"),
 }
+# the corpus of the Space sciencialab/grobid-footnote-eval: data/gold/<article>.xml in the
+# repository of the Space, the PDFs in the column "pdf" of a private dataset
+LLAMORE_CORPUS = "LLaMore_5"
+LLAMORE_SPACE = "sciencialab/grobid-footnote-eval"
+# The articles and the SHA-256 of their gold. The Space is deployed by a forced push without
+# history, so that a revision can disappear: the gold is checked instead of pinned.
+LLAMORE_GOLD = {
+    "10.1111_1467-6478.00057": "e200135c0c257b141f1e04e8ef08ea69bb41a71da5a9153be3e99d2139ee7f21",
+    "10.1111_1467-6478.00080": "c749e7155b1dc970cd9d5b731694c8660ba07db2d817d1a8ac3d8f821b41bd7a",
+    "10.12946__rg01__232-236": "0a49cf152030aad6c81baf96c43a0bb2fe48f18e76408646b994bd12e91dab39",
+    "10.1515_zfrs-1980-0103": "be739e324e450facbb53569d5ca8dd2f47255d08a5686a37d9d9bfffeee6dd5d",
+    "10.1515_zfrs-1980-0104": "74d6bb9f59b2298c0805c622ba0d18a4c1bb5fdad94bbdf93dc27fca71d00141",
+}
+LLAMORE_DATASET = "Llamore/first_love"
+LLAMORE_DATASET_REVISION = "f8cd245aa956e5d6c87bda7b1e664715eff27e6b"
+LLAMORE_PDFS = "data/train-00000-of-00001.parquet"
 # opening and closing tags of the JATS sub-articles, and the attribute of a translation
 SUB_ARTICLE_TAG = re.compile(r"<(/?)sub-article\b([^>]*)>")
 TRANSLATION = re.compile(r"""\barticle-type\s*=\s*["']translation["']""")
@@ -102,12 +128,17 @@ def rate_limit_reset(error):
     return int(retry_after) if retry_after.isdigit() else 60
 
 
-def with_retries(what, call, deadline, attempts=5):
-    """Return call(), waiting for the rate limits to reset until `deadline` (time.monotonic())."""
+def with_retries(what, call, deadline, attempts=5, fatal=()):
+    """
+    Return call(), waiting for the rate limits to reset until `deadline` (time.monotonic()).
+    The `fatal` exceptions are not retried.
+    """
     attempt = 0
     while True:
         try:
             return call()
+        except fatal:
+            raise
         except Exception as e:
             reset = rate_limit_reset(e)
             if reset is not None:
@@ -258,12 +289,66 @@ def fetch_parquet_corpus(args, deadline):
     print(f"Written under {os.path.join(args.output, args.dataset)}")
 
 
+def fetch_llamore_corpus(args, deadline):
+    """Write one shard of the LLaMore corpus under <output>/<dataset>/<article>/."""
+    selected = [name for i, name in enumerate(sorted(LLAMORE_GOLD)) if i % args.shards == args.shard]
+    print(
+        f"{args.dataset}: {LLAMORE_SPACE}, shard {args.shard + 1}/{args.shards}, "
+        f"{len(selected)} of {len(LLAMORE_GOLD)} articles"
+    )
+
+    for name in selected:
+        directory = os.path.join(args.output, args.dataset, name)
+        os.makedirs(directory, exist_ok=True)
+        path = f"data/gold/{name}.xml"
+        local = with_retries(
+            f"download of {path}",
+            lambda path=path: hf_hub_download(LLAMORE_SPACE, path, repo_type="space"),
+            deadline,
+        )
+        with open(local, "rb") as file:
+            checksum = hashlib.sha256(file.read()).hexdigest()
+        if checksum != LLAMORE_GOLD[name]:
+            sys.exit(
+                f"The gold {path} of the Space {LLAMORE_SPACE} has changed: the scores would not be comparable "
+                f"with those of the earlier runs. To use the new gold, set its checksum in LLAMORE_GOLD: {checksum}"
+            )
+        # not a JATS file: jatsEval would take a plain .xml for its gold data
+        shutil.copyfile(local, os.path.join(directory, name + ".llamore.tei.xml"))
+
+    if args.content == "all" and selected:
+        try:
+            parquet = with_retries(
+                f"download of {LLAMORE_PDFS}",
+                lambda: hf_hub_download(
+                    LLAMORE_DATASET, LLAMORE_PDFS, repo_type="dataset", revision=LLAMORE_DATASET_REVISION
+                ),
+                deadline,
+                # without access to the dataset, trying again changes nothing
+                fatal=(RepositoryNotFoundError,),
+            )
+        except RepositoryNotFoundError:
+            sys.exit(
+                f"The dataset {LLAMORE_DATASET} does not exist or HF_TOKEN cannot read it: "
+                "it is private, give a token with read access to it"
+            )
+        import pyarrow.parquet as pq
+
+        pdfs = {row["pdf"]["path"]: row["pdf"]["bytes"] for row in pq.read_table(parquet, columns=["pdf"]).to_pylist()}
+        for name in selected:
+            if not pdfs.get(name + ".pdf"):
+                sys.exit(f"No PDF of {name} in the dataset {LLAMORE_DATASET}")
+            with open(os.path.join(args.output, args.dataset, name, name + ".pdf"), "wb") as file:
+                file.write(pdfs[name + ".pdf"])
+    print(f"Written under {os.path.join(args.output, args.dataset)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
         "--dataset",
         required=True,
-        help="corpus directory in the dataset, e.g. PMC_sample_1943, or a corpus of PARQUET_CORPORA",
+        help=f"corpus directory in the dataset, e.g. PMC_sample_1943, a corpus of PARQUET_CORPORA or {LLAMORE_CORPUS}",
     )
     parser.add_argument("--output", required=True, help="directory under which <dataset>/ is created")
     parser.add_argument("--repo", default=DEFAULT_REPO, help=f"Hugging Face dataset (default: {DEFAULT_REPO})")
@@ -285,6 +370,9 @@ def main():
     deadline = time.monotonic() + RATE_LIMIT_WAIT
     if args.dataset in PARQUET_CORPORA:
         fetch_parquet_corpus(args, deadline)
+        return
+    if args.dataset == LLAMORE_CORPUS:
+        fetch_llamore_corpus(args, deadline)
         return
 
     api = HfApi()

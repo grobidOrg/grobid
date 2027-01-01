@@ -18,6 +18,7 @@ package org.grobid.trainer.evaluation.utilities;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.CoreMatchers.nullValue;
+import static org.hamcrest.CoreMatchers.sameInstance;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
@@ -42,8 +43,7 @@ public class FieldSpecificationTest {
     private static final Set<GrobidModels.Flavor> UNSUPPORTED_FLAVORS = EnumSet.of(
             GrobidModels.Flavor.BLANK,
             GrobidModels.Flavor._3GPP,
-            GrobidModels.Flavor.IETF,
-            GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS);
+            GrobidModels.Flavor.IETF);
 
     /**
      * Every flavor must resolve to an explicit decision: either a field selection, or a clear
@@ -247,5 +247,13 @@ public class FieldSpecificationTest {
         FieldSpecification funding = FieldSpecification.fulltextFields(Arrays.asList("funding_stmt")).get(0);
         assertTrue(funding.mergeMultipleValues);
         assertTrue(funding.computeDocumentLevelMetrics);
+    }
+
+    /** The footnotes-refs flavor outputs everything the full model does: it is evaluated on the same fields. */
+    @Test
+    public void testFootnotesRefsFlavor_evaluatesTheFieldsOfTheFullModel() {
+        assertThat(
+                EvaluationFieldSelection.forFlavor(GrobidModels.Flavor.ARTICLE_FOOTNOTES_REFS),
+                is(sameInstance(EvaluationFieldSelection.forFlavor(null))));
     }
 }
