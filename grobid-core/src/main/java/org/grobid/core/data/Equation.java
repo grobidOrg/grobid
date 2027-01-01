@@ -54,8 +54,16 @@ public class Equation {
         label = new StringBuilder();
     }
 
+    /**
+     * An equation without content (only its number was recognized) is not written in the TEI, so
+     * nothing can link to it.
+     */
+    public boolean hasContent() {
+        return !StringUtils.isEmpty(content);
+    }
+
     public Element toTEIElement(GrobidAnalysisConfig config) {
-        if (StringUtils.isEmpty(content)) {
+        if (!hasContent()) {
             return null;
         }
 
