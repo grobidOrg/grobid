@@ -55,6 +55,7 @@ import com.google.common.collect.Multimap;
 import com.google.common.collect.SortedSetMultimap;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.InputSource;
@@ -974,6 +975,75 @@ public class Document implements Serializable {
     }
 
     /**
+     * Whether a block is the rest of a caption printed over several columns: it starts at the height of the
+     * caption, on the right of its last block, in the same font size, with nothing printed between the two.
+     */
+    private boolean continuesInNextColumn(Block captionStart, Block previous, Block next) {
+        if (previous.getPageNumber() != next.getPageNumber()
+                || captionStart.getPageNumber() != next.getPageNumber()) {
+            return false;
+        }
+
+        LayoutToken lastToken = Iterables.getLast(printedTokens(previous), null);
+        LayoutToken firstToken = Iterables.getFirst(printedTokens(next), null);
+        if (lastToken == null || firstToken == null
+                || Math.abs(lastToken.getFontSize() - firstToken.getFontSize()) > 0.3) {
+            return false;
+        }
+
+        double left = previous.getX() + previous.getWidth();
+        double right = next.getX();
+        if (right < left || Math.abs(next.getY() - captionStart.getY()) >= firstToken.getFontSize()) {
+            return false;
+        }
+
+        double top = Math.max(previous.getY(), next.getY());
+        double bottom = Math.min(previous.getY() + previous.getHeight(), next.getY() + next.getHeight());
+        if (bottom <= top) {
+            return false;
+        }
+        BoundingBox gap = BoundingBox.fromTwoPoints(next.getPageNumber(), left, top, right, bottom);
+
+        for (Block block : getBlocks()) {
+            if (block != previous && block != next && block.getPageNumber() == next.getPageNumber()
+                    && overlap(gap, boxOf(block))) {
+                return false;
+            }
+        }
+        for (GraphicObject graphic : CollectionUtils.emptyIfNull(getImages())) {
+            BoundingBox box = graphic.getBoundingBox();
+            // a graphic over both blocks is a frame or a background, it does not separate them
+            if (box != null && overlap(gap, box)
+                    && !(overlap(boxOf(previous), box) && overlap(boxOf(next), box))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static List<LayoutToken> printedTokens(Block block) {
+        return block.getTokens()
+                .stream()
+                .filter(token -> StringUtils.isNotBlank(token.getText()) && token.getFontSize() > 0)
+                .collect(Collectors.toList());
+    }
+
+    private static BoundingBox boxOf(Block block) {
+        return BoundingBox.fromPointAndDimensions(
+                block.getPageNumber(),
+                block.getX(),
+                block.getY(),
+                block.getWidth(),
+                block.getHeight());
+    }
+
+    private static boolean overlap(BoundingBox a, BoundingBox b) {
+        return a.getPage() == b.getPage()
+                && a.getX() < b.getX2() && b.getX() < a.getX2()
+                && a.getY() < b.getY2() && b.getY() < a.getY2();
+    }
+
+    /**
      * This method assigns graphic objects to figures based on the proximity of the graphic object to the figure caption.
      * It also modifies captions and textarea for existing figures
      * @return the modified figures
@@ -1342,6 +1412,7 @@ public class Document implements Serializable {
                     || norm.startsWith("wykres")
                     || norm.startsWith("fuente")
                     || norm.startsWith("video")) {
+                Block captionStart = previousBlock;
                 result.addAll(previousBlock.getTokens());
 
                 while (it.hasNext()) {
@@ -1359,7 +1430,8 @@ public class Document implements Serializable {
                             newBlock.getY(),
                             newBlock.getWidth(),
                             newBlock.getHeight());
-                    if (newBlockCoords.distanceTo(prevBlockCoords) < 15) {
+                    if (newBlockCoords.distanceTo(prevBlockCoords) < 15
+                            || continuesInNextColumn(captionStart, previousBlock, newBlock)) {
                         result.addAll(newBlock.getTokens());
                         previousBlock = newBlock;
                     } else {

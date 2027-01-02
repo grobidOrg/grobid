@@ -19,6 +19,9 @@ import org.grobid.core.analyzers.GrobidAnalyzer
 import org.grobid.core.data.Figure
 import org.grobid.core.layout.Block
 import org.grobid.core.layout.BoundingBox
+import org.grobid.core.layout.GraphicObject
+import org.grobid.core.layout.GraphicObjectType
+import org.grobid.core.layout.Page
 import org.grobid.core.utilities.GrobidProperties
 import org.grobid.core.utilities.LayoutTokensUtil
 import org.hamcrest.CoreMatchers.`is`
@@ -223,6 +226,62 @@ class DocumentTest {
             LayoutTokensUtil.toText(output.left),
             `is`("Figure 1: This is a caption.\nd\nand a paragraph we want to keep or revert back into the fulltext.\n"),
         )
+    }
+
+    /** A caption in two blocks, the second one 20 points on the right of the first. */
+    private fun captionOverTwoColumns(
+        secondBlockY: Double = 500.0,
+        secondBlockFontSize: Double = 8.0,
+        configure: (Document) -> Unit = {},
+    ): String {
+        fun block(text: String, x: Double, y: Double, size: Double) = Block().apply {
+            tokens = GrobidAnalyzer.getInstance().tokenizeWithLayoutToken(text)
+            tokens.forEach { it.fontSize = size }
+            page = Page(1)
+            boundingBox = BoundingBox.fromPointAndDimensions(1, x, y, 250.0, 40.0)
+        }
+
+        val start = block("Figure 1: The start of the caption and", 40.0, 500.0, 8.0)
+        val rest = block(" the rest of it.", 310.0, secondBlockY, secondBlockFontSize)
+        val doc = Document()
+        doc.blocks = mutableListOf(start, rest)
+        doc.images = mutableListOf()
+        configure(doc)
+
+        val figure = Figure()
+        figure.blockPtrs = TreeSet(listOf(0, 1))
+        figure.layoutTokens = start.tokens + rest.tokens
+        return LayoutTokensUtil.toText(doc.getFigureLayoutTokens(figure).left)
+    }
+
+    private fun graphic(left: Double, right: Double) = GraphicObject(BoundingBox.fromTwoPoints(1, left, 30.0, right, 730.0), GraphicObjectType.VECTOR)
+
+    private val startOfCaption = "Figure 1: The start of the caption and"
+    private val wholeCaption = "$startOfCaption the rest of it."
+
+    @Test
+    fun testGetFigureLayoutTokens_captionOverTwoColumns_shouldKeepBothColumns() {
+        assertThat(captionOverTwoColumns(), `is`(wholeCaption))
+    }
+
+    @Test
+    fun testGetFigureLayoutTokens_nextColumnAtAnotherHeight_shouldNotBeInCaption() {
+        assertThat(captionOverTwoColumns(secondBlockY = 480.0), `is`(startOfCaption))
+    }
+
+    @Test
+    fun testGetFigureLayoutTokens_nextColumnInAnotherFontSize_shouldNotBeInCaption() {
+        assertThat(captionOverTwoColumns(secondBlockFontSize = 10.0), `is`(startOfCaption))
+    }
+
+    @Test
+    fun testGetFigureLayoutTokens_graphicBetweenColumns_shouldNotBeInCaption() {
+        assertThat(captionOverTwoColumns { it.images.add(graphic(300.0, 301.0)) }, `is`(startOfCaption))
+    }
+
+    @Test
+    fun testGetFigureLayoutTokens_frameAroundBothColumns_shouldKeepBothColumns() {
+        assertThat(captionOverTwoColumns { it.images.add(graphic(30.0, 570.0)) }, `is`(wholeCaption))
     }
 
     companion object {
