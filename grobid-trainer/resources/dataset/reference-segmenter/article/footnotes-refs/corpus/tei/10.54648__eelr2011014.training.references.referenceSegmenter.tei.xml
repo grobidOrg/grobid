@@ -1,15 +1,9 @@
-<?xml-model href="https://mpilhlt.github.io/grobid-footnote-flavour/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://mpilhlt.github.io/fossil/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
   <fileDesc xml:id="_10.54648__eelr2011014">
     <titleStmt>
       <title level="a">The Implementation of European Environmental Directives: Are Problems Caused by the Quality of the Directives?</title>
-      <author>
-        <persName>
-          <forename>Barbara A.</forename>
-          <surname>Beijen</surname>
-        </persName>
-      </author>
       <respStmt>
         <persName xml:id="dfejzo">Daniel Fejzo</persName>
         <resp>Annotator</resp>
@@ -20,16 +14,11 @@
       </respStmt>
     </titleStmt>
     <publicationStmt>
-      <publisher>Kluwer Law International BV</publisher>
       <availability>
         <licence target="https://creativecommons.org/licenses/by/4.0/"/>
       </availability>
-      <date type="publication">2011</date>
-      <idno type="DOI">10.54648/eelr2011014</idno>
-      <ptr target="https://doi.org/10.54648/eelr2011014"/>
     </publicationStmt>
     <sourceDesc>
-      <bibl>Barbara A. Beijen. (2011). The Implementation of European Environmental Directives: Are Problems Caused by the Quality of the Directives?. European Energy and Environmental Law Review, 20(Issue 4), 150-163. DOI: 10.54648/eelr2011014</bibl>
       <biblStruct>
         <analytic>
           <title level="a">The Implementation of European Environmental Directives: Are Problems Caused by the Quality of the Directives?</title>
@@ -42,6 +31,7 @@
         </analytic>
         <monogr>
           <title level="j">European Energy and Environmental Law Review</title>
+          <idno type="ISSN">0966-1646</idno>
           <imprint>
             <biblScope unit="volume">20</biblScope>
             <biblScope unit="issue">Issue 4</biblScope>
@@ -56,6 +46,25 @@
     </sourceDesc>
   </fileDesc>
   <encodingDesc>
+    <editorialDecl>
+      <interpretation type="primary" n="Reference segmentation guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#reference-segmentation-model" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L52-L78" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="data-correction" n="Data correction guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#data-correction" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L17-L25" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="schema-fragment" n="Reference segmentation schema source">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/schema/grobid.training.references.referenceSegmenter.rng" subtype="human" type="xml"/>
+        </p>
+      </interpretation>
+    </editorialDecl>
     <appInfo>
       <application version="1.0" ident="pdf-tei-editor" type="editor">
         <label>PDF-TEI Editor</label>
@@ -72,6 +81,11 @@
       </application>
     </appInfo>
   </encodingDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="en"/>
+    </langUsage>
+  </profileDesc>
   <revisionDesc>
     <change when="2026-06-22T16:11:21.205122Z" status="extraction">
       <note type="label">Extraction</note>
@@ -94,17 +108,26 @@
     <change when="2026-07-09T16:11:19.028Z" status="checked" who="#kazuyo">
       <desc>1st pass Daniel</desc>
     </change>
+    <change when="2026-12-13T17:25:25Z" status="checked">
+      <desc>Converted the TEI header to the current layout: titleStmt/author duplicating the source authors removed; bibliographic data moved from publicationStmt to sourceDesc/biblStruct; sourceDesc/bibl removed.</desc>
+    </change>
+    <change when="2026-12-25T13:47:22.669660Z" status="checked" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
+    <change xml:id="h-a030fce98b0a79b4" when="2026-12-25T14:00:32.293Z" status="checked" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
   </revisionDesc>
 </teiHeader>
-  <text xml:lang="en">
+  <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
     <listBibl>
       <bibl><label>1</label> This article is largely based on B.A. Beijen, De kwaliteit<lb/> van milieurichtlijnen, diss. Utrecht University, The Hague:<lb/> BJu 2010.<lb/></bibl>
-
-      <bibl><label>2</label> Prof. Dr. P. Pagh, Prof. Dr. E.M. Basse, Prof. Dr. H.T.<lb/> Anker and H. Soja LLM from Denmark, Prof .Dr. G.<lb/> LuÈ bbe-Wolff, Prof. Dr. E. Rehbinder, Prof. Dr. E. Bohne<lb/> M.A., Prof. Dr. G. Winter and Prof. Dr. H.D. Jarass LL.M<lb/> from Germany and Prof. Dr. J.H. Jans, Prof. Dr. H.G.<lb/> Sevenster, Th.G. Drupsteen LL.M and J.Teekens LL.M<lb/> from the Netherlands.<lb/></bibl>
+      
+      <bibl><label>2</label> Prof. Dr. P. Pagh, Prof. Dr. E.M. Basse, Prof. Dr. H.T.<lb/> Anker and H. Soja LLM from Denmark, Prof .Dr. G.<lb/> LuÈ bbe-Wolff, Prof. Dr. E. Rehbinder, Prof. Dr. E. Bohne<lb/> M.A., Prof. Dr. G. Winter and Prof. Dr. H.D. Jarass LL.M<lb/> from Germany and Prof. Dr. J.H. Jans, Prof. Dr. H.G.<lb/> Sevenster, Th.G. Drupsteen LL.M and J.Teekens LL.M<lb/> from the Netherlands.<lb/></bibl> 
       <bibl><label>3</label> Council Directive 92/43/EEC of 21 May 1992 on the<lb/> conservation of natural habitats and of wild flora and<lb/> fauna, OJ 1992, L 206/7.<lb/></bibl>
       <bibl><label>4</label> Council Directive 85/337/EEC of 27 June 1985 on the<lb/> assessments of the effects of certain public and private<lb/> projects on the environment, OJ 1985, L 175/40.<lb/></bibl>
       <bibl><label>5</label> Case C-127/02, Landelijke vereniging tot behoud van de<lb/> Waddenzee, [2004] ECR I-07405, par. 26.<lb/></bibl>
-
+      
       <bibl><label>6</label> Council Directive 75/442/EEC of 15 July 1975 on waste,<lb/> OJ 1975, L 194/39.<lb/></bibl>
       <bibl><label>7</label> Case C-486/04, Commission v Italy, [2006] ECR I-11025.<lb/></bibl>
       <bibl><label>8</label> Council Directive 91/271/EEC of 21 May 1991 concerning<lb/> urban waste-water treatment, OJ 1991, L 135/40.<lb/></bibl>
@@ -122,7 +145,7 @@
       <bibl><label>16</label> Council Directive 96/61/EC of 24 September 1996<lb/> concerning integrated pollution prevention and control,<lb/> OJ 1996, L 257/26.<lb/></bibl>
       <bibl><label>17</label> M.P. Jongma, De milieuvergunning, Deventer: Kluwer<lb/> 2002, p. 56-61.<lb/></bibl>
       <bibl><label>18</label> H.F.M.W. van Rijswick, ``EC Water Law in Transition'',<lb/> in: H. Somsen (ed.), The Yearbook of European Environ-<lb/>mental Law, Oxford: Oxford University Press 2003, p. 290-<lb/>298.<lb/></bibl>
-
+      
       <bibl><label>19</label> Council Directive 79/409/EEC of 2 April 1979 on the<lb/> conservation of wild birds, OJ 1979, L 103/1.<lb/></bibl>
       <bibl><label>20</label> Directive 2000/76/EC of the European Parliament and of<lb/> the Council of 4 December 2000 on the incineration of<lb/> waste, OJ 2000, L 332/91.<lb/></bibl>
       <bibl><label>21</label> Directive 2003/87/EC of the European Parliament and of<lb/> the Council of 13 October 2003 establishing a scheme for<lb/> greenhouse gas emission allowance trading within the<lb/> Community and amending Council Directive 96/61/EC,<lb/> OJ 2003, L 275/32.<lb/></bibl>
@@ -132,7 +155,7 @@
      <bibl> Case C-392/96, Commission v Ireland, [1999] ECR I-<lb/>05901</bibl>
      <bibl>and Case C-255/08, Commission v Netherlands, [2009]<lb/> ECR I-00167.<lb/></bibl>
       <bibl><label>25</label> For example, Case C-3/96, Commission v Netherlands,<lb/> [1998] ECR I-03031.<lb/></bibl>
-
+      
       <bibl><label>26</label> Ch.W. Backes, ``Umsetzung, Anwendung und Vollzug<lb/> europaÈ ischer UmweltqualitaÈ tsnormen'', in: M. FuÈ hr, R.<lb/> Wahl &amp; P. von Wilmowsky (ed.), Umweltrecht und<lb/> Umweltwissenschaft. Festschrift fuÈr Eckard Rehbinder, Ber-<lb/>lin: Erich Schmidt Verlag 2007, p. 669-691.<lb/></bibl>
       <bibl><label>27</label> Council Directive 76/160/EEC of 8 December 1975<lb/> concerning the quality of bathing water, OJ 1976, L 31/1<lb/> </bibl>
       <bibl>and Directive 2006/7/EC of the European Parliament and of<lb/> the Council of 15 February 2006 concerning the manage-<lb/>ment of bathing water quality and repealing Directive 76/<lb/> 160/EEC, OJ 2006, L 64/37.<lb/></bibl>
@@ -141,7 +164,7 @@
       <bibl> case C-226/01, Commission v Denmark, [2003] ECR I-01219<lb/></bibl>
       <bibl><label>29</label> Case T-182/06, Netherlands v Commission, [2007] ECR II-<lb/>01983 </bibl>
       <bibl>and Case C-405/07 P, Netherlands v Commission,<lb/> [2008] ECR I-08301.<lb/></bibl>
-
+      
       <bibl><label>30</label> A. Keessen, A. Freriks &amp; M. van Rijswick, ``The Clash of<lb/> the Titans: The Relation Between the European Water and<lb/> Medicines Legislation'', in: CMLR 2010, p. 1429-1454.<lb/></bibl>
       <bibl><label>31</label> A.M. Keessen, J.J.H. van Kempen &amp; H.M.F.W. van<lb/> Rijswick, ``Transboundary river basin management in<lb/> Europe. Legal instruments to comply with European water<lb/> management obligations in case of transboundary water<lb/> pollution and floods'', in: Utrecht Law Review 2008, Issue 3,<lb/> p. 35-56.<lb/></bibl>
       <bibl><label>32</label> Directive 2001/81/EC of the European Parliament and of<lb/> the Council of 23 October 2001 on national emission ceilings<lb/> for certain atmospheric pollutants, OJ 2001, L 309/22.<lb/></bibl>
@@ -151,31 +174,33 @@
       <bibl><label>36</label> Council Directive 76/160/EEC of 8 December 1975<lb/> concerning the quality of bathing water, OJ 1976, L 31/1<lb/> </bibl>
       <bibl>and Directive 2006/7/EC of the European Parliament and of<lb/> the Council of 15 February 2006 concerning the manage-<lb/>ment of bathing water quality and repealing Directive 76/<lb/> 160/EEC, OJ 2006, L 64/37.<lb/></bibl>
       <bibl><label>37</label> B.A. Beijen, ``The implementation of area protection<lb/> provisions from European environmental Directives in the<lb/> Member States'', in: Utrecht Law Review 2009, Issue 1, p.<lb/> 101-116.<lb/></bibl>
-      <bibl><label>38</label> Case C-355/90, Commission v Spain, [1993] ECR I-04221<lb/></bibl>
+      <bibl><label>38</label> Case C-355/90, Commission v Spain, [1993] ECR I-04221<lb/></bibl> 
       <bibl>and Case C-3/96, Commission v Netherlands, [1998] ECR I-<lb/>03031.<lb/></bibl>
-
+      
       <bibl><label>39</label> For example case C-371/98, First Corporate Shipping,<lb/> [2000] ECR I-09235.<lb/></bibl>
       <bibl><label>40</label> Case C-307/98, Commission/Belgium, [2000] ECR I-<lb/>03933.<lb/></bibl>
       <bibl><label>41</label> Interview with Prof. Rehbinder in November 2007.<lb/></bibl>
       <bibl><label>42</label> Interviews, B.A. Beijen, De kwaliteit van milieurichtlijnen,<lb/> diss. Utrecht University, The Hague: BJu 2010, p. 231 and<lb/> 243.<lb/></bibl>
-
+      
       <bibl><label>43</label> Case C-285/96, Commission v Italy, [1998] ECR I-05935;<lb/></bibl>
       <bibl>Case C-384/97, Commission v Greece, [2000] ECR I-03823;<lb/></bibl>
-      <bibl>Case C-152/98, Commission v Netherlands, [2001] ECR I-<lb/>03463 (all relating to the Dangerous Substances Directive;<lb/> Case C-274/98, Commission v Spain, [2000] ECR I-02823;<lb/></bibl>
+      <bibl>Case C-152/98, Commission v Netherlands, [2001] ECR I-<lb/>03463 (all relating to the Dangerous Substances Directive;<lb/> </bibl>
+      <bibl>Case C-274/98, Commission v Spain, [2000] ECR I-02823;<lb/></bibl>
       <bibl>Case C-69/99, Commission v United Kingdom, [2000] ECR I-<lb/>10979; </bibl>
       <bibl>Case C-127/99, Commission v Italy, [2001] ECR I-<lb/>08305 (all relating to the Nitrates Directive).<lb/></bibl>
+      
       <bibl><label>44</label> Case C-266/00, Commission v Luxembourg, [2001] ECR I-<lb/>02073; </bibl>
       <bibl>Case C-221/03, Commission v Belgium, [2005] ECR I-<lb/>08307.<lb/></bibl>
       <bibl><label>45</label> Case C-237/07, Janecek, [2008] ECR I-06221.<lb/></bibl>
       <bibl><label>46</label> H.F.M.W. van Rijswick, Moving Water and the Law,<lb/> Groningen: Europa Law Publishing 2008, p. 23-24.<lb/></bibl>
       <bibl><label>47</label> Directive 2008/105/EC of the European Parliament and<lb/> of the Council of 16 December 2008 on environmental<lb/> quality standards in the field of water policy, amending and<lb/> subsequently repealing Council Directives 82/176/EEC, 83/<lb/> 513/EEC, 84/156/EEC, 84/491/EEC, 86/280/EEC </bibl>
      <bibl>and<lb/> amending Directive 2000/60/EC of the European Parlia-<lb/>ment and of the Council, OJ 2008, L 348/84.<lb/></bibl>
-
+      
       <bibl><label>48</label> Commission Directive 2009/90/EC of 31 July 2009 laying<lb/> down, pursuant to Directive 2000/60/EC of the European<lb/> Parliament and of the Council, technical specifications for<lb/> chemical analysis and monitoring of water status, OJ 2009,<lb/> L 201/36.<lb/></bibl>
       <bibl><label>49</label> H.F.M.W. van Rijswick, ``EC Water Law in Transition'',<lb/> in: H. Somsen (ed.), The Yearbook of European Environ-<lb/>mental Law, Oxford: Oxford University Press 2003, p. 251-<lb/>258.<lb/></bibl>
       <bibl><label>50</label> Case C-381/07, Association nationale pour la protection<lb/> des eaux et rivieÁres ± TOS, [2008] ECR I-08281.<lb/></bibl>
       <bibl><label>51</label> Directive 2001/80/EC of the European Parliament and of<lb/> the Council of 23 October 2001 on the limitation of<lb/> emissions of certain pollutants into the air from large<lb/> combustion plants, OJ 2001, L 309/1.<lb/></bibl>
-
+      
       <bibl><label>52</label> Council Directive 1999/30/EC of 22 April 1999 relating to<lb/> limit values for sulphur dioxide, nitrogen dioxide and oxides<lb/> of nitrogen, particulate matter and lead in ambient air, OJ<lb/> 1999, L 163/41.<lb/></bibl>
       <bibl><label>53</label> Case C-396/92, Bund Naturschutz in Bayern, [1994] ECR<lb/> I-03717, par. 19; </bibl>
       <bibl>Case C-431/92, Commission v Germany<lb/> (Grobkrotzenburg),[1995] ECR I-02189, par. 23-33; </bibl>
@@ -185,20 +210,22 @@
       <bibl><label>55</label> Directive 2001/42/EC of the European Parliament and of<lb/> the Council of 27 June 2001 on the assessment of the effects<lb/> of certain plans and programmes on the environment, OJ<lb/> 2001, L 197/30.<lb/></bibl>
       <bibl><label>56</label> E.M. Vogelezang-Stoute, ``European Community Legis-<lb/>lation on the Marketing and Use of Pesticides'', in: Review<lb/> of European Community &amp; International Environmental Law<lb/> 1999, p. 144-151.<lb/></bibl>
       <bibl><label>57</label> Case C-316/04, Stichting Zuid-Hollandse Milieufederatie,<lb/> [2005] ECR I-09759.<lb/></bibl>
-
+      
       <bibl><label>58</label> Case C-138/05, Stichting Zuid-Hollandse Milieufederatie,<lb/> [2006] ECR I-08339.<lb/></bibl>
       <bibl><label>59</label> Council Directive 96/62/EC of 27 September 1996 on<lb/> ambient air quality assessment and management, OJ 1996,<lb/> L 296/55.<lb/></bibl>
       <bibl><label>60</label> See further G.J. Brandsma, Backstage Europe: comitol-<lb/>ogy, accountability and democracy in the European Union,<lb/> diss. Utrecht University, Arnhem: 2010.<lb/></bibl>
       <bibl><label>61</label> Case C-205/08, Umweltanwalt von KaÈrnten, [2009] ECR I-<lb/>11525.<lb/></bibl>
       <bibl><label>62</label> Case C-142/07, Ecologistas, [2008] ECR I-06097.<lb/></bibl>
       <bibl><label>63</label> &lt;http://ec.europa.eu/environment/air/pollutants/station-<lb/>ary/ippc/pdf/capacity_guidance.pdf&gt;<lb/> </bibl>
-
+      
       <bibl><label>64</label> Case C-161/00, Commission v Germany, [2002] ECR I-<lb/>02753</bibl>
       <bibl>and Case C-322/00, Commission v Netherlands, [2003]<lb/> ECR I-11267.<lb/></bibl>
       <bibl><label>65</label> Case C-342/05, Commission v Finland, [2007] ECR I-<lb/>04713.<lb/></bibl>
       <bibl><label>66</label> L.A.J. Senden, ``Soft law and its implications for<lb/> institutional balance in the EC'', in: Utrecht Law Review<lb/> 2005, Issue 2, p. 77-99.<lb/></bibl>
-
+      
       <bibl><label>67</label> Guidance Document on the strict protection of animal<lb/> species of Community interest under the Habitats Directive<lb/> 92/43/EEC (final version, February 2007), http://circa.eur-<lb/>opa.eu/Public/irc/env/species_protection/library?l=/<lb/> commission_guidance/english/final-completepdf/<lb/> _EN_1.0_&amp;a=d.</bibl>
     </listBibl>
   </text>
+
+
 </TEI>

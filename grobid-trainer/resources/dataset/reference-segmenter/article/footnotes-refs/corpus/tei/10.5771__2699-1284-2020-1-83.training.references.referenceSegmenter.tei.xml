@@ -1,20 +1,9 @@
+<?xml-model href="https://mpilhlt.github.io/fossil/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
   <fileDesc xml:id="_10.5771__2699-1284-2020-1-83">
     <titleStmt>
       <title level="a">Urheberrecht und Zugang in einer digitalen Welt – Urheberrechtliche Fragestellungen des Zugangs für Gedächtnisinstitutionen und die Digital Humanities –</title>
-      <author>
-        <persName>
-          <forename>Katharina de la</forename>
-          <surname>Durantaye</surname>
-        </persName>
-      </author>
-      <author>
-        <persName>
-          <forename>Benjamin</forename>
-          <surname>Raue</surname>
-        </persName>
-      </author>
       <respStmt>
         <persName xml:id="sperber">Marcia Sperber</persName>
         <resp>Annotator</resp>
@@ -37,16 +26,11 @@
       </respStmt>
     </titleStmt>
     <publicationStmt>
-      <publisher>Nomos Verlag</publisher>
       <availability>
         <licence target="https://creativecommons.org/licenses/by/4.0/"/>
       </availability>
-      <date type="publication">2020</date>
-      <idno type="DOI">10.5771/2699-1284-2020-1-83</idno>
-      <ptr target="https://doi.org/10.5771/2699-1284-2020-1-83"/>
     </publicationStmt>
     <sourceDesc>
-      <bibl>Katharina de la Durantaye, Benjamin Raue. (2020). Urheberrecht und Zugang in einer digitalen Welt – Urheberrechtliche Fragestellungen des Zugangs für Gedächtnisinstitutionen und die Digital Humanities –. RuZ - Recht und Zugang, 1(1), 83-94. DOI: 10.5771/2699-1284-2020-1-83</bibl>
       <biblStruct>
         <analytic>
           <title level="a">Urheberrecht und Zugang in einer digitalen Welt – Urheberrechtliche Fragestellungen des Zugangs für Gedächtnisinstitutionen und die Digital Humanities –</title>
@@ -65,6 +49,7 @@
         </analytic>
         <monogr>
           <title level="j">RuZ - Recht und Zugang</title>
+          <idno type="ISSN">2699-1284</idno>
           <imprint>
             <biblScope unit="volume">1</biblScope>
             <biblScope unit="issue">1</biblScope>
@@ -79,6 +64,25 @@
     </sourceDesc>
   </fileDesc>
   <encodingDesc>
+    <editorialDecl>
+      <interpretation type="primary" n="Reference segmentation guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#reference-segmentation-model" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L52-L78" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="data-correction" n="Data correction guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#data-correction" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L17-L25" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="schema-fragment" n="Reference segmentation schema source">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/schema/grobid.training.references.referenceSegmenter.rng" subtype="human" type="xml"/>
+        </p>
+      </interpretation>
+    </editorialDecl>
     <appInfo>
       <application version="1.0" ident="pdf-tei-editor" type="editor">
         <label>PDF-TEI Editor</label>
@@ -94,6 +98,11 @@
       </application>
     </appInfo>
   </encodingDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="de"/>
+    </langUsage>
+  </profileDesc>
   <revisionDesc>
     <change when="2026-02-16T13:42:24.441144Z" status="extraction">
       <note type="label">review</note>
@@ -131,14 +140,33 @@
     <change when="2026-06-19T10:52:53.953Z" status="approved" who="#cboulanger">
       <desc>Reformatting</desc>
     </change>
+    <change when="2026-12-13T17:25:28Z" status="approved">
+      <desc>Converted the TEI header to the current layout: titleStmt/author duplicating the source authors removed; bibliographic data moved from publicationStmt to sourceDesc/biblStruct; sourceDesc/bibl removed.</desc>
+    </change>
+    <change xml:id="h-1a84af7cf751100f" when="2026-12-28T11:29:02.451Z" status="in-review" who="#kazuyo">
+      <note type="label">v8 (kazuyo)</note>
+      <desc>Converted the TEI header to the current layout: titleStmt/author duplicating the source authors removed; bibliographic data moved from publicationStmt to sourceDesc/biblStruct; sourceDesc/bibl removed.</desc>
+    </change>
+    <change when="2026-12-28T11:29:12.040312Z" status="in-review" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
+    <change xml:id="h-7f728cc97c227724" when="2026-12-28T11:35:03.784Z" status="in-review" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
   </revisionDesc>
 </teiHeader>
-  <text xml:lang="en">
+  <text xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
     <listBibl>
       <bibl><label>1</label> Dazu ausführlich: Peukert, GRUR-Beilage 2014, 77 ff.<lb/></bibl>
       <bibl><label>2</label> Dazu etwa: Hofmann, ZGE 2016, 482, 498; </bibl><bibl>Becker, ZGE 2016, 239, 273; </bibl><bibl>Raue, ZGE 2014,<lb/> 387, 389.<lb/></bibl>
       <bibl><label>3</label> Zur Frage, ob der Erwerb eines (digitalen) Werkexemplars mit dem Erwerb eines dinglichen<lb/> Genussrechts verbunden ist, vgl.: Kuschel, Der Erwerb digitaler Werkexemplare zur privaten<lb/> Nutzung, 2019.<lb/></bibl>
-      <bibl><label>4</label> Vgl. nur: EuGH, Urt. v. 8.9.2016 -C-160/15, ECLI:EU:C:2016:644 = GRUR 2016, 1152 Tz.<lb/> 31 -GS Media/Sanoma;</bibl><bibl> EuGH, Urt. v. 8.9.2016 -C-160/15, ECLI:EU:C:2014:1195 = GRUR<lb/> 2014, 654 Tz. 24 -PRCA/NLA; EuGH, Urt. v. 4.10.2011 -C-403/08 und C-429/08,<lb/> ECLI:EU:C:2011:631 = GRUR 2012, 156 Tz. 164 -FAPL u. Murphy; Schack, Urheber-und<lb/> Urhebervertragsrecht, 9. Aufl. 2019, Rn. 9;</bibl><bibl> Raue, ZGE 2017, 514, 515.<lb/></bibl>
+      
+      <bibl><label>4</label> Vgl. nur: EuGH, Urt. v. 8.9.2016 -C-160/15, ECLI:EU:C:2016:644 = GRUR 2016, 1152 Tz.<lb/> 31 -GS Media/Sanoma;</bibl>
+      <bibl> EuGH, Urt. v. 8.9.2016 -C-160/15, ECLI:EU:C:2014:1195 = GRUR<lb/> 2014, 654 Tz. 24 -PRCA/NLA; </bibl>
+      <bibl>EuGH, Urt. v. 4.10.2011 -C-403/08 und C-429/08,<lb/> ECLI:EU:C:2011:631 = GRUR 2012, 156 Tz. 164 -FAPL u. Murphy; </bibl>
+      <bibl>Schack, Urheber-und<lb/> Urhebervertragsrecht, 9. Aufl. 2019, Rn. 9;</bibl>
+      <bibl> Raue, ZGE 2017, 514, 515.<lb/></bibl>
+      
       <bibl><label>5</label> Grundlegend dazu etwa: Wielsch, Zugangsregeln, 2008.<lb/></bibl>
       <bibl><label>6</label> Vgl. dazu nur: de la Durantaye, Allgemeine Bildungs-und Wissenschaftsschranke, 2014,<lb/> S. 274 ff.<lb/></bibl>
       <bibl><label>7</label> Daneben hat auch der EuGH einige Urteile gefällt, die für Gedächtnisinstitutionen von erheb-<lb/>licher Bedeutung sind, vgl. nur: EuGH, Urt. v. 19.12.2019 -C-263/18, ECLI:EU:C:2019:1111<lb/> = GRUR 2020, 179, 179 ff. -Tom Kabinet zur Zulässigkeit des Weiterverkaufs "gebrauchter"<lb/> E-Books.<lb/></bibl>
@@ -185,4 +213,6 @@
       <bibl><label>50</label> § 60d Abs. 5 UrhG des Diskussions-Entwurfs lautet: "(5) Berechtigte nach Absatz 2 Satz 1<lb/> und Absatz 3 Nummer 1 dürfen Vervielfältigungen nach Absatz 1 mit angemessenen Sicher-<lb/>heitsvorkehrungen gegen unbefugte Benutzung aufbewahren, solange sie für Zwecke der<lb/> wissenschaftlichen Forschung oder zur Überprüfung wissenschaftlicher Erkenntnisse erfor-<lb/>derlich sind.".</bibl>
     </listBibl>
   </text>
+
+
 </TEI>

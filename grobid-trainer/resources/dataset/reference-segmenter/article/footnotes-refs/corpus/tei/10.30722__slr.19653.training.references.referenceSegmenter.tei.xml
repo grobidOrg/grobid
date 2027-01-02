@@ -1,21 +1,9 @@
-<?xml-model href="https://mpilhlt.github.io/grobid-footnote-flavour/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://mpilhlt.github.io/fossil/schema/grobid.training.references.referenceSegmenter.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
   <teiHeader>
   <fileDesc xml:id="_10.30722__slr.19653">
     <titleStmt>
       <title level="a">Act of Grace Payments and the Constitution</title>
-      <author>
-        <persName>
-          <forename>Oscar</forename>
-          <surname>Roos</surname>
-        </persName>
-      </author>
-      <author>
-        <persName>
-          <forename>Yee-Fui</forename>
-          <surname>Ng</surname>
-        </persName>
-      </author>
       <respStmt>
         <persName xml:id="admin">Administrator</persName>
         <resp>editor</resp>
@@ -34,16 +22,11 @@
       </respStmt>
     </titleStmt>
     <publicationStmt>
-      <publisher>The University of Sydney Library</publisher>
       <availability>
         <licence target="https://creativecommons.org/licenses/by/4.0/"/>
       </availability>
-      <date type="publication">2024</date>
-      <idno type="DOI">10.30722/slr.19653</idno>
-      <ptr target="https://doi.org/10.30722/slr.19653"/>
     </publicationStmt>
     <sourceDesc>
-      <bibl>Oscar Roos, Yee-Fui Ng. (2024). Act of Grace Payments and the Constitution. Sydney Law Review, 46(1), 55-86. DOI: 10.30722/slr.19653</bibl>
       <biblStruct>
         <analytic>
           <title level="a">Act of Grace Payments and the Constitution</title>
@@ -62,6 +45,7 @@
         </analytic>
         <monogr>
           <title level="j">Sydney Law Review</title>
+          <idno type="ISSN">1444-9528</idno>
           <imprint>
             <biblScope unit="volume">46</biblScope>
             <biblScope unit="issue">1</biblScope>
@@ -76,6 +60,25 @@
     </sourceDesc>
   </fileDesc>
   <encodingDesc>
+    <editorialDecl>
+      <interpretation type="primary" n="Reference segmentation guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#reference-segmentation-model" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L52-L78" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="data-correction" n="Data correction guidelines">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines.md#data-correction" subtype="human" type="markdown"/>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/docs/guidelines-llm.md#L17-L25" subtype="machine" type="markdown"/>
+        </p>
+      </interpretation>
+      <interpretation type="schema-fragment" n="Reference segmentation schema source">
+        <p>
+          <ref target="https://github.com/mpilhlt/fossil/blob/52939980d2054656a493f4298c533018fba7ab84/schema/grobid.training.references.referenceSegmenter.rng" subtype="human" type="xml"/>
+        </p>
+      </interpretation>
+    </editorialDecl>
     <appInfo>
       <application version="1.0" ident="pdf-tei-editor" type="editor">
         <label>PDF-TEI Editor</label>
@@ -92,6 +95,11 @@
       </application>
     </appInfo>
   </encodingDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="en"/>
+    </langUsage>
+  </profileDesc>
   <revisionDesc>
     <change when="2026-03-31T15:32:05.962961Z" status="extraction">
       <note type="label">Extraction</note>
@@ -131,6 +139,19 @@
     </change>
     <change when="2026-09-29T10:26:29.908Z" status="approved" who="#lfoppiano">
       <desc>Finished first pass</desc>
+    </change>
+    <change when="2026-12-13T17:25:15Z" status="approved">
+      <desc>Converted the TEI header to the current layout: titleStmt/author duplicating the source authors removed; bibliographic data moved from publicationStmt to sourceDesc/biblStruct; sourceDesc/bibl removed.</desc>
+    </change>
+    <change xml:id="h-16ecfa789a515dc7" when="2026-12-21T11:34:29.746Z" status="in-review" who="#kazuyo">
+      <note type="label">v6 (kazuyo)</note>
+      <desc>Converted the TEI header to the current layout: titleStmt/author duplicating the source authors removed; bibliographic data moved from publicationStmt to sourceDesc/biblStruct; sourceDesc/bibl removed.</desc>
+    </change>
+    <change when="2026-12-21T11:34:40.771543Z" status="in-review" who="#kazuyo">
+      <desc>Updated document rules</desc>
+    </change>
+    <change xml:id="h-90d85a438ef3e9d0" when="2026-12-21T11:36:11.831Z" status="in-review" who="#kazuyo">
+      <desc>Updated document rules</desc>
     </change>
   </revisionDesc>
 </teiHeader>
@@ -401,7 +422,11 @@
         <bibl><label>180</label> Twomey (n 162) 9.<lb/> </bibl>
           
         <bibl><label>181</label> Ibid 27.<lb/> </bibl>
-        <bibl><label>182</label> Those instruments are Treasury (SA), Ex Gratia Payments (Treasurer's Instruction 14, July 2020)<lb/> ('SA Treasurer's Instruction'); Treasury (Vic), Disclosure of Ex Gratia Expenses (Financial<lb/> Reporting Direction 11, April 2022) [6.1] (emphasis added) ('Victorian Treasurer's Direction') and<lb/> NSW Treasury Circular (n 11).<lb/> </bibl>
+
+    <!-- check -->
+        <bibl><label>182</label> Those instruments are Treasury (SA), Ex Gratia Payments (Treasurer's Instruction 14, July 2020)<lb/> ('SA Treasurer's Instruction'); </bibl>
+        <bibl>Treasury (Vic), Disclosure of Ex Gratia Expenses (Financial<lb/> Reporting Direction 11, April 2022) [6.1] (emphasis added) ('Victorian Treasurer's Direction') </bibl>
+        <bibl>and<lb/> NSW Treasury Circular (n 11).<lb/> </bibl>
         <bibl><label>183</label> WA Treasurer's Instruction (n 157).<lb/> </bibl>
         <bibl><label>184</label> Victorian Treasurer's Direction (n 182) 6.1 (emphasis added).<lb/> </bibl>
           
@@ -423,4 +448,6 @@
         <bibl><label>193</label> Ibid 195.</bibl>
         </listBibl>
     </text>
+
+
 </TEI>
