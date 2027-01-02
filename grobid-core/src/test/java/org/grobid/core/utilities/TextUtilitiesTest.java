@@ -16,6 +16,7 @@
 package org.grobid.core.utilities;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.CoreMatchers.nullValue;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.*;
@@ -792,4 +793,55 @@ public class TextUtilitiesTest extends EngineTest {
         assertThat(UnicodeUtil.normaliseText("\u00A0\u00A0\u00A0\u00A0").trim(), is(""));
     }
 
+    private static String findArXiv(String text) {
+        Matcher matcher = TextUtilities.arXivPattern.matcher(text);
+        return matcher.find() ? matcher.group() : null;
+    }
+
+    @Test
+    public void testArXivPattern_withPrefix() {
+        assertThat(findArXiv("see arXiv:0706.0002v3."), is("arXiv:0706.0002v3"));
+        assertThat(findArXiv("arxiv: 1411.2357 [hep-ex]"), is("arxiv: 1411.2357"));
+        assertThat(findArXiv("arXiv :hep -th/0312052"), is("arXiv :hep -th/0312052"));
+        assertThat(findArXiv("arXiv.org: astro-ph/0509330"), is("arXiv.org: astro-ph/0509330"));
+    }
+
+    @Test
+    public void testArXivPattern_oldStyleWithoutPrefix() {
+        for (String id : Arrays.asList(
+                "hep-ph/9610479",
+                "hep-lat/0509026",
+                "quant-ph/0101012v2",
+                "chao-dyn/9901001",
+                "alg-geom/9202004",
+                "cmp-lg/9404001",
+                "nlin/0101012",
+                "nlin.CD/0101012",
+                "math.GT/0309136",
+                "cond-mat.str-el/0309136",
+                "physics.atom-ph/0309136",
+                "hep -th/ 9901001")) {
+            assertThat(findArXiv(id), is(id));
+            assertThat(findArXiv("S.P. Martin, " + id + "."), is(id));
+        }
+        assertThat(findArXiv("http://arxiv.org/abs/hep-th/9901001"), is("hep-th/9901001"));
+        assertThat(findArXiv("Preprinthep-ph/9610479"), is("hep-ph/9610479"));
+    }
+
+    @Test
+    public void testArXivPattern_notAnIdentifier() {
+        for (String text : Arrays.asList(
+                "aftermath/0309136",
+                "bio-physics/0309136",
+                "hep-ph/9613479", // no month 13
+                "hep-ph/96104791",
+                "hep-ph/961047",
+                "CERN-TH/9610479",
+                "DESY/9610479",
+                "econ/9610479",
+                "astro-ph",
+                "10.1007/0309136")) {
+            assertThat(text, findArXiv(text), is(nullValue()));
+        }
+    }
 }

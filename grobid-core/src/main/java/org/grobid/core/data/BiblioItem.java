@@ -56,6 +56,11 @@ import org.grobid.core.utilities.TextUtilities;
  *
  */
 public class BiblioItem {
+
+    // text around an arXiv identifier that carries no other information
+    private static final Pattern ARXIV_MENTION = Pattern.compile(
+            "(?i)(?:[^\\p{L}\\p{N}]|arxiv|org|abs|https?|e-?print|preprint)*");
+
     protected static final Logger LOGGER = LoggerFactory.getLogger(BiblioItem.class);
 
     private LanguageUtilities languageUtilities = LanguageUtilities.getInstance();
@@ -2192,8 +2197,20 @@ public class BiblioItem {
         if (!StringUtils.isEmpty(pubnum) && StringUtils.isEmpty(arXivId)) {
             Matcher arxivMatcher = TextUtilities.arXivPattern.matcher(pubnum);
             if (arxivMatcher.find()) {
-                setArXivId(pubnum);
-                setPubnum(null);
+                String bareId = arxivMatcher.group("bare");
+                if (bareId == null) {
+                    setArXivId(pubnum);
+                    setPubnum(null);
+                } else {
+                    // without the arXiv prefix, the identifier can come with another one, such as a report number
+                    setArXivId(bareId);
+                    String rest = pubnum.substring(0, arxivMatcher.start())
+                            + " "
+                            + pubnum.substring(arxivMatcher.end());
+                    if (ARXIV_MENTION.matcher(rest).matches()) {
+                        setPubnum(null);
+                    }
+                }
             }
         }
         // PMID

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+	<teiHeader>
+		<fileDesc xml:id="0"/>
+	</teiHeader>
+	<text>
+		<front/>
+		<body/>
+		<back>
+<listBibl>
+	<bibl><author>B.A. Dobrescu</author>, <idno type="arxiv">hep-ph/9510424</idno>.</bibl>
+	<bibl><author>K.R. Dienes, C. Kolda and J. March-Russell</author>, <idno type="arxiv">hep-ph/9610479</idno>.</bibl>
+	<bibl><author>S.P. Martin</author>, <idno type="arxiv">hep-ph/9608224</idno>.</bibl>
+</listBibl>
+		</back>
+	</text>
+</TEI>
