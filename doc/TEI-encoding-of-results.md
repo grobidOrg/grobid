@@ -31,6 +31,22 @@ A documentation of Grobid customized TEI is available `grobid-home/schemas/doc/G
 
 We recommend to use the RelaxNG schemas, more robust, easier to use, etc., and avoid W3C schemas which are recurrent sources of problems... 
 
+## Font styles
+
+With the parameter `includeTextStyles=1` of the services `processHeaderDocument`, `processFulltextDocument` and `processFulltextAssetDocument` (`-includeTextStyles` in batch), the text in bold, italic, superscript or subscript in the PDF is written in a `<hi>` element. Its attribute `rend` gives the styles, separated by spaces:
+
+```xml
+<p>The growth of <hi rend="italic">E. coli</hi> depends on Ca<hi rend="superscript">2+</hi>.</p>
+```
+
+- The styles are written in the title, the abstract, the paragraphs, list items and notes, the captions of figures and tables, and the formulas.
+- Bold is not written in the title.
+- No style is written in the section titles, where it belongs to the layout, in the reference markers (`<ref>`), in the content of tables and in the bibliographical references.
+- A title replaced by the consolidation has no style.
+- Only the `<hi>` elements are added: the text is the same as without the parameter. A style that runs over several sentences is written in each of them.
+
+The styles are those of the fonts in the PDF: they are missing when the PDF does not give this information for a font.
+
 ## Well-formedness and validation
 
 Grobid ensures that all the generated results are well-formed XML. It is actually not always straightforward to achieve 100% well-formedness because the PDF input documents can be very difficult to parse, the content very noisy, not always fully recoverable, and the Grobid parsing can include many errors. In case you observe a result from Grobid not well-formed, do not hesitate to report an issue. This error should be very rare, we tested recently Grobid on around 300k PDF from the HAL research archive and all the resulting TEI documents were well-formed. 

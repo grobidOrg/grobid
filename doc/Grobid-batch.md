@@ -68,6 +68,8 @@ WARNING: the expected extension of the PDF files to be processed is .pdf
 
 * -segmentSentences: add sentence segmentation level structures for paragraphs in the TEI XML result, by default no sentence segmentation is done 
 
+* -includeTextStyles: write the bold, italic, superscript and subscript text as `<hi rend="...">` in the TEI XML result, by default the font styles are not written
+
 Example:
 ```bash
 > java -Xmx4G -Djava.library.path=grobid-home/lib/lin-64:grobid-home/lib/lin-64/jep -jar grobid-core/build/libs/grobid-core-0.9.0-onejar.jar -gH grobid-home -dIn /path/to/input/directory -dOut /path/to/output/directory -exe processFullText 

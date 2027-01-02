@@ -49,6 +49,8 @@ public class GrobidMainArgs {
 
     private boolean segmentSentences = false;
 
+    private boolean includeTextStyles = false;
+
     private boolean addElementId = false;
 
     private GrobidModels.Flavor modelFlavor = null;
@@ -243,6 +245,14 @@ public class GrobidMainArgs {
      */
     public final void setAddElementId(final boolean pAddElementId) {
         addElementId = pAddElementId;
+    }
+
+    public final boolean getIncludeTextStyles() {
+        return includeTextStyles;
+    }
+
+    public final void setIncludeTextStyles(final boolean pIncludeTextStyles) {
+        includeTextStyles = pIncludeTextStyles;
     }
 
     /**

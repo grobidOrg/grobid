@@ -21,6 +21,7 @@ import java.util.List;
 import nu.xom.Element;
 import org.apache.commons.lang3.StringUtils;
 
+import org.grobid.core.document.TEIFormatter;
 import org.grobid.core.document.xml.XmlBuilderUtils;
 import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.layout.BoundingBox;
@@ -76,7 +77,11 @@ public class Equation {
             XmlBuilderUtils.addCoords(formulaElement, LayoutTokensUtil.getCoordsStringForOneBox(getLayoutTokens()));
         }
 
-        formulaElement.appendChild(LayoutTokensUtil.normalizeText(content.toString()).trim());
+        TEIFormatter.appendText(
+                formulaElement,
+                LayoutTokensUtil.normalizeText(content.toString()).trim(),
+                contentTokens,
+                config);
 
         if ((label != null) && (label.length() > 0)) {
             Element labelEl = XmlBuilderUtils.teiElement(
@@ -94,6 +99,10 @@ public class Equation {
             return formulaElement.toXML();
         else
             return null;
+    }
+
+    public void addContentTokens(List<LayoutToken> tokens) {
+        contentTokens.addAll(tokens);
     }
 
     public List<LayoutToken> getContentTokens() {

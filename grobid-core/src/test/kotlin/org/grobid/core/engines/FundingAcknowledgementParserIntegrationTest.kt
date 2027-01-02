@@ -20,6 +20,8 @@ import org.grobid.core.factory.AbstractEngineFactory
 import org.grobid.core.utilities.GrobidConfig
 import org.grobid.core.utilities.GrobidProperties
 import org.hamcrest.MatcherAssert.assertThat
+import org.hamcrest.Matchers.containsString
+import org.hamcrest.Matchers.equalTo
 import org.hamcrest.Matchers.hasSize
 import org.junit.Before
 import org.junit.BeforeClass
@@ -38,6 +40,34 @@ class FundingAcknowledgementParserIntegrationTest {
         modelParameters.name = "bao"
         GrobidProperties.addModel(modelParameters)
         target = FundingAcknowledgementParser()
+    }
+
+    private fun process(input: String, sentences: Boolean): String {
+        val config = GrobidAnalysisConfig.GrobidAnalysisConfigBuilder()
+            .withSentenceSegmentation(sentences)
+            .build()
+        return target.processingXmlFragment(input, config).left.toXML()
+    }
+
+    @Test
+    fun testXmlFragmentProcessing_withFontStyles_shouldFindTheSameEntities() {
+        val plain = "<div><p>This research was funded by the NASA Carbon Monitoring System " +
+            "(Grant Number: 80NSSC20K0022), and </p></div>"
+        val styled = plain
+            .replace("This research", "<hi rend=\"bold\">This</hi> research")
+            .replace("Carbon Monitoring", "<hi rend=\"italic\">Carbon Monitoring</hi>")
+
+        val result = process(styled, false)
+
+        assertThat(result, containsString("<hi xmlns=\"http://www.tei-c.org/ns/1.0\" rend=\"bold\">This</hi>"))
+        assertThat(result, containsString("rend=\"italic\">Carbon Monitoring</hi>"))
+        assertThat(result.replace(Regex("</?hi[^>]*>"), ""), equalTo(process(plain, false)))
+
+        val segment = { text: String -> text.replace("<p>", "<p><s>").replace("</p>", "</s></p>") }
+        assertThat(
+            process(segment(styled), true).replace(Regex("</?hi[^>]*>"), ""),
+            equalTo(process(segment(plain), true)),
+        )
     }
 
     @Test

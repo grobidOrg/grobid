@@ -15,9 +15,10 @@
  */
 package org.grobid.core.data;
 
+import static org.grobid.core.document.TEIFormatter.appendRefNodes;
+import static org.grobid.core.document.TEIFormatter.appendText;
 import static org.grobid.core.document.TEIFormatter.generateDiscardedTextNote;
 import static org.grobid.core.document.xml.XmlBuilderUtils.addXmlId;
-import static org.grobid.core.document.xml.XmlBuilderUtils.textNode;
 
 import java.net.URI;
 import java.util.ArrayList;
@@ -446,19 +447,21 @@ public class Figure {
                                     false,
                                     citationMarkerType);
                             if (refNodes != null) {
-                                for (Node n : refNodes) {
-                                    desc.appendChild(n);
-                                }
+                                appendRefNodes(desc, refNodes, cluster.concatTokens(), config);
                             }
                         } catch (Exception e) {
                             LOGGER.warn("Problem when serializing TEI fragment for figure caption", e);
                         }
                     } else {
-                        desc.appendChild(textNode(clusterContent));
+                        appendText(desc, clusterContent, cluster.concatTokens(), config);
                     }
                 }
             } else {
-                desc.appendChild(LayoutTokensUtil.normalizeText(caption.toString()).trim());
+                appendText(
+                        desc,
+                        LayoutTokensUtil.normalizeText(caption.toString()).trim(),
+                        captionLayoutTokens,
+                        config);
                 //Element desc = XmlBuilderUtils.teiElement("figDesc",
                 //    LayoutTokensUtil.normalizeText(caption.toString()));
             }

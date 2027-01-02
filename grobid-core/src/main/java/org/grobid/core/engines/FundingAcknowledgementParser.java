@@ -38,6 +38,7 @@ import org.grobid.core.GrobidModels;
 import org.grobid.core.analyzers.GrobidAnalyzer;
 import org.grobid.core.data.*;
 import org.grobid.core.data.AnnotatedXMLElement;
+import org.grobid.core.document.xml.TextStyles;
 import org.grobid.core.document.xml.XmlBuilderUtils;
 import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.engines.label.TaggingLabel;
@@ -212,6 +213,9 @@ public class FundingAcknowledgementParser extends AbstractParser {
                     continue;
                 }
                 List<AnnotatedXMLElement> annotations = localResult.left;
+
+                // the annotations are injected in plain text, the font styles are put back after them
+                List<TextStyles.Span> styles = TextStyles.detach((Element) paragraph);
                 FundingAcknowledgmentParse localEntities = localResult.right;
 
                 List<OffsetPosition> annotationsPositionTokens = annotations.stream()
@@ -242,6 +246,12 @@ public class FundingAcknowledgementParser extends AbstractParser {
                     updateSentencesNodesWithAnnotations(sentences, annotations);
                 } else {
                     updateParagraphNodeWithAnnotations(paragraph, annotations);
+                }
+
+                if (paragraph.getValue().equals(paragraphText)) {
+                    TextStyles.attach((Element) paragraph, 0, styles);
+                } else {
+                    LOGGER.warn("The annotations changed the text of the paragraph, it is written without font styles");
                 }
 
                 // update extracted entities

@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- Parameter `includeTextStyles` for the header and full text services (`-includeTextStyles` in batch), which writes the bold, italic, superscript and subscript text of the PDF as `<hi rend="...">` in the TEI. Off by default #160 #936
 - Parameter `flavor` for `/api/processReferences`, which selects the segmentation model as in `/api/processFulltextDocument` #1715
 - `GET /api/flavors` lists the flavors known to the service, each with the models that have a variant for it in `grobid-home` #1715
 - Skills for AI coding assistants, in the open Agent Skills format, under `.agents/skills/`, covering the recurring development tasks (build and tests, model training, end-to-end evaluation, training data, diagnosis of an extraction error, local Deep Learning set-up, measuring a change, adding a model or a flavor), see the [notes for developers](doc/Notes-grobid-developers.md#skills-for-coding-assistants)
