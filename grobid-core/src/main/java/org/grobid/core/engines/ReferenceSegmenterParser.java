@@ -189,7 +189,7 @@ public class ReferenceSegmenterParser extends AbstractParser implements Referenc
         }
 
         String lastLabel = null;
-        boolean bibliographyFound = false;
+        boolean headingFound = false;
         int i = 0;
         while (i < results.size()) {
             if (results.get(i).getLabel() != null) {
@@ -202,8 +202,9 @@ public class ReferenceSegmenterParser extends AbstractParser implements Referenc
                 end++;
             }
             if (lastLabel != null) {
-                int bibliography = findBibliography(tokenizations, starts, previousEnds, i, end, bibliographyFound);
-                bibliographyFound |= bibliography < end;
+                int bibliography = findBibliography(tokenizations, starts, previousEnds, i, end, headingFound);
+                headingFound |= bibliography < end
+                        && isAfterHeading(tokenizations, previousEnds[bibliography], starts[bibliography]);
                 for (int j = i; j < bibliography; j++) {
                     results.get(j).setLabel(lastLabel);
                 }
@@ -217,9 +218,11 @@ public class ReferenceSegmenterParser extends AbstractParser implements Referenc
      * follow a footnote. It is recognised from the layout, a reference being its first entry if it
      * starts a line and:
      * - it comes after a heading, i.e. text outside any reference which starts a line too, or
-     * - the bibliography was already found: a footnote at the bottom of a page can interrupt it, or
-     * - without heading, if it starts a block and is followed by other references, all starting a
-     * line, while the references of a same footnote follow each other in the text.
+     * - the heading was already found: a footnote at the bottom of a page can interrupt the
+     * bibliography, or
+     * - without heading, if it starts a block and the next reference starts a line, while the
+     * references of a same footnote follow each other in the text. Only the next one is checked, as
+     * an entry further down can be cut in the middle of a line.
      *
      * @return the index of the first entry, or the end of the group if there is no bibliography
      */
@@ -229,23 +232,24 @@ public class ReferenceSegmenterParser extends AbstractParser implements Referenc
             int[] previousEnds,
             int from,
             int end,
-            boolean bibliographyFound) {
-        // the references from this one to the end of the group all start a line
-        int allStartLine = end;
-        while (allStartLine > from && isLineStart(tokenizations, starts[allStartLine - 1])) {
-            allStartLine--;
-        }
+            boolean headingFound) {
         for (int i = from; i < end; i++) {
             if (!isLineStart(tokenizations, starts[i])) {
                 continue;
             }
-            boolean afterHeading = previousEnds[i] < starts[i] && isLineStart(tokenizations, previousEnds[i]);
-            boolean list = i >= allStartLine && i < end - 1 && isBlockStart(tokenizations, starts[i]);
-            if (afterHeading || bibliographyFound || list) {
+            boolean list = isBlockStart(tokenizations, starts[i])
+                    && i < end - 1
+                    && isLineStart(tokenizations, starts[i + 1]);
+            if (headingFound || list || isAfterHeading(tokenizations, previousEnds[i], starts[i])) {
                 return i;
             }
         }
         return end;
+    }
+
+    /** Whether the text between the previous reference and this one starts a line. */
+    private static boolean isAfterHeading(List<LayoutToken> tokenizations, int previousEnd, int start) {
+        return previousEnd < start && isLineStart(tokenizations, previousEnd);
     }
 
     /** Position of the first token which is not a space or a line break, from the given one. */

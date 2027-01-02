@@ -160,6 +160,32 @@ public class ReferenceSegmenterParserTest {
     }
 
     @Test
+    public void extract_footnotesRefs_shouldNotNumberTheBibliographyWithAnEntryCutInTheMiddleOfALine() {
+        // no heading, and the footnote at the bottom of the page keeps its number
+        List<LabeledReferenceResult> result = extractFootnotesRefs(
+                "#1 *Alpha 1990 .\n\n*Alpha 1990\n*Beta 1991 ; *Gamma 1992\n\n#2 *Delta 1993 .");
+
+        assertThat(labels(result), is(Arrays.asList("1", null, null, null, "2")));
+    }
+
+    @Test
+    public void extract_footnotesRefs_shouldNotNumberTheBibliographyWithoutHeadingAfterAFootnoteInterruptingIt() {
+        List<LabeledReferenceResult> result = extractFootnotesRefs(
+                "#1 *Alpha 1990 .\n\n*Alpha 1990\n*Beta 1991\n\n#2 *Gamma 1992 .\n\n*Delta 1993\n*Epsilon 1994");
+
+        assertThat(labels(result), is(Arrays.asList("1", null, null, "2", null, null)));
+    }
+
+    @Test
+    public void extract_footnotesRefs_shouldNumberTheReferencesOfAFootnoteAfterFootnotesWithoutNumber() {
+        // the numbers of two footnotes are not recognised, so they look like a bibliography
+        List<LabeledReferenceResult> result = extractFootnotesRefs(
+                "#1 *Alpha 1990 .\n\n*2Beta 1991 .\n*3Gamma 1992 .\n#4 *Delta 1993 ;\n*Epsilon 1994 .");
+
+        assertThat(labels(result), is(Arrays.asList("1", null, null, "4", "4")));
+    }
+
+    @Test
     public void extract_footnotesRefs_shouldNumberTheReferencesOfAFootnoteAllStartingALine() {
         // same block as the footnote
         List<LabeledReferenceResult> result = extractFootnotesRefs(
