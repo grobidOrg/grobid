@@ -27,6 +27,7 @@ import org.grobid.core.data.Table
 import org.grobid.core.document.Document
 import org.grobid.core.document.DocumentPiece
 import org.grobid.core.document.DocumentPointer
+import org.grobid.core.engines.citations.CalloutAnalyzer.MarkerType
 import org.grobid.core.engines.label.TaggingLabels.*
 import org.grobid.core.factory.GrobidFactory
 import org.grobid.core.layout.LayoutToken
@@ -952,6 +953,36 @@ class FullTextParserTest {
 
         val output = FullTextParser.revertDiscardedTokensInMainResults(listOf(discarded), results, featureTokens, itemLabel)
         assertThat(output, `is`(expected))
+    }
+
+    private fun calloutCounts(vararg counts: Pair<MarkerType, Int>): EnumMap<MarkerType, Int> = EnumMap<MarkerType, Int>(MarkerType::class.java).apply { putAll(counts) }
+
+    @Test
+    fun testGetBestType_mostFrequent() {
+        val counts = calloutCounts(MarkerType.PARENTHESIS_TEXT to 3, MarkerType.SUPERSCRIPT_NUMBER to 9, MarkerType.NUMBER to 10)
+
+        assertThat(FullTextParser.getBestType(counts), `is`(MarkerType.NUMBER))
+    }
+
+    @Test
+    fun testGetBestType_tie_shouldNotDependOnTheOrderInTheDocument() {
+        val superscriptFirst = calloutCounts(MarkerType.SUPERSCRIPT_NUMBER to 10, MarkerType.NUMBER to 10)
+        val numberFirst = calloutCounts(MarkerType.NUMBER to 10, MarkerType.SUPERSCRIPT_NUMBER to 10)
+
+        assertThat(FullTextParser.getBestType(superscriptFirst), `is`(MarkerType.SUPERSCRIPT_NUMBER))
+        assertThat(FullTextParser.getBestType(numberFirst), `is`(MarkerType.SUPERSCRIPT_NUMBER))
+    }
+
+    @Test
+    fun testGetBestType_tieWithParenthesisNumber() {
+        val counts = calloutCounts(MarkerType.SUPERSCRIPT_NUMBER to 1, MarkerType.PARENTHESIS_NUMBER to 1)
+
+        assertThat(FullTextParser.getBestType(counts), `is`(MarkerType.PARENTHESIS_NUMBER))
+    }
+
+    @Test
+    fun testGetBestType_noCallout() {
+        assertThat(FullTextParser.getBestType(calloutCounts()), `is`(MarkerType.UNKNOWN))
     }
 
     private fun convertResultsToList(output: String): MutableList<List<String>> = Arrays.stream(output.split("\n".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray())

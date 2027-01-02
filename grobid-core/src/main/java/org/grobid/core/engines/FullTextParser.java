@@ -3157,10 +3157,10 @@ public class FullTextParser extends AbstractParser {
         MarkerType majorityTableMarkerType = MarkerType.UNKNOWN;
         MarkerType majorityEquationarkerType = MarkerType.UNKNOWN;
 
-        Map<MarkerType, Integer> referenceMarkerTypeCounts = new HashMap<>();
-        Map<MarkerType, Integer> figureMarkerTypeCounts = new HashMap<>();
-        Map<MarkerType, Integer> tableMarkerTypeCounts = new HashMap<>();
-        Map<MarkerType, Integer> equationMarkerTypeCounts = new HashMap<>();
+        EnumMap<MarkerType, Integer> referenceMarkerTypeCounts = new EnumMap<>(MarkerType.class);
+        EnumMap<MarkerType, Integer> figureMarkerTypeCounts = new EnumMap<>(MarkerType.class);
+        EnumMap<MarkerType, Integer> tableMarkerTypeCounts = new EnumMap<>(MarkerType.class);
+        EnumMap<MarkerType, Integer> equationMarkerTypeCounts = new EnumMap<>(MarkerType.class);
 
         List<String> referenceMarkerSeen = new ArrayList<>();
         List<String> figureMarkerSeen = new ArrayList<>();
@@ -3252,7 +3252,11 @@ System.out.println("majorityEquationarkerType: " + majorityEquationarkerType);*/
         return Arrays.asList(majorityReferenceMarkerType, majorityFigureMarkerType, majorityTableMarkerType, majorityEquationarkerType);
     }
 
-    private static MarkerType getBestType(Map<MarkerType, Integer> markerTypeCount) {
+    /**
+     * The most frequent callout type; on a tie, the first one in the order of {@link MarkerType}. The
+     * order of a HashMap would change from one JVM to another, an enum having no stable hash code.
+     */
+    static MarkerType getBestType(EnumMap<MarkerType, Integer> markerTypeCount) {
         MarkerType bestType = MarkerType.UNKNOWN;
         int maxCount = 0;
         for (Map.Entry<MarkerType, Integer> entry : markerTypeCount.entrySet()) {
