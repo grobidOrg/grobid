@@ -52,6 +52,7 @@ The scores, from the whole footnote to the single field:
   their micro average: the score of LLaMore, `llamore.F1` with a Levenshtein similarity of at
   least 0.8;
 * the fields of the matched references only: how well a reference is parsed once it is found;
-* the references of the bibliography and their fields.
+* the references of the bibliography and their fields. Their footnote number is not scored, but the
+  report says how many carry one: they should have none.
 
 Dependencies: `llamore`, `lxml`, `numpy`, `pydantic`, `scipy`, `rapidfuzz`.
