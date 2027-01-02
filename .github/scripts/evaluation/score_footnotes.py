@@ -6,13 +6,17 @@ Score the references GROBID extracts from the footnotes of the LLaMore corpus ag
 
 The corpus directory holds one directory per article, with the gold (<stem>.llamore.tei.xml, as
 named by fetch_dataset.py) and the TEI produced by `jatsEval` (<stem>.fulltext*.tei.xml). The
-alignment and the metrics are the ones of the Space sciencialab/grobid-footnote-eval, vendored
-under footnotes/ (see footnotes/README.md), which computes them with llamore.
+alignment and the metrics come from the Space sciencialab/grobid-footnote-eval, vendored under
+footnotes/, which computes them with llamore. footnotes/README.md lists what was changed: the
+scores are not comparable with those of the Space.
 
 The footnotes are matched on their number and on their raw text: the TEI must be produced with
 the raw citations (`jatsEval -PincludeRawCitations=1`), and a reference without its
 note[@type="raw_reference"] stops the scoring. An article without TEI counts as an article where
 GROBID found nothing (the Space leaves it out of the scores).
+
+A bibliography at the end of an article (the instance of the gold without footnote number) is not
+a footnote: its references are scored in their own section, and left out of all the other scores.
 
 The Markdown report has the layout of the `jatsEval` reports, so that compare_reports.py renders
 it and compares it with a baseline the same way. --json writes the scores of each article and the
@@ -31,7 +35,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "footnotes"))
 from evaluate import (  # noqa: E402
     F1,
     TEI_NS,
+    Footnote,
+    FootnoteAlignment,
     _flatten_refs,
+    _raw_text_similarity,
     align_footnotes,
     compute_alignment_metrics,
     compute_micro_with_stats,
@@ -45,6 +52,7 @@ GOLD_SUFFIX = ".llamore.tei.xml"
 THRESHOLD = 0.8
 SECTION = "Footnotes and references (LLaMore)"
 SECTION_MATCHED = "Fields of the matched references (LLaMore)"
+SECTION_BIBLIOGRAPHY = "References of the bibliography (LLaMore)"
 MATCHING = f"Fuzzy Matching (similarity of at least {THRESHOLD})"
 TABLE_HEADER = "| label | precision | recall | f1 | support |\n|--- |--- |--- |--- |--- |\n"
 
@@ -82,6 +90,41 @@ def load_corpus(data):
     return articles, without_tei
 
 
+def split_bibliography(gold, predicted):
+    """
+    Return (gold footnotes, predicted footnotes, gold bibliography, predicted bibliography), each
+    bibliography being a Footnote, or None.
+
+    A predicted reference is one of the bibliography if its raw text is found there, and is closer
+    to it than to any footnote. It is decided per reference, whatever its footnote number: GROBID
+    can attach a bibliography to the last footnote.
+    """
+    notes = [footnote for footnote in gold if footnote.number]
+    unnumbered = [footnote for footnote in gold if not footnote.number]
+    if not unnumbered:
+        return gold, predicted, None, None
+    bibliography = Footnote(
+        raw=" ".join(footnote.raw for footnote in unnumbered),
+        refs=[reference for footnote in unnumbered for reference in footnote.refs],
+    )
+
+    def in_bibliography(raw):
+        similarity = _raw_text_similarity(bibliography.raw, raw)
+        return similarity >= THRESHOLD and all(similarity > _raw_text_similarity(note.raw, raw) for note in notes)
+
+    predicted_notes, found = [], Footnote(raw="")
+    for footnote in predicted:
+        kept = Footnote(raw="", number=footnote.number)
+        for reference, raw in zip(footnote.refs, footnote.ref_raws):
+            target = found if in_bibliography(raw) else kept
+            target.refs.append(reference)
+            target.ref_raws.append(raw)
+            target.raw = f"{target.raw} {raw}".strip()
+        if kept.refs:
+            predicted_notes.append(kept)
+    return notes, predicted_notes, bibliography, found if found.refs else None
+
+
 def add_counts(total, counts):
     for key, value in counts.items():
         total[key] = total.get(key, 0) + value
@@ -91,7 +134,13 @@ def score(articles):
     """Scores of the corpus and of each article, the counts being summed over the articles."""
     f1 = F1(levenshtein_distance=THRESHOLD)
     footnotes, references, matched_fields, details = {}, {}, {}, []
+    bibliography = {"articles": [], "references": {}, "fields": {}}
+    notes = []
     for name, gold, predicted in articles:
+        gold, predicted, gold_bibliography, predicted_bibliography = split_bibliography(gold, predicted)
+        notes.append((gold, predicted))
+        if gold_bibliography:
+            score_bibliography(name, gold_bibliography, predicted_bibliography, f1, bibliography)
         alignment = align_footnotes(gold, predicted, THRESHOLD)
         metrics = compute_alignment_metrics(gold, predicted, alignment, THRESHOLD, f1)
         for total, level in ((footnotes, "footnote_level"), (references, "reference_level")):
@@ -118,8 +167,8 @@ def score(articles):
             }
         )
 
-    predicted_references = [_flatten_refs(predicted) for _, _, predicted in articles]
-    gold_references = [_flatten_refs(gold) for _, gold, _ in articles]
+    predicted_references = [_flatten_refs(predicted) for _, predicted in notes]
+    gold_references = [_flatten_refs(gold) for gold, _ in notes]
     return {
         "footnotes": footnotes,
         "references": references,
@@ -128,8 +177,23 @@ def score(articles):
         "macro_f1": f1.compute_macro_average(
             predicted_references, gold_references, show_progress=False, num_processes=0
         ),
+        "bibliography": bibliography,
         "articles": details,
     }
+
+
+def score_bibliography(name, gold, predicted, f1, total):
+    """Add the scores of the bibliography of an article, whose references are matched as in a footnote."""
+    predicted = [predicted] if predicted else []
+    alignment = FootnoteAlignment(
+        matched=[(0, 0, 1.0)] if predicted else [], gold_only=[] if predicted else [0], pred_only=[]
+    )
+    level = compute_alignment_metrics([gold], predicted, alignment, THRESHOLD, f1)["reference_level"]
+    fields = compute_micro_with_stats(f1, [_flatten_refs(predicted)], [_flatten_refs([gold])])["raw_stats"]
+    total["articles"].append(name)
+    add_counts(total["references"], {key: level[key] for key in ("tp", "fp", "fn")})
+    for field, counts in fields.items():
+        add_counts(total["fields"].setdefault(field, {}), counts)
 
 
 def describe(footnote):
@@ -154,8 +218,8 @@ def write_fields(fields, out):
     for field in sorted(fields):
         counts = fields[field]
         add_counts(total, counts)
-        # e.g. Reference.authors.Person.surname
-        label = field.removeprefix("Reference.")
+        # e.g. ScoredReference.authors.Person.surname
+        label = field.removeprefix("ScoredReference.")
         out.write(row(label, counts["matches"], counts["labels"], counts["predictions"]))
     out.write("| | | | | |\n")
     out.write(
@@ -193,6 +257,17 @@ def write_report(result, documents, without_tei, out):
     out.write("How well the fields are extracted once the reference is found.\n")
     out.write(f"\n#### {MATCHING}\n\n**Field-level results**\n\n{TABLE_HEADER}")
     write_fields(result["matched_fields"], out)
+
+    bibliography = result["bibliography"]
+    if bibliography["articles"]:
+        out.write(f"\n## {SECTION_BIBLIOGRAPHY}\n\n")
+        out.write(
+            f"The bibliography at the end of {', '.join(bibliography['articles'])}, left out of the scores above.\n"
+        )
+        out.write(f"\n#### {MATCHING}\n\n**Field-level results**\n\n{TABLE_HEADER}")
+        out.write(level_row("reference", bibliography["references"]))
+        out.write("| | | | | |\n")
+        write_fields(bibliography["fields"], out)
     out.write("\n")
 
 

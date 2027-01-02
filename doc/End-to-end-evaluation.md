@@ -242,11 +242,12 @@ The PDFs are processed with `jatsEval` (it finds no JATS gold file and scores no
 > python .github/scripts/evaluation/score_footnotes.py --data ABS_PATH_TO/LLaMore_5 --output report-LLaMore_5.md --json footnotes-eval.json
 ```
 
-The report gives the scores of the Space, whose scorer is copied under `.github/scripts/evaluation/footnotes/` (see its README):
+The scorer is the one of the Space, copied under `.github/scripts/evaluation/footnotes/` and changed to compare the values of the gold and of GROBID in the same notation: its README lists the changes, which make the scores not comparable with those of the Space. The report gives:
 
 * `footnote`: the footnotes found, matched on their number and raw text;
 * `reference`: the references found within the matched footnotes;
-* the fields of all the references, and, in a second table, those of the matched references only.
+* the fields of all the references, and, in a second table, those of the matched references only. A cited page, which GROBID writes as the pages of the reference, counts as `cited_range`;
+* the references of the bibliography that ends one of the articles, in a section of their own: they are left out of the scores above.
 
 With five articles, one article changes the scores a lot: the report also gives the footnotes and the references found in each of them.
 

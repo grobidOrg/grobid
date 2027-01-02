@@ -63,11 +63,11 @@ LLAMORE_SPACE = "sciencialab/grobid-footnote-eval"
 # The articles and the SHA-256 of their gold. The Space is deployed by a forced push without
 # history, so that a revision can disappear: the gold is checked instead of pinned.
 LLAMORE_GOLD = {
-    "10.1111_1467-6478.00057": "e200135c0c257b141f1e04e8ef08ea69bb41a71da5a9153be3e99d2139ee7f21",
-    "10.1111_1467-6478.00080": "c749e7155b1dc970cd9d5b731694c8660ba07db2d817d1a8ac3d8f821b41bd7a",
+    "10.1111_1467-6478.00057": "122fe0a85400bd16283d1744c510abf10d9224d374910404fa5618b1bbeeb397",
+    "10.1111_1467-6478.00080": "ebb288b0f8087a9d82442f06ad92448d5defaf465888567041be1e8f69a09f79",
     "10.12946__rg01__232-236": "0a49cf152030aad6c81baf96c43a0bb2fe48f18e76408646b994bd12e91dab39",
     "10.1515_zfrs-1980-0103": "be739e324e450facbb53569d5ca8dd2f47255d08a5686a37d9d9bfffeee6dd5d",
-    "10.1515_zfrs-1980-0104": "74d6bb9f59b2298c0805c622ba0d18a4c1bb5fdad94bbdf93dc27fca71d00141",
+    "10.1515_zfrs-1980-0104": "172d6fab74652227252aaa8f670ddd1b670199859610180bc18ab2f9dfaa970c",
 }
 LLAMORE_DATASET = "Llamore/first_love"
 LLAMORE_DATASET_REVISION = "f8cd245aa956e5d6c87bda7b1e664715eff27e6b"

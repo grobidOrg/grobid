@@ -52,6 +52,7 @@ ARXIV_AUTHORS = "Authors (arXiv)"
 # the sections of score_footnotes.py
 FOOTNOTES = "Footnotes and references (LLaMore)"
 FOOTNOTES_MATCHED = "Fields of the matched references (LLaMore)"
+BIBLIOGRAPHY = "References of the bibliography (LLaMore)"
 # rows of the summary table: (name, section, label of the row of the field-level results)
 SUMMARY_ROWS = [
     ("Header", "Header metadata", MICRO),
@@ -65,6 +66,7 @@ SUMMARY_ROWS = [
     ("References", FOOTNOTES, "reference"),
     ("Reference fields", FOOTNOTES, MICRO),
     ("Fields of the matched references", FOOTNOTES_MATCHED, MICRO),
+    ("References of the bibliography", BIBLIOGRAPHY, "reference"),
 ]
 TABLE_HEADER = "| label | precision | recall | f1 | support |\n|---|---|---|---|---|"
 # characters of a GitHub comment
