@@ -17,12 +17,18 @@ package org.grobid.core.engines;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -58,6 +64,8 @@ public class AuthorParser {
     private final GenericTagger namesCitationParser;
 
     private static final Pattern ET_AL_PATTERN = Pattern.compile("et\\.? al\\.?");
+
+    private static final Pattern PUNCTUATION = Pattern.compile("[\\s,;.]*");
 
     /**
      * Splits a raw &lt;marker&gt; cluster string (e.g. "1,2,3*", "1, 2", "**")
@@ -241,26 +249,15 @@ public class AuthorParser {
             org.grobid.core.data.Person aut = new Person();
             boolean newMarker = false;
             String currentMarker = null;
-            // ORCID of the authors that precede the current one
-            Set<String> previousOrcids = new HashSet<>();
-            Person orcidAuthor = aut;
+            Map<LayoutToken, Person> authorOfToken = new IdentityHashMap<>();
+            Set<LayoutToken> nameTokens = Collections.newSetFromMap(new IdentityHashMap<>());
             List<TaggingTokenCluster> clusters = clusteror.cluster();
             for (TaggingTokenCluster cluster : clusters) {
                 if (cluster == null) {
                     continue;
                 }
 
-                if (aut != orcidAuthor) {
-                    // the previous cluster started a new author
-                    if (orcidAuthor.getORCID() != null) {
-                        previousOrcids.add(orcidAuthor.getORCID());
-                    }
-                    orcidAuthor = aut;
-                }
-                String orcid = orcidFromAnnotations(cluster.concatTokens(), pdfAnnotations, previousOrcids);
-                if (orcid != null) {
-                    aut.setORCID(orcid);
-                }
+                removeTextUnderOrcidIcons(cluster.concatTokens(), pdfAnnotations);
 
                 TaggingLabel clusterLabel = cluster.getTaggingLabel();
                 Engine.getCntManager().i(clusterLabel);
@@ -270,6 +267,10 @@ public class AuthorParser {
                     continue;
                 }
 
+                // the author of a marker: the current one or, for a second group of markers, the one before
+                Person markedAuthor = aut.notNull() || CollectionUtils.isEmpty(fullAuthors)
+                        ? aut
+                        : fullAuthors.get(fullAuthors.size() - 1);
                 if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_MARKER)) {
                     // a marker introduces a new author, and the marker could be attached to the previous (usual)
                     // or following author (rare)
@@ -377,7 +378,17 @@ public class AuthorParser {
                     }
                     aut.appendLayoutTokens(cluster.concatTokens());
                 }
+
+                if (clusterLabel.equals(TaggingLabels.NAMES_HEADER_MARKER)) {
+                    cluster.concatTokens().forEach(token -> authorOfToken.put(token, markedAuthor));
+                } else if (!TaggingLabels.OTHER_LABEL.equals(clusterLabel.getLabel())) {
+                    for (LayoutToken token : cluster.concatTokens()) {
+                        authorOfToken.put(token, aut);
+                        nameTokens.add(token);
+                    }
+                }
             }
+            assignOrcids(tokens, authorOfToken, nameTokens, pdfAnnotations);
 
             // add last built author
             if (aut.notNull()) {
@@ -401,62 +412,232 @@ public class AuthorParser {
     }
 
     /**
-     * ORCID of the link annotation that partly covers one of the tokens, or null. The annotation is the
-     * ORCID icon at the end of a name: the part of the token under the icon is removed from the token text.
+     * Remove the end of the tokens that is under an ORCID icon: the icon after a name can be drawn with
+     * characters, which are then glued to the name.
      *
-     * The icon often touches the tokens on both of its sides, so the annotation of an author is also met
-     * with the first tokens of the next author. An ORCID identifies one person: the annotations that give
-     * an ORCID of excludedOrcids, the ORCID of the previous authors, are ignored.
+     * The link of the icon can be taller than its line and touch the names of the line above or below, and
+     * it can touch the beginning of the next name: these tokens are not changed.
      */
-    static String orcidFromAnnotations(
-            List<LayoutToken> tokens,
-            List<PDFAnnotation> pdfAnnotations,
-            Set<String> excludedOrcids) {
+    static void removeTextUnderOrcidIcons(List<LayoutToken> tokens, List<PDFAnnotation> pdfAnnotations) {
         if (pdfAnnotations == null || tokens == null) {
-            return null;
+            return;
         }
-        String orcid = null;
-        for (LayoutToken authorsToken : tokens) {
-            for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
-                if (StringUtils.isBlank(pdfAnnotation.getDestination())) {
+        List<BoundingBox> links = joinedOrcidLinks(pdfAnnotations);
+        for (LayoutToken token : tokens) {
+            BoundingBox tokenBox = BoundingBox.fromLayoutToken(token);
+            int textLength = token.getText().length();
+            // the same icon can have several links: the text is cut once
+            int charsKept = textLength;
+            for (BoundingBox icon : links) {
+                if (icon.getPage() != token.getPage()
+                        || !onSameLine(icon, tokenBox)
+                        || tokenBox.getX() >= icon.getX()) {
                     continue;
                 }
-                BoundingBox intersectBox = pdfAnnotation.getIntersectionBox(authorsToken);
-                if (intersectBox == null || intersectBox.equals(BoundingBox.fromLayoutToken(authorsToken))) {
-                    continue;
-                }
-                Matcher orcidMatcher = TextUtilities.ORCIDPattern.matcher(pdfAnnotation.getDestination());
-                if (!orcidMatcher.find()) {
-                    continue;
-                }
-                String candidate = orcidMatcher.group(1)
-                        + "-"
-                        + orcidMatcher.group(2)
-                        + "-"
-                        + orcidMatcher.group(3)
-                        + "-"
-                        + orcidMatcher.group(4);
-                if (excludedOrcids != null && excludedOrcids.contains(candidate)) {
-                    continue;
-                }
-
-                // !! here we consider the annot is at the tail or end of the names
-
-                // LF: sometimes there is no token at the end of the name, and the annotation covers all the name
-                // Add boundary check to prevent StringIndexOutOfBoundsException
-                int textLength = authorsToken.getText().length();
-                double pixPerChar = authorsToken.getWidth() / textLength;
-                int charsCovered = (int) ((intersectBox.getWidth() / pixPerChar) + 0.5);
+                double widthCovered = Math.min(tokenBox.getX2(), icon.getX2()) - icon.getX();
+                int charsCovered = (int) (widthCovered * textLength / token.getWidth() + 0.5);
                 if (charsCovered > 0 && charsCovered < textLength) {
-                    String newToken = authorsToken.getText().substring(0, textLength - charsCovered);
-                    if (StringUtils.isNotBlank(newToken)) {
-                        authorsToken.setText(newToken);
-                    }
+                    charsKept = Math.min(charsKept, textLength - charsCovered);
                 }
-                orcid = candidate;
+            }
+            String textKept = token.getText().substring(0, charsKept);
+            if (charsKept < textLength && StringUtils.isNotBlank(textKept)) {
+                token.setText(textKept);
             }
         }
-        return orcid;
+    }
+
+    /**
+     * The boxes of the ORCID links, where the boxes of the same ORCID that touch each other on a line are
+     * one box: the link on a name can be made of several pieces, which start in the middle of its words.
+     */
+    private static List<BoundingBox> joinedOrcidLinks(List<PDFAnnotation> pdfAnnotations) {
+        Map<String, List<BoundingBox>> linksOfOrcid = new LinkedHashMap<>();
+        for (PDFAnnotation annotation : pdfAnnotations) {
+            String orcid = orcidOf(annotation);
+            if (orcid == null) {
+                continue;
+            }
+            List<BoundingBox> links = linksOfOrcid.computeIfAbsent(orcid, key -> new ArrayList<>());
+            for (BoundingBox box : CollectionUtils.emptyIfNull(annotation.getBoundingBoxes())) {
+                BoundingBox joined = BoundingBox
+                        .fromPointAndDimensions(
+                                annotation.getPageNumber(),
+                                box.getX(),
+                                box.getY(),
+                                box.getWidth(),
+                                box.getHeight());
+                for (Iterator<BoundingBox> others = links.iterator(); others.hasNext();) {
+                    BoundingBox other = others.next();
+                    if (other.getPage() == joined.getPage()
+                            && onSameLine(other, joined)
+                            && other.getX() <= joined.getX2()
+                            && joined.getX() <= other.getX2()) {
+                        joined = joined.boundBox(other);
+                        others.remove();
+                    }
+                }
+                links.add(joined);
+            }
+        }
+        return linksOfOrcid.values().stream().flatMap(List::stream).collect(Collectors.toList());
+    }
+
+    /**
+     * Give each ORCID icon to the author printed just before it on the same line, when this author has no
+     * ORCID yet. Only punctuation can stand between the author and the icon. What the icon touches does not
+     * tell its author: it often touches the comma or the name that follows, or nothing at all.
+     *
+     * Some journals print the icon before the name: the icons go to the author that follows when most of
+     * them are closer to it. A link that covers a name is for this name.
+     *
+     * @param tokens all the tokens of the author block
+     * @param authorOfToken the author of each token of a name or of a marker
+     * @param nameTokens the tokens of authorOfToken that belong to a name
+     */
+    static void assignOrcids(
+            List<LayoutToken> tokens,
+            Map<LayoutToken, Person> authorOfToken,
+            Set<LayoutToken> nameTokens,
+            List<PDFAnnotation> pdfAnnotations) {
+        if (pdfAnnotations == null) {
+            return;
+        }
+        List<OrcidIcon> icons = new ArrayList<>();
+        for (PDFAnnotation pdfAnnotation : pdfAnnotations) {
+            String orcid = orcidOf(pdfAnnotation);
+            if (orcid != null && pdfAnnotation.getBoundingBoxes() != null) {
+                for (BoundingBox box : pdfAnnotation.getBoundingBoxes()) {
+                    icons.add(new OrcidIcon(orcid, box, pdfAnnotation.getPageNumber(), tokens, nameTokens));
+                }
+            }
+        }
+        long closerToNextName = icons.stream().filter(OrcidIcon::isCloserToNextName).count();
+        long closerToTokenBefore = icons.stream().filter(OrcidIcon::isCloserToTokenBefore).count();
+        boolean iconsBeforeNames = closerToNextName > closerToTokenBefore;
+
+        Set<String> usedOrcids = new HashSet<>();
+        for (OrcidIcon icon : icons) {
+            LayoutToken token = icon.coveredName != null ? icon.coveredName
+                    : iconsBeforeNames ? icon.next
+                    : icon.before;
+            Person author = authorOfToken.get(token);
+            if (author != null && author.getORCID() == null && usedOrcids.add(icon.orcid)) {
+                author.setORCID(icon.orcid);
+            }
+        }
+    }
+
+    /**
+     * The annotations for one of the author blocks of a header: each ORCID link is only for the block that
+     * has the closest token on the line of the link. Authors printed side by side are often separate blocks,
+     * and a block does not know that a link further on its line is for the author of another one.
+     */
+    static List<PDFAnnotation> annotationsOfBlock(
+            List<LayoutToken> block,
+            List<List<LayoutToken>> allBlocks,
+            List<PDFAnnotation> pdfAnnotations) {
+        if (pdfAnnotations == null || allBlocks.size() < 2) {
+            return pdfAnnotations;
+        }
+        List<PDFAnnotation> result = new ArrayList<>();
+        for (PDFAnnotation annotation : pdfAnnotations) {
+            if (orcidOf(annotation) == null || block == closestBlock(annotation, allBlocks)) {
+                result.add(annotation);
+            }
+        }
+        return result;
+    }
+
+    private static List<LayoutToken> closestBlock(PDFAnnotation annotation, List<List<LayoutToken>> blocks) {
+        List<LayoutToken> closest = null;
+        double closestDistance = Double.MAX_VALUE;
+        for (List<LayoutToken> block : blocks) {
+            for (LayoutToken token : block) {
+                if (token.getPage() != annotation.getPageNumber() || StringUtils.isBlank(token.getText())) {
+                    continue;
+                }
+                BoundingBox box = BoundingBox.fromLayoutToken(token);
+                for (BoundingBox link : CollectionUtils.emptyIfNull(annotation.getBoundingBoxes())) {
+                    // negative when they overlap
+                    double distance = Math.max(box.getX() - link.getX2(), link.getX() - box.getX2());
+                    if (onSameLine(link, box) && distance < closestDistance) {
+                        closest = block;
+                        closestDistance = distance;
+                    }
+                }
+            }
+        }
+        return closest;
+    }
+
+    /** The link of an ORCID icon and the tokens around it on its line, punctuation and spaces apart. */
+    private static class OrcidIcon {
+        private final String orcid;
+        // first token of a name that is entirely under the link
+        private LayoutToken coveredName;
+        // the link is on a text, such as the ORCID itself written after the name, and not on an icon, which is
+        // about as wide as high. The text is often not in the author block.
+        private final boolean onText;
+        // the last token that starts before the link, and the first one after
+        private LayoutToken before;
+        private LayoutToken next;
+        private final boolean nextIsName;
+        private final double distanceBefore;
+        private final double distanceNext;
+
+        OrcidIcon(String orcid, BoundingBox icon, int page, List<LayoutToken> tokens, Set<LayoutToken> nameTokens) {
+            this.orcid = orcid;
+            for (LayoutToken token : tokens) {
+                BoundingBox box = BoundingBox.fromLayoutToken(token);
+                if (token.getPage() != page
+                        || !onSameLine(icon, box)
+                        || PUNCTUATION.matcher(token.getText()).matches()) {
+                    continue;
+                }
+                if (box.getX() < icon.getX()) {
+                    if (before == null || box.getX() > before.getX()) {
+                        before = token;
+                    }
+                } else if (box.getX2() > icon.getX2()) {
+                    if (next == null || box.getX() < next.getX()) {
+                        next = token;
+                    }
+                } else if (coveredName == null && nameTokens.contains(token)) {
+                    coveredName = token;
+                }
+            }
+            onText = coveredName != null || icon.getWidth() > 2 * icon.getHeight();
+            nextIsName = next != null && nameTokens.contains(next);
+            distanceBefore = before == null ? Double.MAX_VALUE : icon.getX() - before.getX() - before.getWidth();
+            distanceNext = next == null ? Double.MAX_VALUE : next.getX() - icon.getX2();
+        }
+
+        boolean isCloserToNextName() {
+            return !onText && nextIsName && distanceNext < distanceBefore;
+        }
+
+        boolean isCloserToTokenBefore() {
+            return !onText && before != null && !isCloserToNextName();
+        }
+    }
+
+    /** True when the middle of the height of one box is between the top and the bottom of the other. */
+    private static boolean onSameLine(BoundingBox a, BoundingBox b) {
+        double middleA = (a.getY() + a.getY2()) / 2;
+        double middleB = (b.getY() + b.getY2()) / 2;
+        return (b.getY() <= middleA && middleA <= b.getY2()) || (a.getY() <= middleB && middleB <= a.getY2());
+    }
+
+    /** The ORCID of a link to orcid.org, or null. */
+    private static String orcidOf(PDFAnnotation annotation) {
+        if (StringUtils.isBlank(annotation.getDestination())) {
+            return null;
+        }
+        Matcher matcher = TextUtilities.ORCIDPattern.matcher(annotation.getDestination());
+        return matcher.find()
+                ? String.join("-", matcher.group(1), matcher.group(2), matcher.group(3), matcher.group(4))
+                : null;
     }
 
     private boolean nameLabel(String label) {

@@ -17,6 +17,7 @@ package org.grobid.core.data;
 
 import static org.hamcrest.CoreMatchers.*;
 import static org.hamcrest.core.IsNull.notNullValue;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 
 import java.util.ArrayList;
@@ -437,4 +438,40 @@ public class PersonDeduplicationTest {
         assertThat(persons.size(), is(2));
     }
 
+    @Test
+    public void testCompleteWith() {
+        String orcid = "0000-0002-8019-6159";
+        assertEquals("John A", forenamesCompletedWith("John", null, "John", "A"));
+        assertEquals("Jean Pierre", forenamesCompletedWith("J", "P", "Jean", "Pierre"));
+        // the other form is not longer, loses a part of the name, or has a symbol in it
+        assertEquals("John", forenamesCompletedWith("John", null, "J", null));
+        assertEquals("J A", forenamesCompletedWith("J", "A", "John", null));
+        assertEquals("John A", forenamesCompletedWith("John", "A", "J", "Andrew"));
+        assertEquals("Brendan", forenamesCompletedWith("Brendan", null, "Brendan", "@"));
+
+        Person person = new Person();
+        person.setTitle("Dr");
+        Person other = new Person();
+        other.setTitle("Prof");
+        other.setSuffix("Jr");
+        other.setORCID(orcid);
+        person.completeWith(other);
+        assertEquals("Dr", person.getTitle());
+        assertEquals("Jr", person.getSuffix());
+        assertEquals(orcid, person.getORCID());
+        person.completeWith(new Person());
+        assertEquals(orcid, person.getORCID());
+    }
+
+    private static String forenamesCompletedWith(String first, String middle, String otherFirst, String otherMiddle) {
+        Person person = new Person();
+        person.setFirstName(first);
+        person.setMiddleName(middle);
+        Person other = new Person();
+        other.setFirstName(otherFirst);
+        other.setMiddleName(otherMiddle);
+        person.completeWith(other);
+        return person.getMiddleName() == null ? person.getFirstName()
+                : person.getFirstName() + " " + person.getMiddleName();
+    }
 }
