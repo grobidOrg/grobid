@@ -607,6 +607,70 @@ public class AuthorAffiliationAssignerTest {
     }
 
     @Test
+    public void testDirectMarkerMatching_gluedLettersAreSplit() {
+        // Royal Society of Chemistry: "Georgios Kougkolos, ab Muriel Golzio, c"
+        Person a1 = personWithMarkers("Kougkolos", "Georgios", "ab");
+        Person a2 = personWithMarkers("Golzio", "Muriel", "c");
+        // "*a‡c": the symbol between the letters is no separator
+        Person a3 = personWithMarkers("Flahaut", "Emmanuel", "*", "a", "‡", "c");
+        List<Affiliation> affs = Arrays.asList(
+                affWithMarker("CIRIMAT", "a"),
+                affWithMarker("LAPLACE", "b"),
+                affWithMarker("IPBS", "c"));
+
+        AuthorAffiliationAssigner.assign(Arrays.asList(a1, a2, a3), affs, null);
+
+        assertThat(rawAffiliations(a1), is(Arrays.asList("CIRIMAT", "LAPLACE")));
+        assertThat(rawAffiliations(a2), is(Arrays.asList("IPBS")));
+        assertThat(rawAffiliations(a3), is(Arrays.asList("CIRIMAT", "IPBS")));
+    }
+
+    @Test
+    public void testDirectMarkerMatching_lettersAreNotSplitWhenTheHeaderSeparatesItsMarkers() {
+        // the affiliation "ab", the 28th, is missing
+        Person a1 = personWithMarkers("Amiano", "Pilar", "v", "ab");
+        Person a2 = personWithMarkers("Borne", "Yan", "a");
+        List<Affiliation> affs = Arrays.asList(
+                affWithMarker("IARC", "a"),
+                affWithMarker("Imperial College", "b"),
+                affWithMarker("CIBERESP", "v"));
+
+        AuthorAffiliationAssigner.assign(Arrays.asList(a1, a2), affs, null);
+
+        assertThat(rawAffiliations(a1), is(Arrays.asList("CIBERESP")));
+    }
+
+    @Test
+    public void testDirectMarkerMatching_wholeMarkerWinsOverItsLetters() {
+        Person a1 = personWithMarkers("Smith", "John", "ab");
+        Person a2 = personWithMarkers("Jones", "Ann", "a");
+        Person a3 = personWithMarkers("Brown", "Eve", "b");
+        List<Affiliation> affs = Arrays.asList(
+                affWithMarker("MIT", "a"),
+                affWithMarker("Stanford", "b"),
+                affWithMarker("Harvard", "ab"));
+
+        AuthorAffiliationAssigner.assign(Arrays.asList(a1, a2, a3), affs, null);
+
+        assertThat(rawAffiliations(a1), is(Arrays.asList("Harvard")));
+    }
+
+    @Test
+    public void testSplitGluedLetters() {
+        Set<String> markers = new HashSet<>(Arrays.asList("a", "b", "d", "1", "2", "*"));
+
+        assertThat(AuthorAffiliationAssigner.splitGluedLetters("bd", markers), is(Arrays.asList("b", "d")));
+        // one letter has no affiliation
+        assertTrue(AuthorAffiliationAssigner.splitGluedLetters("ac", markers).isEmpty());
+        // the 27th affiliation
+        assertTrue(AuthorAffiliationAssigner.splitGluedLetters("aa", markers).isEmpty());
+        // neither numbers nor symbols
+        assertTrue(AuthorAffiliationAssigner.splitGluedLetters("12", markers).isEmpty());
+        assertTrue(AuthorAffiliationAssigner.splitGluedLetters("**", markers).isEmpty());
+        assertTrue(AuthorAffiliationAssigner.splitGluedLetters("a1", markers).isEmpty());
+    }
+
+    @Test
     public void testDirectMarkerMatching_fallsBackToStringSearch() {
         // Author A has person markers → matched by direct markers
         // Author B has no person markers → matched by string-search fallback
@@ -1590,6 +1654,14 @@ public class AuthorAffiliationAssignerTest {
             p.addMarker(m);
         }
         return p;
+    }
+
+    private static List<String> rawAffiliations(Person person) {
+        List<String> result = new ArrayList<>();
+        for (Affiliation affiliation : person.getAffiliations()) {
+            result.add(affiliation.getRawAffiliationString());
+        }
+        return result;
     }
 
     private static Affiliation affWithMarker(String rawString, String marker) {
