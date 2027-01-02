@@ -92,8 +92,9 @@ def load_corpus(data):
 
 def split_bibliography(gold, predicted):
     """
-    Return (gold footnotes, predicted footnotes, gold bibliography, predicted bibliography), each
-    bibliography being a Footnote, or None.
+    Return (gold footnotes, predicted footnotes, gold bibliography, predicted bibliography, numbered),
+    each bibliography being a Footnote, or None, and numbered the count of the references of the
+    predicted one that carry a footnote number, which they should not.
 
     A predicted reference is one of the bibliography if its raw text is found there, and is closer
     to it than to any footnote. It is decided per reference, whatever its footnote number: GROBID
@@ -102,7 +103,7 @@ def split_bibliography(gold, predicted):
     notes = [footnote for footnote in gold if footnote.number]
     unnumbered = [footnote for footnote in gold if not footnote.number]
     if not unnumbered:
-        return gold, predicted, None, None
+        return gold, predicted, None, None, 0
     bibliography = Footnote(
         raw=" ".join(footnote.raw for footnote in unnumbered),
         refs=[reference for footnote in unnumbered for reference in footnote.refs],
@@ -112,17 +113,19 @@ def split_bibliography(gold, predicted):
         similarity = _raw_text_similarity(bibliography.raw, raw)
         return similarity >= THRESHOLD and all(similarity > _raw_text_similarity(note.raw, raw) for note in notes)
 
-    predicted_notes, found = [], Footnote(raw="")
+    predicted_notes, found, numbered = [], Footnote(raw=""), 0
     for footnote in predicted:
         kept = Footnote(raw="", number=footnote.number)
         for reference, raw in zip(footnote.refs, footnote.ref_raws):
             target = found if in_bibliography(raw) else kept
+            if target is found and footnote.number:
+                numbered += 1
             target.refs.append(reference)
             target.ref_raws.append(raw)
             target.raw = f"{target.raw} {raw}".strip()
         if kept.refs:
             predicted_notes.append(kept)
-    return notes, predicted_notes, bibliography, found if found.refs else None
+    return notes, predicted_notes, bibliography, found if found.refs else None, numbered
 
 
 def add_counts(total, counts):
@@ -134,13 +137,15 @@ def score(articles):
     """Scores of the corpus and of each article, the counts being summed over the articles."""
     f1 = F1(levenshtein_distance=THRESHOLD)
     footnotes, references, matched_fields, details = {}, {}, {}, []
-    bibliography = {"articles": [], "references": {}, "fields": {}}
+    bibliography = {"articles": [], "found": 0, "numbered": 0, "references": {}, "fields": {}}
     notes = []
     for name, gold, predicted in articles:
-        gold, predicted, gold_bibliography, predicted_bibliography = split_bibliography(gold, predicted)
+        gold, predicted, gold_bibliography, predicted_bibliography, numbered = split_bibliography(gold, predicted)
         notes.append((gold, predicted))
         if gold_bibliography:
             score_bibliography(name, gold_bibliography, predicted_bibliography, f1, bibliography)
+            bibliography["found"] += len(predicted_bibliography.refs) if predicted_bibliography else 0
+            bibliography["numbered"] += numbered
         alignment = align_footnotes(gold, predicted, THRESHOLD)
         metrics = compute_alignment_metrics(gold, predicted, alignment, THRESHOLD, f1)
         for total, level in ((footnotes, "footnote_level"), (references, "reference_level")):
@@ -263,6 +268,8 @@ def write_report(result, documents, without_tei, out):
         out.write(f"\n## {SECTION_BIBLIOGRAPHY}\n\n")
         out.write(
             f"The bibliography at the end of {', '.join(bibliography['articles'])}, left out of the scores above.\n"
+            f"References found there with a footnote number, which they should not have: {bibliography['numbered']} "
+            f"of {bibliography['found']} (not counted in the scores).\n"
         )
         out.write(f"\n#### {MATCHING}\n\n**Field-level results**\n\n{TABLE_HEADER}")
         out.write(level_row("reference", bibliography["references"]))
