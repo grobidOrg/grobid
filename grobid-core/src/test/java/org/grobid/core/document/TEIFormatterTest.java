@@ -24,6 +24,7 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -34,6 +35,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 
 import org.grobid.core.analyzers.GrobidAnalyzer;
+import org.grobid.core.data.BiblioItem;
 import org.grobid.core.data.Equation;
 import org.grobid.core.data.Figure;
 import org.grobid.core.data.Funder;
@@ -41,6 +43,7 @@ import org.grobid.core.data.Funding;
 import org.grobid.core.data.Note;
 import org.grobid.core.data.Table;
 import org.grobid.core.document.TEIFormatter.SectionLevelInfo;
+import org.grobid.core.document.xml.XmlBuilderUtils;
 import org.grobid.core.engines.config.GrobidAnalysisConfig;
 import org.grobid.core.engines.label.TaggingLabels;
 import org.grobid.core.layout.LayoutToken;
@@ -809,4 +812,77 @@ public class TEIFormatterTest {
         assertThat(ref.getAttribute("target"), is(nullValue()));
     }
 
+    private static Element headerBiblStruct(BiblioItem biblio) {
+        biblio.setDOI("10.1002/(SICI)1097<1661::AID-SIM968>3.0.CO;2-2");
+        biblio.setPMID("123");
+        biblio.setPMCID("PMC123");
+        biblio.setPII("S0000");
+        biblio.setArXivId("arXiv:2101.00001");
+        biblio.setHalId("hal-01");
+        String header = new TEIFormatter(new Document(), null)
+                .toTEIHeader(biblio, null, null, null, null, GrobidAnalysisConfig.defaultInstance())
+                .toString();
+        int start = header.indexOf("<biblStruct");
+        return XmlBuilderUtils.fromString(
+                header.substring(start, header.indexOf("</biblStruct>") + "</biblStruct>".length()));
+    }
+
+    /** The identifiers directly under an element, as "type" or "type/subtype". */
+    private static List<String> identifiersIn(Element element) {
+        List<String> types = new ArrayList<>();
+        for (Element idno : element.getChildElements("idno")) {
+            String subtype = idno.getAttributeValue("subtype");
+            types.add(idno.getAttributeValue("type") + (subtype == null ? "" : "/" + subtype));
+        }
+        return types;
+    }
+
+    private static final List<String> DOCUMENT_IDENTIFIERS = List.of("DOI", "PMID", "PMCID", "PII");
+    private static final List<String> TOP_LEVEL_IDENTIFIERS = List.of(
+            "halId",
+            "arXiv",
+            "DOI/deprecatedLocation",
+            "PMID/deprecatedLocation",
+            "PMCID/deprecatedLocation",
+            "PII/deprecatedLocation");
+
+    @Test
+    public void testHeaderIdentifiers_journalArticle_areInAnalytic() {
+        BiblioItem biblio = new BiblioItem();
+        biblio.setJournal("Statistics in Medicine");
+        biblio.setISSN("0277-6715");
+        Element biblStruct = headerBiblStruct(biblio);
+
+        assertEquals(DOCUMENT_IDENTIFIERS, identifiersIn(biblStruct.getFirstChildElement("analytic")));
+        assertEquals(List.of("ISSN"), identifiersIn(biblStruct.getFirstChildElement("monogr")));
+        assertEquals(TOP_LEVEL_IDENTIFIERS, identifiersIn(biblStruct));
+        assertEquals(
+                "10.1002/(SICI)1097<1661::AID-SIM968>3.0.CO;2-2",
+                biblStruct.getFirstChildElement("analytic").getFirstChildElement("idno").getValue());
+    }
+
+    @Test
+    public void testHeaderIdentifiers_bookChapter_areInAnalytic() {
+        BiblioItem biblio = new BiblioItem();
+        biblio.setBookTitle("Handbook of Statistics");
+        Element biblStruct = headerBiblStruct(biblio);
+
+        assertEquals(DOCUMENT_IDENTIFIERS, identifiersIn(biblStruct.getFirstChildElement("analytic")));
+        assertEquals(List.of(), identifiersIn(biblStruct.getFirstChildElement("monogr")));
+    }
+
+    @Test
+    public void testHeaderIdentifiers_noJournalOrBook_areInBiblStruct() {
+        BiblioItem dated = new BiblioItem();
+        dated.setPublicationDate("2020");
+        for (BiblioItem biblio : List.of(new BiblioItem(), dated)) {
+            Element biblStruct = headerBiblStruct(biblio);
+
+            assertEquals(List.of(), identifiersIn(biblStruct.getFirstChildElement("analytic")));
+            assertEquals(List.of(), identifiersIn(biblStruct.getFirstChildElement("monogr")));
+            assertEquals(
+                    List.of("halId", "arXiv", "DOI", "PMID", "PMCID", "PII"),
+                    identifiersIn(biblStruct));
+        }
+    }
 }

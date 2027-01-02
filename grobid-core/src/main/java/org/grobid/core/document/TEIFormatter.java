@@ -79,6 +79,9 @@ public class TEIFormatter {
             TaggingLabels.TABLE_MARKER,
             TaggingLabels.EQUATION_MARKER);
 
+    // marks the copy of an identifier left at its previous location in the header
+    private static final String DEPRECATED_LOCATION = "deprecatedLocation";
+
     // possible association to Grobid customised TEI schemas: DTD, XML schema, RelaxNG or compact RelaxNG
     // DEFAULT means no schema association in the generated XML documents
     public enum SchemaDeclaration {
@@ -528,6 +531,11 @@ public class TEIFormatter {
             // if it's not something in English, we will write it anyway as note without type at the end
         }
 
+        boolean inContainer = isPartOfContainer(biblio);
+        if (inContainer) {
+            appendDocumentIdentifiers(tei, 6, null, biblio);
+        }
+
         tei.append("\t\t\t\t\t</analytic>\n");
 
         if ((biblio.getJournal() != null) ||
@@ -812,42 +820,14 @@ public class TEIFormatter {
             tei.append("\t\t\t\t\t<idno type=\"MD5\">" + doc.getMD5() + "</idno>\n");
         }
 
-        if (!StringUtils.isEmpty(biblio.getDOI())) {
-            String theDOI = TextUtilities.HTMLEncode(biblio.getDOI());
-            if (theDOI.endsWith(".xml")) {
-                theDOI = theDOI.replace(".xml", "");
-            }
-            tei.append("\t\t\t\t\t<idno type=\"DOI\">" + TextUtilities.HTMLEncode(theDOI) + "</idno>\n");
-        }
+        // these identify a deposit of the document, whatever the level of the document itself
+        appendIdno(tei, 5, "halId", null, biblio.getHalId());
+        appendIdno(tei, 5, "arXiv", null, biblio.getArXivId());
+        appendIdno(tei, 5, "ark", null, biblio.getArk());
 
-        if (!StringUtils.isEmpty(biblio.getHalId())) {
-            tei.append("\t\t\t\t\t<idno type=\"halId\">" + TextUtilities.HTMLEncode(biblio.getHalId()) + "</idno>\n");
-        }
-
-        if (!StringUtils.isEmpty(biblio.getArXivId())) {
-            tei.append("\t\t\t\t\t<idno type=\"arXiv\">" + TextUtilities.HTMLEncode(biblio.getArXivId()) + "</idno>\n");
-        }
-
-        if (!StringUtils.isEmpty(biblio.getPMID())) {
-            tei.append("\t\t\t\t\t<idno type=\"PMID\">" + TextUtilities.HTMLEncode(biblio.getPMID()) + "</idno>\n");
-        }
-
-        if (!StringUtils.isEmpty(biblio.getPMCID())) {
-            tei.append("\t\t\t\t\t<idno type=\"PMCID\">" + TextUtilities.HTMLEncode(biblio.getPMCID()) + "</idno>\n");
-        }
-
-        if (!StringUtils.isEmpty(biblio.getPII())) {
-            tei.append("\t\t\t\t\t<idno type=\"PII\">" + TextUtilities.HTMLEncode(biblio.getPII()) + "</idno>\n");
-        }
-
-        if (!StringUtils.isEmpty(biblio.getArk())) {
-            tei.append("\t\t\t\t\t<idno type=\"ark\">" + TextUtilities.HTMLEncode(biblio.getArk()) + "</idno>\n");
-        }
-
-        if (!StringUtils.isEmpty(biblio.getIstexId())) {
-            tei.append(
-                    "\t\t\t\t\t<idno type=\"istexId\">" + TextUtilities.HTMLEncode(biblio.getIstexId()) + "</idno>\n");
-        }
+        // without a journal or a book the level of the document is unknown, and this is the place of its
+        // identifiers; otherwise it is their previous location, kept for the existing readers of the TEI
+        appendDocumentIdentifiers(tei, 5, inContainer ? DEPRECATED_LOCATION : null, biblio);
 
         if (!StringUtils.isEmpty(biblio.getOAURL())) {
             tei.append("\t\t\t\t\t<ptr type=\"open-access\" target=\"")
@@ -2351,6 +2331,45 @@ public class TEIFormatter {
         ref.appendChild(noteLabel);
         ref.addAttribute(new Attribute("target", "#" + note.getIdentifier()));
         return ref;
+    }
+
+    /**
+     * Whether the document is a part of a journal, a book or proceedings, as far as the header tells. The
+     * others can be standalone (preprint, report, thesis) or parts whose journal or book was not found.
+     */
+    static boolean isPartOfContainer(BiblioItem biblio) {
+        return StringUtils.isNotBlank(biblio.getJournal())
+                || StringUtils.isNotBlank(biblio.getJournalAbbrev())
+                || StringUtils.isNotBlank(biblio.getBookTitle())
+                || StringUtils.isNotBlank(biblio.getISSN())
+                || StringUtils.isNotBlank(biblio.getISSNe())
+                || biblio.getItem() == BiblioItem.Periodical
+                || biblio.getItem() == BiblioItem.InProceedings
+                || biblio.getItem() == BiblioItem.InBook
+                || biblio.getItem() == BiblioItem.InCollection;
+    }
+
+    /**
+     * Write the identifiers of the document itself: they belong to {@code <analytic>} for a part of a
+     * journal or a book, and to {@code <biblStruct>} when this is not known.
+     */
+    private static void appendDocumentIdentifiers(StringBuilder tei, int indent, String subtype, BiblioItem biblio) {
+        appendIdno(tei, indent, "DOI", subtype, StringUtils.removeEnd(biblio.getDOI(), ".xml"));
+        appendIdno(tei, indent, "PMID", subtype, biblio.getPMID());
+        appendIdno(tei, indent, "PMCID", subtype, biblio.getPMCID());
+        appendIdno(tei, indent, "PII", subtype, biblio.getPII());
+        appendIdno(tei, indent, "istexId", subtype, biblio.getIstexId());
+    }
+
+    private static void appendIdno(StringBuilder tei, int indent, String type, String subtype, String value) {
+        if (StringUtils.isEmpty(value)) {
+            return;
+        }
+        tei.append("\t".repeat(indent)).append("<idno type=\"").append(type).append("\"");
+        if (subtype != null) {
+            tei.append(" subtype=\"").append(subtype).append("\"");
+        }
+        tei.append(">").append(TextUtilities.HTMLEncode(value)).append("</idno>\n");
     }
 
     public static boolean isNewParagraph(TaggingLabel lastClusterLabel, Element curParagraph) {
