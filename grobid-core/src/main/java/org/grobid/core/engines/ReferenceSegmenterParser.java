@@ -17,8 +17,10 @@ package org.grobid.core.engines;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.SortedSet;
 import java.util.regex.Matcher;
 
@@ -51,6 +53,7 @@ import org.grobid.core.tokenization.LabeledTokensContainer;
 import org.grobid.core.tokenization.TaggingTokenSynchronizer;
 import org.grobid.core.utilities.BoundingBoxCalculator;
 import org.grobid.core.utilities.GrobidProperties;
+import org.grobid.core.utilities.LayoutTokensUtil;
 import org.grobid.core.utilities.TextUtilities;
 import org.grobid.core.utilities.Triple;
 
@@ -153,7 +156,7 @@ public class ReferenceSegmenterParser extends AbstractParser implements Referenc
         // In law/humanities footnotes, a numbered footnote (e.g. "1") may be followed by
         // multiple references that all belong to the same footnote number.
         if (flavor == Flavor.ARTICLE_FOOTNOTES_REFS) {
-            propagateLabels(results);
+            propagateLabels(results, tokenizationsReferences);
         }
 
         return results;
@@ -161,17 +164,123 @@ public class ReferenceSegmenterParser extends AbstractParser implements Referenc
 
     /**
      * Propagate reference labels forward: if a reference has no label, it inherits the
-     * label from the nearest preceding reference that has one.
+     * label from the nearest preceding reference that has one, because it belongs to the same
+     * footnote.
+     *
+     * The entries of a bibliography following the footnotes belong to no footnote, so they keep no
+     * label, see {@link #findBibliography}.
+     *
+     * @param tokenizations the tokens of the reference section, including those of the references
      */
-    private void propagateLabels(List<LabeledReferenceResult> results) {
+    private static void propagateLabels(List<LabeledReferenceResult> results, List<LayoutToken> tokenizations) {
+        Map<LayoutToken, Integer> positions = new IdentityHashMap<>();
+        for (int i = 0; i < tokenizations.size(); i++) {
+            positions.put(tokenizations.get(i), i);
+        }
+        // for each reference, the positions of its first token and of the text following the previous reference
+        int[] starts = new int[results.size()];
+        int[] previousEnds = new int[results.size()];
+        int previousEnd = 0;
+        for (int i = 0; i < results.size(); i++) {
+            List<LayoutToken> tokens = results.get(i).getTokens();
+            starts[i] = nextTextPosition(tokenizations, positions.get(tokens.get(0)));
+            previousEnds[i] = nextTextPosition(tokenizations, previousEnd);
+            previousEnd = positions.get(tokens.get(tokens.size() - 1)) + 1;
+        }
+
         String lastLabel = null;
-        for (LabeledReferenceResult result : results) {
-            if (result.getLabel() != null) {
-                lastLabel = result.getLabel();
-            } else if (lastLabel != null) {
-                result.setLabel(lastLabel);
+        boolean bibliographyFound = false;
+        int i = 0;
+        while (i < results.size()) {
+            if (results.get(i).getLabel() != null) {
+                lastLabel = results.get(i).getLabel();
+                i++;
+                continue;
+            }
+            int end = i;
+            while (end < results.size() && results.get(end).getLabel() == null) {
+                end++;
+            }
+            if (lastLabel != null) {
+                int bibliography = findBibliography(tokenizations, starts, previousEnds, i, end, bibliographyFound);
+                bibliographyFound |= bibliography < end;
+                for (int j = i; j < bibliography; j++) {
+                    results.get(j).setLabel(lastLabel);
+                }
+            }
+            i = end;
+        }
+    }
+
+    /**
+     * Find where a bibliography starts in a group of consecutive references without label, which
+     * follow a footnote. It is recognised from the layout, a reference being its first entry if it
+     * starts a line and:
+     * - it comes after a heading, i.e. text outside any reference which starts a line too, or
+     * - the bibliography was already found: a footnote at the bottom of a page can interrupt it, or
+     * - without heading, if it starts a block and is followed by other references, all starting a
+     * line, while the references of a same footnote follow each other in the text.
+     *
+     * @return the index of the first entry, or the end of the group if there is no bibliography
+     */
+    private static int findBibliography(
+            List<LayoutToken> tokenizations,
+            int[] starts,
+            int[] previousEnds,
+            int from,
+            int end,
+            boolean bibliographyFound) {
+        // the references from this one to the end of the group all start a line
+        int allStartLine = end;
+        while (allStartLine > from && isLineStart(tokenizations, starts[allStartLine - 1])) {
+            allStartLine--;
+        }
+        for (int i = from; i < end; i++) {
+            if (!isLineStart(tokenizations, starts[i])) {
+                continue;
+            }
+            boolean afterHeading = previousEnds[i] < starts[i] && isLineStart(tokenizations, previousEnds[i]);
+            boolean list = i >= allStartLine && i < end - 1 && isBlockStart(tokenizations, starts[i]);
+            if (afterHeading || bibliographyFound || list) {
+                return i;
             }
         }
+        return end;
+    }
+
+    /** Position of the first token which is not a space or a line break, from the given one. */
+    private static int nextTextPosition(List<LayoutToken> tokens, int position) {
+        while (position < tokens.size() && StringUtils.isBlank(tokens.get(position).getText())) {
+            position++;
+        }
+        return position;
+    }
+
+    /**
+     * Whether only spaces separate the token from the previous line break. The pieces of the reference
+     * section are not always separated by a line break, but they are in different blocks.
+     */
+    private static boolean isLineStart(List<LayoutToken> tokens, int position) {
+        for (int i = position - 1; i >= 0; i--) {
+            String text = tokens.get(i).getText();
+            if (LayoutTokensUtil.newLineToken(text)) {
+                return true;
+            }
+            if (StringUtils.isNotBlank(text)) {
+                return isBlockStart(tokens, position);
+            }
+        }
+        return true;
+    }
+
+    /** Whether the previous token, spaces and line breaks aside, is in another block. */
+    private static boolean isBlockStart(List<LayoutToken> tokens, int position) {
+        for (int i = position - 1; i >= 0; i--) {
+            if (StringUtils.isNotBlank(tokens.get(i).getText())) {
+                return tokens.get(i).getBlockPtr() != tokens.get(position).getBlockPtr();
+            }
+        }
+        return true;
     }
 
     /**

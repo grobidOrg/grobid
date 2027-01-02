@@ -97,6 +97,8 @@ Example for processing an article with references in footnotes:
 curl -v --form input=@./article.pdf --form "flavor=article/footnotes-refs" localhost:8070/api/processFulltextDocument
 ```
 
+The entries of a bibliography following the footnotes belong to no footnote, so they have no `@n`. The bibliography is recognised from the layout: a heading on a line of its own before the first entry or, without heading, a new block where every reference starts a line. 
+
 The service `/api/processReferences` accepts this flavor too, with the same two models and the same attribute `@n`, to extract only the references.
 
 The `segmentation` model of this flavor is a CRF Wapiti model. 
