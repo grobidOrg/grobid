@@ -43,8 +43,8 @@ name: End-to-end evaluation
 # the flavor article/footnotes-refs: `all` is this corpus alone for that flavor, and every other
 # corpus for the others. Selected by name, it is evaluated with any flavor, e.g. to compare the
 # full models with the flavor. It is scored by .github/scripts/evaluation/score_footnotes.py, and
-# its PDFs are in a private Hugging Face dataset, read with the HF_TOKEN_LLAMORE secret: the
-# runs without it cannot evaluate it.
+# its gold and PDFs are in a private Hugging Face dataset, read with the HF_TOKEN_LLAMORE secret:
+# the runs without it cannot evaluate it.
 
 on:
   workflow_dispatch:

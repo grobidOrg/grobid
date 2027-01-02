@@ -12,11 +12,12 @@ from typing import Dict, List, Optional, Tuple
 from lxml import etree
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+from pydantic import Field
 from rapidfuzz import fuzz as rffuzz
 
 from llamore.parser import TeiBiblStruct
-from llamore.reference import Reference, References
-from llamore.metrics import F1, precision_recall_f1
+from llamore.reference import Person, Reference, References
+from llamore.metrics import F1 as LlamoreF1, precision_recall_f1
 
 
 # ---------------------------------------------------------------------------
@@ -70,6 +71,96 @@ TEI_NS = "http://www.tei-c.org/ns/1.0"
 
 
 # ---------------------------------------------------------------------------
+# One notation for the gold and for GROBID (not in the Space, see README.md)
+# ---------------------------------------------------------------------------
+
+class ScoredReference(Reference):
+    """A llamore Reference in the notation shared by the gold and by GROBID.
+
+    `cited_pages` holds the cited ranges that are pages (not paragraphs, chapters...). Like
+    `refs`, it is excluded from the scored fields.
+    """
+    cited_pages: Optional[str] = Field(default=None, exclude=True)
+
+
+_PAGES_RE = re.compile(r"(\d+)(?:\s*[-\u2010-\u2015]\s*(\d+))?")
+_NAME_SEPARATORS_RE = re.compile(r"[.\s]+")
+
+
+def _page_span(text: Optional[str]) -> Optional[Tuple[int, Optional[int]]]:
+    """First and last page of a page expression: "pp. 125\u20136" is (125, 126), "9 ff." is (9, None)."""
+    match = _PAGES_RE.search(text or "")
+    if match is None:
+        return None
+    first, last = match.groups()
+    if last is not None and len(last) < len(first):
+        last = first[: len(first) - len(last)] + last
+    return int(first), int(last) if last is not None else None
+
+
+def _same_pages(a: Optional[str], b: Optional[str]) -> bool:
+    """True if both start on the same page and, when both give a last page, end on the same one."""
+    span_a, span_b = _page_span(a), _page_span(b)
+    if span_a is None or span_b is None or span_a[0] != span_b[0]:
+        return False
+    return span_a[1] is None or span_b[1] is None or span_a[1] == span_b[1]
+
+
+def _normalize_person(person):
+    """Join the first and middle names, without dots and spaces: "F. R." and "F" + "R" are "FR"."""
+    if not isinstance(person, Person):
+        return person
+    forenames = _NAME_SEPARATORS_RE.sub("", (person.first_name or "") + (person.middle_name or ""))
+    return person.model_copy(update={"first_name": forenames or None, "middle_name": None})
+
+
+def _parse_biblstruct(parser: TeiBiblStruct, bs) -> List[ScoredReference]:
+    """The reference of a <biblStruct>, as a list: empty if the biblStruct is."""
+    # GROBID writes a range as <biblScope unit="page" from="12" to="15"/>, llamore only reads the text
+    for scope in bs.iter(f"{{{TEI_NS}}}biblScope"):
+        if not (scope.text or "").strip() and scope.get("from"):
+            scope.text = "-".join(v for v in (scope.get("from"), scope.get("to")) if v)
+    cited_pages = " ".join(
+        _element_full_text(c) for c in bs.iter(f"{{{TEI_NS}}}citedRange") if c.get("unit") == "page"
+    )
+    references = []
+    for ref in parser.to_references(bs, raise_empty_error=False):
+        values = {name: getattr(ref, name) for name in type(ref).model_fields}
+        for role in ("authors", "editors"):
+            if values[role]:
+                values[role] = [_normalize_person(person) for person in values[role]]
+        values["translator"] = _normalize_person(values["translator"])
+        # llamore fills it from @source, which holds the identifier of the annotation, not a number
+        values["footnote_number"] = None
+        references.append(ScoredReference(**values, cited_pages=cited_pages or None))
+    return references
+
+
+class F1(LlamoreF1):
+    """The F1 of llamore, with pages compared by number and accepted as the cited pages.
+
+    GROBID has no field for the cited page and writes it as the pages. When its pages are not the
+    ones of the gold but are the cited ones, they count as `cited_range`, and only there.
+    """
+
+    @staticmethod
+    def _in_gold_notation(prediction, label):
+        if not isinstance(prediction, ScoredReference) or not isinstance(label, ScoredReference):
+            return prediction
+        if _same_pages(prediction.pages, label.pages):
+            return prediction.model_copy(update={"pages": label.pages})
+        if prediction.cited_range is None and _same_pages(prediction.pages, label.cited_pages):
+            return prediction.model_copy(update={"pages": None, "cited_range": label.cited_range})
+        return prediction
+
+    def _count_matches(self, prediction, label):
+        return super()._count_matches(self._in_gold_notation(prediction, label), label)
+
+    def _count_stats_per_field(self, prediction, label):
+        return super()._count_stats_per_field(self._in_gold_notation(prediction, label), label)
+
+
+# ---------------------------------------------------------------------------
 # Gold standard parsing
 # ---------------------------------------------------------------------------
 
@@ -92,8 +183,8 @@ def parse_gold_references(xml_path: str) -> List[Footnote]:
             if output.get("type") == "biblstruct":
                 list_bibls = output.findall(".//tei:listBibl", NS_TEI)
                 for lb in list_bibls:
-                    refs = parser.to_references(lb, raise_empty_error=False)
-                    instance_refs.extend(refs)
+                    for bs in lb.findall("tei:biblStruct", NS_TEI):
+                        instance_refs.extend(_parse_biblstruct(parser, bs))
 
         if not instance_refs:
             continue
@@ -197,7 +288,7 @@ def parse_grobid_references(tei_xml: str) -> Tuple[List[Footnote], str]:
     for div in refs_divs:
         for bs in div.findall(f".//{{{TEI_NS}}}biblStruct"):
             try:
-                refs = parser.to_references(bs, raise_empty_error=False)
+                refs = _parse_biblstruct(parser, bs)
             except Exception as e:
                 debug_lines.append(f"  biblStruct error: {e}")
                 continue

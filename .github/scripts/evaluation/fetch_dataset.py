@@ -22,10 +22,9 @@ are removed from the gold, because the PDF holds only the main article.
     fetch_dataset.py --dataset ORE_94 --output data
 
 The LLaMore corpus (footnotes of law and humanities articles, for the flavor article/footnotes-refs)
-is the one of the Space sciencialab/grobid-footnote-eval: its gold is in the repository of the Space,
-checked against its known checksums, and its PDFs, which cannot be redistributed, are in the private
-dataset Llamore/first_love: HF_TOKEN must hold a token that can read it (the workflow passes its
-secret HF_TOKEN_LLAMORE). --repo and --revision do not apply to it.
+is read from the private dataset Llamore/first_love, as its PDFs cannot be redistributed: HF_TOKEN
+must hold a token that can read it (the workflow passes its secret HF_TOKEN_LLAMORE). The gold and
+the PDFs are checked against their known checksums. --repo and --revision do not apply to it.
 
     fetch_dataset.py --dataset LLaMore_5 --output data
 
@@ -44,7 +43,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 from huggingface_hub import HfApi, hf_hub_download
-from huggingface_hub.errors import RepositoryNotFoundError
+from huggingface_hub.errors import RemoteEntryNotFoundError, RepositoryNotFoundError, RevisionNotFoundError
 
 DEFAULT_REPO = "sciencialab/grobid-evaluation"
 # corpus directory -> (dataset, release tag, split directory) of the corpora published as parquet
@@ -56,22 +55,36 @@ PARQUET_CORPORA = {
     "SciELO-preprints_209": ("elifepathways/sciencebeam-dataset-scielo-preprints", "v3.0.0", "pdf-jats/test"),
     "SciELO-BR_133": ("elifepathways/sciencebeam-dataset-scielo-br", "v4.0.0", "pdf-jats/test"),
 }
-# the corpus of the Space sciencialab/grobid-footnote-eval: data/gold/<article>.xml in the
-# repository of the Space, the PDFs in the column "pdf" of a private dataset
+# a private dataset: one row per article, the PDF in the column "pdf", the gold in the column "gold"
 LLAMORE_CORPUS = "LLaMore_5"
-LLAMORE_SPACE = "sciencialab/grobid-footnote-eval"
-# The articles and the SHA-256 of their gold. The Space is deployed by a forced push without
-# history, so that a revision can disappear: the gold is checked instead of pinned.
-LLAMORE_GOLD = {
-    "10.1111_1467-6478.00057": "e200135c0c257b141f1e04e8ef08ea69bb41a71da5a9153be3e99d2139ee7f21",
-    "10.1111_1467-6478.00080": "c749e7155b1dc970cd9d5b731694c8660ba07db2d817d1a8ac3d8f821b41bd7a",
-    "10.12946__rg01__232-236": "0a49cf152030aad6c81baf96c43a0bb2fe48f18e76408646b994bd12e91dab39",
-    "10.1515_zfrs-1980-0103": "be739e324e450facbb53569d5ca8dd2f47255d08a5686a37d9d9bfffeee6dd5d",
-    "10.1515_zfrs-1980-0104": "74d6bb9f59b2298c0805c622ba0d18a4c1bb5fdad94bbdf93dc27fca71d00141",
-}
 LLAMORE_DATASET = "Llamore/first_love"
-LLAMORE_DATASET_REVISION = "f8cd245aa956e5d6c87bda7b1e664715eff27e6b"
-LLAMORE_PDFS = "data/train-00000-of-00001.parquet"
+LLAMORE_PARQUET = "data/train-00000-of-00001.parquet"
+# the first revision that exists is used: the pull request that added the gold, then main
+LLAMORE_REVISIONS = ("refs/pr/1", "main")
+# The articles and the SHA-256 of their gold and of their PDF. Both revisions can move: the
+# content is checked instead of pinned.
+LLAMORE_ARTICLES = {
+    "10.1111_1467-6478.00057": {
+        "gold": "122fe0a85400bd16283d1744c510abf10d9224d374910404fa5618b1bbeeb397",
+        "pdf": "e8e34a472b6bfd621ed28bf287aae44ea3859efd5ae5f038f5d1aacd5f639e12",
+    },
+    "10.1111_1467-6478.00080": {
+        "gold": "ebb288b0f8087a9d82442f06ad92448d5defaf465888567041be1e8f69a09f79",
+        "pdf": "8414438ccd98ec17084729a55ca2ad6409a5b54c4c4e87f461e3721b0934f57e",
+    },
+    "10.12946__rg01__232-236": {
+        "gold": "0a49cf152030aad6c81baf96c43a0bb2fe48f18e76408646b994bd12e91dab39",
+        "pdf": "dcd37d4f1528b7e353eabe2a8c75f8c4fb85cd6ed007af0bf2286fb49990099e",
+    },
+    "10.1515_zfrs-1980-0103": {
+        "gold": "be739e324e450facbb53569d5ca8dd2f47255d08a5686a37d9d9bfffeee6dd5d",
+        "pdf": "4c990252e42cfa51a08267095ff06be7b6a705e883d3aa9839b4c89358687364",
+    },
+    "10.1515_zfrs-1980-0104": {
+        "gold": "172d6fab74652227252aaa8f670ddd1b670199859610180bc18ab2f9dfaa970c",
+        "pdf": "183917a2e4c6a7498400af288d6e6128f0c08a2373568322d2521288a51a71c7",
+    },
+}
 # opening and closing tags of the JATS sub-articles, and the attribute of a translation
 SUB_ARTICLE_TAG = re.compile(r"<(/?)sub-article\b([^>]*)>")
 TRANSLATION = re.compile(r"""\barticle-type\s*=\s*["']translation["']""")
@@ -289,57 +302,67 @@ def fetch_parquet_corpus(args, deadline):
     print(f"Written under {os.path.join(args.output, args.dataset)}")
 
 
-def fetch_llamore_corpus(args, deadline):
-    """Write one shard of the LLaMore corpus under <output>/<dataset>/<article>/."""
-    selected = [name for i, name in enumerate(sorted(LLAMORE_GOLD)) if i % args.shards == args.shard]
-    print(
-        f"{args.dataset}: {LLAMORE_SPACE}, shard {args.shard + 1}/{args.shards}, "
-        f"{len(selected)} of {len(LLAMORE_GOLD)} articles"
-    )
-
-    for name in selected:
-        directory = os.path.join(args.output, args.dataset, name)
-        os.makedirs(directory, exist_ok=True)
-        path = f"data/gold/{name}.xml"
-        local = with_retries(
-            f"download of {path}",
-            lambda path=path: hf_hub_download(LLAMORE_SPACE, path, repo_type="space"),
-            deadline,
-        )
-        with open(local, "rb") as file:
-            checksum = hashlib.sha256(file.read()).hexdigest()
-        if checksum != LLAMORE_GOLD[name]:
-            sys.exit(
-                f"The gold {path} of the Space {LLAMORE_SPACE} has changed: the scores would not be comparable "
-                f"with those of the earlier runs. To use the new gold, set its checksum in LLAMORE_GOLD: {checksum}"
-            )
-        # not a JATS file: jatsEval would take a plain .xml for its gold data
-        shutil.copyfile(local, os.path.join(directory, name + ".llamore.tei.xml"))
-
-    if args.content == "all" and selected:
+def download_llamore(deadline):
+    """Return the parquet file of the LLaMore corpus and its revision, the first of LLAMORE_REVISIONS that exists."""
+    for revision in LLAMORE_REVISIONS:
         try:
             parquet = with_retries(
-                f"download of {LLAMORE_PDFS}",
-                lambda: hf_hub_download(
-                    LLAMORE_DATASET, LLAMORE_PDFS, repo_type="dataset", revision=LLAMORE_DATASET_REVISION
+                f"download of {LLAMORE_PARQUET}",
+                lambda revision=revision: hf_hub_download(
+                    LLAMORE_DATASET, LLAMORE_PARQUET, repo_type="dataset", revision=revision
                 ),
                 deadline,
-                # without access to the dataset, trying again changes nothing
-                fatal=(RepositoryNotFoundError,),
+                # trying again changes nothing
+                fatal=(RepositoryNotFoundError, RevisionNotFoundError, RemoteEntryNotFoundError),
             )
+            return parquet, revision
+        except RevisionNotFoundError:
+            print(f"No revision {revision} in the dataset {LLAMORE_DATASET}", file=sys.stderr)
         except RepositoryNotFoundError:
             sys.exit(
                 f"The dataset {LLAMORE_DATASET} does not exist or HF_TOKEN cannot read it: "
                 "it is private, give a token with read access to it"
             )
-        import pyarrow.parquet as pq
+        except RemoteEntryNotFoundError:
+            sys.exit(f"No {LLAMORE_PARQUET} in the dataset {LLAMORE_DATASET} at {revision}")
+    sys.exit(f"The dataset {LLAMORE_DATASET} has none of the revisions {', '.join(LLAMORE_REVISIONS)}")
 
-        pdfs = {row["pdf"]["path"]: row["pdf"]["bytes"] for row in pq.read_table(parquet, columns=["pdf"]).to_pylist()}
-        for name in selected:
-            if not pdfs.get(name + ".pdf"):
-                sys.exit(f"No PDF of {name} in the dataset {LLAMORE_DATASET}")
-            with open(os.path.join(args.output, args.dataset, name, name + ".pdf"), "wb") as file:
-                file.write(pdfs[name + ".pdf"])
+
+def fetch_llamore_corpus(args, deadline):
+    """Write one shard of the LLaMore corpus under <output>/<dataset>/<article>/."""
+    import pyarrow.parquet as pq
+
+    selected = [name for i, name in enumerate(sorted(LLAMORE_ARTICLES)) if i % args.shards == args.shard]
+    parquet, revision = download_llamore(deadline)
+    source = f"the dataset {LLAMORE_DATASET} at {revision}"
+    print(
+        f"{args.dataset}: {LLAMORE_DATASET} at {revision}, shard {args.shard + 1}/{args.shards}, "
+        f"{len(selected)} of {len(LLAMORE_ARTICLES)} articles"
+    )
+    if "gold" not in pq.read_schema(parquet).names:
+        sys.exit(f"{LLAMORE_PARQUET} has no column gold in {source}")
+    rows = {row["pdf"]["path"]: row for row in pq.read_table(parquet, columns=["pdf", "gold"]).to_pylist()}
+
+    for name in selected:
+        row = rows.get(name + ".pdf")
+        if row is None:
+            sys.exit(f"No article {name} in {source}")
+        # not a JATS file: jatsEval would take a plain .xml for its gold data
+        files = [("gold", ".llamore.tei.xml", (row["gold"] or "").encode("utf-8"))]
+        if args.content == "all":
+            files.append(("pdf", ".pdf", row["pdf"]["bytes"] or b""))
+        directory = os.path.join(args.output, args.dataset, name)
+        os.makedirs(directory, exist_ok=True)
+        for column, suffix, content in files:
+            checksum = hashlib.sha256(content).hexdigest()
+            if checksum != LLAMORE_ARTICLES[name][column]:
+                sys.exit(
+                    f"The {column} of {name} in {source} is not the expected one: the scores would not be "
+                    "comparable with those of the earlier runs. To use it, set its checksum in LLAMORE_ARTICLES: "
+                    f"{checksum}"
+                )
+            with open(os.path.join(directory, name + suffix), "wb") as file:
+                file.write(content)
     print(f"Written under {os.path.join(args.output, args.dataset)}")
 
 
