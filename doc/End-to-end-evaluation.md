@@ -232,7 +232,7 @@ The affiliations are not scored on their structured fields (`orgName`, `address`
 
 ### References in the footnotes: the LLaMore corpus
 
-`LLaMore_5` evaluates the flavor `article/footnotes-refs`: five law and humanities articles whose references are in the footnotes, annotated for [LLaMore](https://github.com/mpilhlt/llamore). It is the corpus of the Hugging Face Space [sciencialab/grobid-footnote-eval](https://huggingface.co/spaces/sciencialab/grobid-footnote-eval): the gold is in the repository of the Space, and the PDFs, which cannot be redistributed, in the private dataset `Llamore/first_love`. `HF_TOKEN` must hold a token that can read this dataset.
+`LLaMore_5` evaluates the flavor `article/footnotes-refs`: five law and humanities articles whose references are in the footnotes, annotated for [LLaMore](https://github.com/mpilhlt/llamore). It is the corpus of the Hugging Face Space [sciencialab/grobid-footnote-eval](https://huggingface.co/spaces/sciencialab/grobid-footnote-eval), with a corrected gold. The gold and the PDFs, which cannot be redistributed, are in the private dataset `Llamore/first_love`. `HF_TOKEN` must hold a token that can read this dataset.
 
 The PDFs are processed with `jatsEval` (it finds no JATS gold file and scores nothing), with the raw text of each reference in the TEI (`-PincludeRawCitations=1`), and the TEI is then scored with `.github/scripts/evaluation/score_footnotes.py`, which needs `llamore`, `lxml`, `numpy`, `scipy` and `rapidfuzz`:
 
@@ -372,7 +372,7 @@ A manual run can also be restricted to one corpus, select a [flavor](#flavors), 
 
 The runners have 4 CPU, no GPU, and stop a job after 6 hours, so each corpus is cut into shards:
 
-1. `predict` — one job per shard downloads its articles from the [Hugging Face dataset](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (`sciencialab/pdfs-arxiv-author-affiliations` for arXiv, the Space and the private dataset of [the LLaMore corpus](#references-in-the-footnotes-the-llamore-corpus), the [elifepathways datasets](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil) for their three corpora), runs the [pre-flight configuration check](#pre-flight-configuration-check) and processes the PDFs. The shards of a corpus are disjoint and the same on every run.
+1. `predict` — one job per shard downloads its articles from the [Hugging Face dataset](https://huggingface.co/datasets/sciencialab/grobid-evaluation) (`sciencialab/pdfs-arxiv-author-affiliations` for arXiv, the private dataset of [the LLaMore corpus](#references-in-the-footnotes-the-llamore-corpus), the [elifepathways datasets](#the-elifepathways-corpora-open-research-europe-scielo-preprints-scielo-brazil) for their three corpora), runs the [pre-flight configuration check](#pre-flight-configuration-check) and processes the PDFs. The shards of a corpus are disjoint and the same on every run.
 
 2. `score` — one job per corpus gathers the TEI and the gold data of all its shards and runs `jatsEval` with `-Prun=0` (`score_arxiv.py` for arXiv; LLaMore is already scored, by `score_footnotes.py` in its `predict` job), so the report is computed over the whole corpus exactly as by a local run. A corpus is not scored if one of its shards failed.
 

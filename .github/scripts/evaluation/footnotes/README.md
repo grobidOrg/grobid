@@ -34,10 +34,12 @@ changes, because the gold and GROBID do not write the same value the same way:
 A perfect extraction written as GROBID writes it gets 97.6 for the fields (73 before these
 changes): the rest is the cited ranges that GROBID cannot express.
 
-The gold is read from the repository of the Space, and its checksums are in `../fetch_dataset.py`:
-a change of the gold stops the evaluation until they are updated. The PDFs are in the private
-dataset `Llamore/first_love`, as they cannot be redistributed. For the same reason, the workflow scores the
-corpus in the job that processes the PDFs, and uploads the report but not the TEI.
+The gold and the PDFs are in the private dataset `Llamore/first_love` (columns `gold` and `pdf`), as
+the PDFs cannot be redistributed. For the same reason, the workflow scores the corpus in the job that
+processes the PDFs, and uploads the report but not the TEI. The gold is the one of the Space with its
+missing notes added. The dataset is read from the pull request that added the gold, or from `main`
+once this revision is gone. The checksums are in `../fetch_dataset.py`: a change of the gold or of a
+PDF stops the evaluation until they are updated.
 
 The scores, from the whole footnote to the single field:
 
